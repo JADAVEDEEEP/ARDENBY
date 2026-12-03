@@ -58,6 +58,14 @@ function ProfilePageView() {
     };
   }, []);
 
+  // /profile?section=orders opens that section (used by the back link on the order page).
+  const setSection = profile.setActiveSection;
+  useEffect(() => {
+    const wanted = new URLSearchParams(window.location.search).get('section');
+    if (wanted && NAV_ITEMS.some((n) => n.id === wanted)) setSection(wanted as NavId);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
   /* ---------------- LOADING ---------------- */
 
   if (profile.loading) {
@@ -104,7 +112,7 @@ function ProfilePageView() {
     <div className="flex flex-wrap gap-2">
       {isMember && (
         <span className="kv-pill">
-          <Star className="h-4 w-4 fill-[#EF3535] text-[#EF3535]" strokeWidth={1.7} /> Inner Circle Member
+          <Star className="h-4 w-4 fill-[#E10600] text-[#E10600]" strokeWidth={1.7} /> Inner Circle Member
         </span>
       )}
       {verified && (
@@ -133,20 +141,20 @@ function ProfilePageView() {
             type="button"
             onClick={() => handleSectionChange(item.id)}
             aria-current={active ? 'page' : undefined}
-            className={`relative flex min-h-[48px] w-full items-center gap-3 rounded-[2px] px-4 text-left text-[16px] transition ${
-              active ? 'bg-[#F5F5F5] font-bold text-[#111111]' : 'font-medium text-[#444444] hover:bg-[#F5F5F5]'
+            className={`relative flex min-h-[48px] w-full items-center gap-4 rounded-md px-4 text-left text-[16px] transition ${
+              active ? 'bg-[#F5F5F5] font-bold text-[#0A0A0A]' : 'font-medium text-[#2A2A2A] hover:bg-[#F5F5F5]'
             }`}
           >
-            {active && <span className="absolute inset-y-0 left-0 w-[3px] bg-[#EF3535]" aria-hidden />}
+            {active && <span className="absolute inset-y-0 left-0 w-[3px] bg-[#E10600]" aria-hidden />}
             <Icon className="h-[18px] w-[18px] shrink-0" strokeWidth={1.7} />
             <span className="flex-1 truncate">{item.label}</span>
             {count !== null && count > 0 &&
               (item.id === 'coupons' ? (
-                <span className="flex h-6 min-w-6 items-center justify-center rounded-full bg-[#111111] px-1.5 text-[13px] font-bold text-white">
+                <span className="flex h-6 min-w-6 items-center justify-center rounded-full bg-[#0A0A0A] px-2 text-[13px] font-bold text-white">
                   {count}
                 </span>
               ) : (
-                <span className="text-[15px] font-medium text-[#666666]">{count}</span>
+                <span className="text-[15px] font-medium text-[#2A2A2A]">{count}</span>
               ))}
           </button>
         );
@@ -156,7 +164,7 @@ function ProfilePageView() {
 
   return (
     <>
-      <main className="kv-page min-h-screen pb-16 pt-5 text-[#111111] lg:pt-8">
+      <main className="kv-page min-h-screen pb-16 pt-6 text-[#0A0A0A] lg:pt-8">
         <div className="mx-auto max-w-[1280px] px-4 lg:px-8">
           {isOverview ? (
             <>
@@ -169,11 +177,11 @@ function ProfilePageView() {
                 >
                   KOVENIK
                 </span>
-                <div className="relative grid min-h-[280px] grid-cols-[1fr_auto] items-center gap-10 px-12 py-10">
+                <div className="relative grid min-h-[280px] grid-cols-[1fr_auto] items-center gap-8 px-12 py-8">
                   <div className="min-w-0">
-                    <p className="text-[16px] font-bold text-[#C8211F]">My Account</p>
+                    <p className="text-[16px] font-bold text-[#E10600]">My Account</p>
                     <h1 className="kv-display mt-2 text-[44px] xl:text-[52px]">Welcome back, {profile.displayName}</h1>
-                    <p className="mt-3 max-w-xl text-[17px] leading-7 text-[#666666]">
+                    <p className="mt-4 max-w-xl text-[17px] leading-7 text-[#2A2A2A]">
                       {isMember ? 'Your orders, saved pieces and Inner Circle privileges — all in one place.' : 'Your orders, saved pieces and account — all in one place.'}
                     </p>
                     <div className="mt-6">{tags}</div>
@@ -183,15 +191,15 @@ function ProfilePageView() {
               </div>
 
               {/* ================= WELCOME CARD (MOBILE) ================= */}
-              <div className="rounded bg-[#111111] p-5 text-white lg:hidden">
-                <div className="flex items-start justify-between gap-3">
-                  <p className="text-[15px] text-[#D1D1D1]">Welcome back</p>
-                  {isMember && <span className="text-[13px] font-bold tracking-[0.08em] text-[#EF3535]">INNER CIRCLE</span>}
+              <div className="rounded bg-[#0A0A0A] p-6 text-white lg:hidden">
+                <div className="flex items-start justify-between gap-4">
+                  <p className="text-[15px] text-[#E5E5E5]">Welcome back</p>
+                  {isMember && <span className="text-[13px] font-bold tracking-[0.08em] text-[#E10600]">INNER CIRCLE</span>}
                 </div>
                 <h1 className="mt-1 text-[32px] font-bold uppercase leading-[1.1]" style={SERIF_STYLE}>
                   {profile.displayName}
                 </h1>
-                <p className="mt-2 text-[15px] text-[#D1D1D1]">
+                <p className="mt-2 text-[15px] text-[#E5E5E5]">
                   {[memberSinceText && `${isMember ? 'Member' : 'Customer'} since ${memberSinceText}`, memberCode(profile.user.id, profile.user.created_at)]
                     .filter(Boolean)
                     .join(' · ')}
@@ -209,23 +217,23 @@ function ProfilePageView() {
             </>
           ) : (
             /* ================= COMPACT STRIP ================= */
-            <div className="hidden border-b border-[#E5E5E5] pb-5 lg:block">
-              <nav aria-label="Breadcrumb" className="text-[15px] text-[#666666]">
-                <button type="button" onClick={() => profile.router.push('/')} className="hover:text-[#111111]">
+            <div className="hidden border-b border-[#E5E5E5] pb-6 lg:block">
+              <nav aria-label="Breadcrumb" className="text-[15px] text-[#2A2A2A]">
+                <button type="button" onClick={() => profile.router.push('/')} className="hover:text-[#0A0A0A]">
                   Home
                 </button>
                 <span className="mx-2">/</span>
-                <button type="button" onClick={() => handleSectionChange('overview')} className="hover:text-[#111111]">
+                <button type="button" onClick={() => handleSectionChange('overview')} className="hover:text-[#0A0A0A]">
                   My Account
                 </button>
                 <span className="mx-2">/</span>
-                <span className="font-semibold text-[#111111]">{activeItem.label}</span>
+                <span className="font-semibold text-[#0A0A0A]">{activeItem.label}</span>
               </nav>
               <div className="mt-1 flex items-center justify-between gap-4">
                 <h1 className="kv-display text-[40px]">My Account</h1>
                 {isMember && (
-                  <span className="kv-pill !bg-[#111111] !text-white">
-                    <Star className="h-4 w-4 fill-[#EF3535] text-[#EF3535]" strokeWidth={1.7} /> Inner Circle Member
+                  <span className="kv-pill !bg-[#0A0A0A] !text-white">
+                    <Star className="h-4 w-4 fill-[#E10600] text-[#E10600]" strokeWidth={1.7} /> Inner Circle Member
                   </span>
                 )}
               </div>
@@ -239,24 +247,24 @@ function ProfilePageView() {
               aria-expanded={menuOpen}
               aria-controls="account-menu"
               onClick={() => setMenuOpen((v) => !v)}
-              className="flex min-h-[56px] w-full items-center justify-between rounded-[4px] border border-[#E5E5E5] bg-[#F5F5F5] px-4 text-left"
+              className="flex min-h-[56px] w-full items-center justify-between rounded-md border border-[#E5E5E5] bg-[#F5F5F5] px-4 text-left"
             >
               <span className="min-w-0">
-                <span className="block text-[13px] text-[#666666]">My Account</span>
-                <span className="block truncate text-[16px] font-bold text-[#111111]">{activeItem.label}</span>
+                <span className="block text-[13px] text-[#2A2A2A]">My Account</span>
+                <span className="block truncate text-[16px] font-bold text-[#0A0A0A]">{activeItem.label}</span>
               </span>
-              <span className="flex items-center gap-1 text-[16px] font-semibold text-[#111111]">
+              <span className="flex items-center gap-1 text-[16px] font-semibold text-[#0A0A0A]">
                 Menu <ChevronDown className={`h-4 w-4 transition-transform ${menuOpen ? 'rotate-180' : ''}`} />
               </span>
             </button>
             {menuOpen && (
-              <div id="account-menu" className="mt-2 rounded-[4px] border border-[#E5E5E5] bg-white p-2">
+              <div id="account-menu" className="mt-2 rounded-md border border-[#E5E5E5] bg-white p-2">
                 {nav}
                 <div className="my-2 h-px bg-[#E5E5E5]" />
                 <button
                   type="button"
                   onClick={profile.logout}
-                  className="flex min-h-[48px] w-full items-center gap-3 px-4 text-[16px] font-semibold text-[#C8211F]"
+                  className="flex min-h-[48px] w-full items-center gap-4 px-4 text-[16px] font-semibold text-[#E10600]"
                 >
                   <LogOut className="h-[18px] w-[18px]" strokeWidth={1.7} /> Log out
                 </button>
@@ -265,40 +273,40 @@ function ProfilePageView() {
           </div>
 
           {/* ================= BODY ================= */}
-          <div className="mt-5 grid items-start gap-8 lg:mt-8 lg:grid-cols-[280px_minmax(0,1fr)]">
+          <div className="mt-6 grid items-start gap-8 lg:mt-8 lg:grid-cols-[280px_minmax(0,1fr)]">
             {/* SIDEBAR (desktop only) */}
-            <aside className="hidden space-y-5 lg:sticky lg:top-24 lg:block">
-              <div className="rounded-[4px] border border-[#E5E5E5] bg-white p-4">
-                <div className="flex items-center gap-3 border-b border-[#E5E5E5] px-1 pb-4">
+            <aside className="hidden space-y-6 lg:sticky lg:top-24 lg:block">
+              <div className="rounded-md border border-[#E5E5E5] bg-white p-4">
+                <div className="flex items-center gap-4 border-b border-[#E5E5E5] px-1 pb-4">
                   <span
-                    className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border-2 border-[#EF3535] bg-white text-[18px] font-bold text-[#111111]"
+                    className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border-2 border-[#E10600] bg-white text-[18px] font-bold text-[#0A0A0A]"
                     style={SERIF_STYLE}
                   >
                     {profile.initial}
                   </span>
                   <div className="min-w-0">
-                    <p className="truncate text-[17px] font-bold text-[#111111]">{profile.displayName}</p>
-                    {memberSinceText && <p className="text-[14px] text-[#666666]">Member since {memberSinceText}</p>}
+                    <p className="truncate text-[17px] font-bold text-[#0A0A0A]">{profile.displayName}</p>
+                    {memberSinceText && <p className="text-[14px] text-[#2A2A2A]">Member since {memberSinceText}</p>}
                   </div>
                 </div>
 
-                <div className="mt-3">{nav}</div>
+                <div className="mt-4">{nav}</div>
 
-                <div className="my-3 h-px bg-[#E5E5E5]" />
+                <div className="my-4 h-px bg-[#E5E5E5]" />
 
                 <button
                   type="button"
                   onClick={profile.logout}
-                  className="flex min-h-[48px] w-full items-center gap-3 rounded-[2px] px-4 text-[16px] font-semibold text-[#C8211F] transition hover:bg-[#F5F5F5]"
+                  className="flex min-h-[48px] w-full items-center gap-4 rounded-md px-4 text-[16px] font-semibold text-[#E10600] transition hover:bg-[#F5F5F5]"
                 >
                   <LogOut className="h-[18px] w-[18px]" strokeWidth={1.7} />
                   Log out
                 </button>
               </div>
 
-              <div className="rounded-[4px] border border-[#E5E5E5] bg-[#F5F5F5] p-5">
+              <div className="rounded-md border border-[#E5E5E5] bg-[#F5F5F5] p-6">
                 <p className="kv-display text-[22px]">Need a hand?</p>
-                <p className="mt-2 text-[15px] leading-6 text-[#666666]">
+                <p className="mt-2 text-[15px] leading-6 text-[#2A2A2A]">
                   Sizing, returns or delivery — reach our team any time.
                 </p>
                 <button type="button" onClick={goContact} className="kv-btn-ghost mt-4 w-full">

@@ -205,7 +205,7 @@ export function BannerSlider() {
       </div>
 
       {count > 1 && (
-        <div className="pointer-events-none absolute inset-x-0 bottom-2 z-10 flex items-center justify-center gap-1 min-[1080px]:inset-0 min-[1080px]:items-end min-[1080px]:pb-3">
+        <div className="pointer-events-none absolute inset-x-0 bottom-2 z-10 flex items-center justify-center gap-1 min-[1080px]:inset-0 min-[1080px]:items-end min-[1080px]:pb-4">
           <div className="pointer-events-auto flex items-center" role="group" aria-label="Choose banner">
             {slides.map((banner, i) => (
               <button
@@ -219,7 +219,7 @@ export function BannerSlider() {
                 <span
                   className={cn(
                     'block h-2 rounded-full transition-all duration-300',
-                    i === current ? 'w-6 bg-[#d92b2b]' : 'w-2 bg-white/70'
+                    i === current ? 'w-6 bg-[#E10600]' : 'w-2 bg-white/70'
                   )}
                 />
               </button>

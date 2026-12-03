@@ -24,7 +24,7 @@ export const LOGOS = {
 
 export type LogoName = keyof typeof LOGOS;
 
-const CHIP = 'inline-flex h-9 shrink-0 items-center justify-center rounded-[4px] border border-[#E5E5E5] bg-white px-2';
+const CHIP = 'inline-flex h-9 shrink-0 items-center justify-center rounded-md border border-[#E5E5E5] bg-white px-2';
 
 /** Full-colour brand logo, 20-24px tall, on a white chip with a 1px #E5E5E5 border. */
 export function LogoChip({ name, tall = false }: { name: LogoName; tall?: boolean }) {
@@ -49,14 +49,14 @@ export function LogoChip({ name, tall = false }: { name: LogoName; tall?: boolea
 
 /** Clean text label used when no official logo file is available (never a broken image). */
 export function TextChip({ label }: { label: string }) {
-  return <span className={`${CHIP} text-[14px] font-semibold text-[#111111]`}>{label}</span>;
+  return <span className={`${CHIP} text-[14px] font-semibold text-[#0A0A0A]`}>{label}</span>;
 }
 
 /** "We accept" row shown under the Place Order button. */
 export function AcceptedRow() {
   return (
     <div className="mt-4 flex flex-wrap items-center justify-center gap-2" aria-label="We accept">
-      <span className="mr-1 text-[14px] text-[#666666]">We accept</span>
+      <span className="mr-1 text-[14px] text-[#2A2A2A]">We accept</span>
       <LogoChip name="upi" />
       <LogoChip name="visa" />
       <LogoChip name="mastercard" />

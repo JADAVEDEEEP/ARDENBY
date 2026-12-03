@@ -56,7 +56,7 @@ export const ProductCard = memo(function ProductCard({ product, variant = 'grid'
   return (
     <>
       <article className={cn('group relative flex h-full min-w-0 flex-col', className)}>
-        <div className="relative aspect-[3/4] overflow-hidden bg-kv-img">
+        <div className="relative aspect-[3/4] overflow-hidden rounded-lg bg-kv-img">
           <Link href={`/product/${product.slug}`} aria-label={product.name} className="absolute inset-0 block">
             <SafeImage
               src={image}
@@ -103,17 +103,12 @@ export const ProductCard = memo(function ProductCard({ product, variant = 'grid'
             </span>
           </button>
 
-          {catalog && (ribbon || fit) && (
-            <span className="pointer-events-none absolute bottom-0 left-0 z-[5] max-w-[90%] bg-black/70 px-2.5 py-1.5 text-[10px] font-semibold uppercase leading-[1.2] tracking-[0.06em] text-white md:text-[11px]">
+          {(catalog || variant === 'arrival') && (ribbon || fit) && (
+            <span className="rounded-md pointer-events-none absolute bottom-0 left-0 z-[5] max-w-[90%] bg-black/70 px-2 py-2 text-[10px] font-semibold uppercase leading-[1.2] tracking-[0.06em] text-white md:text-[11px]">
               {[ribbon, fit].filter(Boolean).join(' · ')}
             </span>
           )}
 
-          {variant === 'arrival' && ribbon && (
-            <span className="pointer-events-none absolute bottom-0 left-0 z-[5] max-w-[80%] bg-kv-ink px-3 py-1.5 text-[10px] font-bold uppercase leading-[1.15] tracking-[0.06em] text-white md:text-[11px]">
-              {ribbon}
-            </span>
-          )}
 
           {!arrival && ribbon && (
             <span className="pointer-events-none absolute inset-x-0 bottom-0 bg-kv-ink px-2 py-2 text-center text-[12px] font-bold uppercase tracking-[0.1em] text-white">
@@ -123,18 +118,18 @@ export const ProductCard = memo(function ProductCard({ product, variant = 'grid'
         </div>
 
         {catalog ? (
-          <div className={cn('flex flex-1 flex-col pt-3', textClassName)}>
+          <div className={cn('flex flex-1 flex-col pt-4', textClassName)}>
             {/* Border + padding live on the link: padding on a line-clamped element lets the clipped 2nd line show through. */}
-            <Link href={`/product/${product.slug}`} className="block border-b border-kv-line pb-1.5 transition-colors hover:text-kv-gold-text">
-              <h3 title={product.name} className="line-clamp-1 text-[14px] font-bold leading-[1.35] text-kv-ink md:text-[15px]">
+            <Link href={`/product/${product.slug}`} className="block border-b border-kv-line pb-2 transition-colors hover:text-kv-gold-text">
+              <h3 title={product.name} className="kv-card-title line-clamp-1 text-[14px] font-bold leading-[1.35] text-kv-ink md:text-[15px]">
                 {product.name}
               </h3>
             </Link>
             {product.categoryLabel && (
-              <p className="mt-1.5 line-clamp-1 text-[14px] leading-5 text-kv-sub md:text-[15px]">{product.categoryLabel}</p>
+              <p className="mt-2 line-clamp-1 text-[13px] leading-5 text-kv-sub md:text-[14px]">{product.categoryLabel}</p>
             )}
             {/* Regular price always shown as-is; the member price is an extra offer, never a strike-through of what a shopper pays today. */}
-            <div className="mt-1.5 flex flex-wrap items-baseline gap-x-2">
+            <div className="mt-2 flex flex-wrap items-baseline gap-x-2">
               <span className="whitespace-nowrap text-[16px] font-bold leading-6 text-kv-ink md:text-[17px]">{formatINR(price)}</span>
               {onSale && (
                 <>
@@ -146,21 +141,16 @@ export const ProductCard = memo(function ProductCard({ product, variant = 'grid'
             <MemberPriceTag productId={product.id} price={price} pill />
           </div>
         ) : arrival ? (
-          <div className={cn('flex flex-1 flex-col px-0.5 pt-3', textClassName)}>
-            <Link href={`/product/${product.slug}`} className="block transition-colors hover:text-kv-gold-text">
-              <h3 title={product.name} className="line-clamp-1 text-[15px] font-bold leading-[1.35] text-kv-ink md:text-[16px]">
+          <div className={cn('flex flex-1 flex-col pt-4', textClassName)}>
+            <Link href={`/product/${product.slug}`} className="block border-b border-kv-line pb-2 transition-colors hover:text-kv-gold-text">
+              <h3 title={product.name} className="kv-card-title line-clamp-1 text-[15px] font-bold leading-[1.35] text-kv-ink md:text-[16px]">
                 {product.name}
               </h3>
             </Link>
             {product.categoryLabel && (
-              <p className="line-clamp-1 text-[14px] leading-5 text-kv-sub md:text-[15px]">{product.categoryLabel}</p>
+              <p className="mt-2 line-clamp-1 text-[13px] leading-5 text-kv-sub md:text-[14px]">{product.categoryLabel}</p>
             )}
-            {fit && (
-              <span className="mt-1.5 inline-block self-start border border-kv-gold px-[7px] py-[3px] text-[11px] font-semibold uppercase leading-none tracking-[0.08em] text-kv-gold-text md:text-[12px]">
-                {fit}
-              </span>
-            )}
-            <div className="mt-1.5 flex flex-wrap items-baseline gap-x-2">
+            <div className="mt-2 flex flex-wrap items-baseline gap-x-2">
               <span className="whitespace-nowrap text-[16px] font-bold leading-6 text-kv-ink md:text-[17px]">{formatINR(price)}</span>
               {onSale && (
                 <>
@@ -172,10 +162,10 @@ export const ProductCard = memo(function ProductCard({ product, variant = 'grid'
             <MemberPriceTag productId={product.id} price={price} />
           </div>
         ) : (
-        <div className="flex flex-1 flex-col pt-3.5">
+        <div className="flex flex-1 flex-col pt-4">
           <p className="mb-1 text-[12px] font-bold uppercase tracking-[0.24em] text-kv-gold-text">Kovenik</p>
           <Link href={`/product/${product.slug}`} className="block transition-colors hover:text-kv-gold-text">
-            <h3 title={product.name} className="line-clamp-2 text-[14px] font-semibold leading-[1.35] text-kv-ink md:text-[16px]">
+            <h3 title={product.name} className="kv-card-title line-clamp-2 text-[14px] font-semibold leading-[1.35] text-kv-ink md:text-[16px]">
               {product.name}
             </h3>
           </Link>
@@ -189,11 +179,11 @@ export const ProductCard = memo(function ProductCard({ product, variant = 'grid'
           <div className="mt-auto pt-2">
             {fit && (
               // The fit tag sits above the price (not on the photo) at every screen size, so it never covers the model.
-              <span className="mb-1.5 inline-block bg-kv-gold px-2 py-1 text-[11px] font-bold uppercase leading-none tracking-[0.08em] text-white md:text-[12px]">
+              <span className="rounded-md mb-2 inline-block bg-kv-gold px-2 py-1 text-[11px] font-bold uppercase leading-none tracking-[0.08em] text-white md:text-[12px]">
                 {fit}
               </span>
             )}
-            <div className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
+            <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
               <span className="whitespace-nowrap text-[16px] font-bold leading-6 text-kv-ink md:text-[18px]">{formatINR(price)}</span>
               {onSale && (
                 <>

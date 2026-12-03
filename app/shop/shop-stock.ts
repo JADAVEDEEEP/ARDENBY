@@ -53,7 +53,7 @@ export function focusQty(product: any, sizes: string[]): number {
 /* ---------------- colours ---------------- */
 
 const KNOWN_COLORS: Record<string, string> = {
-  Black: '#111111',
+  Black: '#0A0A0A',
   White: '#FFFFFF',
   Beige: '#D8C3A5',
   Olive: '#6B705C',
@@ -61,7 +61,7 @@ const KNOWN_COLORS: Record<string, string> = {
   'Royal Blue': '#1e40d4',
   'Sky Blue': '#87CEEB',
   Lilac: '#C8A2C8',
-  Red: '#DC2626',
+  Red: '#E10600',
   Green: '#16a34a',
   Cream: '#F1E6D0',
   'Off-White': '#F5F2EA',
@@ -74,7 +74,7 @@ const KNOWN_COLORS: Record<string, string> = {
   Brown: '#6f4e37',
   'Dark Brown': '#3E2A22',
   Teal: '#0F6B6B',
-  Grey: '#808080',
+  Grey: '#2A2A2A',
 };
 
 /** Capitalise every word, also after a hyphen ("off-white" -> "Off-White"). */

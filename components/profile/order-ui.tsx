@@ -113,18 +113,18 @@ export function TrackingTimeline({ order }: { order: Pick<OrderDetail, 'status' 
               {i > 0 && (
                 <span
                   aria-hidden
-                  className={`absolute right-1/2 top-[13px] h-[2px] w-full ${reached ? 'bg-[#111111]' : 'bg-[#E5E5E5]'}`}
+                  className={`absolute right-1/2 top-[13px] h-[2px] w-full ${reached ? 'bg-[#0A0A0A]' : 'bg-[#E5E5E5]'}`}
                 />
               )}
               <span
                 className={`relative z-10 flex h-[28px] w-[28px] items-center justify-center rounded-full border-2 bg-white ${
-                  isCurrent ? 'border-[#EF3535] ring-4 ring-[#EF3535]/20' : done ? 'border-[#111111] bg-[#111111]' : 'border-[#BDBDBD]'
+                  isCurrent ? 'border-[#E10600] ring-4 ring-[#E10600]/20' : done ? 'border-[#0A0A0A] bg-[#0A0A0A]' : 'border-[#8A8A8A]'
                 }`}
               >
-                {reached && <Check className={`h-4 w-4 ${done ? 'text-white' : 'text-[#111111]'}`} strokeWidth={3} />}
+                {reached && <Check className={`h-4 w-4 ${done ? 'text-white' : 'text-[#0A0A0A]'}`} strokeWidth={3} />}
               </span>
-              <span className={`mt-2 text-[15px] ${reached ? 'font-bold text-[#111111]' : 'text-[#666666]'}`}>{step}</span>
-              <span className="min-h-[20px] text-[14px] text-[#666666]">{dateFor(i) ?? ''}</span>
+              <span className={`mt-2 text-[15px] ${reached ? 'font-bold text-[#0A0A0A]' : 'text-[#2A2A2A]'}`}>{step}</span>
+              <span className="min-h-[20px] text-[14px] text-[#2A2A2A]">{dateFor(i) ?? ''}</span>
             </li>
           );
         })}
@@ -138,26 +138,26 @@ export function TrackingTimeline({ order }: { order: Pick<OrderDetail, 'status' 
           const reached = done || isCurrent;
           const last = i === TRACK_STEPS.length - 1;
           return (
-            <li key={step} className="relative flex gap-3 pb-5 last:pb-0" aria-current={isCurrent ? 'step' : undefined}>
+            <li key={step} className="relative flex gap-4 pb-6 last:pb-0" aria-current={isCurrent ? 'step' : undefined}>
               {!last && (
                 <span
                   aria-hidden
-                  className={`absolute left-[13px] top-7 h-[calc(100%-1.75rem)] w-[2px] ${i < current ? 'bg-[#111111]' : 'bg-[#E5E5E5]'}`}
+                  className={`absolute left-[13px] top-7 h-[calc(100%-1.75rem)] w-[2px] ${i < current ? 'bg-[#0A0A0A]' : 'bg-[#E5E5E5]'}`}
                 />
               )}
               <span
                 className={`relative z-10 flex h-[28px] w-[28px] shrink-0 items-center justify-center rounded-full border-2 bg-white ${
-                  isCurrent ? 'border-[#EF3535] ring-4 ring-[#EF3535]/20' : done ? 'border-[#111111] bg-[#111111]' : 'border-[#BDBDBD]'
+                  isCurrent ? 'border-[#E10600] ring-4 ring-[#E10600]/20' : done ? 'border-[#0A0A0A] bg-[#0A0A0A]' : 'border-[#8A8A8A]'
                 }`}
               >
-                {reached && <Check className={`h-4 w-4 ${done ? 'text-white' : 'text-[#111111]'}`} strokeWidth={3} />}
+                {reached && <Check className={`h-4 w-4 ${done ? 'text-white' : 'text-[#0A0A0A]'}`} strokeWidth={3} />}
               </span>
-              <span className="min-w-0 pt-0.5">
-                <span className={`block text-[16px] ${reached ? 'font-bold text-[#111111]' : 'text-[#666666]'}`}>
+              <span className="min-w-0 pt-1">
+                <span className={`block text-[16px] ${reached ? 'font-bold text-[#0A0A0A]' : 'text-[#2A2A2A]'}`}>
                   {step}
-                  {isCurrent && <span className="ml-2 text-[14px] font-semibold text-[#C8211F]">Current</span>}
+                  {isCurrent && <span className="ml-2 text-[14px] font-semibold text-[#E10600]">Current</span>}
                 </span>
-                {dateFor(i) && <span className="block text-[14px] text-[#666666]">{dateFor(i)}</span>}
+                {dateFor(i) && <span className="block text-[14px] text-[#2A2A2A]">{dateFor(i)}</span>}
               </span>
             </li>
           );
@@ -172,14 +172,14 @@ export function TrackingTimeline({ order }: { order: Pick<OrderDetail, 'status' 
 export function Thumb({ src, alt, size = 56 }: { src?: string | null; alt?: string; size?: number }) {
   return (
     <span
-      className="flex shrink-0 items-center justify-center overflow-hidden rounded-[2px] border border-[#E5E5E5] bg-[#F5F5F5]"
+      className="flex shrink-0 items-center justify-center overflow-hidden rounded-md border border-[#E5E5E5] bg-[#F5F5F5]"
       style={{ width: size, height: size }}
     >
       {src ? (
         // eslint-disable-next-line @next/next/no-img-element
         <img src={src} alt={alt || 'Order item'} className="h-full w-full object-cover" referrerPolicy="no-referrer" />
       ) : (
-        <ShoppingBag className="h-4 w-4 text-[#666666]" strokeWidth={1.7} />
+        <ShoppingBag className="h-4 w-4 text-[#2A2A2A]" strokeWidth={1.7} />
       )}
     </span>
   );

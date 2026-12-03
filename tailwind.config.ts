@@ -10,13 +10,27 @@ const config: Config = {
   ],
   theme: {
     extend: {
+      // One family everywhere (Inter). The legacy keys stay so existing class names resolve to it.
       fontFamily: {
-        sans: ['var(--font-archivo)', 'system-ui', 'sans-serif'],
-        display: ['var(--font-satoshi)', 'var(--font-inter)', 'sans-serif'],
-        lora: ['var(--font-lora)', 'Georgia', 'serif'],
-        oswald: ['var(--font-oswald)', 'Impact', 'sans-serif'],
-        bodoni: ['var(--font-bodoni)', 'Didot', 'Bodoni MT', 'serif'],
-        archivo: ['var(--font-archivo)', 'Arial', 'sans-serif'],
+        sans: ['var(--font-inter)', 'system-ui', '-apple-system', 'Segoe UI', 'sans-serif'],
+        display: ['var(--font-inter)', 'system-ui', 'sans-serif'],
+        lora: ['var(--font-inter)', 'system-ui', 'sans-serif'],
+        oswald: ['var(--font-inter)', 'system-ui', 'sans-serif'],
+        bodoni: ['var(--font-inter)', 'system-ui', 'sans-serif'],
+        archivo: ['var(--font-inter)', 'system-ui', 'sans-serif'],
+        serif: ['var(--font-inter)', 'system-ui', 'sans-serif'],
+      },
+      // Three weights only: 400 body, 600 UI / emphasis, 700 headings.
+      fontWeight: {
+        thin: '400',
+        extralight: '400',
+        light: '400',
+        normal: '400',
+        medium: '600',
+        semibold: '600',
+        bold: '700',
+        extrabold: '700',
+        black: '700',
       },
       colors: {
         background: 'hsl(var(--background))',
@@ -74,43 +88,61 @@ const config: Config = {
           'gold-dark': 'var(--c-gold-on-dark)',
           mist: 'var(--c-mist)',
         },
-        // Light retail theme
-        store: {
-          bg: '#FFFFFF',
-          alt: '#F7F7F7',
-          text: '#111111',
-          sub: '#777777',
-          line: '#E5E5E5',
-          gold: '#E53935',
-          sale: '#E53935',
+        // Design tokens (values live in globals.css :root). Palette: black, white, one red, four greys.
+        brand: {
+          black: 'var(--black)',
+          white: 'var(--white)',
+          red: 'var(--red)',
+          'grey-50': 'var(--grey-50)',
+          'grey-200': 'var(--grey-200)',
+          'grey-400': 'var(--grey-400)',
+          'grey-800': 'var(--grey-800)',
         },
-        // Brand palette
+        // Legacy names, all mapped onto the palette above.
+        store: {
+          bg: 'var(--white)',
+          alt: 'var(--grey-50)',
+          text: 'var(--black)',
+          sub: 'var(--grey-800)',
+          line: 'var(--grey-200)',
+          gold: 'var(--red)',
+          sale: 'var(--red)',
+        },
         ink: {
-          DEFAULT: '#111111',
-          soft: '#1a1a1a',
-          muted: '#3a3a3a',
+          DEFAULT: 'var(--black)',
+          soft: 'var(--black)',
+          muted: 'var(--grey-800)',
         },
         cream: {
-          DEFAULT: '#F7F7F7',
-          dark: '#E5E5E5',
+          DEFAULT: 'var(--grey-50)',
+          dark: 'var(--grey-200)',
         },
         sand: {
-          DEFAULT: '#E5E5E5',
-          dark: '#BDBDBD',
-          light: '#F7F7F7',
+          DEFAULT: 'var(--grey-200)',
+          dark: 'var(--grey-400)',
+          light: 'var(--grey-50)',
         },
         olive: {
-          DEFAULT: '#777777',
-          dark: '#4A4A4A',
-          light: '#9A9A9A',
+          DEFAULT: 'var(--grey-400)',
+          dark: 'var(--grey-800)',
+          light: 'var(--grey-400)',
         },
       },
+      // Radius scale: 8 (inputs, tags, buttons) / 16 (cards, images) / 24 (hero, large containers) / pill.
       borderRadius: {
-        lg: 'var(--radius)',
-        md: 'calc(var(--radius) - 2px)',
-        sm: 'calc(var(--radius) - 4px)',
-        xl: 'calc(var(--radius) + 4px)',
-        '2xl': 'calc(var(--radius) + 8px)',
+        none: '0px',
+        sm: 'var(--r-sm)',
+        DEFAULT: 'var(--r-sm)',
+        md: 'var(--r-sm)',
+        lg: 'var(--r-md)',
+        xl: 'var(--r-md)',
+        '2xl': 'var(--r-md)',
+        '3xl': 'var(--r-lg)',
+        full: 'var(--r-pill)',
+      },
+      boxShadow: {
+        soft: 'var(--shadow-soft)',
+        lift: 'var(--shadow-lift)',
       },
       maxWidth: {
         container: '1320px',

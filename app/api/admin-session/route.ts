@@ -10,6 +10,8 @@ import {
 } from '@/lib/admin-gate';
 import { apiUrl } from '@/lib/api-url';
 
+const PLACEHOLDER = 'cookie-session';
+
 export const dynamic = 'force-dynamic';
 
 const json = (body: object, status: number) =>
@@ -24,7 +26,10 @@ export async function POST(request: NextRequest) {
   if (!entry && !existing) return json({ success: false }, 404);
 
   const body = await request.json().catch(() => ({}));
-  const token = typeof body?.token === 'string' ? body.token : '';
+  // Token mode sends the token. Cookie mode sends a placeholder and the session is the HttpOnly
+  // kv_at cookie, which the browser also sends to this route (same site); it is forwarded as Bearer.
+  const posted = typeof body?.token === 'string' ? body.token : '';
+  const token = posted && posted !== PLACEHOLDER ? posted : request.cookies.get('kv_at')?.value || '';
   if (!token || token.length > 4000) return json({ success: false }, 400);
 
   let role: string | undefined;

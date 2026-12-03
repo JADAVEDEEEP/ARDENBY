@@ -10,16 +10,16 @@ function Radio({ on }: { on: boolean }) {
     <span
       aria-hidden
       className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full border-2 ${
-        on ? 'border-[#111111]' : 'border-[#BDBDBD]'
+        on ? 'border-[#0A0A0A]' : 'border-[#8A8A8A]'
       }`}
     >
-      {on && <span className="h-3 w-3 rounded-full bg-[#111111]" />}
+      {on && <span className="h-3 w-3 rounded-full bg-[#0A0A0A]" />}
     </span>
   );
 }
 
 const Tag = ({ children }: { children: React.ReactNode }) => (
-  <span className="shrink-0 rounded-[4px] bg-[#111111] px-2 py-1 text-[11px] font-bold uppercase tracking-[0.06em] text-white">
+  <span className="shrink-0 rounded-md bg-[#0A0A0A] px-2 py-1 text-[11px] font-bold uppercase tracking-[0.06em] text-white">
     {children}
   </span>
 );
@@ -40,7 +40,7 @@ export function PaymentSection({
   const cod = value === 'cod';
 
   return (
-    <div role="radiogroup" aria-label="Payment method" className="space-y-3">
+    <div role="radiogroup" aria-label="Payment method" className="space-y-4">
       {/* Razorpay */}
       <div className="ck-tile" data-on={online} data-disabled={disabled || undefined}>
         <button
@@ -49,19 +49,19 @@ export function PaymentSection({
           aria-checked={online}
           disabled={disabled}
           onClick={() => onChange('online')}
-          className="flex w-full items-start gap-3 p-4 text-left sm:items-center sm:p-5"
+          className="flex w-full items-start gap-4 p-4 text-left sm:items-center sm:p-6"
         >
           <Radio on={online} />
           <span className="min-w-0 flex-1">
-            <span className="block text-[16px] font-bold leading-6 text-[#111111] sm:text-[17px]">Pay online</span>
-            <span className="mt-0.5 block text-[14px] leading-5 text-[#666666]">UPI, cards, net banking and wallets</span>
+            <span className="block text-[16px] font-bold leading-6 text-[#0A0A0A] sm:text-[17px]">Pay online</span>
+            <span className="mt-1 block text-[14px] leading-5 text-[#2A2A2A]">UPI, cards, net banking and wallets</span>
           </span>
           <Tag>Instant</Tag>
         </button>
 
         {online && (
-          <div className="border-t border-[#EDEDED] px-4 pb-4 pt-3.5 sm:px-5">
-            <div className="flex flex-wrap items-center gap-1.5" aria-label="Accepted payment methods">
+          <div className="border-t border-[#E5E5E5] px-4 pb-4 pt-4 sm:px-6">
+            <div className="flex flex-wrap items-center gap-2" aria-label="Accepted payment methods">
               <LogoChip name="upi" />
               <LogoChip name="gpay" />
               <LogoChip name="phonepe" />
@@ -71,8 +71,8 @@ export function PaymentSection({
               <LogoChip name="rupay" />
               <TextChip label="+ more" />
             </div>
-            <p className="mt-3 flex items-start gap-2 text-[13px] leading-5 text-[#666666]">
-              <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-[#111111]" aria-hidden />
+            <p className="mt-4 flex items-start gap-2 text-[13px] leading-5 text-[#2A2A2A]">
+              <ShieldCheck className="mt-1 h-4 w-4 shrink-0 text-[#0A0A0A]" aria-hidden />
               You&apos;ll pay in Razorpay&apos;s secure window. It lists the methods enabled on our account.
             </p>
           </div>
@@ -88,24 +88,24 @@ export function PaymentSection({
           aria-disabled={!codAvailable}
           disabled={disabled || !codAvailable}
           onClick={() => onChange('cod')}
-          className="flex w-full items-start gap-3 p-4 text-left sm:items-center sm:p-5"
+          className="flex w-full items-start gap-4 p-4 text-left sm:items-center sm:p-6"
         >
           <Radio on={cod} />
           <span className="min-w-0 flex-1">
-            <span className="block text-[16px] font-bold leading-6 text-[#111111] sm:text-[17px]">Cash on Delivery</span>
-            <span className="mt-0.5 block text-[14px] leading-5 text-[#666666]">
+            <span className="block text-[16px] font-bold leading-6 text-[#0A0A0A] sm:text-[17px]">Cash on Delivery</span>
+            <span className="mt-1 block text-[14px] leading-5 text-[#2A2A2A]">
               Pay in cash or UPI to the courier when your order arrives
             </span>
           </span>
-          <span className="hidden shrink-0 rounded-[4px] border border-[#E5E5E5] bg-white px-2.5 py-1 text-[12px] font-semibold text-[#111111] sm:inline-flex">
+          <span className="hidden shrink-0 rounded-md border border-[#E5E5E5] bg-white px-2 py-1 text-[12px] font-semibold text-[#0A0A0A] sm:inline-flex">
             {codAvailable ? `+ ₹${COD_FEE} fee` : 'Unavailable'}
           </span>
         </button>
         {codAvailable ? (
-          <p className="px-4 pb-4 pl-[52px] text-[13px] font-semibold text-[#111111] sm:hidden">+ ₹{COD_FEE} handling fee (plus GST)</p>
+          <p className="px-4 pb-4 pl-[48px] text-[13px] font-semibold text-[#0A0A0A] sm:hidden">+ ₹{COD_FEE} handling fee (plus GST)</p>
         ) : (
-          <p role="status" className="flex items-start gap-2 px-4 pb-4 pl-[52px] text-[13px] leading-5 text-[#444444] sm:pl-[56px]">
-            <Info className="mt-0.5 h-4 w-4 shrink-0" aria-hidden />
+          <p role="status" className="flex items-start gap-2 px-4 pb-4 pl-[48px] text-[13px] leading-5 text-[#2A2A2A] sm:pl-[64px]">
+            <Info className="mt-1 h-4 w-4 shrink-0" aria-hidden />
             {COD_LIMIT_MESSAGE}
           </p>
         )}

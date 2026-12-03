@@ -26,7 +26,7 @@ export function SiteShell({
 
   return (
     <>
-      <div className="relative bg-kv-bg">
+      <div className="kv-site relative bg-kv-bg">
         <AnnouncementBar />
         <Navbar />
 

@@ -2,7 +2,7 @@ import './globals.css';
 
 import type { Metadata } from 'next';
 
-import { archivo, bodoni, inter, lora, manrope, oswald, serif, unbounded } from './fonts';
+import { inter } from './fonts';
 
 import { Providers } from '@/components/providers';
 
@@ -33,14 +33,19 @@ export const metadata: Metadata = {
     'premium streetwear',
   ],
 
+  applicationName: 'KOVENIK',
+  themeColor: '#0A0A0A',
+
   icons: {
     icon: [
+      { url: '/favicon.ico', sizes: '48x48' },
       {
         url: '/image.png',
         type: 'image/png',
         sizes: '600x600',
       },
     ],
+    shortcut: '/favicon.ico',
     apple: [
       {
         url: '/image.png',
@@ -56,6 +61,15 @@ export const metadata: Metadata = {
       "Premium men's streetwear. Oversized tees, graphic prints, hoodies, cargos & more.",
     type: 'website',
     siteName: 'KOVENIK',
+    locale: 'en_IN',
+    images: [{ url: '/og-image.png', width: 1200, height: 630, alt: 'KOVENIK: Wear Beyond Ordinary' }],
+  },
+
+  twitter: {
+    card: 'summary_large_image',
+    title: 'KOVENIK — Wear Beyond Ordinary',
+    description: "Premium men's streetwear. Oversized tees, graphic prints, hoodies, cargos & more.",
+    images: ['/og-image.png'],
   },
 };
 
@@ -65,8 +79,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={`${inter.variable} ${lora.variable} ${serif.variable} ${bodoni.variable} ${archivo.variable} ${oswald.variable} ${unbounded.variable} ${manrope.variable}`}>
-      <body className="font-sans bg-white text-[#222222]">
+    <html lang="en" className={inter.variable}>
+      <body className="bg-white font-sans text-[#2A2A2A]">
         <Providers>
           <SiteShell>{children}</SiteShell>
         </Providers>

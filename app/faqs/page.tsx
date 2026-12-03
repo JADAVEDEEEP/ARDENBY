@@ -26,14 +26,14 @@ export default function FaqsPage() {
   };
 
   return (
-    <div className="bg-white text-[#111111]">
-      <header className="bg-[#111111] text-white">
-        <Container className="py-14 md:py-20 lg:py-24">
+    <div className="bg-white text-[#0A0A0A]">
+      <header className="bg-[#0A0A0A] text-white">
+        <Container className="py-16 md:py-24 lg:py-24">
           <Eyebrow tone="dark">Help · FAQ</Eyebrow>
           <PageTitle className="mt-6">
-            Questions, <span className="text-[#FF8A80]">answered</span>
+            Questions, <span className="text-[#E10600]">answered</span>
           </PageTitle>
-          <p className="mt-8 max-w-[56ch] text-[19px] leading-[1.65] text-[#D6D6D6] md:text-[22px]">
+          <p className="mt-8 max-w-[56ch] text-[19px] leading-[1.65] text-[#E5E5E5] md:text-[22px]">
             Search, or pick a topic. Every answer reflects how KOVENIK actually works today.
           </p>
         </Container>

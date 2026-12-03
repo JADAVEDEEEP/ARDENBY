@@ -42,7 +42,7 @@ function ColourDots({
 }) {
   if (status === 'loading') {
     return (
-      <span className="flex items-center gap-1.5" role="status" aria-label="Loading colours">
+      <span className="flex items-center gap-2" role="status" aria-label="Loading colours">
         {[0, 1, 2].map((i) => (
           <span key={i} className="kvl-skeleton h-[11px] w-[11px] rounded-full" />
         ))}
@@ -63,7 +63,7 @@ function ColourDots({
   const shown = colors.slice(0, 4);
   const extra = colors.length - shown.length;
   return (
-    <span className="flex items-center gap-1.5" aria-label={`Colours: ${colors.map((c) => c.name).join(', ')}`}>
+    <span className="flex items-center gap-2" aria-label={`Colours: ${colors.map((c) => c.name).join(', ')}`}>
       {shown.map((c) => (
         <span
           key={c.name}
@@ -232,7 +232,7 @@ export function ProductCard({
 
   return (
     <article className="group relative flex h-full min-w-0 flex-col">
-      <div className="relative aspect-[4/5] overflow-hidden bg-[var(--ivory-2)]">
+      <div className="relative aspect-[4/5] overflow-hidden rounded-lg bg-[var(--ivory-2)]">
         <Link href={href} aria-label={product.name} className="absolute inset-0 block">
           {images[0] && (
             <Image
@@ -288,7 +288,7 @@ export function ProductCard({
         </button>
 
         {unavailable && (
-          <span className="pointer-events-none absolute left-1/2 top-1/2 max-w-[90%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[var(--ivory)] px-4 py-1.5 text-center text-[13px] font-semibold uppercase tracking-[0.12em] text-[var(--ink)]">
+          <span className="pointer-events-none absolute left-1/2 top-1/2 max-w-[90%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[var(--ivory)] px-4 py-2 text-center text-[13px] font-semibold uppercase tracking-[0.12em] text-[var(--ink)]">
             {soldOutInFocus ? `Sold out in ${focusSizes.join(', ')}` : 'Sold out'}
           </span>
         )}
@@ -307,7 +307,7 @@ export function ProductCard({
         {/* Quick add: slides up on hover / keyboard focus (hover devices) or via the "+" (touch) */}
         <div
           className={cn(
-            'absolute inset-x-0 bottom-0 z-10 border-t border-[#D2D2D2] bg-[#F7F7F7]/[0.96] p-3 transition duration-200',
+            'absolute inset-x-0 bottom-0 z-10 border-t border-[#E5E5E5] bg-[#F5F5F5]/[0.96] p-4 transition duration-200',
             panelOpen
               ? 'translate-y-0 opacity-100'
               : 'pointer-events-none translate-y-full opacity-0 [@media(hover:hover)]:group-focus-within:pointer-events-auto [@media(hover:hover)]:group-focus-within:translate-y-0 [@media(hover:hover)]:group-focus-within:opacity-100 [@media(hover:hover)]:group-hover:pointer-events-auto [@media(hover:hover)]:group-hover:translate-y-0 [@media(hover:hover)]:group-hover:opacity-100'
@@ -317,13 +317,13 @@ export function ProductCard({
             <button
               type="button"
               onClick={() => notify()}
-              className="h-11 w-full border border-[#111111] text-[13px] font-semibold uppercase tracking-[0.16em] text-[#111111]"
+              className="h-12 w-full border border-[#0A0A0A] text-[13px] font-semibold uppercase tracking-[0.16em] text-[#0A0A0A]"
             >
               Notify me
             </button>
           ) : (
             <>
-              <div className="mb-2.5 flex flex-wrap justify-center gap-1.5" role="group" aria-label="Choose size">
+              <div className="mb-2 flex flex-wrap justify-center gap-2" role="group" aria-label="Choose size">
                 {sizes.map((s) => {
                   const out = sizeQty(product, s) <= 0;
                   const on = size === s;
@@ -338,10 +338,10 @@ export function ProductCard({
                       className={cn(
                         'relative h-9 min-w-[44px] overflow-hidden border px-2 text-[13px] font-semibold',
                         out
-                          ? 'cursor-not-allowed border-[#C3C3C3] bg-[#F7F7F7] text-[#B0B0B0]'
+                          ? 'cursor-not-allowed border-[#8A8A8A] bg-[#F5F5F5] text-[#8A8A8A]'
                           : on
-                            ? 'border-[#111111] bg-[#111111] text-[#F7F7F7]'
-                            : 'border-[#C3C3C3] bg-white text-[#111111] hover:border-[#111111]'
+                            ? 'border-[#0A0A0A] bg-[#0A0A0A] text-[#F5F5F5]'
+                            : 'border-[#8A8A8A] bg-white text-[#0A0A0A] hover:border-[#0A0A0A]'
                       )}
                     >
                       {s}
@@ -351,7 +351,7 @@ export function ProductCard({
                           className="absolute inset-0"
                           style={{
                             background:
-                              'linear-gradient(to top right, transparent calc(50% - 0.5px), #B0B0B0 calc(50% - 0.5px), #B0B0B0 calc(50% + 0.5px), transparent calc(50% + 0.5px))',
+                              'linear-gradient(to top right, transparent calc(50% - 0.5px), #8A8A8A calc(50% - 0.5px), #8A8A8A calc(50% + 0.5px), transparent calc(50% + 0.5px))',
                           }}
                         />
                       )}
@@ -363,7 +363,7 @@ export function ProductCard({
                 type="button"
                 onClick={handleAdd}
                 disabled={adding || !size}
-                className="h-11 w-full bg-[#111111] text-[13px] font-semibold uppercase tracking-[0.16em] text-[#F7F7F7] disabled:cursor-not-allowed disabled:bg-[#878787]"
+                className="h-12 w-full bg-[#0A0A0A] text-[13px] font-semibold uppercase tracking-[0.16em] text-[#F5F5F5] disabled:cursor-not-allowed disabled:bg-[#8A8A8A]"
               >
                 {adding ? 'Checking stock…' : 'Add to bag'}
               </button>
@@ -372,11 +372,11 @@ export function ProductCard({
         </div>
       </div>
 
-      <div className="flex min-w-0 flex-1 flex-col gap-1.5 pt-3">
+      <div className="flex min-w-0 flex-1 flex-col gap-2 pt-4">
         {/* Text hierarchy, strongest to quietest:
             1. name (bold, one line) over a hairline  2. category (larger, grey)  3. price  4. member-price pill
             then the small extras (brand, rating, colours) kept light. */}
-        <p className="-mb-0.5 text-[10px] font-medium uppercase leading-none tracking-[0.16em] text-[var(--soft)]">Kovenik</p>
+        <p className="-mb-1 text-[10px] font-medium uppercase leading-none tracking-[0.16em] text-[var(--soft)]">Kovenik</p>
         <Link
           href={href}
           title={product.name}
@@ -396,12 +396,12 @@ export function ProductCard({
           )}
           <ColourDots colors={colors} status={colorStatus} onRetry={() => onRetryColors(product)} />
         </div>
-        <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[16px] lg:text-[17px]">
+        <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[16px] lg:text-[17px]">
           <span className={cn('whitespace-nowrap font-bold', unavailable ? 'text-[var(--muted)]' : 'text-[var(--ink)]')}>{formatINR(price)}</span>
           {mrp && <span className="whitespace-nowrap text-[13px] text-[var(--soft)] line-through lg:text-[14px]">{formatINR(mrp)}</span>}
           {pct > 0 && <span className="whitespace-nowrap text-[13px] font-semibold text-[var(--gold)] lg:text-[14px]">{pct}% OFF</span>}
         </div>
-        <MemberPriceTag productId={product.id} price={price} pill className="mt-0 gap-x-1.5 px-1.5 text-[11px]" />
+        <MemberPriceTag productId={product.id} price={price} pill className="mt-0 gap-x-2 px-2 text-[11px]" />
         {/* Rating sits last (pinned to the bottom so rows line up); no extra padding, so no dead space below. */}
         <div className="mt-auto">
           <RatingLink slug={product.slug} rating={product.rating} reviewCount={product.reviewCount} />

@@ -254,7 +254,7 @@ const sections: LegalSectionDef[] = [
           Questions about these terms? <SupportContact />.
         </p>
         {(BUSINESS.legalName || BUSINESS.address) && (
-          <address className="mt-5 not-italic">
+          <address className="mt-6 not-italic">
             {BUSINESS.legalName && <strong>{BUSINESS.legalName}</strong>}
             {BUSINESS.address && (
               <>
@@ -277,38 +277,38 @@ const keyPoints = [
 
 export default function TermsPage() {
   return (
-    <div className="bg-white text-[#111111]">
-      <header className="bg-[#111111] text-white">
-        <Container className="py-14 md:py-20 lg:py-24">
+    <div className="bg-white text-[#0A0A0A]">
+      <header className="bg-[#0A0A0A] text-white">
+        <Container className="py-16 md:py-24 lg:py-24">
           <Eyebrow tone="dark">Legal · Terms</Eyebrow>
           <PageTitle className="mt-6 max-w-[11ch]">
-            Terms &amp; <span className="text-[#FF8A80]">Conditions</span>
+            Terms &amp; <span className="text-[#E10600]">Conditions</span>
           </PageTitle>
           <div className="mt-8 flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
-            <p className="max-w-[56ch] text-[19px] leading-[1.65] text-[#D6D6D6] md:text-[22px]">
+            <p className="max-w-[56ch] text-[19px] leading-[1.65] text-[#E5E5E5] md:text-[22px]">
               The ground rules for shopping with KOVENIK: how orders, payments, cancellations and membership work, and
               what we each can expect.
             </p>
-            <p className="shrink-0 text-[14px] font-semibold uppercase tracking-[0.16em] text-[#BDBDBD]">
+            <p className="shrink-0 text-[14px] font-semibold uppercase tracking-[0.16em] text-[#8A8A8A]">
               Last updated: <time dateTime="2026-11-05">{POLICY_UPDATED}</time>
             </p>
           </div>
 
           <ul className="mt-12 grid gap-px bg-white/15 md:grid-cols-3" aria-label="Key points">
             {keyPoints.map((k, i) => (
-              <li key={k.title} className="bg-[#111111] py-6 md:px-6 md:first:pl-0">
-                <p className="font-oswald text-[15px] font-semibold tracking-[0.2em] text-[#FF8A80]">
+              <li key={k.title} className="bg-[#0A0A0A] py-6 md:px-6 md:first:pl-0">
+                <p className="text-[15px] font-semibold tracking-[0.2em] text-[#8A8A8A]">
                   {String(i + 1).padStart(2, '0')}
                 </p>
-                <p className="mt-1 font-oswald text-[24px] font-semibold uppercase tracking-[0.04em]">{k.title}</p>
-                <p className="mt-2 text-[16px] leading-[1.6] text-[#D6D6D6]">{k.body}</p>
+                <p className="kv-h mt-1 text-[24px] font-semibold uppercase tracking-[0.04em]">{k.title}</p>
+                <p className="mt-2 text-[16px] leading-[1.6] text-[#E5E5E5]">{k.body}</p>
               </li>
             ))}
           </ul>
         </Container>
       </header>
 
-      <Container className="py-12 md:py-20">
+      <Container className="py-12 md:py-24">
         <LegalDocument sections={sections} />
       </Container>
     </div>

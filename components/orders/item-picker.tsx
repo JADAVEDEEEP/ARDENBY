@@ -58,14 +58,14 @@ export function ItemPicker({
 
   return (
     <fieldset>
-      <div className="mb-2 flex items-center justify-between gap-3">
+      <div className="mb-2 flex items-center justify-between gap-4">
         <legend className="text-sm font-semibold">{legend}</legend>
         {items.length > 1 && (
           <button
             type="button"
             onClick={toggleAll}
             disabled={disabled}
-            className="text-xs font-semibold text-[#E53935] underline disabled:opacity-50"
+            className="text-xs font-semibold text-[#E10600] underline disabled:opacity-50"
           >
             {allChecked ? 'Clear all' : 'Select all'}
           </button>
@@ -79,11 +79,11 @@ export function ItemPicker({
           return (
             <li
               key={item.orderItemId}
-              className={`rounded-xl border p-3 transition-colors ${
-                checked ? 'border-[#E53935]/60 bg-[#E53935]/5' : 'border-[#111111]/15'
+              className={`rounded-xl border p-4 transition-colors ${
+                checked ? 'border-[#E10600]/60 bg-[#E10600]/5' : 'border-[#0A0A0A]/15'
               }`}
             >
-              <div className="flex items-start gap-3">
+              <div className="flex items-start gap-4">
                 <input
                   id={id}
                   ref={index === 0 ? firstRef : undefined}
@@ -91,31 +91,31 @@ export function ItemPicker({
                   checked={checked}
                   onChange={() => toggle(item)}
                   disabled={disabled}
-                  className="mt-1 h-5 w-5 shrink-0 accent-[#E53935]"
+                  className="mt-1 h-5 w-5 shrink-0 accent-[#E10600]"
                 />
-                <label htmlFor={id} className="flex min-w-0 flex-1 cursor-pointer items-start gap-3">
+                <label htmlFor={id} className="flex min-w-0 flex-1 cursor-pointer items-start gap-4">
                   {item.image ? (
                     // eslint-disable-next-line @next/next/no-img-element
                     <img src={item.image} alt="" className="h-14 w-14 shrink-0 rounded-lg object-cover" />
                   ) : (
-                    <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-lg bg-[#111111]/5">
-                      <PackageX className="h-5 w-5 text-[#111111]/35" aria-hidden />
+                    <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-lg bg-[#0A0A0A]/5">
+                      <PackageX className="h-5 w-5 text-[#0A0A0A]/35" aria-hidden />
                     </span>
                   )}
                   <span className="min-w-0">
                     <span className="block break-words text-sm font-medium">{item.name}</span>
-                    <span className="block text-xs text-[#111111]/55">
+                    <span className="block text-xs text-[#0A0A0A]/55">
                       {[item.size, item.color].filter(Boolean).join(' · ')} · {formatINR(item.unitPrice)} each
                     </span>
-                    <span className="block text-xs text-[#111111]/55">Available: {item.quantity}</span>
+                    <span className="block text-xs text-[#0A0A0A]/55">Available: {item.quantity}</span>
                   </span>
                 </label>
               </div>
 
               {checked && item.quantity > 1 && (
-                <div className="mt-3 flex items-center justify-between pl-8">
-                  <span className="text-xs font-semibold text-[#111111]/70">How many?</span>
-                  <div className="inline-flex items-center rounded-full border border-[#111111]/20">
+                <div className="mt-4 flex items-center justify-between pl-8">
+                  <span className="text-xs font-semibold text-[#0A0A0A]/70">How many?</span>
+                  <div className="inline-flex items-center rounded-full border border-[#0A0A0A]/20">
                     <button
                       type="button"
                       aria-label={`Fewer ${item.name}`}
@@ -165,41 +165,41 @@ export function RefundBreakdown({ breakdown, title, note }: { breakdown: Breakdo
   const tax = breakdown.lines.reduce((s, l) => s + l.tax, 0);
   const row = 'flex justify-between gap-4 text-sm';
   return (
-    <div className="rounded-xl border border-[#111111]/15 bg-[#F7F7F7] p-4" aria-live="polite">
-      <p className="text-xs font-semibold uppercase tracking-[0.15em] text-[#E53935]">{title}</p>
-      <div className="mt-3 space-y-1.5">
+    <div className="rounded-xl border border-[#0A0A0A]/15 bg-[#F5F5F5] p-4" aria-live="polite">
+      <p className="text-xs font-semibold uppercase tracking-[0.15em] text-[#E10600]">{title}</p>
+      <div className="mt-4 space-y-2">
         <p className={row}>
-          <span className="text-[#111111]/70">Items</span>
+          <span className="text-[#0A0A0A]/70">Items</span>
           <span>{formatINR(goods)}</span>
         </p>
         {discount > 0 && (
           <p className={row}>
-            <span className="text-[#111111]/70">Coupon discount (your share)</span>
+            <span className="text-[#0A0A0A]/70">Coupon discount (your share)</span>
             <span>−{formatINR(discount)}</span>
           </p>
         )}
         <p className={row}>
-          <span className="text-[#111111]/70">GST (your share)</span>
+          <span className="text-[#0A0A0A]/70">GST (your share)</span>
           <span>{formatINR(tax)}</span>
         </p>
         {breakdown.includesShipping && breakdown.shipping > 0 && (
           <p className={row}>
-            <span className="text-[#111111]/70">Shipping</span>
+            <span className="text-[#0A0A0A]/70">Shipping</span>
             <span>{formatINR(breakdown.shipping)}</span>
           </p>
         )}
         {(breakdown.codFee ?? 0) > 0 && (
           <p className={row}>
-            <span className="text-[#111111]/70">COD handling fee</span>
+            <span className="text-[#0A0A0A]/70">COD handling fee</span>
             <span>{formatINR(breakdown.codFee ?? 0)}</span>
           </p>
         )}
-        <p className={`${row} border-t border-[#111111]/15 pt-2 text-base font-bold`}>
+        <p className={`${row} border-t border-[#0A0A0A]/15 pt-2 text-base font-bold`}>
           <span>Total refund</span>
-          <span className="text-[#E53935]">{formatINR(breakdown.final)}</span>
+          <span className="text-[#E10600]">{formatINR(breakdown.final)}</span>
         </p>
       </div>
-      <p className="mt-2 text-xs text-[#111111]/55">{note}</p>
+      <p className="mt-2 text-xs text-[#0A0A0A]/55">{note}</p>
     </div>
   );
 }

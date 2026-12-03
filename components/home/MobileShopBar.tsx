@@ -12,7 +12,7 @@ import { getCartCount, useCartStore } from '@/store/cart-store';
 import { useWishlistStore } from '@/store/wishlist-store';
 
 const ITEM =
-  'chrome-focus relative flex min-h-[48px] min-w-[48px] flex-1 flex-col items-center justify-center gap-0.5 rounded-full text-[12px] font-semibold transition-colors';
+  'chrome-focus relative flex min-h-[48px] min-w-[48px] flex-1 flex-col items-center justify-center gap-1 rounded-full text-[12px] font-semibold transition-colors';
 
 /** Floating glass bottom bar, mobile only (hidden md+). It hides while the cart
  *  drawer is open. The mobile menu drawer sits above it (z-[9900]) and toasts
@@ -22,7 +22,7 @@ export function MobileShopBar({ variant = 'dark' }: { variant?: 'dark' | 'silver
   const silver = variant === 'silver';
   const idle = silver ? 'text-white/90 hover:text-white' : 'text-kv-sub hover:text-kv-ink';
   const activeCls = silver
-    ? 'bg-[linear-gradient(180deg,#fafafc,#c9cbd2_55%,#8f929b)] text-[#121214] shadow-[inset_0_1px_0_rgba(255,255,255,.7)]'
+    ? 'bg-[linear-gradient(180deg,#F5F5F5,#c9cbd2_55%,#2A2A2A)] text-[#0A0A0A] shadow-[inset_0_1px_0_rgba(255,255,255,.7)]'
     : 'text-kv-ink';
   const cartOpen = useCartStore((s) => s.isOpen);
   const cartCount = useCartStore((s) => getCartCount(s.items));
@@ -36,7 +36,7 @@ export function MobileShopBar({ variant = 'dark' }: { variant?: 'dark' | 'silver
 
   const badge = (count: number) =>
     mounted && count > 0 ? (
-      <span className="absolute right-2 top-1 flex h-4 min-w-[16px] items-center justify-center rounded-full bg-[#E53935] px-1 text-[12px] font-bold leading-none text-white">
+      <span className="absolute right-2 top-1 flex h-4 min-w-[16px] items-center justify-center rounded-full bg-[#E10600] px-1 text-[12px] font-bold leading-none text-white">
         {count}
       </span>
     ) : null;
@@ -49,7 +49,7 @@ export function MobileShopBar({ variant = 'dark' }: { variant?: 'dark' | 'silver
     >
       <div
         className={cn(
-          'flex items-center gap-1 rounded-full px-2 py-1.5',
+          'flex items-center gap-1 rounded-full px-2 py-2',
           silver ? 'shadow-[0_12px_40px_rgba(0,0,0,0.6)]' : '',
           silver
             ? 'border border-white/[0.38] backdrop-blur-[22px] [-webkit-backdrop-filter:blur(22px)] bg-[linear-gradient(180deg,rgba(236,236,240,.30),rgba(170,170,178,.20)_48%,rgba(96,96,104,.32))]'

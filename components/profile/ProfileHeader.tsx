@@ -5,23 +5,23 @@ import type { UserProfile } from './types';
 
 export function ProfileHeader({ user, displayName }: { user: UserProfile; displayName: string }) {
   return (
-    <header className="mb-7 border-b border-[#222222] pb-6 sm:mb-9 sm:pb-8">
-      <p className="text-[9px] font-medium uppercase tracking-[0.34em] text-[#E53935]">
+    <header className="mb-8 border-b border-[#2A2A2A] pb-6 sm:mb-9 sm:pb-8">
+      <p className="text-[9px] font-medium uppercase tracking-[0.34em] text-[#E10600]">
         KOVENIK / PRIVATE ACCOUNT
       </p>
-      <div className="mt-2 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+      <div className="mt-2 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <h1 className="font-serif text-[36px] leading-none tracking-[-0.03em] sm:text-[48px] lg:text-[56px]">
+          <h1 className="text-[36px] leading-none tracking-[-0.03em] sm:text-[48px] lg:text-[56px]">
             My Account
           </h1>
-          <p className="mt-3 max-w-xl text-[13px] leading-6 text-[#5C5C5C]">
+          <p className="mt-4 max-w-xl text-[13px] leading-6 text-[#2A2A2A]">
            account settings.
           </p>
         </div>
-        <div className="hidden border-l border-[#222222] pl-5 text-right sm:block">
-          <p className="text-[9px] uppercase tracking-[0.22em] text-[#E53935]">Customer</p>
+        <div className="hidden border-l border-[#2A2A2A] pl-6 text-right sm:block">
+          <p className="text-[9px] uppercase tracking-[0.22em] text-[#E10600]">Customer</p>
           <p className="mt-1 text-sm font-medium">{displayName}</p>
-          <p className="mt-0.5 text-[11px] text-[#5C5C5C]">{user.email}</p>
+          <p className="mt-1 text-[11px] text-[#2A2A2A]">{user.email}</p>
         </div>
       </div>
     </header>
@@ -41,8 +41,8 @@ export function ProfileFeedback({
 
   return (
     <div role={error ? 'alert' : 'status'}
-      className={`mb-5 flex items-center gap-3 rounded-[4px] border px-4 py-3 text-[15px] ${
-      error ? 'border-[#C8211F] bg-white text-[#C8211F]' : 'border-[#111111] bg-[#F5F5F5] text-[#111111]'
+      className={`mb-6 flex items-center gap-4 rounded-md border px-4 py-4 text-[15px] ${
+      error ? 'border-[#E10600] bg-white text-[#E10600]' : 'border-[#0A0A0A] bg-[#F5F5F5] text-[#0A0A0A]'
     }`}>
       {error ? <AlertCircle className="h-4 w-4 shrink-0" /> : <ShieldCheck className="h-4 w-4 shrink-0" />}
       <span>{error || message}</span>

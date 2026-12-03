@@ -93,12 +93,12 @@ export function WishlistSection({ profile }: { profile: ProfileState }) {
       />
 
       {confirmClear && (
-        <div role="alert" className="mb-5 flex flex-wrap items-center justify-between gap-3 rounded-[4px] border border-[#E5E5E5] bg-[#F5F5F5] px-4 py-4">
+        <div role="alert" className="mb-6 flex flex-wrap items-center justify-between gap-4 rounded-md border border-[#E5E5E5] bg-[#F5F5F5] px-4 py-4">
           <div>
-            <p className="text-[17px] font-bold text-[#111111]">Remove all pieces?</p>
-            <p className="text-[15px] text-[#666666]">This can&apos;t be undone.</p>
+            <p className="text-[17px] font-bold text-[#0A0A0A]">Remove all pieces?</p>
+            <p className="text-[15px] text-[#2A2A2A]">This can&apos;t be undone.</p>
           </div>
-          <div className="flex gap-3">
+          <div className="flex gap-4">
             <button type="button" onClick={() => setConfirmClear(false)} disabled={clearing} className="kv-btn-ghost kv-btn-sm">
               Keep items
             </button>
@@ -121,7 +121,7 @@ export function WishlistSection({ profile }: { profile: ProfileState }) {
           }
         />
       ) : (
-        <ul className="grid grid-cols-2 gap-x-3 gap-y-6 md:grid-cols-3 md:gap-x-5 xl:grid-cols-3">
+        <ul className="grid grid-cols-2 gap-x-4 gap-y-6 md:grid-cols-3 md:gap-x-6 xl:grid-cols-3">
           {items.map((item) => (
             <WishlistCard
               key={item.productId}

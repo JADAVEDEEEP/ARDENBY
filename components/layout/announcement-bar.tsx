@@ -22,7 +22,7 @@ export function AnnouncementBar() {
     <div
       role="note"
       data-kv-bar
-      className="relative w-full bg-kv-ink px-10 py-2 text-center font-archivo text-[12px] font-semibold uppercase tracking-[0.08em] text-white sm:text-[16px] sm:tracking-[0.12em]"
+      className="relative w-full bg-kv-ink px-8 py-2 text-center text-[12px] font-semibold uppercase tracking-[0.08em] text-white sm:text-[16px] sm:tracking-[0.12em]"
     >
       Premium men&apos;s clothing crafted for the <span className="text-kv-gold-dark">bold</span>
       <button

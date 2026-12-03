@@ -55,69 +55,6 @@ const footerColumns = [
   },
 ];
 
-/**
- * Business / legal details. Every value comes from NEXT_PUBLIC_* config (lib/policy-facts.ts); none is invented.
- * A value that isn't configured is simply left out, and a block with no values at all is not rendered.
- */
-function BusinessDetails() {
-  const line = (value: string, placeholder: string, key: string, href?: string) => {
-    if (value) {
-      return (
-        <p key={key} className="break-words">
-          {href ? (
-            <a href={href} className="underline underline-offset-2 hover:text-kv-ink">
-              {value}
-            </a>
-          ) : (
-            value
-          )}
-        </p>
-      );
-    }
-    // Not configured: nothing is shown (and nothing invented). `placeholder` names the variable to set.
-    void placeholder;
-    return null;
-  };
-
-  const blocks: { title: string; rows: (JSX.Element | null)[] }[] = [
-    {
-      title: "Business",
-      rows: [
-        line(BUSINESS.legalName, "Set NEXT_PUBLIC_LEGAL_NAME: registered business name", "legal"),
-        line(BUSINESS.address, "Set NEXT_PUBLIC_BUSINESS_ADDRESS: registered address", "addr"),
-      ],
-    },
-    {
-      title: "Customer care",
-      rows: [
-        line(BUSINESS.supportPhone, "Set NEXT_PUBLIC_SUPPORT_PHONE", "phone", BUSINESS.supportPhone ? `tel:${BUSINESS.supportPhone.replace(/[^+\d]/g, "")}` : undefined),
-        line(BUSINESS.supportEmail, "Set NEXT_PUBLIC_SUPPORT_EMAIL", "mail", BUSINESS.supportEmail ? `mailto:${BUSINESS.supportEmail}` : undefined),
-        line(BUSINESS.supportHours, "Set NEXT_PUBLIC_SUPPORT_HOURS", "hours"),
-      ],
-    },
-    {
-      title: "Grievance Officer",
-      rows: [
-        line(BUSINESS.grievanceOfficer, "Set NEXT_PUBLIC_GRIEVANCE_OFFICER: officer name", "gname"),
-      ],
-    },
-  ];
-
-  const visible = blocks.filter((b) => b.rows.some(Boolean));
-  if (visible.length === 0) return null;
-
-  return (
-    <section aria-label="Business details" className="mt-6 grid grid-cols-1 gap-5 border-t border-kv-line pt-6 text-[14px] leading-[1.6] text-kv-sub sm:grid-cols-2 md:grid-cols-3">
-      {visible.map((b) => (
-        <div key={b.title} className="min-w-0">
-          <h3 className="mb-1 font-oswald text-[15px] font-semibold uppercase tracking-[0.1em] text-kv-ink">{b.title}</h3>
-          {b.rows}
-        </div>
-      ))}
-    </section>
-  );
-}
-
 /** Link column: an accordion below md (Need Help starts open), always open from md up. */
 function FooterColumn({
   title,
@@ -132,14 +69,14 @@ function FooterColumn({
   const panelId = `footer-${title.replace(/\s+/g, "-").toLowerCase()}`;
 
   return (
-    <nav aria-label={title} className="min-w-0 border-t border-kv-line md:border-0">
+    <nav aria-label={title} className="min-w-0 border-t border-[#2A2A2A] md:border-0">
       <h3>
         <button
           type="button"
           onClick={() => setOpen((v) => !v)}
           aria-expanded={open}
           aria-controls={panelId}
-          className="flex min-h-[48px] w-full items-center justify-between font-oswald text-[18px] font-semibold uppercase tracking-[0.1em] text-[#111111] md:text-[22px] md:pointer-events-none md:min-h-0 md:cursor-default"
+          className="flex min-h-[48px] w-full items-center justify-between text-[16px] font-bold uppercase tracking-[0.1em] text-white md:text-[18px] md:pointer-events-none md:min-h-0 md:cursor-default"
         >
           {title}
           <ChevronDown
@@ -148,12 +85,12 @@ function FooterColumn({
           />
         </button>
       </h3>
-      <ul id={panelId} className={cn("pb-3 md:mt-4 md:block md:pb-0", open ? "block" : "hidden")}>
+      <ul id={panelId} className={cn("pb-4 md:mt-4 md:block md:pb-0", open ? "block" : "hidden")}>
         {links.map((link) => (
           <li key={link.label}>
             <Link
               href={link.href}
-              className="inline-flex min-h-[44px] items-center text-[15px] text-kv-ink transition-colors hover:text-kv-gold-text md:min-h-[38px] md:text-[16px]"
+              className="inline-flex min-h-[44px] items-center text-[15px] text-[#8A8A8A] transition-colors hover:text-white md:min-h-[40px] md:text-[16px]"
             >
               {link.label}
             </Link>
@@ -172,7 +109,7 @@ const PAYMENT_LOGOS: LogoName[] = ["razorpay", "gpay", "phonepe", "upi", "paytm"
 
 export function Footer() {
   return (
-    <footer className="kv-flat relative w-full overflow-x-hidden bg-kv-footer text-kv-ink">
+    <footer className="kv-flat kv-footer relative w-full overflow-x-hidden bg-kv-footer text-[#8A8A8A]">
       <style jsx global>{`
         [data-sonner-toaster] {
           --width: min(356px, calc(100vw - 32px));
@@ -180,28 +117,28 @@ export function Footer() {
         [data-sonner-toast] {
           box-sizing: border-box !important;
           background: #FFFFFF !important;
-          color: #222222 !important;
+          color: #2A2A2A !important;
           border: 1px solid rgba(255, 255, 255, 0.22) !important;
-          border-radius: 14px !important;
-          padding: 14px 16px !important;
+          border-radius: 16px !important;
+          padding: 16px !important;
           font-family: var(--font-inter), Inter, Arial, system-ui, sans-serif !important;
           font-size: 13px !important;
           box-shadow: none !important;
           max-width: calc(100vw - 32px) !important;
         }
         [data-sonner-toast] [data-title] {
-          color: #222222 !important;
+          color: #2A2A2A !important;
           font-weight: 500 !important;
         }
         [data-sonner-toast] [data-description] {
-          color: #707070 !important;
+          color: #2A2A2A !important;
         }
         [data-sonner-toast] [data-icon] {
-          color: #222222 !important;
+          color: #2A2A2A !important;
         }
         [data-sonner-toast] [data-button],
         [data-sonner-toast] [data-close-button] {
-          background: #222222 !important;
+          background: #2A2A2A !important;
           color: #FFFFFF !important;
           border: 1px solid rgba(255, 255, 255, 0.22) !important;
         }
@@ -209,21 +146,21 @@ export function Footer() {
         [data-sonner-toaster],
         [data-sonner-toaster][data-sonner-theme] {
           --normal-bg: #FFFFFF;
-          --normal-text: #222222;
+          --normal-text: #2A2A2A;
           --normal-border: rgba(255, 255, 255, 0.22);
           --success-bg: #FFFFFF;
-          --success-text: #222222;
+          --success-text: #2A2A2A;
           --success-border: rgba(255, 255, 255, 0.22);
           --info-bg: #FFFFFF;
-          --info-text: #222222;
+          --info-text: #2A2A2A;
           --info-border: rgba(255, 255, 255, 0.22);
         }
         /* Same look with higher specificity, so a Toaster theme can't win. */
         [data-sonner-toaster] [data-sonner-toast][data-styled="true"] {
           background: #FFFFFF !important;
-          color: #222222 !important;
+          color: #2A2A2A !important;
           border: 1px solid rgba(255, 255, 255, 0.22) !important;
-          border-radius: 14px !important;
+          border-radius: 16px !important;
           box-shadow: none !important;
         }
         /* Keep top toasts below the sticky header (~165px mobile with the
@@ -240,9 +177,9 @@ export function Footer() {
         /* Fallback if the wishlist toast comes from react-toastify. */
         .Toastify__toast {
           background: #FFFFFF !important;
-          color: #222222 !important;
+          color: #2A2A2A !important;
           border: 1px solid rgba(255, 255, 255, 0.22) !important;
-          border-radius: 14px !important;
+          border-radius: 16px !important;
           box-shadow: none !important;
           max-width: calc(100vw - 32px);
         }
@@ -261,17 +198,17 @@ export function Footer() {
           ))}
         </div>
 
-        <div className="mt-6 flex flex-col gap-5 border-t border-kv-line pt-6 md:mt-10 md:flex-row md:items-center md:justify-between">
+        <div className="mt-6 flex flex-col gap-6 border-t border-[#2A2A2A] pt-6 md:mt-8 md:flex-row md:items-center md:justify-between">
           <div className="flex items-center gap-4">
             <Link href="/" aria-label="Kovenik home" className="inline-block">
               <KovenikWordmark size="md" />
             </Link>
-            <span className="text-[14px] font-semibold uppercase tracking-[0.12em] text-kv-sub">Est. 2026 · India</span>
+            <span className="text-[14px] font-semibold uppercase tracking-[0.12em] text-[#8A8A8A]">Est. 2026 · India</span>
           </div>
 
           {HAS_SOCIAL_LINKS && (
-            <div className="flex items-center gap-3">
-              <span className="text-[16px] font-bold text-kv-ink">Follow Us:</span>
+            <div className="flex items-center gap-4">
+              <span className="text-[16px] font-bold text-white">Follow Us:</span>
               <SocialLinks />
             </div>
           )}
@@ -284,18 +221,7 @@ export function Footer() {
           </div>
         </div>
 
-        <details className="group mt-6 border border-kv-line bg-kv-bg">
-          <summary className="flex min-h-[48px] cursor-pointer list-none items-center justify-between px-4 text-[16px] font-semibold text-kv-ink [&::-webkit-details-marker]:hidden">
-            Who we are
-            <ChevronDown className="h-5 w-5 transition-transform group-open:rotate-180" aria-hidden="true" />
-          </summary>
-          <p className="px-4 pb-4 text-[15px] leading-[1.6] text-kv-sub">
-            Premium men&apos;s clothing crafted for the bold. High-density fabrics, relaxed cuts, and minimalist luxury
-            aesthetics.
-          </p>
-        </details>
 
-        <BusinessDetails />
 
         {/* Decorative brand wordmark: scales with the container, stays on one line at every width. */}
         <div aria-hidden="true" className="pointer-events-none mt-8 select-none md:mt-12">
@@ -310,8 +236,8 @@ export function Footer() {
               y="150"
               textLength="1000"
               lengthAdjust="spacingAndGlyphs"
-              fill="#111111"
-              fillOpacity="0.12"
+              fill="#FFFFFF"
+              fillOpacity="0.06"
               style={{
                 fontFamily: "var(--font-inter), Inter, Arial, system-ui, sans-serif",
                 fontWeight: 900,
@@ -323,7 +249,7 @@ export function Footer() {
           </svg>
         </div>
 
-        <p className="mt-6 text-center text-[14px] text-kv-sub">© 2026 KOVENIK. All rights reserved.</p>
+        <p className="mt-8 border-t border-[#2A2A2A] pt-6 text-center text-[14px] text-[#8A8A8A]">© 2026 KOVENIK. All rights reserved.</p>
       </div>
     </footer>
   );

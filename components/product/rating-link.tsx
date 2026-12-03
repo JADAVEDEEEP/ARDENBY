@@ -40,13 +40,13 @@ export function RatingLink({
             key={n}
             className={cn(
               'h-3.5 w-3.5',
-              n <= Math.round(average) ? 'fill-[#E53935] text-[#E53935]' : 'text-[#D2D2D2]'
+              n <= Math.round(average) ? 'fill-[#E10600] text-[#E10600]' : 'text-[#E5E5E5]'
             )}
           />
         ))}
       </span>
-      <span className="text-[12px] font-medium text-[#111111]">{average.toFixed(1)}</span>
-      <span className="text-[12px] text-[#5C5C5C]">({count})</span>
+      <span className="text-[12px] font-medium text-[#0A0A0A]">{average.toFixed(1)}</span>
+      <span className="text-[12px] text-[#2A2A2A]">({count})</span>
     </Link>
   );
 }

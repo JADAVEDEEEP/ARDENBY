@@ -8,7 +8,7 @@ import React from 'react';
 ---------------------------------------------------------------- */
 
 export const SERIF_STYLE = {
-  fontFamily: 'var(--font-oswald), Impact, sans-serif',
+  fontFamily: 'var(--font-inter), system-ui, sans-serif',
 } as const;
 
 export function MetalCard({
@@ -75,24 +75,24 @@ export function MembershipCard({
 
   return (
     <div className="relative" aria-label={isMember ? 'KOVENIK Inner Circle membership card' : 'KOVENIK account card'}>
-      <div className={`kv-card-face ${size} flex min-h-[170px] flex-col justify-between gap-5`}>
+      <div className={`kv-card-face ${size} flex min-h-[170px] flex-col justify-between gap-6`}>
         <div className="flex items-start justify-between">
           <span className="text-[20px] font-bold tracking-[0.04em] text-white" style={SERIF_STYLE}>
             KOVENIK
           </span>
-          {isMember && <span className="text-[13px] font-bold tracking-[0.1em] text-[#EF3535]">INNER CIRCLE</span>}
+          {isMember && <span className="text-[13px] font-bold tracking-[0.1em] text-[#E10600]">INNER CIRCLE</span>}
         </div>
         <div className="kv-chip h-8 w-11" />
-        <div className="flex items-end justify-between gap-3">
+        <div className="flex items-end justify-between gap-4">
           <div className="min-w-0">
             <p className="truncate text-[20px] font-bold uppercase text-white" style={SERIF_STYLE}>
               {name}
             </p>
-            <p className="mt-1 text-[13px] tracking-[0.08em] text-[#D1D1D1]">{memberCode(userId, createdAt)}</p>
+            <p className="mt-1 text-[13px] tracking-[0.08em] text-[#E5E5E5]">{memberCode(userId, createdAt)}</p>
           </div>
           {sinceText && (
             <div className="shrink-0 text-right">
-              <p className="text-[12px] tracking-[0.08em] text-[#D1D1D1]">{isMember ? 'MEMBER SINCE' : 'CUSTOMER SINCE'}</p>
+              <p className="text-[12px] tracking-[0.08em] text-[#E5E5E5]">{isMember ? 'MEMBER SINCE' : 'CUSTOMER SINCE'}</p>
               <p className="text-[16px] font-semibold text-white">{sinceText}</p>
             </div>
           )}
@@ -114,10 +114,10 @@ export function SectionTitle({
   action?: React.ReactNode;
 }) {
   return (
-    <div className="mb-6 flex flex-wrap items-end justify-between gap-x-4 gap-y-3">
+    <div className="mb-6 flex flex-wrap items-end justify-between gap-x-4 gap-y-4">
       <div className="min-w-0">
         <h2 className="kv-display text-[30px] sm:text-[40px]">{title}</h2>
-        {sub && <p className="mt-2 text-[16px] text-[#666666]">{sub}</p>}
+        {sub && <p className="mt-2 text-[16px] text-[#2A2A2A]">{sub}</p>}
       </div>
       {action}
     </div>
@@ -136,10 +136,10 @@ export function EmptyPanel({
   action?: React.ReactNode;
 }) {
   return (
-    <div className="kv-metal flex flex-col items-center px-6 py-14 text-center">
+    <div className="kv-metal flex flex-col items-center px-6 py-16 text-center">
       <IconDisc icon={icon} size={56} />
-      <h3 className="kv-display mt-5 text-[24px]">{title}</h3>
-      <p className="mt-2 max-w-xs text-[16px] leading-6 text-[#666666]">{text}</p>
+      <h3 className="kv-display mt-6 text-[24px]">{title}</h3>
+      <p className="mt-2 max-w-xs text-[16px] leading-6 text-[#2A2A2A]">{text}</p>
       {action && <div className="mt-6">{action}</div>}
     </div>
   );

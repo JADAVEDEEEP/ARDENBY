@@ -9,41 +9,95 @@
 
 @layer base {
   :root {
-    --background: 0 0% 97%;
-    --foreground: 0 0% 7%;
+    /* ---------------------------------------------------------------
+       DESIGN TOKENS. Everything on the site is built from these.
+       ---------------------------------------------------------------- */
+
+    /* Colour: black, white, ONE red accent, four greys. */
+    --black: #0A0A0A;
+    --white: #FFFFFF;
+    --red: #E10600;        /* primary buttons, sale/price highlights, active states, small accents only */
+    --grey-50: #F5F5F5;    /* soft surfaces */
+    --grey-200: #E5E5E5;   /* borders, dividers */
+    --grey-400: #8A8A8A;   /* icons, disabled, text on black (5.6:1). Not for text on white (3.5:1). */
+    --grey-800: #2A2A2A;   /* secondary text on white (13:1) */
+
+    /* Radius scale: 8 inputs / tags / buttons, 16 cards / images, 24 hero / large containers, pill. */
+    --r-sm: 0px;
+    --r-md: 0px;
+    --r-lg: 0px;
+    --r-pill: 6px;
+
+    /* Spacing scale (px): 4, 8, 16, 24, 32, 48, 64, 96. */
+    --s-1: 4px;
+    --s-2: 8px;
+    --s-3: 16px;
+    --s-4: 24px;
+    --s-5: 32px;
+    --s-6: 48px;
+    --s-7: 64px;
+    --s-8: 96px;
+
+    /* Elevation */
+    --shadow-soft: 0 8px 24px rgba(0, 0, 0, 0.06);
+    --shadow-lift: 0 12px 32px rgba(0, 0, 0, 0.10);
+
+    /* Typography: one family, three weights (400 / 600 / 700). */
+    --fs-h1: clamp(2rem, 1.4rem + 2.6vw, 3.5rem);
+    --fs-h2: clamp(1.5rem, 1.15rem + 1.5vw, 2.25rem);
+    --fs-h3: clamp(1.125rem, 1rem + 0.6vw, 1.5rem);
+
+    /* Controls + motion */
+    --control-h: 48px;
+    --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+    --dur: 200ms;
+    --focus-ring: 0 0 0 3px rgba(225, 6, 0, 0.35);
+
+    /* Legacy font-variable names now alias Inter, so leftover references resolve to the one family. */
+    --font-oswald: var(--font-inter);
+    --font-bodoni: var(--font-inter);
+    --font-lora: var(--font-inter);
+    --font-serif: var(--font-inter);
+    --font-archivo: var(--font-inter);
+    --font-unbounded: var(--font-inter);
+    --font-manrope: var(--font-inter);
+
+    /* shadcn/ui variables (HSL triplets), mapped onto the palette above. */
+    --background: 0 0% 100%;
+    --foreground: 0 0% 4%;          /* #0A0A0A */
 
     --card: 0 0% 100%;
-    --card-foreground: 0 0% 7%;
+    --card-foreground: 0 0% 4%;
 
     --popover: 0 0% 100%;
-    --popover-foreground: 0 0% 7%;
+    --popover-foreground: 0 0% 4%;
 
-    --primary: 0 0% 7%;
+    --primary: 0 0% 4%;
     --primary-foreground: 0 0% 100%;
 
-    --secondary: 0 0% 97%;
-    --secondary-foreground: 0 0% 7%;
+    --secondary: 0 0% 96%;          /* #F5F5F5 */
+    --secondary-foreground: 0 0% 4%;
 
-    --muted: 0 0% 97%;
-    --muted-foreground: 0 0% 47%;
+    --muted: 0 0% 96%;
+    --muted-foreground: 0 0% 16%;   /* #2A2A2A: secondary text that still passes 4.5:1 */
 
-    --accent: 0 0% 94%;
-    --accent-foreground: 0 0% 7%;
+    --accent: 0 0% 96%;
+    --accent-foreground: 0 0% 4%;
 
-    --destructive: 0 65% 48%;
-    --destructive-foreground: 0 0% 98%;
+    --destructive: 2 100% 44%;      /* #E10600 */
+    --destructive-foreground: 0 0% 100%;
 
-    --border: 0 0% 90%;
+    --border: 0 0% 90%;             /* #E5E5E5 */
     --input: 0 0% 90%;
-    --ring: 1 77% 55%;
+    --ring: 2 100% 44%;
 
-    --radius: 14px;
+    --radius: 8px;
 
-    --chart-1: 1 77% 55%;
-    --chart-2: 0 0% 47%;
-    --chart-3: 0 0% 13%;
+    --chart-1: 2 100% 44%;
+    --chart-2: 0 0% 54%;
+    --chart-3: 0 0% 4%;
     --chart-4: 0 0% 90%;
-    --chart-5: 0 0% 30%;
+    --chart-5: 0 0% 16%;
   }
 
   .dark {
@@ -113,103 +167,12 @@
     @apply mx-auto w-full max-w-[1380px] px-4 sm:px-6 lg:px-8 xl:px-10;
   }
 
-  /*
-   Premium glass navigation
-  */
-  .glass-nav {
-    background: rgba(255, 255, 255, 0.78);
-    backdrop-filter: blur(22px) saturate(150%);
-    -webkit-backdrop-filter: blur(22px) saturate(150%);
-    border-bottom: 1px solid rgba(17, 17, 17, 0.06);
-  }
-
-  .glass-nav-dark {
-    background: rgba(17, 17, 17, 0.78);
-    backdrop-filter: blur(22px) saturate(150%);
-    -webkit-backdrop-filter: blur(22px) saturate(150%);
-    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-  }
-
-  /*
-   Premium text utility
-  */
-  .text-balance {
-    text-wrap: balance;
-  }
-
-  /*
-   Editorial heading
-  */
-  .ardenby-heading {
-    letter-spacing: -0.035em;
-    text-wrap: balance;
-  }
-
-  /*
-   Small luxury eyebrow text
-  */
-  .ardenby-eyebrow {
-    @apply text-[10px] font-medium uppercase tracking-[0.28em];
-
-    color: hsl(var(--muted-foreground));
-  }
-
-  /*
-   Premium section spacing
-  */
   .ardenby-section {
-    @apply py-14 sm:py-16 lg:py-20 xl:py-24;
+    @apply py-12 sm:py-16 lg:py-24;
   }
 
-  /*
-   Product image ratio
-  */
   .product-aspect {
     aspect-ratio: 4 / 5;
-  }
-
-  /*
-   Premium product image container
-  */
-  .product-image-shell {
-    position: relative;
-    overflow: hidden;
-    background: hsl(var(--muted));
-  }
-
-  /*
-   Subtle luxury card
-  */
-  .ardenby-card {
-    background: hsl(var(--card));
-    border: 1px solid hsl(var(--border));
-    transition:
-      transform 350ms cubic-bezier(0.16, 1, 0.3, 1),
-      box-shadow 350ms cubic-bezier(0.16, 1, 0.3, 1),
-      border-color 350ms ease;
-  }
-
-  .ardenby-card:hover {
-    border-color: hsl(0 0% 80%);
-    box-shadow:
-      0 12px 35px rgba(17, 17, 17, 0.06),
-      0 2px 8px rgba(17, 17, 17, 0.03);
-  }
-
-  /*
-   Premium button base
-  */
-  .ardenby-button {
-    transition:
-      transform 250ms cubic-bezier(0.16, 1, 0.3, 1),
-      background-color 250ms ease,
-      color 250ms ease,
-      border-color 250ms ease,
-      box-shadow 250ms ease;
-  }
-
-  .ardenby-button:active {
-    transform: scale(0.98);
   }
 
   /*
@@ -409,13 +372,13 @@
   --kv-body: #b8bdc4;
   --kv-head: #eef0f2;
   --kv-muted: #b0b5bc;
-  --kv-gold-1: #E53935;
-  --kv-gold-2: #E53935;
-  --kv-gold-3: #E53935;
+  --kv-gold-1: #E10600;
+  --kv-gold-2: #E10600;
+  --kv-gold-3: #E10600;
   --kv-chrome: linear-gradient(180deg, #ffffff 0%, #dfe3e8 40%, #8a9098 55%, #f1f3f5 72%, #b4b9c0 100%);
   --kv-chrome-ring: conic-gradient(from 210deg, #fff, #5a5f67, #eff1f4, #34373c, #c7ccd2, #fff);
   --kv-glass: linear-gradient(160deg, rgba(255, 255, 255, 0.10), rgba(255, 255, 255, 0.02));
-  --kv-gold: linear-gradient(135deg, #E53935 0%, #E53935 55%, #C62828 100%);
+  --kv-gold: linear-gradient(135deg, #E10600 0%, #E10600 55%, #E10600 100%);
 }
 
 /* Chrome gradient text */
@@ -459,7 +422,7 @@
 /* Gold fill (CTAs only) */
 .gold-fill {
   background-image: var(--kv-gold);
-  color: #111111;
+  color: #0A0A0A;
 }
 .gold-sheen { position: relative; overflow: hidden; isolation: isolate; }
 .gold-sheen::after {
@@ -512,222 +475,19 @@
    ========================================================= */
 :root {
   --kv-metal: repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.016) 0 1px, transparent 1px 4px),
-    linear-gradient(180deg, #1c1c1f 0%, #121214 45%, #0c0c0e 100%);
+    linear-gradient(180deg, #1c1c1f 0%, #0A0A0A 45%, #0A0A0A 100%);
   --kv-chrome-metal: linear-gradient(135deg, #8e939b, #d2d2d7 35%, #f6f6f8 50%, #c4c4ca 68%, #8e939b);
   --kv-panel: linear-gradient(180deg, #161618, #0d0d0f);
   --kv-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
-.kv-shop { background-image: var(--kv-metal); background-color: #121214; color: #F7F7F7; font-family: var(--font-manrope), Inter, system-ui, sans-serif; }
+.kv-shop { background-image: var(--kv-metal); background-color: #0A0A0A; color: #F5F5F5; font-family: var(--font-inter), system-ui, -apple-system, "Segoe UI", sans-serif; }
 .kv-panel {
   background: var(--kv-panel);
   border: 1px solid rgba(255, 255, 255, 0.12);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 18px 40px -22px rgba(0, 0, 0, 0.9);
 }
-.kv-chrome-bg { background-image: var(--kv-chrome-metal); color: #0c0c0e; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7); }
-.kv-chrome-text {
-  background-image: var(--kv-chrome-metal);
-  -webkit-background-clip: text; background-clip: text;
-  color: transparent; -webkit-text-fill-color: transparent;
-}
-.kv-silver-text {
-  background-image: linear-gradient(180deg, #ffffff 0%, #d9dce1 45%, #8e939b 60%, #eef0f2 100%);
-  -webkit-background-clip: text; background-clip: text;
-  color: transparent; -webkit-text-fill-color: transparent;
-}
-.kv-sheen { position: relative; overflow: hidden; isolation: isolate; }
-.kv-sheen::after {
-  content: ''; position: absolute; inset: 0; z-index: -1;
-  background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, 0.6) 50%, transparent 65%);
-  transform: translateX(-130%); animation: kv-btn-sheen 4.5s var(--kv-ease) infinite;
-}
-@keyframes kv-btn-sheen { 0%, 55% { transform: translateX(-130%); } 100% { transform: translateX(130%); } }
-
-@keyframes kv-dot-pulse { 0%, 100% { opacity: 0.45; transform: scale(1); } 50% { opacity: 1; transform: scale(1.5); } }
-.kv-dot-pulse { animation: kv-dot-pulse 2.2s ease-in-out infinite; }
-
-@keyframes kv-rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
-.kv-rise { opacity: 0; animation: kv-rise 0.6s var(--kv-ease) forwards; animation-delay: calc(var(--i, 0) * 65ms); }
-
-
-/* Glass-metallic toasts */
-.kv-toast {
-  position: relative; overflow: hidden; border-radius: 18px;
-  backdrop-filter: blur(20px) saturate(150%); -webkit-backdrop-filter: blur(20px) saturate(150%);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 24px 50px -16px rgba(0, 0, 0, 0.9);
-  animation: kv-toast-in 0.5s var(--kv-ease) both;
-}
-@keyframes kv-toast-in { from { opacity: 0; transform: translateX(32px) scale(0.97); } to { opacity: 1; transform: none; } }
-@media (max-width: 1023px) {
-  @keyframes kv-toast-in { from { opacity: 0; transform: translateY(-28px) scale(0.97); } to { opacity: 1; transform: none; } }
-}
-.kv-toast-bar { position: absolute; left: 0; bottom: 0; height: 2px; width: 100%; transform-origin: left; animation: kv-toast-drain var(--dur, 5000ms) linear forwards; }
-@keyframes kv-toast-drain { to { transform: scaleX(0); } }
-
-/* Hidden scrollbar for rails */
-.kv-noscroll { scrollbar-width: none; }
-.kv-noscroll::-webkit-scrollbar { display: none; }
-
-@media (prefers-reduced-motion: reduce) {
-  .kv-sheen::after, .kv-dot-pulse, .kv-toast, .kv-toast-bar { animation: none !important; }
-  .kv-rise { animation: none !important; opacity: 1; }
-}
-
-@keyframes kv-float {
-  0%, 100% { transform: translate3d(0, 0, 0) rotate(var(--kv-r, 0deg)); }
-  50% { transform: translate3d(0, -12px, 0) rotate(calc(var(--kv-r, 0deg) + 6deg)); }
-}
-@keyframes kv-breathe {
-  0%, 100% { transform: scale(1) translateY(0); }
-  50% { transform: scale(1.012) translateY(-4px); }
-}
-@keyframes kv-sweep {
-  0% { transform: translateX(-120%) skewX(-18deg); }
-  60%, 100% { transform: translateX(260%) skewX(-18deg); }
-}
-.kv-orbit { animation: kv-orbit var(--kv-d, 40s) linear infinite; }
-.kv-float { animation: kv-float var(--kv-d, 9s) ease-in-out infinite; }
-.kv-breathe { animation: kv-breathe 7s ease-in-out infinite; }
-.kv-sweep { animation: kv-sweep 9s ease-in-out infinite; }
-
-@media (prefers-reduced-motion: reduce) {
-  .kv-twinkle, .kv-orbit, .kv-float, .kv-breathe, .kv-sweep { animation: none !important; }
-}
-
-.kv-glass {
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-}
-
-/* =========================================================
-   KOVENIK CHROME — dark chrome / glass / gold design tokens
-   Scoped to the redesigned homepage + navbar + footer.
-   ========================================================= */
-:root {
-  --kv-bg: #050506;
-  --kv-surface: #0b0c0e;
-  --kv-surface-2: #16181b;
-  --kv-body: #b8bdc4;
-  --kv-head: #eef0f2;
-  --kv-muted: #b0b5bc;
-  --kv-gold-1: #E53935;
-  --kv-gold-2: #E53935;
-  --kv-gold-3: #E53935;
-  --kv-chrome: linear-gradient(180deg, #ffffff 0%, #dfe3e8 40%, #8a9098 55%, #f1f3f5 72%, #b4b9c0 100%);
-  --kv-chrome-ring: conic-gradient(from 210deg, #fff, #5a5f67, #eff1f4, #34373c, #c7ccd2, #fff);
-  --kv-glass: linear-gradient(160deg, rgba(255, 255, 255, 0.10), rgba(255, 255, 255, 0.02));
-  --kv-gold: linear-gradient(135deg, #E53935 0%, #E53935 55%, #C62828 100%);
-}
-
-/* Chrome gradient text */
-.chrome-text {
-  background-image: var(--kv-chrome);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  -webkit-text-fill-color: transparent;
-}
-
-/* Chrome text with a light sweep on hover */
-.chrome-sweep {
-  background-image: linear-gradient(105deg, transparent 38%, rgba(255, 255, 255, 0.95) 50%, transparent 62%), var(--kv-chrome);
-  background-size: 250% 100%, 100% 100%;
-  background-position: 160% 0, 0 0;
-  background-repeat: no-repeat;
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  -webkit-text-fill-color: transparent;
-  transition: background-position 900ms ease;
-}
-.chrome-sweep:hover { background-position: -60% 0, 0 0; }
-
-/* Outlined giant wordmarks */
-.chrome-outline {
-  color: transparent;
-  -webkit-text-stroke: 1px rgba(214, 218, 224, 0.3);
-}
-
-/* Glass panel */
-.chrome-glass {
-  background: var(--kv-glass);
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 24px 50px -20px rgba(0, 0, 0, 0.85);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-}
-
-/* Gold fill (CTAs only) */
-.gold-fill {
-  background-image: var(--kv-gold);
-  color: #111111;
-}
-.gold-sheen { position: relative; overflow: hidden; isolation: isolate; }
-.gold-sheen::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, 0.55) 50%, transparent 65%);
-  transform: translateX(-120%);
-  transition: transform 700ms ease;
-}
-.gold-sheen:hover::after { transform: translateX(120%); }
-
-/* Silver focus ring inside the dark chrome surfaces */
-.chrome-focus:focus-visible,
-.chrome-scope :focus-visible {
-  outline: 2px solid #dfe3e8;
-  outline-offset: 3px;
-}
-
-
-@keyframes chrome-bob {
-  0%, 100% { transform: translateY(0) rotate(-1deg); }
-  50% { transform: translateY(-14px) rotate(1deg); }
-}
-@keyframes chrome-twinkle {
-  0%, 100% { opacity: 0.25; }
-  50% { opacity: 0.9; }
-}
-.chrome-bob { animation: chrome-bob 8s ease-in-out infinite; }
-.chrome-twinkle { animation: chrome-twinkle 4s ease-in-out infinite; }
-
-/* Hero product float: y +-12px and rotateZ -5deg <-> -2deg on a 6s loop. */
-@keyframes kv-hero-float {
-  0%, 100% { transform: translate3d(0, 12px, 0) rotate(-5deg); }
-  50% { transform: translate3d(0, -12px, 0) rotate(-2deg); }
-}
-.kv-hero-float { animation: kv-hero-float 6s ease-in-out infinite; will-change: transform; }
-
-
-
-@media (prefers-reduced-motion: reduce) {
-  .chrome-bob, .chrome-twinkle { animation: none !important; }
-  .chrome-sweep, .gold-sheen::after { transition: none !important; }
-}
-
-/* =========================================================
-   KÖVENIK CATEGORY PAGE (/shop) — black metallic surface,
-   3D hero tee, glass toasts. Scoped to .kv-shop.
-   ========================================================= */
-:root {
-  --kv-metal: repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.016) 0 1px, transparent 1px 4px),
-    linear-gradient(180deg, #1c1c1f 0%, #121214 45%, #0c0c0e 100%);
-  --kv-chrome-metal: linear-gradient(135deg, #8e939b, #d2d2d7 35%, #f6f6f8 50%, #c4c4ca 68%, #8e939b);
-  --kv-panel: linear-gradient(180deg, #161618, #0d0d0f);
-  --kv-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
-}
-
-.kv-shop { background-image: var(--kv-metal); background-color: #121214; color: #F7F7F7; font-family: var(--font-manrope), Inter, system-ui, sans-serif; }
-.kv-panel {
-  background: var(--kv-panel);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 18px 40px -22px rgba(0, 0, 0, 0.9);
-}
-.kv-chrome-bg { background-image: var(--kv-chrome-metal); color: #0c0c0e; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7); }
+.kv-chrome-bg { background-image: var(--kv-chrome-metal); color: #0A0A0A; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7); }
 .kv-chrome-text {
   background-image: var(--kv-chrome-metal);
   -webkit-background-clip: text; background-clip: text;
@@ -779,8 +539,8 @@
 @media (max-width: 767px) { .kv-shop-shell footer { padding-bottom: 88px; } }
 
 /* /shop: no gold in the footer or newsletter (navbar gold badges/search icon stay). */
-.kv-shop-shell footer .gold-fill { background-image: var(--kv-chrome-metal) !important; color: #0c0c0e !important; }
-.kv-shop-shell footer [class*='text-[#E53935]'] { color: #d2d2d7 !important; }
+.kv-shop-shell footer .gold-fill { background-image: var(--kv-chrome-metal) !important; color: #0A0A0A !important; }
+.kv-shop-shell footer [class*='text-[#E10600]'] { color: #d2d2d7 !important; }
 @keyframes kv-float {
   0%, 100% { transform: translateY(0); }
   50%      { transform: translateY(-2.5px); }
@@ -798,7 +558,7 @@
    ========================================================= */
 .kv-light :focus-visible,
 .kv-light .chrome-focus:focus-visible {
-  outline: 2px solid #222222;
+  outline: 2px solid #2A2A2A;
   outline-offset: 2px;
 }
 
@@ -813,17 +573,18 @@
    KOVENIK flat storefront tokens (home, header, footer)
    ========================================================= */
 :root {
-  --c-white: #FFFFFF;
-  --c-band: #F7F5F2;
-  --c-footer: #F7F5F2;
-  --c-img: #F7F5F2;
-  --c-line: #E7E4DF;
-  --c-ink: #0A0A0A;
-  --c-sub: #5F5F5F;
-  --c-gold: #D7261E;
-  --c-gold-text: #D7261E;
-  --c-gold-on-dark: #F2483F;
-  --c-mist: #D1D1D1;
+  /* Flat storefront names (kv-* utilities). All values come from the design tokens at the top of this file. */
+  --c-white: var(--white);
+  --c-band: var(--grey-50);
+  --c-footer: var(--black);
+  --c-img: var(--grey-50);
+  --c-line: var(--grey-200);
+  --c-ink: var(--black);
+  --c-sub: var(--grey-800);
+  --c-gold: var(--red);
+  --c-gold-text: var(--red);
+  --c-gold-on-dark: var(--white);   /* accent text on black: red is only 4.0:1 there, so it is white */
+  --c-mist: var(--grey-200);
 }
 
 :root { --kv-top: 108px; --kv-radius: 8px; }
@@ -836,7 +597,7 @@ html[data-bar='off'] { --kv-top: 68px; }
 .kv-hero-stage { height: min(125vw, 640px); }
 .kv-hero-word {
   font-size: min(24vw, 170px);
-  color: #8f8f8f;
+  color: #8A8A8A;
   opacity: 0.3;
   text-shadow: 0 8px 22px rgba(0, 0, 0, 0.5);
   -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 28%, transparent 88%);
@@ -856,11 +617,11 @@ html[data-bar='off'] { --kv-top: 68px; }
 }
 
 .kv-flat {
-  font-family: var(--font-archivo), Arial, sans-serif;
+  font-family: var(--font-inter), system-ui, -apple-system, "Segoe UI", sans-serif;
   color: var(--c-ink);
 }
 .kv-flat :focus-visible {
-  outline: 2px solid var(--c-ink);
+  outline: 2px solid var(--red);
   outline-offset: 2px;
 }
 .kv-flat .on-dark :focus-visible { outline-color: var(--c-gold-on-dark); }
@@ -888,9 +649,9 @@ html[data-bar='off'] { --kv-top: 68px; }
 .kv-gutter { padding-inline: clamp(16px, 3vw, 48px); }
 
 /* Thin scrollbar for the side menu */
-.kv-thin-scroll { scrollbar-width: thin; scrollbar-color: #B5B5B5 transparent; }
+.kv-thin-scroll { scrollbar-width: thin; scrollbar-color: #8A8A8A transparent; }
 .kv-thin-scroll::-webkit-scrollbar { width: 6px; }
-.kv-thin-scroll::-webkit-scrollbar-thumb { background: #B5B5B5; border-radius: 3px; }
+.kv-thin-scroll::-webkit-scrollbar-thumb { background: #8A8A8A; border-radius: var(--r-sm); }
 
 
 /* =========================================================
@@ -900,28 +661,28 @@ html[data-bar='off'] { --kv-top: 68px; }
    ========================================================= */
 :root {
   --kv-metal: none;
-  --kv-chrome-metal: linear-gradient(#222222, #222222);
-  --kv-panel: #F7F7F7;
+  --kv-chrome-metal: linear-gradient(#2A2A2A, #2A2A2A);
+  --kv-panel: #F5F5F5;
 }
 
 .kv-shop {
   background: #ffffff;
   background-image: none;
-  color: #111111;
-  font-family: var(--font-archivo), Arial, sans-serif;
+  color: #0A0A0A;
+  font-family: var(--font-inter), system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 .kv-panel {
-  background: #F7F7F7;
+  background: #F5F5F5;
   border: 1px solid #E5E5E5;
   box-shadow: none;
 }
-.kv-chrome-bg { background: #222222; background-image: none; color: #ffffff; box-shadow: none; }
+.kv-chrome-bg { background: #2A2A2A; background-image: none; color: #ffffff; box-shadow: none; }
 .kv-chrome-text,
 .kv-silver-text {
   background: none;
   -webkit-background-clip: border-box;
   background-clip: border-box;
-  color: #111111;
+  color: #0A0A0A;
   -webkit-text-fill-color: currentColor;
 }
 .kv-sheen::after { display: none; }
@@ -932,7 +693,7 @@ html[data-bar='off'] { --kv-top: 68px; }
   background: none;
   -webkit-background-clip: border-box;
   background-clip: border-box;
-  color: #111111;
+  color: #0A0A0A;
   -webkit-text-fill-color: currentColor;
   animation: none;
 }
@@ -943,11 +704,11 @@ html[data-bar='off'] { --kv-top: 68px; }
   backdrop-filter: none;
   -webkit-backdrop-filter: none;
 }
-.gold-fill { background: #222222; background-image: none; color: #ffffff; }
+.gold-fill { background: #2A2A2A; background-image: none; color: #ffffff; }
 .gold-sheen::after { display: none; }
 .chrome-outline { color: transparent; -webkit-text-stroke: 1px #E5E5E5; }
 .chrome-focus:focus-visible,
-.chrome-scope :focus-visible { outline: 2px solid #222222; outline-offset: 2px; }
+.chrome-scope :focus-visible { outline: 2px solid #2A2A2A; outline-offset: 2px; }
 
 /* Flat toasts */
 .kv-toast {
@@ -955,76 +716,85 @@ html[data-bar='off'] { --kv-top: 68px; }
   -webkit-backdrop-filter: none;
   box-shadow: none;
   border: 1px solid #E5E5E5;
-  border-radius: 4px;
+  border-radius: var(--r-sm);
 }
 
 
 /* =========================================================
    KOVENIK account + wishlist system (kv-*)
    Flat and light: white page, #F5F5F5 panels, #E5E5E5 borders,
-   #111 buttons, red (#EF3535 / #C8211F for small text) only for meaning.
+   #111 buttons, red (#E10600 / #E10600 for small text) only for meaning.
    ========================================================= */
 .kv-page { background-color: #ffffff; background-image: none; }
 .kv-display {
-  font-family: var(--font-oswald), Impact, sans-serif; font-weight: 700; text-transform: uppercase;
-  line-height: 1.05; color: #111111; letter-spacing: 0;
+  font-family: var(--font-inter), system-ui, -apple-system, "Segoe UI", sans-serif; font-weight: 700; text-transform: uppercase;
+  line-height: 1.05; color: #0A0A0A; letter-spacing: 0;
 }
-.kv-metal { position: relative; border: 1px solid #E5E5E5; border-radius: 4px; background: #F5F5F5; }
-.kv-inner { border: 1px solid #E5E5E5; border-radius: 4px; background: #ffffff; }
+/* Cards: 1px hairline, 16px radius, very soft shadow. */
+.kv-metal { position: relative; border: 1px solid var(--grey-200); border-radius: var(--r-md); background: var(--white); box-shadow: var(--shadow-soft); }
+.kv-inner { border: 1px solid var(--grey-200); border-radius: var(--r-md); background: var(--grey-50); }
 .kv-disc {
-  display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; border-radius: 9999px;
-  background: #ffffff; border: 1px solid #E5E5E5; color: #111111;
+  display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; border-radius: var(--r-pill);
+  background: #ffffff; border: 1px solid #E5E5E5; color: #0A0A0A;
 }
+/* Buttons: one height (48px), radius, padding and font everywhere. Red is the primary action. */
 .kv-btn-primary,
 .kv-btn-ghost,
 .kv-btn-danger {
-  display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 22px;
-  border-radius: 2px; font-size: 16px; font-weight: 600; line-height: 1; white-space: nowrap;
-  transition: background .15s, color .15s, border-color .15s;
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--s-2); min-height: var(--control-h); padding: 0 var(--s-4);
+  border-radius: var(--r-sm); font-size: 16px; font-weight: 600; line-height: 1; white-space: nowrap; cursor: pointer;
+  transition: background-color var(--dur) var(--ease), color var(--dur) var(--ease), border-color var(--dur) var(--ease),
+    box-shadow var(--dur) var(--ease), transform var(--dur) var(--ease), filter var(--dur) var(--ease);
 }
-.kv-btn-primary { background: #111111; color: #ffffff; border: 1px solid #111111; }
-.kv-btn-primary:hover:not(:disabled) { background: #000000; }
-.kv-btn-ghost { background: #ffffff; color: #111111; border: 1px solid #111111; }
-.kv-btn-ghost:hover:not(:disabled) { background: #111111; color: #ffffff; }
-.kv-btn-danger { background: #ffffff; color: #C8211F; border: 1px solid #C8211F; }
-.kv-btn-danger:hover:not(:disabled) { background: #C8211F; color: #ffffff; }
+.kv-btn-primary { background: var(--red); color: var(--white); border: 1px solid var(--red); }
+.kv-btn-primary:hover:not(:disabled) { filter: brightness(0.9); }
+.kv-btn-ghost { background: var(--white); color: var(--black); border: 1px solid var(--black); }
+.kv-btn-ghost:hover:not(:disabled) { background: var(--black); color: var(--white); }
+.kv-btn-danger { background: var(--white); color: var(--red); border: 1px solid var(--red); }
+.kv-btn-danger:hover:not(:disabled) { background: var(--red); color: var(--white); }
+.kv-btn-primary:active:not(:disabled), .kv-btn-ghost:active:not(:disabled), .kv-btn-danger:active:not(:disabled) { transform: translateY(1px); }
+.kv-btn-primary:focus-visible, .kv-btn-ghost:focus-visible, .kv-btn-danger:focus-visible { outline: none; box-shadow: var(--focus-ring); }
 .kv-btn-primary:disabled, .kv-btn-ghost:disabled, .kv-btn-danger:disabled { opacity: .5; cursor: not-allowed; }
-.kv-btn-sm { min-height: 44px; padding: 0 16px; font-size: 15px; }
-.kv-link-danger { color: #C8211F; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
-.kv-label { font-size: 14px; font-weight: 600; color: #666666; }
+.kv-btn-sm { min-height: var(--control-h); padding: 0 var(--s-3); font-size: 15px; }
+.kv-link-danger { color: #E10600; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.kv-label { font-size: 14px; font-weight: 600; color: #2A2A2A; }
 .kv-pill {
-  display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 14px; border-radius: 9999px;
-  border: 1px solid #E5E5E5; background: #ffffff; font-size: 14px; font-weight: 500; color: #111111; max-width: 100%;
+  display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 14px; border-radius: var(--r-pill);
+  border: 1px solid #E5E5E5; background: #ffffff; font-size: 14px; font-weight: 500; color: #0A0A0A; max-width: 100%;
 }
 .kv-wordmark {
   font-weight: 700; letter-spacing: .02em; color: transparent; -webkit-text-stroke: 1px #E5E5E5;
   line-height: 1; white-space: nowrap; pointer-events: none; user-select: none;
 }
 .kv-card-face {
-  position: relative; border-radius: 6px; overflow: hidden; background: #111111; color: #ffffff;
+  position: relative; border-radius: var(--r-md); overflow: hidden; background: var(--black); color: var(--white);
 }
-.kv-chip { background: #EF3535; border-radius: 4px; }
-.kv-field-label { display: block; margin-bottom: 8px; font-size: 15px; font-weight: 600; color: #111111; }
+.kv-chip { background: var(--red); border-radius: var(--r-sm); }
+.kv-field-label { display: block; margin-bottom: var(--s-2); font-size: 15px; font-weight: 600; color: var(--black); }
+/* Fields: 48px, 8px radius, 1px grey border, red focus ring, red border + ring when invalid. */
 .kv-input {
-  width: 100%; min-height: 52px; border-radius: 2px; border: 1px solid #BDBDBD; background: #ffffff; padding: 0 16px;
-  font-size: 16px; color: #111111; outline: none; transition: border-color .15s;
+  width: 100%; min-height: var(--control-h); border-radius: var(--r-sm); border: 1px solid var(--grey-400); background: var(--white);
+  padding: 0 var(--s-3); font-size: 16px; color: var(--black); outline: none;
+  transition: border-color var(--dur) var(--ease), box-shadow var(--dur) var(--ease);
 }
-textarea.kv-input { padding-top: 14px; padding-bottom: 14px; resize: none; line-height: 1.5; }
-.kv-input::placeholder { color: #767676; }
-.kv-input:focus { border-color: #111111; box-shadow: 0 0 0 1px #111111; }
-.kv-input[aria-invalid='true'] { border-color: #C8211F; box-shadow: 0 0 0 1px #C8211F; }
-.kv-input:disabled, .kv-input[readonly] { background: #F5F5F5; color: #666666; cursor: not-allowed; }
-.kv-error { display: flex; align-items: center; gap: 6px; margin-top: 6px; font-size: 14px; font-weight: 500; color: #C8211F; }
+textarea.kv-input { padding-top: var(--s-3); padding-bottom: var(--s-3); resize: none; line-height: 1.5; }
+.kv-input::placeholder { color: var(--grey-400); }
+.kv-input:hover:not(:disabled):not([readonly]) { border-color: var(--grey-800); }
+.kv-input:focus { border-color: var(--red); box-shadow: var(--focus-ring); }
+.kv-input[aria-invalid='true'] { border-color: var(--red); box-shadow: 0 0 0 3px rgba(225, 6, 0, 0.18); }
+.kv-input[aria-invalid='true']:focus { box-shadow: var(--focus-ring); }
+.kv-input:disabled, .kv-input[readonly] { background: var(--grey-50); color: var(--grey-800); cursor: not-allowed; }
+.kv-error { display: flex; align-items: center; gap: 6px; margin-top: var(--s-1); font-size: 14px; font-weight: 600; color: var(--red); }
 /* status chips always pair an icon with text */
 .kv-status {
-  display: inline-flex; align-items: center; gap: 6px; min-height: 32px; padding: 0 12px; border-radius: 9999px;
-  border: 1px solid #111111; background: #ffffff; color: #111111; font-size: 14px; font-weight: 600;
+  display: inline-flex; align-items: center; gap: 6px; min-height: 32px; padding: 0 12px; border-radius: var(--r-pill);
+  border: 1px solid #0A0A0A; background: #ffffff; color: #0A0A0A; font-size: 14px; font-weight: 600;
 }
-.kv-status[data-tone='dark'] { background: #111111; color: #ffffff; }
+.kv-status[data-tone='dark'] { background: #0A0A0A; color: #ffffff; }
 .kv-status[data-tone='dashed'] { border-style: dashed; }
-.kv-status[data-tone='danger'] { border-color: #C8211F; color: #C8211F; }
-.kv-status[data-tone='muted'] { border-color: #BDBDBD; color: #666666; }
-.kv-page :focus-visible { outline: 2px solid #111111; outline-offset: 2px; }
+.kv-status[data-tone='danger'] { border-color: #E10600; color: #E10600; }
+.kv-status[data-tone='muted'] { border-color: #8A8A8A; color: #2A2A2A; }
+.kv-page :focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
 @media (prefers-reduced-motion: reduce) { .kv-page * { transition: none !important; } }
 
 /* ---------------------------------------------------------------------------
@@ -1033,20 +803,20 @@ textarea.kv-input { padding-top: 14px; padding-bottom: 14px; resize: none; line-
    portalled sheets) that needs them.
 --------------------------------------------------------------------------- */
 .kvl {
-  --ivory: #F7F7F7;
+  --ivory: #F5F5F5;
   --ivory-2: #E5E5E5;
-  --ink: #111111;
-  --charcoal: #222222;
-  --gold: #E53935;
-  --line: #D2D2D2;
+  --ink: #0A0A0A;
+  --charcoal: #2A2A2A;
+  --gold: #E10600;
+  --line: #E5E5E5;
   --line-2: #E5E5E5;
-  --muted: #555555;
-  --soft: #666666;
-  font-family: var(--font-inter), system-ui, sans-serif;
+  --muted: #2A2A2A;
+  --soft: #2A2A2A;
+  font-family: var(--font-inter), system-ui, -apple-system, "Segoe UI", sans-serif;
   color: var(--charcoal);
   line-height: 1.4;
 }
-.kvl *:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.kvl *:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
 .kvl-eyebrow { font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; }
 @keyframes kvl-pulse { 0%, 100% { opacity: 1; } 50% { opacity: .55; } }
 .kvl-skeleton { background: var(--ivory-2); animation: kvl-pulse 1.4s ease-in-out infinite; }
@@ -1075,3 +845,210 @@ textarea.kv-input { padding-top: 14px; padding-bottom: 14px; resize: none; line-
 @media (prefers-reduced-motion: reduce) {
   .kv-modal-backdrop, .kv-modal-panel { animation: none; }
 }
+
+
+/* =========================================================
+   POLISH LAYER
+   Final cascade layer: one type scale, one control style, one
+   focus ring, one motion curve. Everything reads the tokens at
+   the top of this file.
+   ========================================================= */
+
+@layer base {
+  html {
+    font-size: 16px;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
+  body {
+    font-family: var(--font-inter), system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 1rem;
+    line-height: 1.6;
+    font-weight: 400;
+  }
+
+  /* Headings: tight, fluid and bold. Only unsized headings get the fluid size, so components that set their own
+     text-[..] size keep it. Utilities (tracking-*, text-*) always beat these element rules. */
+  h1, h2, h3, h4 {
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+    text-wrap: balance;
+  }
+  h1:not([class*="text-"]) { font-size: var(--fs-h1); }
+  h2:not([class*="text-"]) { font-size: var(--fs-h2); }
+  h3:not([class*="text-"]) { font-size: var(--fs-h3); }
+
+  p { text-wrap: pretty; }
+
+  /* Media never overflows and never stretches. */
+  img, video { max-width: 100%; }
+  img { height: auto; }
+  img[width][height] { height: auto; }
+
+  /* Controls without an explicit radius get the 8px token (buttons, fields, button-styled links). */
+  button:not([class*="rounded"]),
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([class*="rounded"]),
+  textarea:not([class*="rounded"]),
+  select:not([class*="rounded"]),
+  a[class*="justify-center"]:not([class*="rounded"]) {
+    border-radius: var(--r-sm);
+  }
+
+  /* One transition curve for every interactive element (200ms). Tailwind transition utilities still override. */
+  a, button, [role="button"], input, select, textarea, summary {
+    transition-property: color, background-color, border-color, box-shadow, opacity, transform, filter;
+    transition-duration: var(--dur);
+    transition-timing-function: var(--ease);
+  }
+
+  /* Pressed state. */
+  button:not(:disabled):not([class*="translate"]):not([class*="scale"]):active,
+  a[class*="justify-center"]:not([class*="translate"]):not([class*="scale"]):active {
+    transform: translateY(1px);
+  }
+
+  /* Form fields: readable size (16px also stops iOS zooming on focus). */
+  input, select, textarea { font-size: 16px; }
+  input::placeholder, textarea::placeholder { color: var(--grey-400); opacity: 1; }
+
+  /* One keyboard focus style: a 2px red ring, kept off mouse clicks. */
+  :focus { outline: none; }
+  :focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
+  input:focus-visible, select:focus-visible, textarea:focus-visible { outline-offset: 0; }
+
+  ::selection { background: var(--black); color: var(--white); }
+}
+
+@layer components {
+  /* Card: hairline border, 16px radius, very soft shadow. */
+  .kv-card {
+    background: var(--white);
+    border: 1px solid var(--grey-200);
+    border-radius: var(--r-md);
+    box-shadow: var(--shadow-soft);
+    padding: var(--s-4);
+  }
+  .kv-card-hover { transition: transform var(--dur) var(--ease), box-shadow var(--dur) var(--ease); }
+  .kv-card-hover:hover { transform: translateY(-2px); box-shadow: var(--shadow-lift); }
+
+  /* Image frame: fixed ratio reserves space (no layout shift), cropped not stretched, 16px radius. */
+  .kv-media { position: relative; overflow: hidden; border-radius: var(--r-md); background: var(--grey-50); }
+  .kv-media > img { width: 100%; height: 100%; object-fit: cover; }
+
+  /* Skeleton: neutral grey, one shimmer, same radius as the thing it stands in for. */
+  .kv-skeleton {
+    background: linear-gradient(90deg, var(--grey-50) 0%, var(--grey-200) 50%, var(--grey-50) 100%);
+    background-size: 200% 100%;
+    animation: kv-shimmer 1.4s linear infinite;
+    border-radius: var(--r-sm);
+  }
+
+  /* Carousel controls */
+  .kv-arrow {
+    display: none;
+    position: absolute; z-index: 20;
+    width: 40px; height: 40px; align-items: center; justify-content: center;
+    border-radius: var(--r-pill); border: 1px solid var(--grey-200);
+    background: var(--white); color: var(--black); box-shadow: var(--shadow-soft);
+  }
+  .kv-arrow:hover:not(:disabled) { background: var(--black); color: var(--white); border-color: var(--black); }
+  .kv-arrow:disabled { opacity: 0; pointer-events: none; }
+  @media (min-width: 768px) { .kv-arrow { display: flex; } }
+
+  .kv-dots { display: flex; justify-content: center; gap: var(--s-2); padding-top: var(--s-3); }
+  .kv-dot {
+    position: relative; width: 8px; height: 8px; border-radius: var(--r-pill); padding: 0;
+    background: var(--grey-200); transition: width var(--dur) var(--ease), background-color var(--dur) var(--ease);
+  }
+  /* 24px touch target without changing the 8px dot */
+  .kv-dot::after { content: ""; position: absolute; inset: -8px; }
+  .kv-dot[aria-current="true"] { width: 24px; background: var(--red); }
+}
+
+@keyframes kv-shimmer {
+  from { background-position: 200% 0; }
+  to { background-position: -200% 0; }
+}
+
+/* Smooth momentum scrolling and snap for every horizontal rail */
+.kv-rail { -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; scroll-behavior: smooth; }
+
+/* Header: hairline always, a light blur once the page has scrolled. */
+.kv-header { border-bottom: 1px solid var(--grey-200); transition: background-color var(--dur) var(--ease), box-shadow var(--dur) var(--ease); }
+.kv-header[data-scrolled="true"] {
+  background-color: rgba(255, 255, 255, 0.85);
+  -webkit-backdrop-filter: saturate(160%) blur(12px);
+  backdrop-filter: saturate(160%) blur(12px);
+  box-shadow: 0 1px 0 var(--grey-200);
+}
+.kv-nav-link { position: relative; }
+.kv-nav-link::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: -4px; height: 2px; border-radius: var(--r-pill);
+  background: var(--red); transform: scaleX(0); transform-origin: left; transition: transform var(--dur) var(--ease);
+}
+.kv-nav-link:hover::after, .kv-nav-link[aria-current="page"]::after, .kv-nav-link[data-active="true"]::after { transform: scaleX(1); }
+
+/* Footer: black, grey text, aligned columns, divider above the copyright line. */
+.kv-footer { background: var(--black); color: var(--grey-400); }
+.kv-footer h2, .kv-footer h3, .kv-footer h4 { color: var(--white); }
+.kv-footer a { color: var(--grey-400); }
+.kv-footer a:hover { color: var(--white); }
+.kv-footer :focus-visible { outline-color: var(--white); }
+.kv-footer-rule { border-top: 1px solid var(--grey-800); }
+
+/* Motion: subtle fades and lifts only; nothing moves for people who ask for less. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .kv-skeleton { animation: none; background: var(--grey-200); }
+  button:not(:disabled):active, a[class*="justify-center"]:active { transform: none; }
+}
+
+/* Footer social buttons: charcoal discs on black, red on hover. */
+.kv-footer a[target="_blank"][aria-label] { background: var(--grey-800); color: var(--white); }
+.kv-footer a[target="_blank"][aria-label]:hover { background: var(--red); color: var(--white); }
+
+/* =========================================================
+   HEADING TYPE (2026-12-03, v2): plain Inter, sentence case, moderate sizes. Storefront only (.kv-site).
+   ========================================================= */
+.kv-site h1, .kv-site h2, .kv-site h3, .kv-site h4,
+.kv-site .kv-h, .kv-site .kv-display {
+  font-family: var(--font-inter), system-ui, -apple-system, "Segoe UI", sans-serif !important;
+  font-weight: 600 !important;
+  text-transform: none !important;
+  letter-spacing: -0.01em !important;
+  line-height: 1.2 !important;
+}
+.kv-site h1 { font-size: clamp(1.75rem, 1.4rem + 1.4vw, 2.5rem) !important; }
+.kv-site h2 { font-size: clamp(1.375rem, 1.15rem + 0.9vw, 1.875rem) !important; }
+.kv-site h3 { font-size: clamp(1.125rem, 1rem + 0.4vw, 1.375rem) !important; }
+.kv-site h4 { font-size: 1rem !important; }
+.kv-site .sr-only { font-size: 0 !important; }
+.kv-site .kv-display:not(h1):not(h2):not(h3):not(h4) { font-weight: 700 !important; }
+/* Footer column titles stay small caps labels. */
+.kv-footer h4 { text-transform: uppercase !important; letter-spacing: .08em !important; font-size: .8125rem !important; }
+
+/* Square corners everywhere (2026-12-03, requested). Remove this block to bring rounding back (tokens --r-* are also 0). */
+*, *::before, *::after { border-radius: 0 !important; }
+/* ...except small round things (icon buttons, count badges, colour swatches, dots, avatars): a little radius, not square, not a full circle. */
+.rounded-full, .rounded-full::before, .rounded-full::after { border-radius: 6px !important; }
+.rounded-full[class*="h-1"][class*="w-1"], .rounded-full[class*="h-2"][class*="w-2"] { border-radius: 4px !important; }
+
+/* Home section titles ("New arrivals", "Collections"...): centred, bold, uppercase. */
+.kv-site h2.kv-section-title {
+  font-weight: 700 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.02em !important;
+  font-size: clamp(1.125rem, 1rem + 0.6vw, 1.5rem) !important;
+  line-height: 1.15 !important;
+}
+
+/* Product card names: medium size (beats the generic h3 size above). */
+.kv-site h3.kv-card-title { font-size: 15px !important; font-weight: 600 !important; line-height: 1.35 !important; letter-spacing: 0 !important; }
+@media (min-width: 768px) { .kv-site h3.kv-card-title { font-size: 16px !important; } }

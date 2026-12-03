@@ -12,10 +12,10 @@ import { MemberPriceTag } from '@/components/membership/member-price-tag';
 import { useCartStore } from '@/store/cart-store';
 import { formatINR } from '@/lib/format';
 
-export const DISPLAY = { fontFamily: 'var(--font-oswald), Impact, sans-serif' } as const;
+export const DISPLAY = { fontFamily: 'var(--font-inter), system-ui, sans-serif' } as const;
 
 export const FOCUS =
-  'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#111111]';
+  'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A0A0A]';
 
 export const BTN_TEXT = 'text-[16px] font-bold uppercase tracking-[0.04em]';
 
@@ -152,13 +152,13 @@ export function WishlistCard({
     >
       <div className="relative">
         <Link href={href} aria-label={item.name} className={`block ${FOCUS}`}>
-          <div className="relative aspect-[4/5] overflow-hidden rounded-[2px] bg-[#F5F5F5]">
+          <div className="relative aspect-[4/5] overflow-hidden rounded-md bg-[#F5F5F5]">
             {item.image ? (
               // eslint-disable-next-line @next/next/no-img-element
-              <img src={item.image} alt={item.name} className="h-full w-full object-cover object-center" />
+              <img loading="lazy" decoding="async" src={item.image} alt={item.name} className="h-full w-full object-cover object-center" />
             ) : null}
             {off > 0 && (
-              <span className="absolute left-0 top-3 bg-[#EF3535] px-2.5 py-1.5 text-[14px] font-bold leading-none text-white">
+              <span className="absolute left-0 top-3 bg-[#E10600] px-2 py-2 text-[14px] font-bold leading-none text-white">
                 {off}% OFF
               </span>
             )}
@@ -173,16 +173,16 @@ export function WishlistCard({
           className={`absolute right-1 top-1 flex h-11 w-11 items-center justify-center ${FOCUS}`}
         >
           <span className="flex h-10 w-10 items-center justify-center rounded-full bg-white">
-            <Heart className="h-5 w-5 fill-[#EF3535] text-[#EF3535]" strokeWidth={1.8} />
+            <Heart className="h-5 w-5 fill-[#E10600] text-[#E10600]" strokeWidth={1.8} />
           </span>
         </button>
       </div>
 
-      <div className="flex flex-1 flex-col gap-1.5 pt-3 sm:pt-4">
+      <div className="flex flex-1 flex-col gap-2 pt-4 sm:pt-4">
         <Link href={href} className={`block ${FOCUS}`}>
           <h3
             title={item.name}
-            className="line-clamp-2 min-h-[44px] break-words text-[17px] font-bold leading-[22px] text-[#111111] sm:min-h-[48px] sm:text-[18px] sm:leading-6"
+            className="line-clamp-2 min-h-[44px] break-words text-[17px] font-bold leading-[22px] text-[#0A0A0A] sm:min-h-[48px] sm:text-[18px] sm:leading-6"
           >
             {item.name}
           </h3>
@@ -193,11 +193,11 @@ export function WishlistCard({
         )}
 
         <p className="flex flex-wrap items-baseline gap-x-2">
-          <span className="whitespace-nowrap text-[18px] font-extrabold tabular-nums text-[#111111] sm:text-[20px]">
+          <span className="whitespace-nowrap text-[18px] font-extrabold tabular-nums text-[#0A0A0A] sm:text-[20px]">
             {formatINR(item.price)}
           </span>
           {hasDiscount && (
-            <span className="whitespace-nowrap text-[15px] tabular-nums text-[#666666] line-through">
+            <span className="whitespace-nowrap text-[15px] tabular-nums text-[#2A2A2A] line-through">
               {formatINR(item.mrp)}
             </span>
           )}
@@ -205,10 +205,10 @@ export function WishlistCard({
         <MemberPriceTag productId={item.productId} price={item.price} />
 
         {product !== undefined && (
-          <p className={`flex items-center gap-1.5 text-[15px] ${soldOut ? 'font-semibold text-[#C8211F]' : 'text-[#666666]'}`}>
+          <p className={`flex items-center gap-2 text-[15px] ${soldOut ? 'font-semibold text-[#E10600]' : 'text-[#2A2A2A]'}`}>
             {soldOut ? 'Out of stock' : (
               <>
-                <span aria-hidden className="h-2 w-2 rounded-full bg-[#111111]" /> In stock
+                <span aria-hidden className="h-2 w-2 rounded-full bg-[#0A0A0A]" /> In stock
               </>
             )}
           </p>
@@ -216,12 +216,12 @@ export function WishlistCard({
 
         <div className="mt-auto flex flex-col gap-2 pt-2">
           {product === undefined ? (
-            <span aria-hidden className="h-[44px] animate-pulse rounded-[2px] bg-[#E5E5E5]" />
+            <span aria-hidden className="h-[44px] animate-pulse rounded-md bg-[#E5E5E5]" />
           ) : soldOut ? (
             <button
               type="button"
               disabled
-              className={`h-12 cursor-not-allowed rounded-[2px] bg-[#E5E5E5] text-[#666666] ${BTN_TEXT}`}
+              className={`h-12 cursor-not-allowed rounded-md bg-[#E5E5E5] text-[#2A2A2A] ${BTN_TEXT}`}
             >
               Out of stock
             </button>
@@ -229,7 +229,7 @@ export function WishlistCard({
             // Product details unavailable: let the shopper choose on the product page.
             <Link
               href={href}
-              className={`flex h-12 items-center justify-center rounded-[2px] border border-[#111111] text-[#111111] ${BTN_TEXT} ${FOCUS}`}
+              className={`flex h-12 items-center justify-center rounded-md border border-[#0A0A0A] text-[#0A0A0A] ${BTN_TEXT} ${FOCUS}`}
             >
               View piece
             </Link>
@@ -240,7 +240,7 @@ export function WishlistCard({
                 <select
                   value={size ?? ''}
                   onChange={(e) => onSize(e.target.value)}
-                  className={`h-12 w-full appearance-none rounded-[2px] border border-[#BDBDBD] bg-white px-4 pr-10 text-[16px] text-[#111111] ${FOCUS}`}
+                  className={`h-12 w-full appearance-none rounded-md border border-[#8A8A8A] bg-white px-4 pr-8 text-[16px] text-[#0A0A0A] ${FOCUS}`}
                 >
                   {!size && <option value="">Select size</option>}
                   {sizes.map((s) => (
@@ -258,7 +258,7 @@ export function WishlistCard({
                 onClick={onAddClick}
                 disabled={status !== 'idle' || !size}
                 aria-busy={status === 'adding'}
-                className={`flex h-12 w-full items-center justify-center gap-2 rounded-[2px] bg-[#111111] text-white transition-opacity disabled:opacity-80 ${BTN_TEXT} ${FOCUS}`}
+                className={`flex h-12 w-full items-center justify-center gap-2 rounded-md bg-[#0A0A0A] text-white transition-opacity disabled:opacity-80 ${BTN_TEXT} ${FOCUS}`}
               >
                 {addLabel}
               </button>

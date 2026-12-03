@@ -64,17 +64,17 @@ const openSignIn = () => {
 /** Five stars, filled to `value` (supports fractions for the average). */
 function Stars({ value, size = 16 }: { value: number; size?: number }) {
   return (
-    <span className="inline-flex gap-0.5" role="img" aria-label={`${value} out of 5 stars`}>
+    <span className="inline-flex gap-1" role="img" aria-label={`${value} out of 5 stars`}>
       {[1, 2, 3, 4, 5].map((n) => {
         const fill = Math.max(0, Math.min(1, value - (n - 1)));
         return (
           <span key={n} className="relative inline-block" style={{ width: size, height: size }}>
-            <Star width={size} height={size} className="absolute inset-0 text-[#D2D2D2]" strokeWidth={1.5} />
+            <Star width={size} height={size} className="absolute inset-0 text-[#E5E5E5]" strokeWidth={1.5} />
             <span className="absolute inset-0 overflow-hidden" style={{ width: `${fill * 100}%` }}>
               <Star
                 width={size}
                 height={size}
-                className="fill-[#E53935] text-[#E53935]"
+                className="fill-[#E10600] text-[#E10600]"
                 strokeWidth={1.5}
                 style={{ maxWidth: 'none' }}
               />
@@ -243,9 +243,9 @@ export function ProductReviews({
     <section
       id="reviews"
       aria-labelledby="reviews-heading"
-      className="mx-auto mt-14 w-full max-w-[1500px] scroll-mt-[calc(var(--header-h,96px)+16px)] px-4 sm:px-6 lg:mt-[88px] lg:px-12"
+      className="mx-auto mt-16 w-full max-w-[1500px] scroll-mt-[calc(var(--header-h,96px)+16px)] px-4 sm:px-6 lg:mt-[96px] lg:px-12"
     >
-      <div className="flex flex-wrap items-end justify-between gap-4 border-b border-[var(--line)] pb-5">
+      <div className="flex flex-wrap items-end justify-between gap-4 border-b border-[var(--line)] pb-6">
         <div className="flex min-w-0 items-center gap-4">
           {productImage && (
             // eslint-disable-next-line @next/next/no-img-element
@@ -256,20 +256,20 @@ export function ProductReviews({
             />
           )}
           <div className="min-w-0">
-            <p className="text-[12px] font-semibold uppercase tracking-[0.2em] text-[#E53935]">Reviews</p>
-            <h2 id="reviews-heading" className="mt-1 text-[26px] font-semibold uppercase tracking-[0.04em] text-[#111111] lg:text-[34px]">
+            <p className="text-[12px] font-semibold uppercase tracking-[0.2em] text-[#E10600]">Reviews</p>
+            <h2 id="reviews-heading" className="mt-1 text-[26px] font-semibold uppercase tracking-[0.04em] text-[#0A0A0A] lg:text-[34px]">
               Customer Reviews
             </h2>
-            <p className="mt-1 truncate text-[13px] text-[#5A5A5A]">
+            <p className="mt-1 truncate text-[13px] text-[#2A2A2A]">
               {productName}
-              {variantLabel ? <span className="text-[#828282]"> · Selected: {variantLabel}</span> : null}
+              {variantLabel ? <span className="text-[#2A2A2A]"> · Selected: {variantLabel}</span> : null}
             </p>
           </div>
         </div>
         <button
           type="button"
           onClick={openReviewForm}
-          className="inline-flex min-h-[48px] items-center justify-center bg-[#111111] px-7 text-[13px] font-semibold uppercase tracking-[0.18em] text-[#FFFFFF] transition hover:bg-[#E53935]"
+          className="inline-flex min-h-[48px] items-center justify-center bg-[#0A0A0A] px-8 text-[13px] font-semibold uppercase tracking-[0.18em] text-[#FFFFFF] transition hover:bg-[#E10600]"
         >
           {buttonLabel}
         </button>
@@ -278,8 +278,8 @@ export function ProductReviews({
       {notice && (
         <p
           role={notice.tone === 'error' ? 'alert' : 'status'}
-          className={`mt-5 border-l-4 bg-[#F5F5F5] px-4 py-3 text-[14px] ${
-            notice.tone === 'error' ? 'border-[#B3261E] text-[#B3261E]' : 'border-[#E53935] text-[#111111]'
+          className={`mt-6 border-l-4 bg-[#F5F5F5] px-4 py-4 text-[14px] ${
+            notice.tone === 'error' ? 'border-[#E10600] text-[#E10600]' : 'border-[#E10600] text-[#0A0A0A]'
           }`}
         >
           {notice.text}
@@ -292,51 +292,51 @@ export function ProductReviews({
           <div className="h-28 bg-[#F5F5F5]" />
         </div>
       ) : loadError && !summary ? (
-        <div className="mt-8 bg-[#F5F5F5] px-6 py-10 text-center">
-          <p className="text-[14px] text-[#5A5A5A]">{loadError}</p>
+        <div className="mt-8 bg-[#F5F5F5] px-6 py-8 text-center">
+          <p className="text-[14px] text-[#2A2A2A]">{loadError}</p>
           <button
             type="button"
             onClick={() => {
               setLoading(true);
               load(1, false).finally(() => setLoading(false));
             }}
-            className="mt-4 border border-[#111111] px-5 py-2.5 text-[12px] font-semibold uppercase tracking-[0.16em] text-[#111111] hover:bg-[#111111] hover:text-[#FFFFFF]"
+            className="mt-4 border border-[#0A0A0A] px-6 py-2 text-[12px] font-semibold uppercase tracking-[0.16em] text-[#0A0A0A] hover:bg-[#0A0A0A] hover:text-[#FFFFFF]"
           >
             Try again
           </button>
         </div>
       ) : count === 0 ? (
-        <div className="mt-8 bg-[#F5F5F5] px-6 py-14 text-center">
-          <Star className="mx-auto h-8 w-8 text-[#E53935]" strokeWidth={1.4} />
-          <h3 className="mt-4 text-[18px] font-semibold uppercase tracking-[0.06em] text-[#111111]">No reviews yet</h3>
-          <p className="mx-auto mt-2 max-w-md text-[14px] leading-6 text-[#5A5A5A]">
+        <div className="mt-8 bg-[#F5F5F5] px-6 py-16 text-center">
+          <Star className="mx-auto h-8 w-8 text-[#E10600]" strokeWidth={1.4} />
+          <h3 className="mt-4 text-[18px] font-semibold uppercase tracking-[0.06em] text-[#0A0A0A]">No reviews yet</h3>
+          <p className="mx-auto mt-2 max-w-md text-[14px] leading-6 text-[#2A2A2A]">
             Customers who have received the {productName} can be the first to share how it fits and feels.
           </p>
         </div>
       ) : (
-        <div className="mt-8 grid gap-8 lg:grid-cols-[320px_minmax(0,1fr)] lg:gap-14">
+        <div className="mt-8 grid gap-8 lg:grid-cols-[320px_minmax(0,1fr)] lg:gap-16">
           <div className="bg-[#F5F5F5] p-6 lg:self-start">
-            <div className="flex items-end gap-3">
-              <span className="text-[56px] font-semibold leading-none text-[#111111]">{average.toFixed(1)}</span>
-              <span className="pb-1 text-[14px] text-[#5A5A5A]">out of 5</span>
+            <div className="flex items-end gap-4">
+              <span className="text-[56px] font-semibold leading-none text-[#0A0A0A]">{average.toFixed(1)}</span>
+              <span className="pb-1 text-[14px] text-[#2A2A2A]">out of 5</span>
             </div>
-            <div className="mt-3 flex items-center gap-2">
+            <div className="mt-4 flex items-center gap-2">
               <Stars value={average} size={18} />
-              <span className="text-[13px] text-[#5A5A5A]">
+              <span className="text-[13px] text-[#2A2A2A]">
                 {count} {count === 1 ? 'review' : 'reviews'}
               </span>
             </div>
-            <ul className="mt-6 space-y-2.5" aria-label="Rating distribution">
+            <ul className="mt-6 space-y-2" aria-label="Rating distribution">
               {[5, 4, 3, 2, 1].map((stars) => {
                 const n = summary?.distribution?.[String(stars)] ?? 0;
                 const pct = count > 0 ? Math.round((n / count) * 100) : 0;
                 return (
-                  <li key={stars} className="flex items-center gap-3 text-[13px] text-[#111111]">
+                  <li key={stars} className="flex items-center gap-4 text-[13px] text-[#0A0A0A]">
                     <span className="w-9 shrink-0">{stars} star</span>
                     <span className="h-2 flex-1 overflow-hidden bg-[#FFFFFF]">
-                      <span className="block h-full bg-[#E53935]" style={{ width: `${pct}%` }} />
+                      <span className="block h-full bg-[#E10600]" style={{ width: `${pct}%` }} />
                     </span>
-                    <span className="w-8 shrink-0 text-right tabular-nums text-[#5A5A5A]">{n}</span>
+                    <span className="w-8 shrink-0 text-right tabular-nums text-[#2A2A2A]">{n}</span>
                   </li>
                 );
               })}
@@ -349,30 +349,30 @@ export function ProductReviews({
                 const mine = review.id === myId;
                 return (
                   <li key={review.id} className="py-6">
-                    <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+                    <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
                       <Stars value={review.rating} />
                       {review.verified && (
-                        <span className="inline-flex items-center gap-1 bg-[#111111] px-2 py-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-[#FFFFFF]">
+                        <span className="inline-flex items-center gap-1 bg-[#0A0A0A] px-2 py-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-[#FFFFFF]">
                           <BadgeCheck className="h-3.5 w-3.5" aria-hidden="true" />
                           Verified Purchase
                         </span>
                       )}
                       {mine && (
-                        <span className="border border-[#111111] px-2 py-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-[#111111]">
+                        <span className="border border-[#0A0A0A] px-2 py-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-[#0A0A0A]">
                           Your review
                         </span>
                       )}
                     </div>
                     {review.title && (
-                      <h3 className="mt-3 break-words text-[16px] font-semibold text-[#111111]">{review.title}</h3>
+                      <h3 className="mt-4 break-words text-[16px] font-semibold text-[#0A0A0A]">{review.title}</h3>
                     )}
                     {review.comment && (
-                      <p className="mt-2 whitespace-pre-line break-words text-[14px] leading-[1.7] text-[#222222]">
+                      <p className="mt-2 whitespace-pre-line break-words text-[14px] leading-[1.7] text-[#2A2A2A]">
                         {review.comment}
                       </p>
                     )}
                     {review.photos.length > 0 && (
-                      <ul className="mt-3 flex flex-wrap gap-2">
+                      <ul className="mt-4 flex flex-wrap gap-2">
                         {review.photos.map((photo, index) => (
                           <li key={photo.id}>
                             <button
@@ -388,21 +388,21 @@ export function ProductReviews({
                         ))}
                       </ul>
                     )}
-                    <p className="mt-3 text-[12px] uppercase tracking-[0.1em] text-[#828282]">
-                      <span className="font-semibold text-[#111111]">{review.authorName || 'KOVENIK Customer'}</span>
+                    <p className="mt-4 text-[12px] uppercase tracking-[0.1em] text-[#2A2A2A]">
+                      <span className="font-semibold text-[#0A0A0A]">{review.authorName || 'KOVENIK Customer'}</span>
                       {formatDate(review.date) && <> · {formatDate(review.date)}</>}
                       {review.variant && <> · {review.variant}</>}
                     </p>
                     {mine && (
-                      <div className="mt-3 flex flex-wrap items-center gap-3 text-[12px] font-semibold uppercase tracking-[0.14em]">
+                      <div className="mt-4 flex flex-wrap items-center gap-4 text-[12px] font-semibold uppercase tracking-[0.14em]">
                         {confirmDelete ? (
                           <>
-                            <span className="normal-case tracking-normal text-[#111111]">Delete your review?</span>
+                            <span className="normal-case tracking-normal text-[#0A0A0A]">Delete your review?</span>
                             <button
                               type="button"
                               disabled={deleting}
                               onClick={deleteMine}
-                              className="bg-[#E53935] px-3 py-2 text-[#FFFFFF] disabled:opacity-60"
+                              className="bg-[#E10600] px-4 py-2 text-[#FFFFFF] disabled:opacity-60"
                             >
                               {deleting ? 'Deleting…' : 'Yes, delete'}
                             </button>
@@ -410,17 +410,17 @@ export function ProductReviews({
                               type="button"
                               disabled={deleting}
                               onClick={() => setConfirmDelete(false)}
-                              className="px-3 py-2 text-[#111111] underline"
+                              className="px-4 py-2 text-[#0A0A0A] underline"
                             >
                               Cancel
                             </button>
                           </>
                         ) : (
                           <>
-                            <button type="button" onClick={() => setFormMode('edit')} className="text-[#111111] underline underline-offset-4 hover:text-[#E53935]">
+                            <button type="button" onClick={() => setFormMode('edit')} className="text-[#0A0A0A] underline underline-offset-4 hover:text-[#E10600]">
                               Edit
                             </button>
-                            <button type="button" onClick={() => setConfirmDelete(true)} className="text-[#B3261E] underline underline-offset-4">
+                            <button type="button" onClick={() => setConfirmDelete(true)} className="text-[#E10600] underline underline-offset-4">
                               Delete
                             </button>
                           </>
@@ -432,7 +432,7 @@ export function ProductReviews({
               })}
             </ul>
 
-            {loadError && <p className="mt-4 text-[13px] text-[#B3261E]">{loadError}</p>}
+            {loadError && <p className="mt-4 text-[13px] text-[#E10600]">{loadError}</p>}
 
             {hasMore && (
               <div className="mt-6 text-center">
@@ -444,7 +444,7 @@ export function ProductReviews({
                     await load(page + 1, true);
                     setLoadingMore(false);
                   }}
-                  className="border border-[#111111] px-7 py-3 text-[12px] font-semibold uppercase tracking-[0.18em] text-[#111111] transition hover:bg-[#111111] hover:text-[#FFFFFF] disabled:opacity-50"
+                  className="border border-[#0A0A0A] px-8 py-4 text-[12px] font-semibold uppercase tracking-[0.18em] text-[#0A0A0A] transition hover:bg-[#0A0A0A] hover:text-[#FFFFFF] disabled:opacity-50"
                 >
                   {loadingMore ? 'Loading…' : 'Load more reviews'}
                 </button>
@@ -474,7 +474,7 @@ export function ProductReviews({
           role="dialog"
           aria-modal="true"
           aria-label="Customer photo"
-          className="fixed inset-0 z-[130] flex items-center justify-center bg-[#111111]/85 p-4"
+          className="fixed inset-0 z-[130] flex items-center justify-center bg-[#0A0A0A]/85 p-4"
           onClick={() => setLightbox(null)}
         >
           <button type="button" aria-label="Close photo" className="absolute right-4 top-4 text-[#FFFFFF]" onClick={() => setLightbox(null)}>
@@ -611,11 +611,11 @@ function ReviewForm({
   const shown = hover || rating;
   const labels = ['', 'Poor', 'Fair', 'Good', 'Very good', 'Excellent'];
   const inputClass =
-    'w-full border border-[#D2D2D2] bg-[#FFFFFF] px-3.5 py-3 text-[15px] text-[#111111] outline-none transition focus:border-[#111111]';
+    'w-full border border-[#E5E5E5] bg-[#FFFFFF] px-4 py-4 text-[15px] text-[#0A0A0A] outline-none transition focus:border-[#0A0A0A]';
 
   return (
     <div
-      className="fixed inset-0 z-[120] flex items-end justify-center bg-[#111111]/60 sm:items-center sm:p-6"
+      className="fixed inset-0 z-[120] flex items-end justify-center bg-[#0A0A0A]/60 sm:items-center sm:p-6"
       onMouseDown={(event) => {
         if (event.target === event.currentTarget && !submitting) onClose();
       }}
@@ -628,16 +628,16 @@ function ReviewForm({
         className="max-h-[92vh] w-full overflow-y-auto bg-[#FFFFFF] p-6 sm:max-w-[560px] sm:p-8"
       >
         <div className="flex items-start justify-between gap-4">
-          <div className="flex min-w-0 items-center gap-3">
+          <div className="flex min-w-0 items-center gap-4">
             {productImage && (
               // eslint-disable-next-line @next/next/no-img-element
               <img src={productImage} alt={productName} className="h-16 w-12 shrink-0 bg-[#F5F5F5] object-cover" />
             )}
             <div className="min-w-0">
-              <h3 id="review-form-title" className="text-[20px] font-semibold uppercase tracking-[0.04em] text-[#111111]">
+              <h3 id="review-form-title" className="text-[20px] font-semibold uppercase tracking-[0.04em] text-[#0A0A0A]">
                 {mode === 'edit' ? 'Edit your review' : 'Write a Review'}
               </h3>
-              <p className="mt-1 truncate text-[13px] text-[#5A5A5A]">
+              <p className="mt-1 truncate text-[13px] text-[#2A2A2A]">
                 {productName}
                 {variantLabel ? ` · ${variantLabel}` : ''}
               </p>
@@ -648,15 +648,15 @@ function ReviewForm({
             onClick={onClose}
             disabled={submitting}
             aria-label="Close review form"
-            className="p-1 text-[#111111] hover:text-[#E53935]"
+            className="p-1 text-[#0A0A0A] hover:text-[#E10600]"
           >
             <X className="h-6 w-6" />
           </button>
         </div>
 
-        <form onSubmit={submit} className="mt-6 space-y-5" noValidate>
+        <form onSubmit={submit} className="mt-6 space-y-6" noValidate>
           <fieldset>
-            <legend className="text-[12px] font-semibold uppercase tracking-[0.14em] text-[#111111]">Your rating</legend>
+            <legend className="text-[12px] font-semibold uppercase tracking-[0.14em] text-[#0A0A0A]">Your rating</legend>
             <div className="mt-2 flex items-center gap-1" onMouseLeave={() => setHover(0)}>
               {[1, 2, 3, 4, 5].map((n) => (
                 <button
@@ -670,17 +670,17 @@ function ReviewForm({
                   className="p-1"
                 >
                   <Star
-                    className={`h-8 w-8 transition ${n <= shown ? 'fill-[#E53935] text-[#E53935]' : 'text-[#D2D2D2]'}`}
+                    className={`h-8 w-8 transition ${n <= shown ? 'fill-[#E10600] text-[#E10600]' : 'text-[#E5E5E5]'}`}
                     strokeWidth={1.5}
                   />
                 </button>
               ))}
-              <span className="ml-2 text-[13px] text-[#5A5A5A]">{labels[shown]}</span>
+              <span className="ml-2 text-[13px] text-[#2A2A2A]">{labels[shown]}</span>
             </div>
           </fieldset>
 
           <div>
-            <label htmlFor="review-title" className="text-[12px] font-semibold uppercase tracking-[0.14em] text-[#111111]">
+            <label htmlFor="review-title" className="text-[12px] font-semibold uppercase tracking-[0.14em] text-[#0A0A0A]">
               Title
             </label>
             <input
@@ -694,7 +694,7 @@ function ReviewForm({
           </div>
 
           <div>
-            <label htmlFor="review-comment" className="text-[12px] font-semibold uppercase tracking-[0.14em] text-[#111111]">
+            <label htmlFor="review-comment" className="text-[12px] font-semibold uppercase tracking-[0.14em] text-[#0A0A0A]">
               Review
             </label>
             <textarea
@@ -706,15 +706,15 @@ function ReviewForm({
               placeholder="How is the fit, fabric and quality?"
               className={`${inputClass} mt-2 resize-y`}
             />
-            <p className="mt-1 text-right text-[12px] text-[#828282]">
+            <p className="mt-1 text-right text-[12px] text-[#2A2A2A]">
               {comment.length}/{COMMENT_MAX}
             </p>
           </div>
 
           {photosEnabled && (
             <div>
-              <p className="text-[12px] font-semibold uppercase tracking-[0.14em] text-[#111111]">
-                Photos <span className="font-normal normal-case tracking-normal text-[#828282]">(optional, up to {MAX_PHOTOS})</span>
+              <p className="text-[12px] font-semibold uppercase tracking-[0.14em] text-[#0A0A0A]">
+                Photos <span className="font-normal normal-case tracking-normal text-[#2A2A2A]">(optional, up to {MAX_PHOTOS})</span>
               </p>
               <ul className="mt-2 flex flex-wrap gap-2">
                 {existing.map((photo) => (
@@ -728,7 +728,7 @@ function ReviewForm({
                         setExisting((prev) => prev.filter((p) => p.id !== photo.id));
                         setRemoved((prev) => [...prev, photo.id]);
                       }}
-                      className="absolute -right-2 -top-2 flex h-6 w-6 items-center justify-center bg-[#111111] text-[#FFFFFF]"
+                      className="absolute -right-2 -top-2 flex h-6 w-6 items-center justify-center bg-[#0A0A0A] text-[#FFFFFF]"
                     >
                       <X className="h-3.5 w-3.5" />
                     </button>
@@ -745,7 +745,7 @@ function ReviewForm({
                         URL.revokeObjectURL(preview);
                         setNewFiles((prev) => prev.filter((_, i) => i !== index));
                       }}
-                      className="absolute -right-2 -top-2 flex h-6 w-6 items-center justify-center bg-[#111111] text-[#FFFFFF]"
+                      className="absolute -right-2 -top-2 flex h-6 w-6 items-center justify-center bg-[#0A0A0A] text-[#FFFFFF]"
                     >
                       <X className="h-3.5 w-3.5" />
                     </button>
@@ -753,7 +753,7 @@ function ReviewForm({
                 ))}
                 {photoCount < MAX_PHOTOS && (
                   <li>
-                    <label className="flex h-20 w-20 cursor-pointer flex-col items-center justify-center gap-1 border border-dashed border-[#828282] text-[11px] text-[#5A5A5A] hover:border-[#111111]">
+                    <label className="flex h-20 w-20 cursor-pointer flex-col items-center justify-center gap-1 border border-dashed border-[#2A2A2A] text-[11px] text-[#2A2A2A] hover:border-[#0A0A0A]">
                       <ImagePlus className="h-5 w-5" aria-hidden="true" />
                       Add
                       <input
@@ -770,19 +770,19 @@ function ReviewForm({
                   </li>
                 )}
               </ul>
-              <p className="mt-1 text-[12px] text-[#828282]">JPG, PNG, WEBP or AVIF, up to 5 MB each.</p>
+              <p className="mt-1 text-[12px] text-[#2A2A2A]">JPG, PNG, WEBP or AVIF, up to 5 MB each.</p>
             </div>
           )}
 
           {verifiedPurchase && (
-            <p className="flex items-center gap-2 bg-[#F5F5F5] px-3 py-2 text-[13px] text-[#111111]">
-              <BadgeCheck className="h-4 w-4 text-[#E53935]" aria-hidden="true" />
+            <p className="flex items-center gap-2 bg-[#F5F5F5] px-4 py-2 text-[13px] text-[#0A0A0A]">
+              <BadgeCheck className="h-4 w-4 text-[#E10600]" aria-hidden="true" />
               Your delivered order was found. Your review shows a Verified Purchase badge.
             </p>
           )}
 
           {error && (
-            <p role="alert" className="border-l-4 border-[#B3261E] bg-[#F5F5F5] px-3 py-2 text-[13px] text-[#B3261E]">
+            <p role="alert" className="border-l-4 border-[#E10600] bg-[#F5F5F5] px-4 py-2 text-[13px] text-[#E10600]">
               {error}
             </p>
           )}
@@ -790,7 +790,7 @@ function ReviewForm({
           <button
             type="submit"
             disabled={submitting}
-            className="min-h-[50px] w-full bg-[#111111] text-[13px] font-semibold uppercase tracking-[0.18em] text-[#FFFFFF] transition hover:bg-[#E53935] disabled:opacity-60"
+            className="min-h-[50px] w-full bg-[#0A0A0A] text-[13px] font-semibold uppercase tracking-[0.18em] text-[#FFFFFF] transition hover:bg-[#E10600] disabled:opacity-60"
           >
             {submitting ? 'Saving…' : mode === 'edit' ? 'Save changes' : 'Submit review'}
           </button>

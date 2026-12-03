@@ -56,18 +56,18 @@ export function CollectionGrid({ products }: { products: Product[] }) {
   };
 
   return (
-    <section aria-labelledby="home-collections" className="bg-kv-bg py-10 md:py-12">
-      <div className="mx-auto w-full max-w-[760px] px-3 sm:px-6">
-        <SectionHeader id="home-collections" title="Collections" titleClassName="text-[28px] md:text-[36px]" />
+    <section aria-labelledby="home-collections" className="bg-kv-bg py-8 md:py-12">
+      <div className="mx-auto w-full max-w-[760px] px-4 sm:px-6">
+        <SectionHeader id="home-collections" title="Collections" />
 
         {/* Always 2 columns, even on the smallest phones. */}
-        <ul className="grid grid-cols-[repeat(2,minmax(0,1fr))] gap-x-[10px] gap-y-6 sm:gap-x-6 sm:gap-y-12">
+        <ul className="grid grid-cols-[repeat(2,minmax(0,1fr))] gap-x-[8px] gap-y-6 sm:gap-x-6 sm:gap-y-12">
           {COLLECTIONS.map((c, i) => {
             const photo = covers[i] ?? ownPhoto(c.slug) ?? pickSpare();
             return (
               <li key={c.slug}>
                 <Link href={`/shop?category=${c.slug}`} className="group block focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-kv-ink">
-                  <div className="relative aspect-[4/5] overflow-hidden bg-kv-img">
+                  <div className="relative aspect-[4/5] overflow-hidden rounded-lg bg-kv-img">
                     {photo ? (
                       <Image
                         src={photo}
@@ -79,16 +79,16 @@ export function CollectionGrid({ products }: { products: Product[] }) {
                       />
                     ) : (
                       <div className="flex h-full w-full items-center justify-center p-4 text-center">
-                        <span className="font-oswald text-[22px] font-semibold uppercase tracking-[0.12em] text-kv-ink/70 md:text-[28px]">
+                        <span className="kv-h text-[22px] font-semibold uppercase tracking-[0.12em] text-kv-ink/70 md:text-[28px]">
                           {c.label}
                         </span>
                       </div>
                     )}
                   </div>
-                  <p className="mt-3 font-oswald text-[14px] font-semibold uppercase leading-snug tracking-[0.04em] text-kv-ink transition-colors sm:text-[24px] sm:font-bold sm:tracking-[0.06em] [@media(hover:hover)]:group-hover:text-kv-gold-text">
+                  <p className="kv-h mt-4 text-[14px] font-semibold uppercase leading-snug tracking-[0.04em] text-kv-ink transition-colors sm:text-[24px] sm:font-bold sm:tracking-[0.06em] [@media(hover:hover)]:group-hover:text-kv-gold-text">
                     {c.label}
                   </p>
-                  <p className="mt-0.5 hidden line-clamp-2 text-[15px] leading-[1.5] text-kv-sub sm:block">{c.text}</p>
+                  <p className="mt-1 hidden line-clamp-2 text-[15px] leading-[1.5] text-kv-sub sm:block">{c.text}</p>
                 </Link>
               </li>
             );

@@ -69,6 +69,15 @@ export function NavbarHeader({
   const [sort, setSort] = useState<string | null>(null);
   const [mounted, setMounted] = useState(false);
   useEffect(() => setMounted(true), []);
+
+  // Hairline border always; a light blur once the page has scrolled.
+  const [scrolled, setScrolled] = useState(false);
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
   const plusSize = usePlusSizeAvailable();
 
   const onShop = pathname === '/shop';
@@ -84,7 +93,7 @@ export function NavbarHeader({
     <form
       onSubmit={handleSearchSubmit}
       role="search"
-      className="flex h-12 w-full items-center gap-2 rounded-[var(--kv-radius)] border border-[#D4D4D4] bg-white px-4 transition-colors hover:border-[#A3A3A3] focus-within:border-kv-ink focus-within:shadow-[0_0_0_1px_#0a0a0a]"
+      className="flex h-12 w-full items-center gap-2 rounded-md border border-[#E5E5E5] bg-white px-4 transition-colors hover:border-[#8A8A8A] focus-within:border-kv-ink focus-within:shadow-[0_0_0_1px_#0a0a0a]"
     >
       <input
         id={`site-search-${idSuffix}`}
@@ -156,7 +165,7 @@ export function NavbarHeader({
         />
       </Suspense>
 
-      <header className="kv-flat sticky top-0 z-[100] w-full max-w-[100vw] bg-white shadow-[0_1px_4px_rgba(0,0,0,0.08)]">
+      <header data-scrolled={scrolled} className="kv-flat kv-header sticky top-0 z-[100] w-full max-w-[100vw] bg-white">
         {/* ===================== DESKTOP ===================== */}
         <div className="hidden lg:block">
           <div className="kv-gutter grid h-[68px] w-full grid-cols-[1fr_auto_1fr] items-center">
@@ -177,7 +186,7 @@ export function NavbarHeader({
             </div>
 
             <div className="flex items-center gap-1 justify-self-end">
-              <div className="mr-2 w-[150px] xl:mr-3 xl:w-[280px]">{searchForm('d')}</div>
+              <div className="mr-2 w-[150px] xl:mr-4 xl:w-[280px]">{searchForm('d')}</div>
               {iconButtons(true)}
             </div>
           </div>
@@ -205,7 +214,7 @@ export function NavbarHeader({
                   key={link.key}
                   href={link.href}
                   aria-current={active ? 'page' : undefined}
-                  className="relative flex h-12 shrink-0 items-center px-3.5 font-oswald text-[16px] font-semibold uppercase tracking-[0.06em] text-kv-ink"
+                  className="relative flex h-12 shrink-0 items-center px-4 text-[16px] font-semibold uppercase tracking-[0.06em] text-kv-ink"
                 >
                   {link.label}
                   {active && <span aria-hidden="true" className="absolute inset-x-3 bottom-0 h-[3px] bg-kv-gold" />}

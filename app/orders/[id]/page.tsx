@@ -3,12 +3,13 @@
 import Link from 'next/link';
 import { useParams, useRouter } from 'next/navigation';
 import { useCallback, useEffect, useState } from 'react';
-import { ArrowLeft, Loader2, Package } from 'lucide-react';
+import { ArrowLeft, CreditCard, Loader2, MapPin, Package, Phone } from 'lucide-react';
 import { apiUrl } from '@/lib/api-url';
 import { formatINR } from '@/lib/format';
 import { CustomerAuthGate } from '@/components/auth/customer-auth-gate';
 import { CancelSection } from '@/components/orders/cancel-order';
 import { ReturnSection } from '@/components/orders/return-request';
+import { OrderStatusChip, Thumb, TrackingTimeline, trackIndex } from '@/components/profile/order-ui';
 
 type OrderItem = {
   id: string;
@@ -48,9 +49,8 @@ type OrderDetail = {
   items: OrderItem[];
 };
 
-const PANEL =
-  'rounded-2xl border border-[#E53935]/20 bg-[#F7F7F7] p-5 sm:p-6';
-const LABEL = 'text-[10px] font-semibold uppercase tracking-[0.2em] text-[#E53935]';
+const PANEL = 'border border-[#E5E5E5] bg-white p-5 sm:p-6';
+const LABEL = 'text-[13px] font-semibold uppercase tracking-[0.12em] text-[#2A2A2A]';
 
 function OrderDetailPageView() {
   const { id } = useParams<{ id: string }>();
@@ -105,154 +105,181 @@ function OrderDetailPageView() {
     };
   }, [load]);
 
+  const isCod = order ? String(order.payment_method).toLowerCase() === 'cod' : false;
+  const cancelled = order ? ['cancelled', 'canceled'].includes(String(order.status).toLowerCase()) : false;
+  const units = order ? order.items.reduce((n, it) => n + Number(it.quantity || 0), 0) : 0;
+  const tracking = order ? trackIndex(order.status) >= 0 : false;
+  const row = 'flex justify-between gap-4 text-[16px]';
+
+  // "Track order" from the list links to #tracking; the section only exists once the order has loaded.
+  useEffect(() => {
+    if (order && window.location.hash === '#tracking') {
+      document.getElementById('tracking')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  }, [order]);
+
   return (
-    <main className="min-h-screen bg-[#FFFFFF] px-4 pb-16 pt-8 text-[#111111] sm:px-8">
-      <div className="mx-auto max-w-3xl">
+    <main className="min-h-screen bg-white px-4 pb-20 pt-8 text-[#0A0A0A] sm:px-8">
+      <div className="mx-auto max-w-6xl">
         <Link
-          href="/profile"
-          className="inline-flex items-center gap-2 text-xs font-semibold tracking-[0.15em] text-[#111111]/70 transition-colors hover:text-[#E53935]"
+          href="/profile?section=orders"
+          className="inline-flex min-h-[44px] items-center gap-2 text-[14px] font-semibold uppercase tracking-[0.12em] text-[#2A2A2A] transition-colors hover:text-[#E10600]"
         >
-          <ArrowLeft className="h-3.5 w-3.5 text-[#E53935]" />
-          BACK TO ACCOUNT
+          <ArrowLeft className="h-4 w-4" aria-hidden />
+          Back to my orders
         </Link>
 
         {loading && (
           <div className="flex justify-center py-24">
-            <Loader2 className="h-6 w-6 animate-spin text-[#E53935]" />
+            <Loader2 className="h-6 w-6 animate-spin text-[#E10600]" />
           </div>
         )}
 
         {!loading && error && (
           <div className={`${PANEL} mt-8 text-center`}>
-            <Package className="mx-auto h-8 w-8 text-[#E53935]" strokeWidth={1.4} />
-            <p className="mt-3 text-sm text-[#111111]/70">{error}</p>
+            <Package className="mx-auto h-8 w-8 text-[#E10600]" strokeWidth={1.4} />
+            <p className="mt-4 text-[16px] text-[#2A2A2A]">{error}</p>
+            <Link href="/profile?section=orders" className="kv-btn-ghost mt-6">
+              View my orders
+            </Link>
           </div>
         )}
 
         {order && (
-          <div className="mt-6 space-y-5">
-            <header>
-              <p className={LABEL}>Order</p>
-              <h1 className="mt-1 font-serif text-3xl sm:text-4xl">{order.order_number}</h1>
-              <p className="mt-1 text-xs text-[#111111]/55">
-                Placed on{' '}
-                {new Date(order.created_at).toLocaleDateString('en-IN', {
-                  day: '2-digit',
-                  month: 'short',
-                  year: 'numeric',
-                })}
-              </p>
+          <div className="mt-4">
+            <header className="flex flex-col gap-4 border-b border-[#E5E5E5] pb-6 sm:flex-row sm:items-end sm:justify-between">
+              <div>
+                <p className={LABEL}>Order</p>
+                <h1 className="mt-1 break-all">#{order.order_number}</h1>
+                <p className="mt-2 text-[15px] text-[#2A2A2A]">
+                  Placed on{' '}
+                  {new Date(order.created_at).toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' })}
+                  {' · '}
+                  {units} {units === 1 ? 'item' : 'items'}
+                </p>
+              </div>
+              <OrderStatusChip status={order.status} />
             </header>
 
-            <section className={`${PANEL} grid grid-cols-2 gap-4 sm:grid-cols-3`}>
-              <div>
-                <p className={LABEL}>Status</p>
-                <p className="mt-1 text-sm">{order.status}</p>
-              </div>
-              <div>
-                <p className={LABEL}>Payment</p>
-                <p className="mt-1 text-sm">
-                  {String(order.payment_method).toLowerCase() === 'cod'
-                    ? 'Cash on delivery'
-                    : 'Online'}
-                  {' · '}
-                  {String(order.status).toLowerCase() === 'cancelled' ? 'Cancelled' : order.payment_status}
-                </p>
-              </div>
-              <div className="col-span-2 sm:col-span-1">
-                <p className={LABEL}>Deliver to</p>
-                <p className="mt-1 text-sm leading-relaxed text-[#111111]/80">
-                  {order.shipping_name}, {order.shipping_address}, {order.shipping_city},{' '}
-                  {order.shipping_state} - {order.shipping_pincode}
-                </p>
-              </div>
-            </section>
+            <div className="mt-8 grid gap-8 lg:grid-cols-[minmax(0,1fr)_380px] lg:items-start">
+              {/* left: tracking, actions, items */}
+              <div className="space-y-6">
+                {tracking && (
+                  <section id="tracking" className={`${PANEL} scroll-mt-24`} aria-label="Order tracking">
+                    <p className={`${LABEL} mb-6`}>Order tracking</p>
+                    <TrackingTimeline order={order} />
+                  </section>
+                )}
 
-            {['packed', 'shipped', 'delivered'].includes(String(order.status).toLowerCase()) && (
-              <p role="status" className={`${PANEL} text-sm leading-relaxed text-[#111111]/70`}>
-                Sorry, this order can no longer be cancelled because it has moved beyond the processing stage.
-              </p>
-            )}
+                {['packed', 'shipped', 'delivered'].includes(String(order.status).toLowerCase()) && (
+                  <p role="status" className={`${PANEL} text-[15px] leading-6 text-[#2A2A2A]`}>
+                    This order has moved beyond the processing stage, so it can no longer be cancelled.
+                  </p>
+                )}
 
-            {/* Return request: the button, the form and the return status all live here. */}
-            <CancelSection orderId={order.id} onChanged={() => load()} />
-            <ReturnSection orderId={order.id} isCod={String(order.payment_method).toLowerCase() === 'cod'} onChanged={() => load()} />
+                {/* Cancel / return: buttons, forms and status all live here. */}
+                <CancelSection orderId={order.id} onChanged={() => load()} />
+                <ReturnSection orderId={order.id} isCod={isCod} onChanged={() => load()} />
 
-            <section className={PANEL}>
-              <p className={LABEL}>Items</p>
-              <ul className="mt-4 divide-y divide-[#E53935]/15">
-                {order.items.map((item) => (
-                  <li key={item.id} className="flex gap-4 py-4 first:pt-0 last:pb-0">
-                    {item.product_image ? (
-                      // eslint-disable-next-line @next/next/no-img-element
-                      <img
-                        src={item.product_image}
-                        alt={item.product_name}
-                        className="h-20 w-16 shrink-0 rounded-md object-cover"
-                      />
-                    ) : (
-                      <div className="h-20 w-16 shrink-0 rounded-md bg-[#F7F7F7]" />
-                    )}
-                    <div className="min-w-0 flex-1">
-                      <p className="truncate text-sm font-medium">{item.product_name}</p>
-                      <p className="mt-1 text-xs text-[#111111]/55">
-                        {item.size} · {item.color} · Qty {item.quantity}
-                      </p>
-                      {(item.cancelled_quantity ?? 0) > 0 && (
-                        <p className="mt-1 text-xs font-semibold text-[#B42318]">
-                          {item.cancelled_quantity} cancelled
-                        </p>
-                      )}
-                      {(item.returned_quantity ?? 0) > 0 && (
-                        <p className="mt-1 text-xs font-semibold text-[#8A540C]">
-                          {item.returned_quantity} in a return
-                        </p>
-                      )}
+                <section className={PANEL} aria-label="Items">
+                  <p className={LABEL}>Items in this order</p>
+                  <ul className="mt-4 divide-y divide-[#E5E5E5]">
+                    {order.items.map((item) => (
+                      <li key={item.id} className="flex gap-4 py-4 first:pt-0 last:pb-0">
+                        <Thumb src={item.product_image} alt={item.product_name} size={80} />
+                        <div className="min-w-0 flex-1">
+                          <p className="text-[16px] font-bold leading-5">{item.product_name}</p>
+                          <p className="mt-1 text-[15px] text-[#2A2A2A]">
+                            {[item.size && `Size ${item.size}`, item.color, `Qty ${item.quantity}`].filter(Boolean).join(' · ')}
+                          </p>
+                          <p className="mt-1 text-[15px] tabular-nums text-[#2A2A2A]">{formatINR(Number(item.unit_price))} each</p>
+                          {(item.cancelled_quantity ?? 0) > 0 && (
+                            <p className="mt-1 text-[14px] font-semibold text-[#E10600]">{item.cancelled_quantity} cancelled</p>
+                          )}
+                          {(item.returned_quantity ?? 0) > 0 && (
+                            <p className="mt-1 text-[14px] font-semibold text-[#8A540C]">{item.returned_quantity} in a return</p>
+                          )}
+                        </div>
+                        <p className="shrink-0 text-[16px] font-bold tabular-nums">{formatINR(Number(item.unit_price) * item.quantity)}</p>
+                      </li>
+                    ))}
+                  </ul>
+                </section>
+              </div>
+
+              {/* right: summary, delivery, payment */}
+              <aside className="space-y-6 lg:sticky lg:top-24">
+                <section className={PANEL} aria-label="Order summary">
+                  <p className={LABEL}>Order summary</p>
+                  <dl className="mt-4 space-y-3">
+                    <div className={row}>
+                      <dt className="text-[#2A2A2A]">Subtotal</dt>
+                      <dd className="tabular-nums">{formatINR(Number(order.subtotal))}</dd>
                     </div>
-                    <p className="shrink-0 text-sm text-[#E53935]">
-                      {formatINR(Number(item.unit_price) * item.quantity)}
-                    </p>
-                  </li>
-                ))}
-              </ul>
-            </section>
+                    {Number(order.discount_amount) > 0 && (
+                      <div className={row}>
+                        <dt className="text-[#2A2A2A]">Discount{order.coupon_code ? ` (${order.coupon_code})` : ''}</dt>
+                        <dd className="tabular-nums text-[#E10600]">−{formatINR(Number(order.discount_amount))}</dd>
+                      </div>
+                    )}
+                    <div className={row}>
+                      <dt className="text-[#2A2A2A]">Shipping</dt>
+                      <dd className="tabular-nums">
+                        {Number(order.shipping_amount) === 0 ? 'FREE' : formatINR(Number(order.shipping_amount))}
+                      </dd>
+                    </div>
+                    <div className={row}>
+                      <dt className="text-[#2A2A2A]">GST</dt>
+                      <dd className="tabular-nums">{formatINR(Number(order.tax_amount))}</dd>
+                    </div>
+                    {Number(order.cod_fee) > 0 && (
+                      <div className={row}>
+                        <dt className="text-[#2A2A2A]">COD handling fee (incl. GST)</dt>
+                        <dd className="tabular-nums">{formatINR(Number(order.cod_fee) + Number(order.cod_fee_tax || 0))}</dd>
+                      </div>
+                    )}
+                    <div className={`${row} border-t border-[#E5E5E5] pt-3 text-[18px] font-bold`}>
+                      <dt>Total</dt>
+                      <dd className="tabular-nums">{formatINR(Number(order.total_amount))}</dd>
+                    </div>
+                  </dl>
+                </section>
 
-            <section className={PANEL}>
-              <dl className="space-y-2 text-sm">
-                <div className="flex justify-between text-[#111111]/75">
-                  <dt>Subtotal</dt>
-                  <dd>{formatINR(Number(order.subtotal))}</dd>
-                </div>
-                {Number(order.discount_amount) > 0 && (
-                  <div className="flex justify-between text-emerald-400">
-                    <dt>Discount{order.coupon_code ? ` (${order.coupon_code})` : ''}</dt>
-                    <dd>−{formatINR(Number(order.discount_amount))}</dd>
-                  </div>
-                )}
-                <div className="flex justify-between text-[#111111]/75">
-                  <dt>Shipping</dt>
-                  <dd>
-                    {Number(order.shipping_amount) === 0
-                      ? 'Complimentary'
-                      : formatINR(Number(order.shipping_amount))}
-                  </dd>
-                </div>
-                <div className="flex justify-between text-[#111111]/75">
-                  <dt>GST</dt>
-                  <dd>{formatINR(Number(order.tax_amount))}</dd>
-                </div>
-                {Number(order.cod_fee) > 0 && (
-                  <div className="flex justify-between text-[#111111]/75">
-                    <dt>COD handling fee (incl. GST)</dt>
-                    <dd>{formatINR(Number(order.cod_fee) + Number(order.cod_fee_tax || 0))}</dd>
-                  </div>
-                )}
-                <div className="flex justify-between border-t border-[#E53935]/20 pt-3 font-serif text-lg">
-                  <dt>Total</dt>
-                  <dd className="text-[#E53935]">{formatINR(Number(order.total_amount))}</dd>
-                </div>
-              </dl>
-            </section>
+                <section className={PANEL} aria-label="Delivery address">
+                  <p className={`${LABEL} flex items-center gap-2`}>
+                    <MapPin className="h-4 w-4" aria-hidden /> Delivery address
+                  </p>
+                  <p className="mt-4 text-[16px] leading-6 text-[#2A2A2A]">
+                    <span className="font-bold text-[#0A0A0A]">{order.shipping_name}</span>
+                    <br />
+                    {order.shipping_address}
+                    <br />
+                    {[order.shipping_city, order.shipping_state].filter(Boolean).join(', ')} {order.shipping_pincode}
+                  </p>
+                  {order.shipping_phone && (
+                    <p className="mt-2 flex items-center gap-2 text-[16px] text-[#2A2A2A]">
+                      <Phone className="h-4 w-4" aria-hidden /> {order.shipping_phone}
+                    </p>
+                  )}
+                </section>
+
+                <section className={PANEL} aria-label="Payment">
+                  <p className={`${LABEL} flex items-center gap-2`}>
+                    <CreditCard className="h-4 w-4" aria-hidden /> Payment
+                  </p>
+                  <dl className="mt-4 space-y-3">
+                    <div className={row}>
+                      <dt className="text-[#2A2A2A]">Method</dt>
+                      <dd className="font-semibold">{isCod ? 'Cash on Delivery' : 'Online (Razorpay)'}</dd>
+                    </div>
+                    <div className={row}>
+                      <dt className="text-[#2A2A2A]">Status</dt>
+                      <dd className="font-semibold">{cancelled ? 'Cancelled' : order.payment_status}</dd>
+                    </div>
+                  </dl>
+                </section>
+              </aside>
+            </div>
           </div>
         )}
       </div>

@@ -26,7 +26,7 @@ export function MobileSortSheet({
           onSelect(v as SortKey);
           onOpenChange(false);
         }}
-        className="px-5 pb-[max(12px,env(safe-area-inset-bottom))]"
+        className="px-6 pb-[max(12px,env(safe-area-inset-bottom))]"
       >
         {SORT_OPTIONS.map((o) => (
           <RadioGroup.Item

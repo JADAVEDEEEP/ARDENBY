@@ -27,7 +27,7 @@ export function ProductGrid({
   return (
     <ul
       className={cn(
-        'grid grid-cols-2 gap-5 md:grid-cols-3',
+        'grid grid-cols-2 gap-6 md:grid-cols-3',
         density === 4 ? 'lg:grid-cols-4' : 'lg:grid-cols-3'
       )}
     >
@@ -55,16 +55,16 @@ export function ProductGridSkeleton({ density }: { density: GridDensity }) {
       aria-busy="true"
       aria-label="Loading products"
       className={cn(
-        'grid grid-cols-2 gap-5 md:grid-cols-3',
+        'grid grid-cols-2 gap-6 md:grid-cols-3',
         density === 4 ? 'lg:grid-cols-4' : 'lg:grid-cols-3'
       )}
     >
       {Array.from({ length: 8 }).map((_, i) => (
         <div key={i}>
           <div className="kvl-skeleton aspect-[4/5]" />
-          <div className="kvl-skeleton mt-3.5 h-3 w-1/3" />
-          <div className="kvl-skeleton mt-2.5 h-3.5 w-3/4" />
-          <div className="kvl-skeleton mt-2.5 h-3.5 w-1/2" />
+          <div className="kvl-skeleton mt-4 h-3 w-1/3" />
+          <div className="kvl-skeleton mt-2 h-3.5 w-3/4" />
+          <div className="kvl-skeleton mt-2 h-3.5 w-1/2" />
         </div>
       ))}
     </div>

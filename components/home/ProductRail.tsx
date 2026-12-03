@@ -21,37 +21,42 @@ interface ProductRailProps {
 
 export function ProductSkeletonCard() {
   return (
-    <div aria-hidden="true" className="animate-pulse">
-      <div className="aspect-[3/4] bg-kv-img" />
-      {/* Mirrors the card's text block (brand, name, category, price) so loading doesn't shift the page. */}
-      <div className="pt-3.5">
-        <div className="mb-1 h-3 w-1/4 bg-kv-img" />
-        <div className="h-[22px] w-3/4 bg-kv-img" />
-        <div className="mt-1 h-5 w-1/2 bg-kv-img" />
-        <div className="mt-2 h-6 w-2/5 bg-kv-img" />
+    <div aria-hidden="true">
+      <div className="kv-skeleton aspect-[3/4] rounded-lg" />
+      {/* Mirrors the card's text block (name, category, price) so loading doesn't shift the page. */}
+      <div className="pt-4">
+        <div className="kv-skeleton mb-2 h-3 w-1/4" />
+        <div className="kv-skeleton h-[22px] w-3/4" />
+        <div className="kv-skeleton mt-2 h-5 w-1/2" />
+        <div className="kv-skeleton mt-2 h-6 w-2/5" />
       </div>
     </div>
   );
 }
 
-/* Same gaps as the grids below (12px mobile, 24px md+). Mobile: 160px cards. Tablet: 3 across. 1024px+: 4. 1600px+: 5. */
+/* Gap is 16px (gap-4). Mobile: 44% cards peek the next one. Tablet: 3 across. 1024px+: 4. 1600px+: 5.
+ * Widths subtract the gaps: n columns have (n - 1) gaps of 16px. */
 const ITEM =
-  'w-[44%] shrink-0 md:w-[calc((100%-24px)/3)] lg:w-[calc((100%-36px)/4)] min-[1600px]:w-[calc((100%-48px)/5)]';
+  'w-[44%] shrink-0 md:w-[calc((100%-32px)/3)] lg:w-[calc((100%-48px)/4)] min-[1600px]:w-[calc((100%-64px)/5)]';
 
-const ARROW =
-  'absolute top-[calc(50%-48px)] z-20 hidden h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-white text-kv-ink shadow-[0_2px_8px_rgba(0,0,0,0.22)] transition-transform hover:scale-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-kv-ink disabled:pointer-events-none disabled:opacity-0 md:flex';
-
-/** Full-width horizontal carousel: swipe on touch, arrows on tablet/desktop. */
+/** Full-width horizontal carousel: scroll-snap, swipe/drag on touch, round arrows from tablet up, dots below. */
 export function ProductRail({ id, title, products, loading, error, onRetry, href }: ProductRailProps) {
   const track = useRef<HTMLUListElement>(null);
   const [canPrev, setCanPrev] = useState(false);
   const [canNext, setCanNext] = useState(false);
+  const [page, setPage] = useState(0);
+  const [pages, setPages] = useState(1);
 
   const update = useCallback(() => {
     const el = track.current;
     if (!el) return;
     setCanPrev(el.scrollLeft > 4);
     setCanNext(el.scrollLeft + el.clientWidth < el.scrollWidth - 4);
+    const count = Math.max(1, Math.ceil((el.scrollWidth - 4) / el.clientWidth));
+    setPages(count);
+    const max = el.scrollWidth - el.clientWidth;
+    // Last dot is active when scrolled to the end, so it is reachable even when the last page is partial.
+    setPage(max <= 0 ? 0 : el.scrollLeft >= max - 4 ? count - 1 : Math.min(count - 1, Math.round(el.scrollLeft / el.clientWidth)));
   }, []);
 
   useEffect(() => {
@@ -63,6 +68,12 @@ export function ProductRail({ id, title, products, loading, error, onRetry, href
     return () => ro.disconnect();
   }, [update, products, loading]);
 
+  const scrollToPage = (index: number) => {
+    const el = track.current;
+    if (!el) return;
+    el.scrollTo({ left: index * el.clientWidth, behavior: 'smooth' });
+  };
+
   const scrollByPage = (dir: 1 | -1) => {
     const el = track.current;
     if (!el) return;
@@ -72,18 +83,14 @@ export function ProductRail({ id, title, products, loading, error, onRetry, href
   if (!loading && !error && products.length === 0) return null;
 
   return (
-    <section aria-labelledby={id} className="mx-auto w-full bg-kv-bg py-8 md:py-10">
+    <section aria-labelledby={id} className="mx-auto w-full bg-kv-bg py-8 md:py-12">
       <SectionHeader id={id} title={title} href={href} className="kv-gutter" />
 
       {error && !loading ? (
-        <div role="status" className="flex flex-col items-center gap-3 py-10 text-center">
+        <div role="status" className="flex flex-col items-center gap-4 py-12 text-center">
           <p className="text-[16px] text-kv-sub">{error}</p>
           {onRetry && (
-            <button
-              type="button"
-              onClick={onRetry}
-              className="inline-flex min-h-[48px] items-center border-2 border-kv-ink px-6 text-[14px] font-bold uppercase tracking-[0.1em] text-kv-ink hover:bg-kv-ink hover:text-white"
-            >
+            <button type="button" onClick={onRetry} className="kv-btn-ghost">
               Try again
             </button>
           )}
@@ -95,24 +102,24 @@ export function ProductRail({ id, title, products, loading, error, onRetry, href
             aria-label="Previous products"
             onClick={() => scrollByPage(-1)}
             disabled={!canPrev}
-            className={`${ARROW} left-1`}
+            className="kv-arrow left-2 top-[calc(50%-48px)] -translate-y-1/2"
           >
-            <ChevronLeft className="h-6 w-6" strokeWidth={2} aria-hidden="true" />
+            <ChevronLeft className="h-5 w-5" strokeWidth={2} aria-hidden="true" />
           </button>
           <button
             type="button"
             aria-label="Next products"
             onClick={() => scrollByPage(1)}
             disabled={!canNext}
-            className={`${ARROW} right-1`}
+            className="kv-arrow right-2 top-[calc(50%-48px)] -translate-y-1/2"
           >
-            <ChevronRight className="h-6 w-6" strokeWidth={2} aria-hidden="true" />
+            <ChevronRight className="h-5 w-5" strokeWidth={2} aria-hidden="true" />
           </button>
 
           <ul
             ref={track}
             onScroll={update}
-            className="kv-rail flex gap-3 overflow-x-auto px-3 md:px-0"
+            className="kv-rail kv-gutter flex gap-4 overflow-x-auto pb-1 !pl-0 [scroll-padding-inline-end:clamp(16px,3vw,48px)]"
           >
             {loading
               ? Array.from({ length: 4 }).map((_, i) => (
@@ -126,6 +133,21 @@ export function ProductRail({ id, title, products, loading, error, onRetry, href
                   </li>
                 ))}
           </ul>
+
+          {!loading && pages > 1 && (
+            <div className="kv-dots" role="group" aria-label={`${title} pages`}>
+              {Array.from({ length: pages }).map((_, i) => (
+                <button
+                  key={i}
+                  type="button"
+                  className="kv-dot"
+                  aria-label={`Show page ${i + 1} of ${pages}`}
+                  aria-current={i === page}
+                  onClick={() => scrollToPage(i)}
+                />
+              ))}
+            </div>
+          )}
         </div>
       )}
     </section>

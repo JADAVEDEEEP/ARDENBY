@@ -69,8 +69,8 @@ function SectionCard({
 }) {
   return (
     <section className="ck-panel p-4 sm:p-6" aria-labelledby={id}>
-      <header className="mb-5 flex items-center justify-between gap-3 border-b border-[#EDEDED] pb-4">
-        <div className="flex min-w-0 items-center gap-3">
+      <header className="mb-6 flex items-center justify-between gap-4 border-b border-[#E5E5E5] pb-4">
+        <div className="flex min-w-0 items-center gap-4">
           <span aria-hidden className="ck-step">
             {done ? <Check className="h-4 w-4" strokeWidth={3} /> : index}
           </span>
@@ -78,7 +78,7 @@ function SectionCard({
             <h2 id={id} className="ck-h">
               {title}
             </h2>
-            <p className="mt-0.5 text-[14px] leading-5 text-[#666666]">{sub}</p>
+            <p className="mt-1 text-[14px] leading-5 text-[#2A2A2A]">{sub}</p>
           </div>
         </div>
         <span className="hidden sm:block">{badge}</span>
@@ -89,7 +89,7 @@ function SectionCard({
 }
 
 function Badge({ children }: { children: React.ReactNode }) {
-  return <span className="inline-flex items-center gap-1.5 text-[13px] font-medium text-[#666666]">{children}</span>;
+  return <span className="inline-flex items-center gap-2 text-[13px] font-medium text-[#2A2A2A]">{children}</span>;
 }
 
 type PendingOrder = { id: string; number: string; addressId: string };
@@ -344,7 +344,7 @@ function CheckoutPageView() {
     return (
       <Shell>
         <div className="flex min-h-[70vh] items-center justify-center">
-          <Loader2 className="h-6 w-6 animate-spin text-[#4A4A4A]" aria-label="Loading checkout" />
+          <Loader2 className="h-6 w-6 animate-spin text-[#2A2A2A]" aria-label="Loading checkout" />
         </div>
       </Shell>
     );
@@ -353,7 +353,7 @@ function CheckoutPageView() {
   if (placed) {
     return (
       <Shell>
-        <div className="flex min-h-[70vh] items-center justify-center px-5 py-16">
+        <div className="flex min-h-[70vh] items-center justify-center px-6 py-16">
           <motion.div
             initial={{ opacity: 0, scale: 0.97 }}
             animate={{ opacity: 1, scale: 1 }}
@@ -366,10 +366,10 @@ function CheckoutPageView() {
               </div>
             </div>
             <ConfirmedCard orderNumber={orderNumber} />
-            <p className="mb-8 mt-5 text-center text-sm leading-relaxed text-[#4A4A4A]">
+            <p className="mb-8 mt-6 text-center text-sm leading-relaxed text-[#2A2A2A]">
               Thank you for shopping with KOVENIK. Your order is confirmed. You can track it anytime from My Orders.
             </p>
-            <div className="grid gap-3">
+            <div className="grid gap-4">
               <Link href="/shop" className="ck-cta">
                 Continue shopping <ArrowRight className="h-4 w-4" />
               </Link>
@@ -386,17 +386,17 @@ function CheckoutPageView() {
   if (!items.length) {
     return (
       <Shell>
-        <div className="flex min-h-[70vh] items-center justify-center px-5 py-16">
+        <div className="flex min-h-[70vh] items-center justify-center px-6 py-16">
           <motion.div
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
-            className="ck-panel w-full max-w-md p-10 text-center"
+            className="ck-panel w-full max-w-md p-8 text-center"
           >
             <span className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full ck-ico">
               <ShoppingBag className="h-6 w-6" />
             </span>
-            <h1 className="mb-2 text-2xl font-semibold text-[#111111]">Your cart is empty</h1>
-            <p className="mb-6 text-sm text-[#4A4A4A]">
+            <h1 className="mb-2 text-2xl font-semibold text-[#0A0A0A]">Your cart is empty</h1>
+            <p className="mb-6 text-sm text-[#2A2A2A]">
               Please add items to your shopping bag before proceeding to checkout.
             </p>
             <Link href="/shop" className="ck-cta">
@@ -422,11 +422,11 @@ function CheckoutPageView() {
 
   return (
     <Shell>
-      <div className="mx-auto max-w-[1280px] px-4 pb-[calc(7.5rem+env(safe-area-inset-bottom))] pt-6 sm:px-8 lg:px-12 lg:pb-20 lg:pt-10">
+      <div className="mx-auto max-w-[1280px] px-4 pb-[calc(7.5rem+env(safe-area-inset-bottom))] pt-6 sm:px-8 lg:px-12 lg:pb-24 lg:pt-8">
         {/* ---------- header ---------- */}
         <Link
           href="/cart"
-          className="inline-flex min-h-[44px] items-center gap-2 text-[16px] text-[#444444] transition-colors hover:text-[#111111]"
+          className="inline-flex min-h-[44px] items-center gap-2 text-[16px] text-[#2A2A2A] transition-colors hover:text-[#0A0A0A]"
         >
           <ArrowLeft className="h-4 w-4" /> Back to bag
         </Link>
@@ -435,7 +435,7 @@ function CheckoutPageView() {
         <header className="mb-8 mt-2 hidden items-end justify-between gap-8 lg:flex">
           <div>
             <h1 className="ck-display text-[40px]">Checkout</h1>
-            <p className="mt-2.5 flex items-center gap-2 text-[16px] text-[#555555]">
+            <p className="mt-2 flex items-center gap-2 text-[16px] text-[#2A2A2A]">
               <Lock className="h-4 w-4 shrink-0" aria-hidden /> Complete your order in a few simple steps.
             </p>
           </div>
@@ -443,7 +443,7 @@ function CheckoutPageView() {
         </header>
 
         {/* mobile / tablet header */}
-        <header className="mb-5 mt-1 lg:hidden">
+        <header className="mb-6 mt-1 lg:hidden">
           <h1 className="ck-display text-[30px]">Checkout</h1>
           <div className="mt-4">
             <SegmentedProgress step={step} />
@@ -454,9 +454,9 @@ function CheckoutPageView() {
         <form
           id="checkout-form"
           onSubmit={onSubmit}
-          className="grid items-start gap-5 lg:grid-cols-[minmax(0,1fr)_400px] lg:gap-8 xl:grid-cols-[minmax(0,1fr)_420px]"
+          className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_400px] lg:gap-8 xl:grid-cols-[minmax(0,1fr)_420px]"
         >
-          <div className="min-w-0 space-y-5 lg:space-y-6">
+          <div className="min-w-0 space-y-6 lg:space-y-6">
             <div className="lg:hidden">
               <MobileSummaryBar
                 items={items}
@@ -480,34 +480,34 @@ function CheckoutPageView() {
             >
               <AddressManager selectedAddressId={selectedAddress?.id || null} onSelect={setSelectedAddress} />
 
-              <div className="mt-6 border-t border-[#EDEDED] pt-6">
-                <h3 className="mb-3 flex items-center gap-2 text-[16px] font-bold leading-6 text-[#111111]">
+              <div className="mt-6 border-t border-[#E5E5E5] pt-6">
+                <h3 className="mb-4 flex items-center gap-2 text-[16px] font-bold leading-6 text-[#0A0A0A]">
                   <Truck className="h-5 w-5" aria-hidden /> Delivery options
                 </h3>
-                <div className="space-y-2.5">
-                  <div className="ck-tile flex min-h-[72px] items-center gap-3.5 p-4" data-on="true">
-                    <span aria-hidden className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full border-2 border-[#111111]">
-                      <span className="h-3 w-3 rounded-full bg-[#111111]" />
+                <div className="space-y-2">
+                  <div className="ck-tile flex min-h-[72px] items-center gap-4 p-4" data-on="true">
+                    <span aria-hidden className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full border-2 border-[#0A0A0A]">
+                      <span className="h-3 w-3 rounded-full bg-[#0A0A0A]" />
                     </span>
                     <span className="min-w-0 flex-1">
-                      <span className="block text-[16px] font-bold leading-6 text-[#111111]">Standard delivery</span>
-                      <span className="block text-[14px] leading-5 text-[#666666]">{memberCart.freeShipping ? 'Free for KOVENIK members' : `Flat ₹${SHIPPING_FEE} per order · free for members`}</span>
+                      <span className="block text-[16px] font-bold leading-6 text-[#0A0A0A]">Standard delivery</span>
+                      <span className="block text-[14px] leading-5 text-[#2A2A2A]">{memberCart.freeShipping ? 'Free for KOVENIK members' : `Flat ₹${SHIPPING_FEE} per order · free for members`}</span>
                     </span>
-                    <span className="shrink-0 rounded-full bg-[#111111] px-2.5 py-1 text-[12px] font-bold tracking-[0.06em] text-white">
+                    <span className="shrink-0 rounded-full bg-[#0A0A0A] px-2 py-1 text-[12px] font-bold tracking-[0.06em] text-white">
                       {shipping === 0 ? 'FREE' : formatINR(shipping)}
                     </span>
                   </div>
 
-                  <p className="flex items-center gap-2 text-[13px] text-[#666666]">
+                  <p className="flex items-center gap-2 text-[13px] text-[#2A2A2A]">
                     <Zap className="h-4 w-4 shrink-0" aria-hidden /> Express delivery is coming soon.
                   </p>
                 </div>
 
                 {selectedAddress && (
-                  <p className="mt-4 flex items-start gap-2 text-[14px] leading-5 text-[#444444] sm:text-[15px]">
-                    <MapPin className="mt-0.5 h-4 w-4 shrink-0" aria-hidden />
+                  <p className="mt-4 flex items-start gap-2 text-[14px] leading-5 text-[#2A2A2A] sm:text-[15px]">
+                    <MapPin className="mt-1 h-4 w-4 shrink-0" aria-hidden />
                     <span>
-                      Delivering to pincode <strong className="font-semibold text-[#111111]">{selectedAddress.pincode}</strong> ·{' '}
+                      Delivering to pincode <strong className="font-semibold text-[#0A0A0A]">{selectedAddress.pincode}</strong> ·{' '}
                       {selectedAddress.city}, {selectedAddress.state}
                     </span>
                   </p>
@@ -546,7 +546,7 @@ function CheckoutPageView() {
             <div className="space-y-4 lg:hidden">
               <MobilePriceDetails pricing={pricing} couponCode={coupon.couponCode} />
               <div className="ck-panel p-4">
-                <p className="text-center text-[15px] text-[#666666]">{paymentNote}</p>
+                <p className="text-center text-[15px] text-[#2A2A2A]">{paymentNote}</p>
                 <AcceptedRow />
               </div>
             </div>
@@ -568,12 +568,12 @@ function CheckoutPageView() {
 
       {/* mobile dock */}
       <div className="fixed inset-x-0 bottom-0 z-40 rounded-t-2xl border-t border-[#E5E5E5] bg-white shadow-[0_-10px_30px_-12px_rgba(17,17,17,.18)] lg:hidden">
-        <div className="mx-auto flex max-w-[640px] items-center gap-4 px-4 pb-[calc(0.75rem+env(safe-area-inset-bottom))] pt-3">
+        <div className="mx-auto flex max-w-[640px] items-center gap-4 px-4 pb-[calc(0.75rem+env(safe-area-inset-bottom))] pt-4">
           <div className="shrink-0">
-            <p className="text-[13px] text-[#666666]">Total payable</p>
-            <strong className="text-[24px] font-bold leading-none tabular-nums text-[#111111]">{formatINR(total)}</strong>
+            <p className="text-[13px] text-[#2A2A2A]">Total payable</p>
+            <strong className="text-[24px] font-bold leading-none tabular-nums text-[#0A0A0A]">{formatINR(total)}</strong>
             {totalSavings > 0 && (
-              <p className="mt-1 text-[12px] font-semibold text-[#111111]">You save {formatINR(totalSavings)}</p>
+              <p className="mt-1 text-[12px] font-semibold text-[#0A0A0A]">You save {formatINR(totalSavings)}</p>
             )}
           </div>
           <PlaceOrderButton label={ctaLabel} busy={busy} total={total} showTotal={false} className="!min-h-[52px] min-w-0 flex-1 !px-3" />

@@ -58,14 +58,14 @@ export function MemberPriceTag({
         aria-label={`${info.isMember ? 'Your member price' : 'Member price'} ${rupees(info.memberPrice)}, ${info.isMember ? 'you save' : 'save'} ${rupees(info.saving)}${info.isMember ? '' : ', join membership'}`}
         // The ::before stretches the tap area to 44px tall without changing how big the pill looks.
         className={cn(
-          "relative mt-1.5 inline-flex max-w-full flex-wrap items-center gap-x-2 self-start rounded-[3px] bg-gradient-to-r from-[#F1F1EF] via-[#F6EAE8] to-[#FBE4E1] px-2 py-1 text-[12px] leading-5 text-[#111111] before:absolute before:inset-x-0 before:-inset-y-2 before:content-[''] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#111111]",
+          "relative mt-2 inline-flex max-w-full flex-wrap items-center gap-x-2 self-start rounded-md bg-gradient-to-r from-[#F5F5F5] via-[#F5F5F5] to-[#F5F5F5] px-2 py-1 text-[12px] leading-5 text-[#0A0A0A] before:absolute before:inset-x-0 before:-inset-y-2 before:content-[''] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#0A0A0A]",
           className
         )}
       >
-        <span>{info.isMember ? 'Your price' : 'Member price'}</span>
+        <span>Member price</span>
         <strong className="whitespace-nowrap font-bold tabular-nums">{rupees(info.memberPrice)}</strong>
         {/* "Save ₹X" and "Join" always travel together: on a very narrow card they drop to the second line as a pair. */}
-        <span className="inline-flex gap-x-1.5 whitespace-nowrap">
+        <span className="inline-flex gap-x-2 whitespace-nowrap">
           <span>{info.isMember ? 'You save' : 'Save'} {rupees(info.saving)}</span>
           {!info.isMember && <span className="font-semibold underline underline-offset-2">Join</span>}
         </span>
@@ -74,21 +74,21 @@ export function MemberPriceTag({
   }
 
   return (
-    <div className={cn('mt-2 flex min-w-0 items-center gap-2 rounded-[3px] bg-[#F3F3F1] px-2.5 py-2', className)}>
+    <div className={cn('mt-2 flex min-w-0 items-center gap-2 rounded-md bg-[#F5F5F5] px-2 py-2', className)}>
       <MemberBadge size={18} label={false} tone="ink" className="shrink-0" />
-      <div className="min-w-0 flex-1 text-[#111111]">
-        <p className="flex flex-col leading-tight md:flex-row md:items-baseline md:gap-1.5 md:whitespace-nowrap">
-          <span className="text-[11px] font-medium text-[#666666] md:text-[12px]">Member price</span>
+      <div className="min-w-0 flex-1 text-[#0A0A0A]">
+        <p className="flex flex-col leading-tight md:flex-row md:items-baseline md:gap-2 md:whitespace-nowrap">
+          <span className="text-[11px] font-medium text-[#2A2A2A] md:text-[12px]">Member price</span>
           <strong className="text-[14px] font-bold tabular-nums">{rupees(info.memberPrice)}</strong>
         </p>
         {info.isMember ? (
-          <p className="mt-0.5 truncate text-[11px] font-medium leading-tight text-[#444444] md:text-[12px]">
+          <p className="mt-1 truncate text-[11px] font-medium leading-tight text-[#2A2A2A] md:text-[12px]">
             You save {rupees(info.saving)}
           </p>
         ) : (
           <Link
             href="/membership"
-            className="mt-0.5 block truncate text-[11px] font-medium leading-tight text-[#444444] underline underline-offset-2 hover:text-[#111111] md:text-[12px]"
+            className="mt-1 block truncate text-[11px] font-medium leading-tight text-[#2A2A2A] underline underline-offset-2 hover:text-[#0A0A0A] md:text-[12px]"
           >
             Save {rupees(info.saving)} · Join
           </Link>
@@ -118,7 +118,7 @@ export function MemberPriceNote({
         info.isMember ? 'View your membership' : 'View membership'
       }`}
       className={cn(
-        'group flex w-full items-center gap-3 rounded-[3px] border border-[#EADFC8] bg-[#FAF4E6] px-3.5 py-3 text-[#111111] transition-colors hover:bg-[#F6ECD6]',
+        'group flex w-full items-center gap-4 rounded-md border border-[#E5E5E5] bg-[#F5F5F5] px-4 py-4 text-[#0A0A0A] transition-colors hover:bg-[#F6ECD6]',
         className
       )}
     >
@@ -148,7 +148,7 @@ export function CouponOfferLine({ couponPrice, className }: { couponPrice: numbe
   return (
     <div
       className={cn(
-        'flex flex-wrap items-center gap-x-3 gap-y-1.5 border-y border-dashed border-[var(--line)] py-3.5 text-[14px] text-[var(--charcoal)]',
+        'flex flex-wrap items-center gap-x-4 gap-y-2 border-y border-dashed border-[var(--line)] py-4 text-[14px] text-[var(--charcoal)]',
         className
       )}
     >
@@ -173,7 +173,7 @@ export function CouponOfferLine({ couponPrice, className }: { couponPrice: numbe
 export function MemberLineSaving({ saving, className }: { saving: number; className?: string }) {
   if (saving <= 0) return null;
   return (
-    <p className={cn('flex items-center gap-1.5 text-xs font-semibold', className)} style={{ color: MEMBER_RED }}>
+    <p className={cn('flex items-center gap-2 text-xs font-semibold', className)} style={{ color: MEMBER_RED }}>
       <MemberBadge size={14} label={false} />
       Member savings {formatINR(saving)}
     </p>

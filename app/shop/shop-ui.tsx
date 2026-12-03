@@ -40,11 +40,11 @@ const TOAST_STYLE: Record<
   ToastVariant,
   { bg: string; border: string; accent: string; bar: string }
 > = {
-  stock: { bg: '#FDECEA', border: 'rgba(179,38,30,.4)', accent: '#B3261E', bar: '#B3261E' },
-  low: { bg: '#FDECEA', border: 'rgba(229, 57, 53,.55)', accent: '#E53935', bar: '#E53935' },
-  bag: { bg: '#FFFFFF', border: '#E5E5E5', accent: '#111111', bar: '#E53935' },
-  filter: { bg: '#FFFFFF', border: '#E5E5E5', accent: '#111111', bar: '#E53935' },
-  wish: { bg: '#FFFFFF', border: '#E5E5E5', accent: '#111111', bar: '#E53935' },
+  stock: { bg: '#F5F5F5', border: 'rgba(179,38,30,.4)', accent: '#E10600', bar: '#E10600' },
+  low: { bg: '#F5F5F5', border: 'rgba(229, 57, 53,.55)', accent: '#E10600', bar: '#E10600' },
+  bag: { bg: '#FFFFFF', border: '#E5E5E5', accent: '#0A0A0A', bar: '#E10600' },
+  filter: { bg: '#FFFFFF', border: '#E5E5E5', accent: '#0A0A0A', bar: '#E10600' },
+  wish: { bg: '#FFFFFF', border: '#E5E5E5', accent: '#0A0A0A', bar: '#E10600' },
 };
 
 export function useToasts() {
@@ -97,16 +97,16 @@ function ToastItem({ toast, onDismiss }: { toast: KvToast; onDismiss: (id: numbe
   return (
     <div
       role="status"
-      className="kv-toast pointer-events-auto w-full p-3.5 pr-11 text-[#111111]"
+      className="kv-toast pointer-events-auto w-full p-4 pr-12 text-[#0A0A0A]"
       style={{ background: s.bg, border: `1px solid ${s.border}` }}
     >
-      <div className="flex items-start gap-3">
+      <div className="flex items-start gap-4">
         {toast.thumb ? (
           // eslint-disable-next-line @next/next/no-img-element
-          <img
+          <img loading="lazy" decoding="async"
             src={toast.thumb}
             alt=""
-            className="h-11 w-11 shrink-0 rounded-[10px] border border-[#111111]/20 object-cover"
+            className="h-11 w-11 shrink-0 rounded-md border border-[#0A0A0A]/20 object-cover"
           />
         ) : (
           <span
@@ -123,15 +123,15 @@ function ToastItem({ toast, onDismiss }: { toast: KvToast; onDismiss: (id: numbe
           >
             {TOAST_LABEL[toast.variant]}
           </p>
-          <p className="mt-1 text-[13px] leading-snug text-[#111111]">{toast.message}</p>
+          <p className="mt-1 text-[13px] leading-snug text-[#0A0A0A]">{toast.message}</p>
           {toast.actions && toast.actions.length > 0 && (
-            <div className="mt-2.5 flex flex-wrap gap-2">
+            <div className="mt-2 flex flex-wrap gap-2">
               {toast.actions.map((a) => {
                 const cls = cn(
-                  'inline-flex min-h-[32px] items-center rounded-full border px-3.5 text-[10px] font-extrabold uppercase tracking-[0.14em] transition hover:brightness-125',
+                  'inline-flex min-h-[32px] items-center rounded-full border px-4 text-[10px] font-extrabold uppercase tracking-[0.14em] transition hover:brightness-125',
                   a.primary
-                    ? 'border-transparent bg-[#222222] text-[#FFFFFF]'
-                    : 'border-[#111111]/25 bg-transparent text-[#111111]'
+                    ? 'border-transparent bg-[#2A2A2A] text-[#FFFFFF]'
+                    : 'border-[#0A0A0A]/25 bg-transparent text-[#0A0A0A]'
                 );
                 return a.href ? (
                   <Link key={a.label} href={a.href} className={cls} onClick={() => onDismiss(toast.id)}>
@@ -159,7 +159,7 @@ function ToastItem({ toast, onDismiss }: { toast: KvToast; onDismiss: (id: numbe
         type="button"
         aria-label="Dismiss notification"
         onClick={() => onDismiss(toast.id)}
-        className="absolute right-1 top-1 flex h-11 w-11 items-center justify-center rounded-full text-[#111111]/70 transition hover:text-[#111111]"
+        className="absolute right-1 top-1 flex h-11 w-11 items-center justify-center rounded-full text-[#0A0A0A]/70 transition hover:text-[#0A0A0A]"
       >
         <X className="h-4 w-4" />
       </button>
@@ -182,7 +182,7 @@ export function ToastStack({
   return (
     <div
       aria-live="polite"
-      className="pointer-events-none fixed inset-x-3 top-[172px] z-[200] flex flex-col gap-3 sm:left-auto sm:right-4 sm:w-[380px] lg:right-6 lg:top-[140px]"
+      className="pointer-events-none fixed inset-x-3 top-[172px] z-[200] flex flex-col gap-4 sm:left-auto sm:right-4 sm:w-[380px] lg:right-6 lg:top-[140px]"
     >
       {toasts.map((t) => (
         <ToastItem key={t.id} toast={t} onDismiss={onDismiss} />

@@ -67,7 +67,7 @@ export function FilterSidebar({
 
   return (
     <aside aria-label="Filters" className="relative z-0 hidden border-r border-[var(--line)] lg:block">
-      <div ref={innerRef} className="sticky self-start pb-8 pl-6 pr-5 pt-6" style={{ top }}>
+      <div ref={innerRef} className="sticky self-start pb-8 pl-6 pr-6 pt-6" style={{ top }}>
         <div className="flex items-center justify-between border-b border-[var(--line-2)] pb-4">
           <h2 className="kvl-eyebrow text-[15px] text-[var(--ink)]">Filters</h2>
           <button

@@ -38,7 +38,7 @@ export function PriceRange({
     'block h-[18px] w-[18px] rounded-full border-[1.5px] border-[var(--ink)] bg-[var(--ivory)] outline-none focus-visible:ring-2 focus-visible:ring-[var(--ink)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--ivory)]';
 
   const field = (which: 'min' | 'max') => (
-    <label className="flex h-11 min-w-0 flex-1 items-center gap-1.5 border border-[var(--line)] px-3 text-[15px] text-[var(--ink)] focus-within:border-[var(--ink)]">
+    <label className="flex h-12 min-w-0 flex-1 items-center gap-1 rounded-md border border-[var(--grey-400)] px-2 text-[15px] text-[var(--ink)] focus-within:border-[var(--red)] focus-within:shadow-[var(--focus-ring)]">
       <span className="text-[var(--soft)]" aria-hidden>
         ₹
       </span>
@@ -71,7 +71,7 @@ export function PriceRange({
           setHi(String(v[1]));
         }}
         onValueCommit={(v) => commit(v[0], v[1])}
-        className="relative flex h-6 w-full touch-none select-none items-center px-[9px]"
+        className="relative flex h-6 w-full touch-none select-none items-center px-[8px]"
       >
         <SliderPrimitive.Track className="relative h-px w-full grow bg-[var(--line)]">
           <SliderPrimitive.Range className="absolute h-[2px] -translate-y-1/2 bg-[var(--ink)]" style={{ top: '50%' }} />
@@ -79,7 +79,7 @@ export function PriceRange({
         <SliderPrimitive.Thumb aria-label="Minimum price" className={thumb} />
         <SliderPrimitive.Thumb aria-label="Maximum price" className={thumb} />
       </SliderPrimitive.Root>
-      <div className="mt-3 flex items-center gap-3">
+      <div className="mt-4 flex items-center gap-4">
         {field('min')}
         <span aria-hidden className="text-[var(--soft)]">
           –

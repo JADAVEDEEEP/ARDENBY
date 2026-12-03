@@ -1,6 +1,6 @@
 import { cn } from '@/lib/utils';
 
-export const MEMBER_RED = '#C8211F';
+export const MEMBER_RED = '#E10600';
 
 /**
  * The one KOVENIK membership mark: an all-red shield with a K, and "MEMBER" underneath.
@@ -22,7 +22,7 @@ export function MemberBadge({
   return (
     <span
       className={cn('inline-flex flex-col items-center leading-none', className)}
-      style={{ color: tone === 'ink' ? '#111111' : MEMBER_RED }}
+      style={{ color: tone === 'ink' ? '#0A0A0A' : MEMBER_RED }}
       role="img"
       aria-label="KOVENIK Member"
     >
@@ -46,7 +46,7 @@ export function MemberBadge({
       </svg>
       {label && (
         <span
-          className="mt-[3px] font-bold uppercase"
+          className="mt-[4px] font-bold uppercase"
           style={{ fontSize: Math.max(7, Math.round(size * 0.27)), letterSpacing: '0.18em', paddingLeft: '0.18em' }}
         >
           Member

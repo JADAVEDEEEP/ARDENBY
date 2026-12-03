@@ -44,25 +44,25 @@ export function PromoBanner({ products }: { products: Product[] }) {
           <p className="text-[12px] font-bold uppercase tracking-[0.28em] text-kv-gold-dark md:text-[13px]">
             Featured collection
           </p>
-          <h2 id="home-featured" className="mt-4 font-oswald text-[48px] font-bold uppercase leading-[0.95] text-white md:text-[84px] lg:mt-[clamp(8px,2svh,16px)] lg:text-[clamp(44px,11svh,84px)]">
+          <h2 id="home-featured" className="mt-4 text-[48px] font-bold uppercase leading-[0.95] text-white md:text-[84px] lg:mt-[clamp(8px,2svh,16px)] lg:text-[clamp(44px,11svh,84px)]">
             The Print
             <br />
             Club
           </h2>
-          <p className="mt-5 max-w-[460px] text-[15px] leading-[1.6] text-kv-mist md:text-[17px] lg:mt-[clamp(8px,2svh,20px)]">
+          <p className="mt-6 max-w-[460px] text-[15px] leading-[1.6] text-kv-mist md:text-[17px] lg:mt-[clamp(8px,2svh,20px)]">
             Bold graphic streetwear designs from KOVENIK.
           </p>
 
-          <div className="mt-7 flex flex-col gap-3 sm:flex-row lg:mt-[clamp(12px,3svh,28px)]">
+          <div className="mt-8 flex flex-col gap-4 sm:flex-row lg:mt-[clamp(12px,3svh,28px)]">
             <Link
               href="/shop?category=the-print-club"
-              className="inline-flex min-h-[48px] items-center justify-center bg-kv-gold px-8 text-[14px] font-bold uppercase tracking-[0.1em] text-white transition-colors hover:bg-kv-gold-dark md:min-h-[52px] md:text-[15px]"
+              className="inline-flex min-h-[48px] items-center justify-center bg-kv-gold px-8 text-[14px] font-bold uppercase tracking-[0.1em] text-white transition-colors hover:bg-kv-gold-dark md:min-h-[48px] md:text-[15px]"
             >
               Shop the drop
             </Link>
             <Link
               href="/shop"
-              className="inline-flex min-h-[48px] items-center justify-center border-2 border-white px-8 text-[14px] font-bold uppercase tracking-[0.1em] text-white transition-colors hover:bg-white hover:text-kv-ink md:min-h-[52px] md:text-[15px]"
+              className="inline-flex min-h-[48px] items-center justify-center border-2 border-white px-8 text-[14px] font-bold uppercase tracking-[0.1em] text-white transition-colors hover:bg-white hover:text-kv-ink md:min-h-[48px] md:text-[15px]"
             >
               View lookbook
             </Link>
@@ -71,11 +71,11 @@ export function PromoBanner({ products }: { products: Product[] }) {
           {drop.length > 0 && (
             <div className="mt-9 lg:mt-[clamp(12px,4svh,36px)]">
               <p className="text-[12px] font-bold uppercase tracking-[0.2em] text-kv-gold-dark md:text-[13px]">In this drop</p>
-              <ul className="mt-3 grid grid-cols-3 gap-3 md:flex md:gap-4">
+              <ul className="mt-4 grid grid-cols-3 gap-4 md:flex md:gap-4">
                 {drop.map((p) => (
                   <li key={p.id} className="min-w-0 md:w-[104px] lg:w-[clamp(72px,13svh,104px)]">
                     <Link href={`/product/${p.slug}`} className="group block">
-                      <span className="relative block aspect-[104/128] w-full overflow-hidden bg-kv-img">
+                      <span className="relative block aspect-[104/128] w-full overflow-hidden rounded-lg bg-kv-img">
                         <SafeImage
                           src={p.images[0]}
                           alt={p.name}

@@ -45,11 +45,11 @@ function Field({
   children: React.ReactNode;
 }) {
   return (
-    <label className="block space-y-1.5">
-      <span className="text-[15px] font-semibold text-[#111111]">{label}</span>
+    <label className="block space-y-2">
+      <span className="text-[15px] font-semibold text-[#0A0A0A]">{label}</span>
       {children}
       {error && (
-        <span role="alert" className="flex items-center gap-1.5 text-[14px] font-medium text-[#C8211F]">
+        <span role="alert" className="flex items-center gap-2 text-[14px] font-medium text-[#E10600]">
           <AlertCircle className="h-4 w-4 shrink-0" /> {error}
         </span>
       )}
@@ -126,10 +126,10 @@ function AddressModal({
     />
   );
 
-  const sectionLabel = 'text-[13px] font-semibold uppercase tracking-[0.08em] text-[#666666]';
+  const sectionLabel = 'text-[13px] font-semibold uppercase tracking-[0.08em] text-[#2A2A2A]';
 
   const modal = (
-    <div className="ck-scope fixed inset-0 z-[9500] flex items-center justify-center bg-black/50 p-3 backdrop-blur-sm sm:p-6"
+    <div className="ck-scope fixed inset-0 z-[9500] flex items-center justify-center bg-black/50 p-4 backdrop-blur-sm sm:p-6"
       onMouseDown={(e) => e.target === e.currentTarget && !saving && onClose()}>
       <motion.div
         initial={{ opacity: 0, y: 18 }}
@@ -137,22 +137,22 @@ function AddressModal({
         role="dialog"
         aria-modal="true"
         aria-labelledby="address-modal-title"
-        className="flex w-full max-w-xl flex-col overflow-hidden rounded-[16px] border border-[#E5E5E5] bg-white md:max-w-5xl"
+        className="flex w-full max-w-xl flex-col overflow-hidden rounded-md border border-[#E5E5E5] bg-white md:max-w-5xl"
         style={{ maxHeight: 'calc(100dvh - 1.5rem)' }}
       >
-        <div className="flex shrink-0 items-center justify-between border-b border-[#E5E5E5] px-5 py-4 sm:px-6">
+        <div className="flex shrink-0 items-center justify-between border-b border-[#E5E5E5] px-6 py-4 sm:px-6">
           <div>
             <h3 id="address-modal-title" className="ck-h">
               {editingId ? 'Edit address' : 'Add new address'}
             </h3>
-            <p className="mt-0.5 text-[14px] text-[#666666]">Pin your location on the map, then confirm your details.</p>
+            <p className="mt-1 text-[14px] text-[#2A2A2A]">Pin your location on the map, then confirm your details.</p>
           </div>
           <button
             type="button"
             onClick={onClose}
             disabled={saving}
             aria-label="Close"
-            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[#E5E5E5] text-[#111111] hover:border-[#111111] disabled:opacity-50"
+            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[#E5E5E5] text-[#0A0A0A] hover:border-[#0A0A0A] disabled:opacity-50"
           >
             <X className="h-4 w-4" />
           </button>
@@ -180,14 +180,14 @@ function AddressModal({
         >
          <div className="ck-scroll min-h-0 flex-1 overflow-y-auto overscroll-contain md:grid md:grid-cols-2 md:items-start">
           {/* Left: find the place */}
-          <section aria-label="Location" className="space-y-3 border-b border-[#E5E5E5] p-5 sm:p-6 md:border-b-0 md:border-r">
+          <section aria-label="Location" className="space-y-4 border-b border-[#E5E5E5] p-6 sm:p-6 md:border-b-0 md:border-r">
             <p className={sectionLabel}>1 · Find your location</p>
             <CurrentLocationButton onPick={applyPicked} inputClassName="ck-input" />
             <SavedPinNotice latitude={form.latitude} longitude={form.longitude} onClear={() => set({ latitude: null, longitude: null })} />
           </section>
 
           {/* Right: confirm the details */}
-          <section aria-label="Delivery details" className="space-y-4 p-5 sm:p-6">
+          <section aria-label="Delivery details" className="space-y-4 p-6 sm:p-6">
             <p className={sectionLabel}>2 · Delivery details</p>
 
             <div className="grid gap-4 sm:grid-cols-2">
@@ -222,8 +222,8 @@ function AddressModal({
               {input('state', 'Gujarat')}
             </Field>
 
-            <fieldset className="space-y-1.5">
-              <legend className="text-[15px] font-semibold text-[#111111]">Address type</legend>
+            <fieldset className="space-y-2">
+              <legend className="text-[15px] font-semibold text-[#0A0A0A]">Address type</legend>
               <div role="radiogroup" aria-label="Address type" className="grid grid-cols-3 gap-2">
                 {['Home', 'Work', 'Other'].map((type) => {
                   const active = form.address_type === type;
@@ -235,7 +235,7 @@ function AddressModal({
                       aria-checked={active}
                       onClick={() => set({ address_type: type })}
                       className={`min-h-[44px] border text-[15px] font-semibold transition-colors ${
-                        active ? 'border-[#111111] bg-[#111111] text-white' : 'border-[#BDBDBD] bg-white text-[#111111] hover:border-[#111111]'
+                        active ? 'border-[#0A0A0A] bg-[#0A0A0A] text-white' : 'border-[#8A8A8A] bg-white text-[#0A0A0A] hover:border-[#0A0A0A]'
                       }`}
                     >
                       {type}
@@ -245,12 +245,12 @@ function AddressModal({
               </div>
             </fieldset>
 
-            <label className="flex min-h-[44px] items-center gap-3 text-[16px] text-[#111111]">
+            <label className="flex min-h-[44px] items-center gap-4 text-[16px] text-[#0A0A0A]">
               <input
                 type="checkbox"
                 checked={form.is_default}
                 onChange={(e) => set({ is_default: e.target.checked })}
-                className="h-5 w-5 accent-[#111111]"
+                className="h-5 w-5 accent-[#0A0A0A]"
               />
               Make this my default address
             </label>
@@ -258,16 +258,16 @@ function AddressModal({
             {error && (
               <div
                 role="alert"
-                className="flex items-start gap-2 rounded-[4px] border border-[#C8211F] bg-white px-4 py-3 text-[15px] text-[#C8211F]"
+                className="flex items-start gap-2 rounded-md border border-[#E10600] bg-white px-4 py-4 text-[15px] text-[#E10600]"
               >
-                <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
+                <AlertCircle className="mt-1 h-4 w-4 shrink-0" />
                 {error}
               </div>
             )}
           </section>
          </div>
 
-          <div className="flex shrink-0 flex-row gap-3 border-t border-[#E5E5E5] bg-[#FFFFFF] px-5 py-4 sm:justify-end sm:px-6">
+          <div className="flex shrink-0 flex-row gap-4 border-t border-[#E5E5E5] bg-[#FFFFFF] px-6 py-4 sm:justify-end sm:px-6">
             <button type="button" onClick={onClose} disabled={saving} className="ck-ghost flex-1 sm:flex-none">
               Cancel
             </button>
@@ -457,12 +457,12 @@ export function AddressManager({
 
   return (
     <>
-      <div className="space-y-3">
+      <div className="space-y-4">
 
         {error && (
           <div
             role="alert"
-            className="flex flex-wrap items-center justify-between gap-3 rounded-[4px] border border-[#C8211F] bg-white px-4 py-3 text-[15px] text-[#C8211F]"
+            className="flex flex-wrap items-center justify-between gap-4 rounded-md border border-[#E10600] bg-white px-4 py-4 text-[15px] text-[#E10600]"
           >
             <span className="flex items-center gap-2">
               <AlertCircle className="h-4 w-4 shrink-0" />
@@ -491,14 +491,14 @@ export function AddressManager({
 
         {loading ? (
           <div
-            className="flex min-h-[140px] items-center justify-center rounded-[8px] border border-[#E5E5E5] bg-[#F5F5F5]"
+            className="flex min-h-[140px] items-center justify-center rounded-md border border-[#E5E5E5] bg-[#F5F5F5]"
             aria-busy="true"
             aria-label="Loading addresses"
           >
-            <Loader2 className="h-6 w-6 animate-spin text-[#4A4A4A]" />
+            <Loader2 className="h-6 w-6 animate-spin text-[#2A2A2A]" />
           </div>
         ) : (
-          <div className="grid gap-3 md:grid-cols-2">
+          <div className="grid gap-4 md:grid-cols-2">
             {addresses.map((a) => {
               const on = selectedAddressId === a.id;
 
@@ -509,43 +509,43 @@ export function AddressManager({
                     onClick={() => onSelect(a)}
                     role="radio"
                     aria-checked={on}
-                    className="flex-1 rounded-t-[8px] p-4 text-left sm:p-5"
+                    className="flex-1 rounded-t-md p-4 text-left sm:p-6"
                   >
-                    <div className="flex items-start gap-3">
+                    <div className="flex items-start gap-4">
                       <span
                         aria-hidden
-                        className={`mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full border-2 ${
-                          on ? 'border-[#111111]' : 'border-[#BDBDBD]'
+                        className={`mt-1 flex h-6 w-6 shrink-0 items-center justify-center rounded-full border-2 ${
+                          on ? 'border-[#0A0A0A]' : 'border-[#8A8A8A]'
                         }`}
                       >
-                        {on && <span className="h-3 w-3 rounded-full bg-[#111111]" />}
+                        {on && <span className="h-3 w-3 rounded-full bg-[#0A0A0A]" />}
                       </span>
 
                       <div className="min-w-0 flex-1">
                         <div className="flex flex-wrap items-center gap-2">
-                          <p className="break-words text-[16px] font-bold leading-6 text-[#111111]">{a.name}</p>
-                          <span className="rounded-full border border-[#E5E5E5] bg-[#F5F5F5] px-2.5 py-0.5 text-[12px] font-semibold text-[#111111]">
+                          <p className="break-words text-[16px] font-bold leading-6 text-[#0A0A0A]">{a.name}</p>
+                          <span className="rounded-full border border-[#E5E5E5] bg-[#F5F5F5] px-2 py-1 text-[12px] font-semibold text-[#0A0A0A]">
                             {a.address_type || 'Address'}
                           </span>
                           {Boolean(a.is_default) && (
-                            <span className="rounded-full bg-[#111111] px-2.5 py-0.5 text-[12px] font-semibold text-white">Default</span>
+                            <span className="rounded-full bg-[#0A0A0A] px-2 py-1 text-[12px] font-semibold text-white">Default</span>
                           )}
                         </div>
-                        <p className="mt-2 break-words text-[15px] leading-6 text-[#555555]">
+                        <p className="mt-2 break-words text-[15px] leading-6 text-[#2A2A2A]">
                           {a.address}
                           <br />
                           {a.city}, {a.state} {a.pincode}
                         </p>
-                        <p className="mt-1.5 text-[15px] text-[#555555]">{maskPhone(a.phone)}</p>
+                        <p className="mt-2 text-[15px] text-[#2A2A2A]">{maskPhone(a.phone)}</p>
                       </div>
                     </div>
                   </button>
 
-                  <div className="flex flex-wrap items-center gap-x-4 border-t border-[#EDEDED] px-4 pl-[52px] sm:pl-[56px] sm:pr-5">
+                  <div className="flex flex-wrap items-center gap-x-4 border-t border-[#E5E5E5] px-4 pl-[48px] sm:pl-[64px] sm:pr-6">
                     <button
                       type="button"
                       onClick={() => openEdit(a)}
-                      className="min-h-[44px] text-[15px] font-semibold text-[#111111] underline underline-offset-4"
+                      className="min-h-[44px] text-[15px] font-semibold text-[#0A0A0A] underline underline-offset-4"
                     >
                       Edit
                     </button>
@@ -554,7 +554,7 @@ export function AddressManager({
                         type="button"
                         onClick={() => void makeDefault(a.id)}
                         disabled={saving}
-                        className="min-h-[44px] text-[15px] font-medium text-[#444444] underline underline-offset-4 disabled:opacity-40"
+                        className="min-h-[44px] text-[15px] font-medium text-[#2A2A2A] underline underline-offset-4 disabled:opacity-40"
                       >
                         Set as default
                       </button>
@@ -563,7 +563,7 @@ export function AddressManager({
                       type="button"
                       onClick={() => void removeAddress(a.id)}
                       disabled={saving}
-                      className="ml-auto min-h-[44px] text-[15px] font-semibold text-[#C8211F] underline underline-offset-4 disabled:opacity-40"
+                      className="ml-auto min-h-[44px] text-[15px] font-semibold text-[#E10600] underline underline-offset-4 disabled:opacity-40"
                     >
                       Delete
                     </button>
@@ -575,9 +575,9 @@ export function AddressManager({
             <button
               type="button"
               onClick={openAdd}
-              className="group flex min-h-[52px] items-center justify-center gap-2.5 rounded-[8px] border border-dashed border-[#BDBDBD] bg-[#FAFAFA] px-4 text-[15px] font-semibold text-[#111111] transition hover:border-[#111111] md:col-span-2"
+              className="group flex min-h-[48px] items-center justify-center gap-2 rounded-md border border-dashed border-[#8A8A8A] bg-[#F5F5F5] px-4 text-[15px] font-semibold text-[#0A0A0A] transition hover:border-[#0A0A0A] md:col-span-2"
             >
-              <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[#111111] text-white">
+              <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[#0A0A0A] text-white">
                 <Plus className="h-4 w-4" />
               </span>
               Add new address

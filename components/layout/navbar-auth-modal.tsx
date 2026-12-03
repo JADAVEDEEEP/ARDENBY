@@ -23,11 +23,11 @@ import {
   X,
 } from 'lucide-react';
 
-const SERIF = 'var(--font-oswald), Impact, sans-serif';
+const SERIF = 'var(--font-inter), system-ui, sans-serif';
 
 const GOLD_TEXT_STYLE = {
   fontFamily: SERIF,
-  color: '#E53935',
+  color: '#E10600',
 } as const;
 
 const PHOTO_STYLE = {
@@ -47,26 +47,26 @@ const METAL_BG = 'none';
 const CARD_BG = 'none';
 
 const INPUT_CLASS =
-  'h-[54px] w-full rounded-none border bg-[#EFEFEF] px-4 text-[15px] text-[#111111] outline-none transition focus:bg-[#F5F5F5] placeholder:text-[#6B6B6B]';
+  'h-[54px] w-full rounded-none border bg-[#F5F5F5] px-4 text-[15px] text-[#0A0A0A] outline-none transition focus:bg-[#F5F5F5] placeholder:text-[#2A2A2A]';
 
 const INPUT_OK_CLASS =
-  'border-transparent focus:border-[#111111]';
+  'border-transparent focus:border-[#0A0A0A]';
 
 const INPUT_ERR_CLASS =
-  'border-[#C62828] focus:border-[#C62828]';
+  'border-[#E10600] focus:border-[#E10600]';
 
 const GOLD_BUTTON_CLASS =
-  'flex h-[56px] w-full items-center justify-center gap-3 rounded-none bg-[#C62828] px-6 text-[15px] font-bold tracking-[0.2em] text-[#FFFFFF] shadow-[0_10px_24px_rgba(0,0,0,0.12)] transition duration-200 hover:bg-[#B71C1C] active:translate-y-px focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#C62828]/30 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:bg-[#C62828]';
+  'flex h-[56px] w-full items-center justify-center gap-4 rounded-none bg-[#E10600] px-6 text-[15px] font-bold tracking-[0.2em] text-[#FFFFFF] shadow-[0_10px_24px_rgba(0,0,0,0.12)] transition duration-200 hover:brightness-90 active:translate-y-px focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#E10600]/30 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:brightness-90';
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
-const FIELD_ERROR_CLASS = 'mt-1.5 text-[12px] font-medium text-[#C62828]';
+const FIELD_ERROR_CLASS = 'mt-2 text-[12px] font-medium text-[#E10600]';
 
 const LABEL_CLASS =
-  'mb-1.5 block text-[13px] font-bold text-[#222222]';
+  'mb-2 block text-[13px] font-bold text-[#2A2A2A]';
 
 const ERROR_CLASS =
-  'mb-5 rounded-[6px] border border-[#E53935]/40 bg-[#FDECEA] px-4 py-3 text-center text-[13px] font-medium text-[#B71C1C]';
+  'mb-6 rounded-md border border-[#E10600]/40 bg-[#F5F5F5] px-4 py-4 text-center text-[13px] font-medium text-[#E10600]';
 
 type AuthStep = 'LOGIN' | 'OTP' | 'RESET_PASSWORD';
 type OtpPurpose = 'login' | 'email_verification' | 'password_reset';
@@ -198,7 +198,7 @@ export function NavbarAuthModal({
   return createPortal(
     <AnimatePresence>
       {isOpen && (
-        <div className="chrome-scope fixed inset-0 z-[1000] overflow-y-auto bg-white text-[#111111]">
+        <div className="chrome-scope fixed inset-0 z-[1000] overflow-y-auto bg-white text-[#0A0A0A]">
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
@@ -212,7 +212,7 @@ export function NavbarAuthModal({
                 <button
                   type="button"
                   onClick={() => setIsOpen(false)}
-                  className="fixed right-3 top-3 z-[1010] flex h-11 w-11 items-center justify-center rounded-full bg-white text-[#111111] shadow-[0_2px_10px_rgba(0,0,0,0.25)] transition hover:bg-[#F2F2F2] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#C62828]/40 lg:right-5 lg:top-5"
+                  className="fixed right-3 top-3 z-[1010] flex h-11 w-11 items-center justify-center rounded-full bg-white text-[#0A0A0A] shadow-[0_2px_10px_rgba(0,0,0,0.25)] transition hover:bg-[#F5F5F5] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#E10600]/40 lg:right-5 lg:top-5"
                   aria-label="Close"
                 >
                   <X className="h-5 w-5" strokeWidth={1.8} />
@@ -244,7 +244,7 @@ export function NavbarAuthModal({
 
                 {/* Form panel */}
                 <div
-                  className="relative flex flex-col items-center justify-center bg-white px-6 pb-10 pt-6 lg:overflow-y-auto lg:px-10 lg:py-12"
+                  className="relative flex flex-col items-center justify-center bg-white px-6 pb-8 pt-6 lg:overflow-y-auto lg:px-8 lg:py-12"
                   style={{ backgroundImage: CARD_BG }}
                 >
                   <div className="relative w-full max-w-[420px]">
@@ -252,7 +252,7 @@ export function NavbarAuthModal({
                       href="/"
                       onClick={() => setIsOpen(false)}
                       aria-label="Kovenik home"
-                      className="mx-auto mb-3 block w-fit"
+                      className="mx-auto mb-4 block w-fit"
                     >
                       <KovenikWordmark height={54} />
                     </Link>
@@ -269,12 +269,12 @@ export function NavbarAuthModal({
                         >
                           <div className="mb-6 text-center">
                             <h1
-                              className="text-[40px] font-normal uppercase leading-none tracking-[0.18em] text-[#111111] md:text-[44px]"
+                              className="text-[40px] font-normal uppercase leading-none tracking-[0.18em] text-[#0A0A0A] md:text-[44px]"
                               style={{ fontFamily: 'var(--font-inter), Arial, sans-serif' }}
                             >
                               Log in
                             </h1>
-                            <span aria-hidden="true" className="mx-auto mt-5 block h-[3px] w-[72px] bg-[#C62828]" />
+                            <span aria-hidden="true" className="mx-auto mt-6 block h-[3px] w-[72px] bg-[#E10600]" />
                           </div>
 
                           {error && (
@@ -339,7 +339,7 @@ export function NavbarAuthModal({
                                 <button
                                   type="button"
                                   onClick={() => setShowPassword((v) => !v)}
-                                  className="absolute right-2 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full text-[#555555] hover:text-[#111111] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C62828]/40"
+                                  className="absolute right-2 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full text-[#2A2A2A] hover:text-[#0A0A0A] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E10600]/40"
                                   aria-label={showPassword ? 'Hide password' : 'Show password'}
                                 >
                                   {showPassword ? (
@@ -356,13 +356,13 @@ export function NavbarAuthModal({
                               )}
                             </label>
 
-                            <div className="flex items-center justify-between gap-3">
-                              <label className="flex cursor-pointer items-center gap-2 text-[12px] text-[#4A4A4A]">
+                            <div className="flex items-center justify-between gap-4">
+                              <label className="flex cursor-pointer items-center gap-2 text-[12px] text-[#2A2A2A]">
                                 <input
                                   type="checkbox"
                                   checked={rememberMe}
                                   onChange={(e) => setRememberMe(e.target.checked)}
-                                  className="h-3.5 w-3.5 accent-[#C62828]"
+                                  className="h-3.5 w-3.5 accent-[#E10600]"
                                 />
                                 Remember me
                               </label>
@@ -371,7 +371,7 @@ export function NavbarAuthModal({
                                 type="button"
                                 onClick={handleForgotPassword}
                                 disabled={isLoading}
-                                className="shrink-0 text-[12px] font-medium text-[#B71C1C] underline underline-offset-2 transition hover:text-[#111111] focus-visible:outline-none disabled:opacity-50"
+                                className="shrink-0 text-[12px] font-medium text-[#E10600] underline underline-offset-2 transition hover:text-[#0A0A0A] focus-visible:outline-none disabled:opacity-50"
                               >
                                 Forgot password?
                               </button>
@@ -389,14 +389,14 @@ export function NavbarAuthModal({
                             </button>
                           </form>
 
-                          <p className="my-3 text-center text-[12px] text-[#555555]">or</p>
+                          <p className="my-4 text-center text-[12px] text-[#2A2A2A]">or</p>
 
                           <div
-                            className={`group relative mx-auto h-[50px] w-full rounded-none focus-within:ring-4 focus-within:ring-[#111111]/15 ${
+                            className={`group relative mx-auto h-[50px] w-full rounded-none focus-within:ring-4 focus-within:ring-[#0A0A0A]/15 ${
                               isGoogleLoading ? 'opacity-70' : ''
                             }`}
                           >
-                            <div className="pointer-events-none absolute inset-0 flex items-center justify-center gap-3 rounded-none border border-[#111111] bg-[#FFFFFF] text-[14px] font-semibold text-[#111111] transition group-hover:bg-[#F5F5F5]">
+                            <div className="pointer-events-none absolute inset-0 flex items-center justify-center gap-4 rounded-none border border-[#0A0A0A] bg-[#FFFFFF] text-[14px] font-semibold text-[#0A0A0A] transition group-hover:bg-[#F5F5F5]">
                               <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
                                 <path fill="#4285F4" d="M21.35 12.27c0-.72-.06-1.42-.18-2.09H12v3.95h5.22a4.46 4.46 0 0 1-1.94 2.93v2.43h3.14c1.84-1.69 2.93-4.18 2.93-7.22Z"/>
                                 <path fill="#34A853" d="M12 21.72c2.63 0 4.84-.87 6.45-2.35l-3.14-2.43c-.87.58-1.98.93-3.31.93-2.54 0-4.69-1.72-5.46-4.03H3.3v2.51A9.74 9.74 0 0 0 12 21.72Z"/>
@@ -415,13 +415,13 @@ export function NavbarAuthModal({
                             />
                           </div>
 
-                          <p className="mt-5 text-center text-[12px] leading-5 text-[#555555]">
+                          <p className="mt-6 text-center text-[12px] leading-5 text-[#2A2A2A]">
                             By continuing, you agree to our{' '}
-                            <Link href="/terms" onClick={() => setIsOpen(false)} className="text-[#B71C1C] underline underline-offset-2">
+                            <Link href="/terms" onClick={() => setIsOpen(false)} className="text-[#E10600] underline underline-offset-2">
                               Terms
                             </Link>{' '}
                             and{' '}
-                            <Link href="/privacy" onClick={() => setIsOpen(false)} className="text-[#B71C1C] underline underline-offset-2">
+                            <Link href="/privacy" onClick={() => setIsOpen(false)} className="text-[#E10600] underline underline-offset-2">
                               Privacy Policy
                             </Link>
                             .
@@ -439,26 +439,26 @@ export function NavbarAuthModal({
                           transition={{ duration: 0.25 }}
                         >
                           <div className="mb-8 text-center">
-                            <div className="mx-auto mb-5 flex h-12 w-12 items-center justify-center rounded-full border border-[#111111]/20 bg-[#FFFFFF]">
-                              <Mail className="h-5 w-5 text-[#E53935]" strokeWidth={1.4} />
+                            <div className="mx-auto mb-6 flex h-12 w-12 items-center justify-center rounded-full border border-[#0A0A0A]/20 bg-[#FFFFFF]">
+                              <Mail className="h-5 w-5 text-[#E10600]" strokeWidth={1.4} />
                             </div>
 
-                            <p className="mb-3 text-[10px] font-bold uppercase tracking-[0.3em] text-[#E53935]">
+                            <p className="mb-4 text-[10px] font-bold uppercase tracking-[0.3em] text-[#E10600]">
                               Secure Verification
                             </p>
 
                             <h1
-                              className="text-[34px] font-normal leading-none tracking-[-0.03em] text-[#111111] sm:text-[38px]"
+                              className="text-[34px] font-normal leading-none tracking-[-0.03em] text-[#0A0A0A] sm:text-[38px]"
                               style={{ fontFamily: SERIF }}
                             >
                               Verify Your Email
                             </h1>
 
-                            <p className="mt-4 text-[13px] leading-5 text-[#4A4A4A]">
+                            <p className="mt-4 text-[13px] leading-5 text-[#2A2A2A]">
                               Enter the six-digit code sent to
                             </p>
 
-                            <p className="mt-1 break-all text-[13px] font-semibold text-[#4A4A4A]">
+                            <p className="mt-1 break-all text-[13px] font-semibold text-[#2A2A2A]">
                               {email}
                             </p>
                           </div>
@@ -476,7 +476,7 @@ export function NavbarAuthModal({
 
                           <form onSubmit={handleVerifyOtp} className="mx-auto w-full space-y-4">
                             <div
-                              className="flex justify-center gap-2 sm:gap-3"
+                              className="flex justify-center gap-2 sm:gap-4"
                               onPaste={handleOtpPaste}
                             >
                               {otp.map((digit, index) => (
@@ -492,26 +492,26 @@ export function NavbarAuthModal({
                                   value={digit}
                                   onChange={(e) => handleOtpChange(e.target.value, index)}
                                   onKeyDown={(e) => handleOtpKeyDown(e, index)}
-                                  className="h-12 w-11 rounded-none border border-[#111111]/20 bg-[#EFEFEF] text-center text-lg font-bold text-[#111111] outline-none transition focus:border-[#111111]/60 focus:ring-4 focus:ring-[#111111]/15 sm:h-[54px] sm:w-[52px]"
+                                  className="h-12 w-11 rounded-none border border-[#0A0A0A]/20 bg-[#F5F5F5] text-center text-lg font-bold text-[#0A0A0A] outline-none transition focus:border-[#0A0A0A]/60 focus:ring-4 focus:ring-[#0A0A0A]/15 sm:h-[54px] sm:w-[52px]"
                                   aria-label={`OTP digit ${index + 1}`}
                                 />
                               ))}
                             </div>
 
-                            <div className="flex items-center justify-between text-[12px] text-[#4A4A4A]">
+                            <div className="flex items-center justify-between text-[12px] text-[#2A2A2A]">
                               {canResend ? (
                                 <button
                                   type="button"
                                   onClick={handleResendOtp}
                                   disabled={isLoading}
-                                  className="font-bold text-[#E53935] hover:text-[#111111] disabled:opacity-50"
+                                  className="font-bold text-[#E10600] hover:text-[#0A0A0A] disabled:opacity-50"
                                 >
                                   RESEND OTP
                                 </button>
                               ) : (
                                 <span>
                                   Resend in{' '}
-                                  <strong className="text-[#111111]">
+                                  <strong className="text-[#0A0A0A]">
                                     00:{otpTimer < 10 ? `0${otpTimer}` : otpTimer}
                                   </strong>
                                 </span>
@@ -526,7 +526,7 @@ export function NavbarAuthModal({
                                   setOtpPurpose('login');
                                   setStep('LOGIN');
                                 }}
-                                className="hover:text-[#111111]"
+                                className="hover:text-[#0A0A0A]"
                               >
                                 ← Back to login
                               </button>
@@ -563,22 +563,22 @@ export function NavbarAuthModal({
                           transition={{ duration: 0.25 }}
                         >
                           <div className="mb-8 text-center">
-                            <div className="mx-auto mb-5 flex h-12 w-12 items-center justify-center rounded-full border border-[#111111]/20 bg-[#FFFFFF]">
-                              <Lock className="h-5 w-5 text-[#E53935]" strokeWidth={1.4} />
+                            <div className="mx-auto mb-6 flex h-12 w-12 items-center justify-center rounded-full border border-[#0A0A0A]/20 bg-[#FFFFFF]">
+                              <Lock className="h-5 w-5 text-[#E10600]" strokeWidth={1.4} />
                             </div>
 
-                            <p className="mb-3 text-[10px] font-bold uppercase tracking-[0.3em] text-[#E53935]">
+                            <p className="mb-4 text-[10px] font-bold uppercase tracking-[0.3em] text-[#E10600]">
                               Secure Reset
                             </p>
 
                             <h1
-                              className="text-[34px] font-normal leading-none tracking-[-0.03em] text-[#111111] sm:text-[38px]"
+                              className="text-[34px] font-normal leading-none tracking-[-0.03em] text-[#0A0A0A] sm:text-[38px]"
                               style={{ fontFamily: SERIF }}
                             >
                               Create New Password
                             </h1>
 
-                            <p className="mt-4 text-[13px] leading-5 text-[#4A4A4A]">
+                            <p className="mt-4 text-[13px] leading-5 text-[#2A2A2A]">
                               Create a new password for your KOVENIK account.
                             </p>
                           </div>
@@ -611,7 +611,7 @@ export function NavbarAuthModal({
                                 <button
                                   type="button"
                                   onClick={() => setShowPassword((v) => !v)}
-                                  className="absolute right-2 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full text-[#555555] hover:text-[#111111] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C62828]/40"
+                                  className="absolute right-2 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full text-[#2A2A2A] hover:text-[#0A0A0A] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E10600]/40"
                                   aria-label={showPassword ? 'Hide password' : 'Show password'}
                                 >
                                   {showPassword ? (
@@ -651,7 +651,7 @@ export function NavbarAuthModal({
                                 setOtpPurpose('login');
                                 setStep('LOGIN');
                               }}
-                              className="w-full text-center text-[12px] text-[#4A4A4A] hover:text-[#111111]"
+                              className="w-full text-center text-[12px] text-[#2A2A2A] hover:text-[#0A0A0A]"
                             >
                               ← Back to login
                             </button>

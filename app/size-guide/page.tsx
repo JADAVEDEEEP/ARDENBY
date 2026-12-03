@@ -39,13 +39,13 @@ function SizeTable({ title, head, rows }: { title: string; head: string[]; rows:
   return (
     <div className="overflow-x-auto">
       <table className="w-full min-w-[420px] border-collapse text-left text-[15px]">
-        <caption className="mb-3 text-left font-oswald text-[22px] font-semibold uppercase tracking-[0.06em] text-[#111111]">
+        <caption className="mb-4 text-left text-[22px] font-semibold uppercase tracking-[0.06em] text-[#0A0A0A]">
           {title}
         </caption>
         <thead>
-          <tr className="border-b-2 border-[#111111]">
+          <tr className="border-b-2 border-[#0A0A0A]">
             {head.map((h) => (
-              <th key={h} scope="col" className="py-3 pr-4 text-[13px] font-bold uppercase tracking-[0.12em]">
+              <th key={h} scope="col" className="py-4 pr-4 text-[13px] font-bold uppercase tracking-[0.12em]">
                 {h}
               </th>
             ))}
@@ -54,11 +54,11 @@ function SizeTable({ title, head, rows }: { title: string; head: string[]; rows:
         <tbody>
           {rows.map((r) => (
             <tr key={r[0]} className="border-b border-[#E5E5E5]">
-              <th scope="row" className="py-3 pr-4 font-bold">
+              <th scope="row" className="py-4 pr-4 font-bold">
                 {r[0]}
               </th>
               {r.slice(1).map((c, i) => (
-                <td key={i} className="py-3 pr-4 tabular-nums text-[#444444]">
+                <td key={i} className="py-4 pr-4 tabular-nums text-[#2A2A2A]">
                   {c}
                 </td>
               ))}
@@ -72,36 +72,36 @@ function SizeTable({ title, head, rows }: { title: string; head: string[]; rows:
 
 export default function SizeGuidePage() {
   return (
-    <div className="bg-white text-[#111111]">
-      <header className="bg-[#F7F5F2]">
+    <div className="bg-white text-[#0A0A0A]">
+      <header className="bg-[#F5F5F5]">
         <Container className="py-12 md:py-16">
           <Eyebrow>Help · Fit</Eyebrow>
-          <PageTitle className="mt-5">Size guide</PageTitle>
-          <p className="mt-6 max-w-[58ch] text-[18px] leading-[1.65] text-[#444444] md:text-[20px]">
+          <PageTitle className="mt-6">Size guide</PageTitle>
+          <p className="mt-6 max-w-[58ch] text-[18px] leading-[1.65] text-[#2A2A2A] md:text-[20px]">
             All figures are garment measurements in inches, laid flat. If you are between sizes, go down for a closer
             fit and up for a roomier one.
           </p>
         </Container>
       </header>
 
-      <Container className="space-y-14 py-12 md:py-16">
+      <Container className="space-y-16 py-12 md:py-16">
         <SizeTable title="Tees, shirts and hoodies" head={['Size', 'Chest', 'Length', 'Shoulder']} rows={TOPS} />
         <SizeTable title="Plus size tops" head={['Size', 'Chest', 'Length', 'Shoulder']} rows={PLUS} />
         <SizeTable title="Bottoms" head={['Size', 'Waist', 'Hip', 'Length']} rows={BOTTOMS} />
 
         <section aria-labelledby="fit-types">
-          <h2 id="fit-types" className="font-oswald text-[26px] font-semibold uppercase tracking-[0.06em]">
+          <h2 id="fit-types" className="text-[26px] font-semibold uppercase tracking-[0.06em]">
             How our fits differ
           </h2>
-          <dl className="mt-5 grid gap-6 md:grid-cols-3">
+          <dl className="mt-6 grid gap-6 md:grid-cols-3">
             {[
               ['Oversized', 'Boxy body, dropped shoulder and extra length. Most customers keep their usual size for the intended look.'],
               ['Regular', 'A classic straight cut that follows the body without clinging. True to size.'],
               ['Relaxed', 'Roomier than regular but less exaggerated than oversized. Easy movement and clean drape.'],
             ].map(([t, d]) => (
               <div key={t}>
-                <dt className="text-[13px] font-bold uppercase tracking-[0.14em] text-[#D7261E]">{t}</dt>
-                <dd className="mt-2 text-[16px] leading-[1.6] text-[#444444]">{d}</dd>
+                <dt className="text-[13px] font-bold uppercase tracking-[0.14em] text-[#E10600]">{t}</dt>
+                <dd className="mt-2 text-[16px] leading-[1.6] text-[#2A2A2A]">{d}</dd>
               </div>
             ))}
           </dl>

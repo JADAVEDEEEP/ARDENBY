@@ -27,7 +27,7 @@ export function SizeGrid({
             aria-label={out ? `${size}, sold out` : state === 'low' ? `${size}, low stock` : size}
             onClick={() => onToggle(size)}
             className={cn(
-              'relative inline-flex h-[36px] items-center gap-1 overflow-hidden rounded-full border px-3.5 text-[14px] font-medium transition-colors',
+              'relative inline-flex h-[36px] items-center gap-1 overflow-hidden rounded-full border px-4 text-[14px] font-medium transition-colors',
               on
                 ? 'border-[var(--ink)] bg-[var(--ink)] text-[var(--ivory)]'
                 : out

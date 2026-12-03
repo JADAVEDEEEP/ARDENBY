@@ -48,7 +48,7 @@ export function BottomSheet({
           aria-modal="true"
           aria-describedby={undefined}
           className={cn(
-            'kvl fixed inset-x-0 bottom-0 z-[310] flex flex-col rounded-t-[20px] bg-[var(--ivory)] outline-none',
+            'kvl fixed inset-x-0 bottom-0 z-[310] flex flex-col rounded-t-md bg-[var(--ivory)] outline-none',
             'data-[state=open]:animate-in data-[state=open]:slide-in-from-bottom data-[state=closed]:animate-out data-[state=closed]:slide-out-to-bottom',
             fixedHeight ? 'h-[88dvh]' : 'max-h-[88dvh]'
           )}
@@ -71,8 +71,8 @@ export function BottomSheet({
               move(0, true);
             }}
           >
-            <div aria-hidden className="mx-auto mt-2.5 h-1 w-10 rounded-full bg-[var(--line)]" />
-            <div className="flex items-center gap-4 border-b border-[var(--line)] px-5 pb-4 pt-3.5">
+            <div aria-hidden className="mx-auto mt-2 h-1 w-10 rounded-full bg-[var(--line)]" />
+            <div className="flex items-center gap-4 border-b border-[var(--line)] px-6 pb-4 pt-4">
               <Dialog.Title className="flex-1 text-[17px] font-semibold text-[var(--ink)]">{title}</Dialog.Title>
               {headerAction}
               <Dialog.Close
@@ -84,7 +84,7 @@ export function BottomSheet({
             </div>
           </div>
           {children}
-          {footer && <div className="border-t border-[var(--line)] px-5 pb-[max(16px,env(safe-area-inset-bottom))] pt-3.5">{footer}</div>}
+          {footer && <div className="border-t border-[var(--line)] px-6 pb-[max(16px,env(safe-area-inset-bottom))] pt-4">{footer}</div>}
         </Dialog.Content>
       </Dialog.Portal>
     </Dialog.Root>

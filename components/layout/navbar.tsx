@@ -55,6 +55,7 @@ import { useCartStore, getCartCount } from '@/store/cart-store';
 import { useWishlistStore } from '@/store/wishlist-store';
 
 import { apiUrl } from '@/lib/api-url';
+import { serverSignOut, tokenFromSignIn } from '@/lib/auth-session';
 
 import { NavbarHeader } from '@/components/layout/navbar-header';
 
@@ -773,17 +774,7 @@ export function Navbar() {
 
 
 
-      const token =
-
-        response.token ||
-
-        response.accessToken ||
-
-        response.jwt ||
-
-        response.data?.token ||
-
-        response.data?.accessToken;
+      const token = tokenFromSignIn(response);
 
 
 
@@ -1108,17 +1099,7 @@ export function Navbar() {
 
 
 
-      const token =
-
-        response.token ||
-
-        response.accessToken ||
-
-        response.jwt ||
-
-        response.data?.token ||
-
-        response.data?.accessToken;
+      const token = tokenFromSignIn(response);
 
 
 
@@ -1376,17 +1357,7 @@ export function Navbar() {
 
 
 
-      const token =
-
-        response.token ||
-
-        response.accessToken ||
-
-        response.jwt ||
-
-        response.data?.token ||
-
-        response.data?.accessToken;
+      const token = tokenFromSignIn(response);
 
 
 
@@ -1611,6 +1582,7 @@ export function Navbar() {
   // ============================================================
 
 const handleLogout = () => {
+  void serverSignOut();
   clearToken();
 
   // Keep the authenticated user's cart (and its coupon) on the server.

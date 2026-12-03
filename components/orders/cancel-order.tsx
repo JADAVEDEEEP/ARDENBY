@@ -37,14 +37,14 @@ type Options = {
   }[];
 };
 
-const PANEL = 'rounded-2xl border border-[#E53935]/20 bg-[#F7F7F7] p-5 sm:p-6';
-const LABEL = 'text-[10px] font-semibold uppercase tracking-[0.2em] text-[#E53935]';
+const PANEL = 'border border-[#E5E5E5] bg-white p-5 sm:p-6';
+const LABEL = 'text-[13px] font-semibold uppercase tracking-[0.12em] text-[#2A2A2A]';
 const GHOST =
-  'inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full border border-[#C8211F] px-6 text-sm font-semibold tracking-wide text-[#C8211F] transition-colors hover:bg-[#C8211F] hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C8211F] disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto';
+  'inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full border border-[#E10600] px-6 text-sm font-semibold tracking-wide text-[#E10600] transition-colors hover:bg-[#E10600] hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E10600] disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto';
 const SOLID =
-  'inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full bg-[#C8211F] px-6 text-sm font-semibold tracking-wide text-white transition-colors hover:bg-[#A51B19] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C8211F] disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto';
+  'inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full bg-[#E10600] px-6 text-sm font-semibold tracking-wide text-white transition-colors hover:bg-[#E10600] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E10600] disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto';
 const OUTLINE =
-  'inline-flex min-h-[48px] w-full items-center justify-center rounded-full border border-[#111111]/25 px-6 text-sm font-semibold transition-colors hover:border-[#111111] disabled:opacity-50 sm:w-auto';
+  'inline-flex min-h-[48px] w-full items-center justify-center rounded-full border border-[#0A0A0A]/25 px-6 text-sm font-semibold transition-colors hover:border-[#0A0A0A] disabled:opacity-50 sm:w-auto';
 
 /** Cancel the whole order or only some items. The server decides what is allowed and what is refunded. */
 export function CancelSection({ orderId, onChanged }: { orderId: string; onChanged: () => void | Promise<void> }) {
@@ -74,10 +74,10 @@ export function CancelSection({ orderId, onChanged }: { orderId: string; onChang
   if (loadError && !options) {
     return (
       <section className={PANEL} aria-label="Cancellation">
-        <p className="text-sm text-[#111111]/70" role="alert">
+        <p className="text-sm text-[#0A0A0A]/70" role="alert">
           {loadError}
         </p>
-        <button type="button" onClick={() => void load()} className="mt-3 text-sm font-semibold text-[#E53935] underline">
+        <button type="button" onClick={() => void load()} className="mt-4 text-sm font-semibold text-[#E10600] underline">
           Try again
         </button>
       </section>
@@ -93,7 +93,7 @@ export function CancelSection({ orderId, onChanged }: { orderId: string; onChang
     <>
       <section className={PANEL} aria-label="Cancellation">
         {success && (
-          <p role="status" className="mb-4 rounded-lg border border-[#16845B]/30 bg-[#16845B]/10 px-3 py-2 text-sm font-medium text-[#0F6446]">
+          <p role="status" className="mb-4 rounded-lg border border-[#16845B]/30 bg-[#16845B]/10 px-4 py-2 text-sm font-medium text-[#0F6446]">
             {success}
           </p>
         )}
@@ -103,11 +103,11 @@ export function CancelSection({ orderId, onChanged }: { orderId: string; onChang
             <p className={LABEL}>Cancelled</p>
             <ul className="mt-2 space-y-2">
               {options.history.map((h) => (
-                <li key={h.id} className="rounded-xl border border-[#111111]/10 bg-white px-4 py-3 text-sm">
+                <li key={h.id} className="rounded-xl border border-[#0A0A0A]/10 bg-white px-4 py-4 text-sm">
                   <span className="font-semibold">{h.wholeOrder ? 'Order cancelled' : 'Items cancelled'}</span>
-                  <span className="text-[#111111]/60"> · {h.reason}</span>
+                  <span className="text-[#0A0A0A]/60"> · {h.reason}</span>
                   {h.refundAmount ? (
-                    <span className="block text-xs text-[#111111]/65">
+                    <span className="block text-xs text-[#0A0A0A]/65">
                       Refund {formatINR(h.refundAmount)} — {h.refund === 'refunded' ? 'sent to your payment method' : 'on its way'}
                     </span>
                   ) : null}
@@ -121,7 +121,7 @@ export function CancelSection({ orderId, onChanged }: { orderId: string; onChang
           <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
             <div>
               <p className={LABEL}>Cancel</p>
-              <p className="mt-1 text-sm text-[#111111]/75">
+              <p className="mt-1 text-sm text-[#0A0A0A]/75">
                 Changed your mind? You can cancel this order, or only some of its items, until it is shipped.
               </p>
             </div>
@@ -131,7 +131,7 @@ export function CancelSection({ orderId, onChanged }: { orderId: string; onChang
           </div>
         ) : (
           options.message &&
-          options.code !== 'ALREADY_CANCELLED' && <p className="text-sm text-[#111111]/65">{options.message}</p>
+          options.code !== 'ALREADY_CANCELLED' && <p className="text-sm text-[#0A0A0A]/65">{options.message}</p>
         )}
       </section>
 
@@ -271,17 +271,17 @@ function CancelDialog({
         aria-labelledby="cancel-title"
         className="relative flex max-h-[92vh] w-full flex-col overflow-hidden rounded-t-3xl bg-white shadow-2xl sm:max-w-lg sm:rounded-2xl"
       >
-        <header className="border-b border-[#111111]/10 px-5 py-4 sm:px-6">
+        <header className="border-b border-[#0A0A0A]/10 px-6 py-4 sm:px-6">
           <p className={LABEL}>Cancel</p>
-          <h2 id="cancel-title" className="mt-1 font-serif text-2xl">
+          <h2 id="cancel-title" className="mt-1 text-2xl">
             {step === 'form' ? 'Cancel order' : 'Are you sure?'}
           </h2>
-          <p className="mt-1 text-xs text-[#111111]/60">
+          <p className="mt-1 text-xs text-[#0A0A0A]/60">
             {step === 'form' ? 'Choose what to cancel and tell us why.' : 'This cannot be undone.'}
           </p>
         </header>
 
-        <div className="flex-1 space-y-5 overflow-y-auto px-5 py-4 sm:px-6">
+        <div className="flex-1 space-y-6 overflow-y-auto px-6 py-4 sm:px-6">
           {step === 'form' ? (
             <>
               <ItemPicker
@@ -302,7 +302,7 @@ function CancelDialog({
                   value={reasonCode}
                   onChange={(e) => setReasonCode(e.target.value)}
                   disabled={busy}
-                  className="min-h-[48px] w-full rounded-xl border border-[#111111]/20 bg-white px-3.5 text-sm outline-none transition focus:border-[#E53935] focus:ring-2 focus:ring-[#E53935]/20"
+                  className="min-h-[48px] w-full rounded-xl border border-[#0A0A0A]/20 bg-white px-4 text-sm outline-none transition focus:border-[#E10600] focus:ring-2 focus:ring-[#E10600]/20"
                 >
                   <option value="">Choose a reason…</option>
                   {options.reasons.map((r) => (
@@ -315,7 +315,7 @@ function CancelDialog({
 
               <div>
                 <label htmlFor="cancel-note" className="mb-2 block text-sm font-semibold">
-                  Anything else? <span className="font-normal text-[#111111]/55">(optional{reasonCode === 'other' ? ' — needed for “Other”' : ''})</span>
+                  Anything else? <span className="font-normal text-[#0A0A0A]/55">(optional{reasonCode === 'other' ? ' — needed for “Other”' : ''})</span>
                 </label>
                 <textarea
                   id="cancel-note"
@@ -324,13 +324,13 @@ function CancelDialog({
                   disabled={busy}
                   rows={3}
                   maxLength={NOTE_MAX}
-                  className="w-full rounded-xl border border-[#111111]/20 bg-white px-3.5 py-3 text-sm outline-none transition focus:border-[#E53935] focus:ring-2 focus:ring-[#E53935]/20 disabled:bg-[#111111]/5"
+                  className="w-full rounded-xl border border-[#0A0A0A]/20 bg-white px-4 py-4 text-sm outline-none transition focus:border-[#E10600] focus:ring-2 focus:ring-[#E10600]/20 disabled:bg-[#0A0A0A]/5"
                 />
               </div>
 
               {options.paidOnline ? (
                 estimating && !estimate ? (
-                  <p className="flex items-center gap-2 text-sm text-[#111111]/60">
+                  <p className="flex items-center gap-2 text-sm text-[#0A0A0A]/60">
                     <Loader2 className="h-4 w-4 animate-spin" aria-hidden /> Working out your refund…
                   </p>
                 ) : estimate?.breakdown ? (
@@ -341,27 +341,27 @@ function CancelDialog({
                   />
                 ) : null
               ) : (
-                <p className="rounded-xl bg-[#111111]/5 px-4 py-3 text-sm text-[#111111]/70">
+                <p className="rounded-xl bg-[#0A0A0A]/5 px-4 py-4 text-sm text-[#0A0A0A]/70">
                   No payment has been taken for this order, so there is nothing to refund.
                 </p>
               )}
 
               {touched && problem && (
-                <p role="alert" className="rounded-lg border border-[#D92D20]/30 bg-[#D92D20]/8 px-3 py-2 text-sm text-[#B42318]">
+                <p role="alert" className="rounded-lg border border-[#E10600]/30 bg-[#E10600]/8 px-4 py-2 text-sm text-[#E10600]">
                   {problem}
                 </p>
               )}
             </>
           ) : (
             <div className="space-y-4">
-              <p className="flex items-start gap-3 rounded-xl bg-[#C8211F]/8 p-4 text-sm text-[#7A1412]">
-                <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0" aria-hidden />
+              <p className="flex items-start gap-4 rounded-xl bg-[#E10600]/8 p-4 text-sm text-[#E10600]">
+                <AlertTriangle className="mt-1 h-5 w-5 shrink-0" aria-hidden />
                 <span>
                   You are about to cancel <strong>{wholeOrder ? 'the whole order' : 'part of this order'}</strong>: {summary}.
                 </span>
               </p>
               {options.paidOnline && estimate?.breakdown && (
-                <p className="text-sm text-[#111111]/75">
+                <p className="text-sm text-[#0A0A0A]/75">
                   We will refund <strong>{formatINR(estimate.breakdown.final)}</strong> to your original payment method.
                 </p>
               )}
@@ -369,13 +369,13 @@ function CancelDialog({
           )}
 
           {error && (
-            <p role="alert" className="rounded-lg border border-[#D92D20]/30 bg-[#D92D20]/8 px-3 py-2 text-sm text-[#B42318]">
+            <p role="alert" className="rounded-lg border border-[#E10600]/30 bg-[#E10600]/8 px-4 py-2 text-sm text-[#E10600]">
               {error}
             </p>
           )}
         </div>
 
-        <footer className="flex flex-col-reverse gap-3 border-t border-[#111111]/10 px-5 py-4 sm:flex-row sm:justify-end sm:px-6">
+        <footer className="flex flex-col-reverse gap-4 border-t border-[#0A0A0A]/10 px-6 py-4 sm:flex-row sm:justify-end sm:px-6">
           {step === 'form' ? (
             <>
               <button type="button" className={OUTLINE} onClick={onClose} disabled={busy}>

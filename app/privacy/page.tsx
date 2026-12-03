@@ -290,7 +290,7 @@ const sections: LegalSectionDef[] = [
           For any privacy question or request, <SupportContact />.
         </p>
         {(BUSINESS.legalName || BUSINESS.address || BUSINESS.grievanceOfficer) && (
-          <address className="mt-5 not-italic">
+          <address className="mt-6 not-italic">
             {BUSINESS.legalName && <strong>{BUSINESS.legalName}</strong>}
             {BUSINESS.address && (
               <>
@@ -313,27 +313,27 @@ const sections: LegalSectionDef[] = [
 
 export default function PrivacyPage() {
   return (
-    <div className="bg-white text-[#111111]">
+    <div className="bg-white text-[#0A0A0A]">
       <header className="border-b border-[#E5E5E5]">
-        <Container className="py-14 md:py-20 lg:py-24">
-          <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_380px] lg:items-end lg:gap-16">
+        <Container className="py-16 md:py-24 lg:py-24">
+          <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_380px] lg:items-end lg:gap-16">
             <div>
               <Eyebrow>Legal · Privacy</Eyebrow>
               <PageTitle className="mt-6">
-                Privacy <span className="text-[#C62828]">Policy</span>
+                Privacy <span className="text-[#E10600]">Policy</span>
               </PageTitle>
-              <p className="mt-8 max-w-[60ch] text-[19px] leading-[1.65] text-[#444444] md:text-[22px]">
+              <p className="mt-8 max-w-[60ch] text-[19px] leading-[1.65] text-[#2A2A2A] md:text-[22px]">
                 What we collect, why we collect it, who helps us handle it, and the choices you have. Written in plain
                 language, because your information is yours.
               </p>
-              <p className="mt-6 text-[14px] font-semibold uppercase tracking-[0.16em] text-[#555555]">
+              <p className="mt-6 text-[14px] font-semibold uppercase tracking-[0.16em] text-[#2A2A2A]">
                 Last updated: <time dateTime="2026-11-16">{PRIVACY_UPDATED}</time>
               </p>
             </div>
 
-            <aside aria-label="Privacy at a glance" className="bg-[#111111] p-7 text-white md:p-8">
-              <p className="font-oswald text-[20px] font-semibold uppercase tracking-[0.12em] text-[#FF8A80]">At a glance</p>
-              <ul className="mt-5 space-y-4 text-[16px] leading-[1.6]">
+            <aside aria-label="Privacy at a glance" className="bg-[#0A0A0A] p-8 text-white md:p-8">
+              <p className="kv-h text-[20px] font-semibold uppercase tracking-[0.12em] text-white">At a glance</p>
+              <ul className="mt-6 space-y-4 text-[16px] leading-[1.6]">
                 <li>We never sell your personal information.</li>
                 <li>Card and UPI details stay with Razorpay, not with us.</li>
                 <li>No advertising trackers on the site today.</li>
@@ -345,7 +345,7 @@ export default function PrivacyPage() {
         </Container>
       </header>
 
-      <Container className="py-12 md:py-20">
+      <Container className="py-12 md:py-24">
         <LegalDocument sections={sections} />
       </Container>
     </div>

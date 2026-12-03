@@ -36,11 +36,11 @@ import {
 import { formatINR } from '@/lib/format';
 import type { CartItem } from '@/types';
 
-const PANEL = 'bg-[#F4F4F4]';
-const RED = 'text-[#D7261E]';
+const PANEL = 'bg-[#F5F5F5]';
+const RED = 'text-[#E10600]';
 
 const focusRing =
-  'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111111]/70 focus-visible:ring-offset-2 focus-visible:ring-offset-white';
+  'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0A0A0A]/70 focus-visible:ring-offset-2 focus-visible:ring-offset-white';
 
 const lineKey = (item: CartItem) =>
   `${item.productId}-${item.variantId}-${item.size}-${item.color}`;
@@ -51,7 +51,7 @@ const stockKey = (item: CartItem) =>
 
 function Eyebrow({ children }: { children: React.ReactNode }) {
   return (
-    <p className="text-[10px] font-bold uppercase tracking-[0.24em] text-[#5C5C5C]">
+    <p className="text-[10px] font-bold uppercase tracking-[0.24em] text-[#2A2A2A]">
       {children}
     </p>
   );
@@ -60,20 +60,20 @@ function Eyebrow({ children }: { children: React.ReactNode }) {
 /** Temporary shipping rule: flat fee for everyone, free for an active member (decided by the server). */
 function ShippingNote({ free }: { free: boolean }) {
   return (
-    <div className={`px-4 py-4 sm:px-5 ${PANEL}`}>
-      <div className="flex items-center gap-3">
-        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#111111] text-white">
+    <div className={`px-4 py-4 sm:px-6 ${PANEL}`}>
+      <div className="flex items-center gap-4">
+        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#0A0A0A] text-white">
           {free ? <Check className="h-4 w-4" strokeWidth={2.5} /> : <Truck className="h-4 w-4" strokeWidth={1.75} />}
         </span>
-        <p className="min-w-0 text-sm text-[#5C5C5C]">
+        <p className="min-w-0 text-sm text-[#2A2A2A]">
           {free ? (
             <>
-              <span className="font-bold text-[#111111]">Free shipping on this order.</span> KOVENIK MEMBER benefit.
+              <span className="font-bold text-[#0A0A0A]">Free shipping on this order.</span> KOVENIK MEMBER benefit.
             </>
           ) : (
             <>
-              <span className="font-bold text-[#111111]">Flat {formatINR(SHIPPING_FEE)} shipping</span> on this order.{' '}
-              <Link href="/membership" className="font-bold text-[#111111] underline underline-offset-2">
+              <span className="font-bold text-[#0A0A0A]">Flat {formatINR(SHIPPING_FEE)} shipping</span> on this order.{' '}
+              <Link href="/membership" className="font-bold text-[#0A0A0A] underline underline-offset-2">
                 KOVENIK members ship free
               </Link>
               .
@@ -95,17 +95,17 @@ function MemberSavingsBanner({
   memberSavings: number;
   joinSavings: number;
 }) {
-  const shell = 'flex items-center gap-3 bg-gradient-to-r from-[#EADCF5] via-[#D9ECFA] to-[#F6E1EE] px-4 py-3 sm:px-5';
+  const shell = 'flex items-center gap-4 bg-gradient-to-r from-[#EADCF5] via-[#D9ECFA] to-[#F6E1EE] px-4 py-4 sm:px-6';
 
   if (tier) {
     if (memberSavings <= 0) return null;
     return (
       <div className={shell}>
         <MemberBadge size={26} />
-        <p className="text-sm text-[#111111]">
-          <span className="font-bold text-[#C8211F]">Member Savings</span> on this order are{' '}
+        <p className="text-sm text-[#0A0A0A]">
+          <span className="font-bold text-[#E10600]">Member Savings</span> on this order are{' '}
           <strong className="tabular-nums">{formatINR(memberSavings)}</strong>
-          <span className="text-[#5C5C5C]"> · {tier}</span>
+          <span className="text-[#2A2A2A]"> · {tier}</span>
         </p>
       </div>
     );
@@ -115,9 +115,9 @@ function MemberSavingsBanner({
   return (
     <div className={shell}>
       <MemberBadge size={26} />
-      <p className="min-w-0 text-sm text-[#111111]">
+      <p className="min-w-0 text-sm text-[#0A0A0A]">
         Join KOVENIK Membership and save{' '}
-        <strong className="tabular-nums text-[#C8211F]">{formatINR(joinSavings)}</strong> on this order.{' '}
+        <strong className="tabular-nums text-[#E10600]">{formatINR(joinSavings)}</strong> on this order.{' '}
         <Link href="/membership" className="font-semibold underline underline-offset-2">
           View plans
         </Link>
@@ -142,10 +142,10 @@ function CartLine({ item, busy, stockLimit, onQuantity, onRemove }: LineProps) {
   const regularPrice = (item as CartItem & { regularPrice?: number }).regularPrice;
 
   const imageBox = (
-    <div className="aspect-[4/5] w-[88px] overflow-hidden bg-[#F4F4F4] sm:w-[112px] lg:w-[128px]">
+    <div className="aspect-[4/5] w-[88px] overflow-hidden rounded-lg bg-[#F5F5F5] sm:w-[112px] lg:w-[128px]">
       {item.image ? (
         // eslint-disable-next-line @next/next/no-img-element
-        <img
+        <img loading="lazy" decoding="async"
           src={item.image}
           alt={item.name}
           className="h-full w-full object-cover object-center"
@@ -155,9 +155,9 @@ function CartLine({ item, busy, stockLimit, onQuantity, onRemove }: LineProps) {
   );
 
   const stepBtn =
-    'flex h-11 w-11 items-center justify-center bg-white text-[#111111] transition-colors hover:bg-[#F4F4F4] disabled:cursor-not-allowed disabled:opacity-35 disabled:hover:bg-white';
+    'flex h-11 w-11 items-center justify-center bg-white text-[#0A0A0A] transition-colors hover:bg-[#F5F5F5] disabled:cursor-not-allowed disabled:opacity-35 disabled:hover:bg-white';
 
-  const textBtn = `items-center gap-1.5 text-xs font-medium text-[#5C5C5C] underline-offset-2 transition-colors hover:text-[#111111] hover:underline disabled:cursor-not-allowed disabled:opacity-45 disabled:no-underline disabled:hover:text-[#5C5C5C] ${focusRing}`;
+  const textBtn = `items-center gap-2 text-xs font-medium text-[#2A2A2A] underline-offset-2 transition-colors hover:text-[#0A0A0A] hover:underline disabled:cursor-not-allowed disabled:opacity-45 disabled:no-underline disabled:hover:text-[#2A2A2A] ${focusRing}`;
 
   const saveBtn = (extra: string) => (
     <button
@@ -179,10 +179,10 @@ function CartLine({ item, busy, stockLimit, onQuantity, onRemove }: LineProps) {
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, height: 0, marginBottom: 0 }}
       transition={{ duration: 0.22 }}
-      className="grid grid-cols-[88px_minmax(0,1fr)] gap-x-4 gap-y-4 border-b border-[#E5E5E5] py-5 sm:grid-cols-[112px_minmax(0,1fr)] lg:grid-cols-[minmax(0,1fr)_170px_120px] lg:items-start lg:gap-x-6 lg:py-6"
+      className="grid grid-cols-[88px_minmax(0,1fr)] gap-x-4 gap-y-4 border-b border-[#E5E5E5] py-6 sm:grid-cols-[112px_minmax(0,1fr)] lg:grid-cols-[minmax(0,1fr)_170px_120px] lg:items-start lg:gap-x-6 lg:py-6"
     >
       {/* Product: image + details */}
-      <div className="contents lg:flex lg:min-w-0 lg:gap-5">
+      <div className="contents lg:flex lg:min-w-0 lg:gap-6">
         <div className="shrink-0">
           {href ? (
             <Link href={href} className={`block ${focusRing}`} aria-label={item.name}>
@@ -197,43 +197,43 @@ function CartLine({ item, busy, stockLimit, onQuantity, onRemove }: LineProps) {
           {href ? (
             <Link
               href={href}
-              className={`line-clamp-2 block font-oswald text-base font-semibold uppercase leading-snug tracking-wide text-[#111111] hover:underline sm:text-lg ${focusRing}`}
+              className={`line-clamp-2 block text-base font-semibold uppercase leading-snug tracking-wide text-[#0A0A0A] hover:underline sm:text-lg ${focusRing}`}
             >
               {item.name}
             </Link>
           ) : (
-            <span className="line-clamp-2 block font-oswald text-base font-semibold uppercase leading-snug tracking-wide text-[#111111] sm:text-lg">
+            <span className="line-clamp-2 block text-base font-semibold uppercase leading-snug tracking-wide text-[#0A0A0A] sm:text-lg">
               {item.name}
             </span>
           )}
 
-          <div className="mt-2 flex flex-wrap gap-1.5 text-[11px] text-[#111111]">
-            <span className="border border-[#111111] px-2 py-0.5">Size {item.size}</span>
-            <span className="border border-[#111111] px-2 py-0.5">Colour {item.color}</span>
+          <div className="mt-2 flex flex-wrap gap-2 text-[11px] text-[#0A0A0A]">
+            <span className="border border-[#0A0A0A] px-2 py-1">Size {item.size}</span>
+            <span className="border border-[#0A0A0A] px-2 py-1">Colour {item.color}</span>
           </div>
 
-          <p className="mt-2.5 flex flex-wrap items-baseline gap-x-2 text-sm tabular-nums">
-            <span className="font-bold text-[#111111]">{formatINR(item.price)}</span>
+          <p className="mt-2 flex flex-wrap items-baseline gap-x-2 text-sm tabular-nums">
+            <span className="font-bold text-[#0A0A0A]">{formatINR(item.price)}</span>
             {off > 0 && (
               <>
-                <span className="text-xs text-[#5C5C5C] line-through">{formatINR(item.mrp)}</span>
+                <span className="text-xs text-[#2A2A2A] line-through">{formatINR(item.mrp)}</span>
                 <span className={`text-xs font-bold ${RED}`}>{off}% OFF</span>
               </>
             )}
           </p>
           {regularPrice !== undefined && regularPrice > item.price && (
-            <div className="mt-1.5 space-y-1">
-              <p className="text-xs tabular-nums text-[#5C5C5C]">
+            <div className="mt-2 space-y-1">
+              <p className="text-xs tabular-nums text-[#2A2A2A]">
                 Regular price {formatINR(regularPrice)} · Member price{' '}
-                <span className="font-semibold text-[#111111]">{formatINR(item.price)}</span>
+                <span className="font-semibold text-[#0A0A0A]">{formatINR(item.price)}</span>
               </p>
               <MemberLineSaving saving={(regularPrice - item.price) * item.quantity} />
             </div>
           )}
 
-          <p className="mt-1.5 text-xs text-[#5C5C5C]">In stock · Ready to ship · Ship only</p>
+          <p className="mt-2 text-xs text-[#2A2A2A]">In stock · Ready to ship · Ship only</p>
 
-          <div className="mt-3 hidden items-center gap-5 lg:flex">
+          <div className="mt-4 hidden items-center gap-6 lg:flex">
             {saveBtn('inline-flex')}
             <button
               type="button"
@@ -250,7 +250,7 @@ function CartLine({ item, busy, stockLimit, onQuantity, onRemove }: LineProps) {
             type="button"
             onClick={() => onRemove(item)}
             aria-label={`Remove ${item.name} from bag`}
-            className={`absolute right-0 top-0 flex h-9 w-9 items-center justify-center text-[#5C5C5C] hover:text-[#111111] lg:hidden ${focusRing}`}
+            className={`absolute right-0 top-0 flex h-9 w-9 items-center justify-center text-[#2A2A2A] hover:text-[#0A0A0A] lg:hidden ${focusRing}`}
           >
             <Trash2 className="h-[18px] w-[18px]" strokeWidth={1.5} />
           </button>
@@ -258,10 +258,10 @@ function CartLine({ item, busy, stockLimit, onQuantity, onRemove }: LineProps) {
       </div>
 
       {/* Quantity + total: own row on mobile, centre/right columns on desktop */}
-      <div className="col-span-2 flex items-center justify-between gap-3 lg:contents">
-        <div className="flex flex-col items-start gap-1.5 lg:items-center lg:justify-self-center">
+      <div className="col-span-2 flex items-center justify-between gap-4 lg:contents">
+        <div className="flex flex-col items-start gap-2 lg:items-center lg:justify-self-center">
           <div
-            className="flex items-center border border-[#111111]"
+            className="flex items-center border border-[#0A0A0A]"
             role="group"
             aria-label={`Quantity for ${item.name}`}
           >
@@ -275,11 +275,11 @@ function CartLine({ item, busy, stockLimit, onQuantity, onRemove }: LineProps) {
               <Minus className="h-4 w-4" />
             </button>
             <span
-              className="flex h-11 w-10 items-center justify-center text-sm font-bold tabular-nums text-[#111111]"
+              className="flex h-11 w-10 items-center justify-center text-sm font-bold tabular-nums text-[#0A0A0A]"
               aria-live="polite"
             >
               {busy ? (
-                <Loader2 className="h-4 w-4 animate-spin text-[#5C5C5C]" />
+                <Loader2 className="h-4 w-4 animate-spin text-[#2A2A2A]" />
               ) : (
                 item.quantity
               )}
@@ -297,7 +297,7 @@ function CartLine({ item, busy, stockLimit, onQuantity, onRemove }: LineProps) {
           {atLimit && (
             <p
               role="alert"
-              className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#111111]"
+              className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#0A0A0A]"
             >
               {stockLimit! > 0 ? `Only ${stockLimit} in stock` : 'Out of stock'}
             </p>
@@ -307,11 +307,11 @@ function CartLine({ item, busy, stockLimit, onQuantity, onRemove }: LineProps) {
         {saveBtn('inline-flex lg:hidden')}
 
         <div className="text-right lg:pt-2">
-          <p className="text-lg font-bold tabular-nums text-[#111111] lg:text-xl">
+          <p className="text-lg font-bold tabular-nums text-[#0A0A0A] lg:text-xl">
             {formatINR(item.price * item.quantity)}
           </p>
           {item.quantity > 1 && (
-            <p className="text-xs tabular-nums text-[#5C5C5C]">
+            <p className="text-xs tabular-nums text-[#2A2A2A]">
               {item.quantity} × {formatINR(item.price)}
             </p>
           )}
@@ -340,23 +340,23 @@ function CouponPanel({
   };
 
   return (
-    <div className="border-t border-[#E5E5E5] pt-5">
-      <p className="text-sm font-bold text-[#111111]">Promotion code</p>
-      <p className="mb-3 mt-0.5 text-xs text-[#5C5C5C]">
+    <div className="border-t border-[#E5E5E5] pt-6">
+      <p className="text-sm font-bold text-[#0A0A0A]">Promotion code</p>
+      <p className="mb-4 mt-1 text-xs text-[#2A2A2A]">
         Remove any spaces or dashes before applying.
       </p>
 
       {couponCode && (
-        <div className="mb-2 flex items-center justify-between gap-2 border border-[#E5E5E5] bg-white px-3 py-2">
-          <div className="flex min-w-0 items-center gap-2.5">
-            <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#111111] text-white">
+        <div className="mb-2 flex items-center justify-between gap-2 border border-[#E5E5E5] bg-white px-4 py-2">
+          <div className="flex min-w-0 items-center gap-2">
+            <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#0A0A0A] text-white">
               <Check className="h-3.5 w-3.5" strokeWidth={3} />
             </span>
             <div className="min-w-0">
-              <span className="block truncate text-sm font-bold uppercase tracking-[0.12em] text-[#111111]">
+              <span className="block truncate text-sm font-bold uppercase tracking-[0.12em] text-[#0A0A0A]">
                 {couponCode}
               </span>
-              <span className="block text-[11px] text-[#5C5C5C]">
+              <span className="block text-[11px] text-[#2A2A2A]">
                 {minOrderShortfall > 0
                   ? `Add ${formatINR(minOrderShortfall)} more to use this coupon`
                   : discount > 0
@@ -369,7 +369,7 @@ function CouponPanel({
             type="button"
             onClick={remove}
             aria-label={`Remove coupon ${couponCode}`}
-            className={`flex h-11 w-11 shrink-0 items-center justify-center text-[#5C5C5C] transition-colors hover:text-[#111111] ${focusRing}`}
+            className={`flex h-11 w-11 shrink-0 items-center justify-center text-[#2A2A2A] transition-colors hover:text-[#0A0A0A] ${focusRing}`}
           >
             <X className="h-4 w-4" />
           </button>
@@ -396,12 +396,12 @@ function CouponPanel({
             autoCapitalize="characters"
             autoComplete="off"
             disabled={applying}
-            className="h-11 min-w-0 flex-1 border border-[#DADADA] bg-white px-3 text-sm uppercase tracking-wider text-[#111111] placeholder:text-[#5C5C5C]/60 focus:border-[#111111] focus:outline-none focus:ring-1 focus:ring-[#111111]/60 disabled:opacity-60"
+            className="h-11 min-w-0 flex-1 border border-[#E5E5E5] bg-white px-4 text-sm uppercase tracking-wider text-[#0A0A0A] placeholder:text-[#2A2A2A]/60 focus:border-[#0A0A0A] focus:outline-none focus:ring-1 focus:ring-[#0A0A0A]/60 disabled:opacity-60"
           />
           <button
             type="submit"
             disabled={applying || !input.trim()}
-            className={`flex h-11 min-w-[88px] shrink-0 items-center justify-center border border-[#111111] bg-white px-4 text-xs font-bold uppercase tracking-[0.14em] text-[#111111] transition-colors hover:bg-[#111111] hover:text-white disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:bg-white disabled:hover:text-[#111111] ${focusRing}`}
+            className={`flex h-12 min-w-[88px] shrink-0 items-center justify-center border border-[#0A0A0A] bg-white px-4 text-xs font-bold uppercase tracking-[0.14em] text-[#0A0A0A] transition-colors hover:bg-[#0A0A0A] hover:text-white disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:bg-white disabled:hover:text-[#0A0A0A] ${focusRing}`}
           >
             {applying ? <Loader2 className="h-4 w-4 animate-spin" /> : 'Apply'}
           </button>
@@ -410,14 +410,14 @@ function CouponPanel({
         <button
           type="button"
           onClick={() => window.dispatchEvent(new Event('ardenby-open-auth'))}
-          className={`flex min-h-[44px] w-full items-center justify-center border border-[#DADADA] bg-white px-4 text-xs font-bold uppercase tracking-[0.16em] text-[#5C5C5C] transition-colors hover:border-[#111111] hover:text-[#111111] ${focusRing}`}
+          className={`flex min-h-[48px] w-full items-center justify-center border border-[#E5E5E5] bg-white px-4 text-xs font-bold uppercase tracking-[0.16em] text-[#2A2A2A] transition-colors hover:border-[#0A0A0A] hover:text-[#0A0A0A] ${focusRing}`}
         >
           Sign in to use a coupon
         </button>
       )}
 
       {error && (
-        <p role="alert" className="mt-2 text-xs leading-relaxed text-[#111111]">
+        <p role="alert" className="mt-2 text-xs leading-relaxed text-[#0A0A0A]">
           {error}
         </p>
       )}
@@ -445,21 +445,21 @@ function Recommendations({ exclude }: { exclude: Set<string> }) {
           <Eyebrow>Complete the look</Eyebrow>
           <h2
             id="also-like"
-            className="mt-2 font-oswald text-2xl font-bold uppercase tracking-wide text-[#111111] sm:text-3xl"
+            className="mt-2 text-2xl font-bold uppercase tracking-wide text-[#0A0A0A] sm:text-3xl"
           >
             You may also like
           </h2>
         </div>
         <Link
           href="/shop"
-          className={`shrink-0 pb-1 text-xs font-semibold text-[#111111] underline underline-offset-4 hover:text-[#5C5C5C] ${focusRing}`}
+          className={`shrink-0 pb-1 text-xs font-semibold text-[#0A0A0A] underline underline-offset-4 hover:text-[#2A2A2A] ${focusRing}`}
         >
           View all
         </Link>
       </div>
 
       {/* Swipe row on phones/tablets, 4-up grid on desktop */}
-      <ul className="-mx-4 mt-6 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-2 sm:-mx-8 sm:gap-5 sm:px-8 lg:mx-0 lg:grid lg:grid-cols-4 lg:overflow-visible lg:px-0 lg:pb-0">
+      <ul className="-mx-4 mt-6 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-2 sm:-mx-8 sm:gap-6 sm:px-8 lg:mx-0 lg:grid lg:grid-cols-4 lg:overflow-visible lg:px-0 lg:pb-0">
         {picks.map((p) => {
           const off =
             p.mrp > p.price ? Math.round((1 - p.price / p.mrp) * 100) : 0;
@@ -469,7 +469,7 @@ function Recommendations({ exclude }: { exclude: Set<string> }) {
               className="w-[44vw] max-w-[220px] shrink-0 snap-start lg:w-auto lg:max-w-none"
             >
               <Link href={`/product/${p.slug}`} className={`group block ${focusRing}`}>
-                <div className="relative aspect-[4/5] overflow-hidden bg-[#F4F4F4]">
+                <div className="relative aspect-[4/5] overflow-hidden rounded-lg bg-[#F5F5F5]">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src={p.images[0]}
@@ -478,17 +478,17 @@ function Recommendations({ exclude }: { exclude: Set<string> }) {
                     className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03] motion-reduce:transition-none"
                   />
                   {off > 0 && (
-                    <span className="absolute left-2 top-2 bg-[#D7261E] px-2 py-1 text-[10px] font-bold uppercase tracking-wider text-white">
+                    <span className="absolute left-2 top-2 bg-[#E10600] px-2 py-1 text-[10px] font-bold uppercase tracking-wider text-white">
                       {off}% OFF
                     </span>
                   )}
                 </div>
-                <div className="pt-3">
-                  <p className="line-clamp-1 text-sm font-semibold text-[#111111]">{p.name}</p>
+                <div className="pt-4">
+                  <p className="line-clamp-1 text-sm font-semibold text-[#0A0A0A]">{p.name}</p>
                   <p className="mt-1 flex items-center gap-2 text-sm tabular-nums">
-                    <span className="font-bold text-[#111111]">{formatINR(p.price)}</span>
+                    <span className="font-bold text-[#0A0A0A]">{formatINR(p.price)}</span>
                     {p.mrp > p.price && (
-                      <span className="text-xs text-[#5C5C5C] line-through">
+                      <span className="text-xs text-[#2A2A2A] line-through">
                         {formatINR(p.mrp)}
                       </span>
                     )}
@@ -516,10 +516,10 @@ function SummaryRow({
 }) {
   return (
     <div className="flex justify-between gap-4">
-      <dt className={strong ? 'font-bold text-[#111111]' : 'text-[#5C5C5C]'}>{label}</dt>
+      <dt className={strong ? 'font-bold text-[#0A0A0A]' : 'text-[#2A2A2A]'}>{label}</dt>
       <dd
         className={`tabular-nums ${
-          red ? `font-semibold ${RED}` : strong ? 'font-bold text-[#111111]' : 'text-[#111111]'
+          red ? `font-semibold ${RED}` : strong ? 'font-bold text-[#0A0A0A]' : 'text-[#0A0A0A]'
         }`}
       >
         {children}
@@ -626,10 +626,10 @@ export default function CartPage() {
     [safeItems]
   );
 
-  const checkoutClass = `group flex min-h-[56px] w-full items-center justify-center gap-3 bg-[#111111] text-sm font-bold uppercase tracking-[0.18em] text-white transition-colors duration-200 hover:bg-[#2A2A2A] active:scale-[0.99] ${focusRing}`;
+  const checkoutClass = `group flex min-h-[48px] w-full items-center justify-center gap-4 bg-[#0A0A0A] text-sm font-bold uppercase tracking-[0.18em] text-white transition-colors duration-200 hover:bg-[#2A2A2A] active:scale-[0.99] ${focusRing}`;
 
   return (
-    <div className="min-h-screen bg-white py-8 text-[#5C5C5C] lg:py-12">
+    <div className="min-h-screen bg-white py-8 text-[#2A2A2A] lg:py-12">
       <div
         className={`mx-auto max-w-[1280px] px-4 sm:px-8 lg:px-12 ${
           safeItems.length > 0 ? 'pb-[calc(6.5rem+env(safe-area-inset-bottom))] lg:pb-0' : ''
@@ -637,30 +637,30 @@ export default function CartPage() {
       >
         {!mounted ? (
           <div className="flex min-h-[40vh] items-center justify-center" aria-busy="true">
-            <Loader2 className="h-6 w-6 animate-spin text-[#5C5C5C]" />
+            <Loader2 className="h-6 w-6 animate-spin text-[#2A2A2A]" />
           </div>
         ) : safeItems.length === 0 ? (
           <>
-            <h1 className="mb-8 border-b border-[#E5E5E5] pb-5 font-oswald text-3xl font-bold uppercase tracking-wide text-[#111111] sm:text-4xl">
+            <h1 className="mb-8 border-b border-[#E5E5E5] pb-6 text-3xl font-bold uppercase tracking-wide text-[#0A0A0A] sm:text-4xl">
               Your shopping bag
             </h1>
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
-              className={`flex flex-col items-center px-6 py-20 text-center sm:py-24 ${PANEL}`}
+              className={`flex flex-col items-center px-6 py-24 text-center sm:py-24 ${PANEL}`}
             >
-              <div className="mb-6 flex h-16 w-16 items-center justify-center rounded-full border border-[#DADADA] bg-white">
-                <ShoppingBag className="h-7 w-7 text-[#5C5C5C]" strokeWidth={1.5} />
+              <div className="mb-6 flex h-16 w-16 items-center justify-center rounded-full border border-[#E5E5E5] bg-white">
+                <ShoppingBag className="h-7 w-7 text-[#2A2A2A]" strokeWidth={1.5} />
               </div>
-              <h2 className="mb-2 font-oswald text-2xl font-bold uppercase tracking-wide text-[#111111] sm:text-3xl">
+              <h2 className="mb-2 text-2xl font-bold uppercase tracking-wide text-[#0A0A0A] sm:text-3xl">
                 Your shopping bag is empty
               </h2>
-              <p className="mb-8 max-w-sm text-sm text-[#5C5C5C]">
+              <p className="mb-8 max-w-sm text-sm text-[#2A2A2A]">
                 Your next statement piece is waiting.
               </p>
               <Link
                 href="/shop"
-                className={`inline-flex min-h-[48px] items-center gap-2 bg-[#111111] px-8 text-xs font-bold uppercase tracking-[0.18em] text-white transition-colors hover:bg-[#2A2A2A] ${focusRing}`}
+                className={`inline-flex min-h-[48px] items-center gap-2 bg-[#0A0A0A] px-8 text-xs font-bold uppercase tracking-[0.18em] text-white transition-colors hover:bg-[#2A2A2A] ${focusRing}`}
               >
                 Explore Collections
                 <ArrowRight className="h-4 w-4" />
@@ -671,22 +671,22 @@ export default function CartPage() {
           <div className="grid items-start gap-8 lg:grid-cols-[minmax(0,1.7fr)_minmax(340px,1fr)] lg:gap-12">
             <div className="min-w-0">
               <div className="mb-6 flex items-end justify-between gap-x-4 gap-y-2">
-                <h1 className="font-oswald text-3xl font-bold uppercase leading-none tracking-wide text-[#111111] sm:text-4xl lg:text-5xl">
+                <h1 className="text-3xl font-bold uppercase leading-none tracking-wide text-[#0A0A0A] sm:text-4xl lg:text-5xl">
                   Your shopping bag{' '}
-                  <span className="whitespace-nowrap text-base font-semibold text-[#5C5C5C] sm:text-xl">
+                  <span className="whitespace-nowrap text-base font-semibold text-[#2A2A2A] sm:text-xl">
                     ({itemCount} {itemsLabel})
                   </span>
                 </h1>
                 <Link
                   href="/shop"
-                  className={`hidden shrink-0 items-center gap-2 pb-1 text-xs font-semibold text-[#111111] underline-offset-4 hover:underline sm:inline-flex ${focusRing}`}
+                  className={`hidden shrink-0 items-center gap-2 pb-1 text-xs font-semibold text-[#0A0A0A] underline-offset-4 hover:underline sm:inline-flex ${focusRing}`}
                 >
                   <ArrowLeft className="h-3.5 w-3.5" />
                   Continue shopping
                 </Link>
               </div>
 
-              <div className="mb-6 space-y-3">
+              <div className="mb-6 space-y-4">
                 <ShippingNote free={memberCart.freeShipping} />
                 <MemberSavingsBanner
                   tier={memberCart.member?.planName ?? null}
@@ -697,7 +697,7 @@ export default function CartPage() {
 
               <div
                 aria-hidden="true"
-                className="hidden grid-cols-[minmax(0,1fr)_170px_120px] gap-x-6 border-b border-[#E5E5E5] pb-3 text-[10px] font-bold uppercase tracking-[0.22em] text-[#5C5C5C] lg:grid"
+                className="hidden grid-cols-[minmax(0,1fr)_170px_120px] gap-x-6 border-b border-[#E5E5E5] pb-4 text-[10px] font-bold uppercase tracking-[0.22em] text-[#2A2A2A] lg:grid"
               >
                 <span>Product</span>
                 <span className="text-center">Quantity</span>
@@ -721,7 +721,7 @@ export default function CartPage() {
 
               <Link
                 href="/shop"
-                className={`mt-5 inline-flex items-center gap-2 text-xs font-semibold text-[#111111] underline-offset-4 hover:underline sm:hidden ${focusRing}`}
+                className={`mt-6 inline-flex items-center gap-2 text-xs font-semibold text-[#0A0A0A] underline-offset-4 hover:underline sm:hidden ${focusRing}`}
               >
                 <ArrowLeft className="h-3.5 w-3.5" />
                 Continue shopping
@@ -740,10 +740,10 @@ export default function CartPage() {
                 ].map(({ Icon, label }) => (
                   <li
                     key={label}
-                    className="flex flex-col items-center justify-center gap-2 px-2 py-5 text-center sm:flex-row sm:gap-3"
+                    className="flex flex-col items-center justify-center gap-2 px-2 py-6 text-center sm:flex-row sm:gap-4"
                   >
-                    <Icon className="h-5 w-5 shrink-0 text-[#111111]" strokeWidth={1.5} />
-                    <span className="text-[10px] font-bold uppercase leading-snug tracking-[0.16em] text-[#111111] sm:text-xs">
+                    <Icon className="h-5 w-5 shrink-0 text-[#0A0A0A]" strokeWidth={1.5} />
+                    <span className="text-[10px] font-bold uppercase leading-snug tracking-[0.16em] text-[#0A0A0A] sm:text-xs">
                       {label}
                     </span>
                   </li>
@@ -761,17 +761,17 @@ export default function CartPage() {
                 onClick={() => setSummaryOpen((o) => !o)}
                 aria-expanded={summaryOpen}
                 aria-controls="order-summary-body"
-                className={`flex w-full items-center justify-between gap-3 p-4 text-left sm:p-5 lg:hidden ${focusRing}`}
+                className={`flex w-full items-center justify-between gap-4 p-4 text-left sm:p-6 lg:hidden ${focusRing}`}
               >
-                <span className="font-oswald text-lg font-bold uppercase tracking-wide text-[#111111]">
+                <span className="text-lg font-bold uppercase tracking-wide text-[#0A0A0A]">
                   Order summary
                 </span>
                 <span className="flex items-center gap-2">
-                  <span className="text-lg font-bold tabular-nums text-[#111111]">
+                  <span className="text-lg font-bold tabular-nums text-[#0A0A0A]">
                     {formatINR(total)}
                   </span>
                   <ChevronDown
-                    className={`h-5 w-5 text-[#111111] transition-transform ${
+                    className={`h-5 w-5 text-[#0A0A0A] transition-transform ${
                       summaryOpen ? 'rotate-180' : ''
                     }`}
                   />
@@ -780,18 +780,18 @@ export default function CartPage() {
 
               <div
                 id="order-summary-body"
-                className={`${summaryOpen ? 'block' : 'hidden'} px-4 pb-5 sm:px-5 lg:block lg:p-6`}
+                className={`${summaryOpen ? 'block' : 'hidden'} px-4 pb-6 sm:px-6 lg:block lg:p-6`}
               >
-                <div className="mb-5 hidden items-baseline justify-between lg:flex">
-                  <h2 className="font-oswald text-2xl font-bold uppercase tracking-wide text-[#111111]">
+                <div className="mb-6 hidden items-baseline justify-between lg:flex">
+                  <h2 className="text-2xl font-bold uppercase tracking-wide text-[#0A0A0A]">
                     Order summary
                   </h2>
-                  <span className="text-xs text-[#5C5C5C]">
+                  <span className="text-xs text-[#2A2A2A]">
                     {itemCount} {itemsLabel}
                   </span>
                 </div>
 
-                <dl className="space-y-3 text-sm">
+                <dl className="space-y-4 text-sm">
                   <SummaryRow label="Bag total (MRP)">{formatINR(bagTotalMrp)}</SummaryRow>
                   {saleSavings > 0 && (
                     <SummaryRow label="Discount on MRP" red>
@@ -811,7 +811,7 @@ export default function CartPage() {
                       −{formatINR(discount)}
                     </SummaryRow>
                   )}
-                  <div className="border-t border-[#DADADA] pt-3">
+                  <div className="border-t border-[#E5E5E5] pt-4">
                     <SummaryRow label="Subtotal" strong>
                       {formatINR(subtotal)}
                     </SummaryRow>
@@ -824,7 +824,7 @@ export default function CartPage() {
                   </SummaryRow>
                 </dl>
 
-                <div className="mt-5">
+                <div className="mt-6">
                   <CouponPanel
                     coupon={coupon}
                     minOrderShortfall={minOrderShortfall}
@@ -833,30 +833,30 @@ export default function CartPage() {
                   />
                 </div>
 
-                <div className="mt-5 border-t border-[#111111] pt-5">
-                  <div className="flex items-end justify-between gap-3">
+                <div className="mt-6 border-t border-[#0A0A0A] pt-6">
+                  <div className="flex items-end justify-between gap-4">
                     <div>
-                      <span className="text-base font-bold text-[#111111]">Total payable</span>
-                      <p className="mt-0.5 text-xs text-[#5C5C5C]">Inclusive of GST and shipping</p>
+                      <span className="text-base font-bold text-[#0A0A0A]">Total payable</span>
+                      <p className="mt-1 text-xs text-[#2A2A2A]">Inclusive of GST and shipping</p>
                     </div>
-                    <strong className="text-3xl font-bold tabular-nums tracking-tight text-[#111111] sm:text-4xl">
+                    <strong className="text-3xl font-bold tabular-nums tracking-tight text-[#0A0A0A] sm:text-4xl">
                       {formatINR(total)}
                     </strong>
                   </div>
                   {totalSavings > 0 && (
-                    <p className={`mt-3 flex items-center gap-2 text-sm font-semibold ${RED}`}>
+                    <p className={`mt-4 flex items-center gap-2 text-sm font-semibold ${RED}`}>
                       <Tag className="h-4 w-4" strokeWidth={1.75} />
                       You&apos;re saving {formatINR(totalSavings)} on this order
                     </p>
                   )}
                 </div>
 
-                <div className="mt-6 hidden space-y-3 lg:block">
+                <div className="mt-6 hidden space-y-4 lg:block">
                   <Link href="/checkout" onClick={handleCheckout} className={checkoutClass}>
                     Proceed to checkout
                     <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
                   </Link>
-                  <p className="text-center text-xs text-[#5C5C5C]">
+                  <p className="text-center text-xs text-[#2A2A2A]">
                     Secure checkout · 7-day returns
                   </p>
                 </div>
@@ -868,19 +868,19 @@ export default function CartPage() {
 
       {mounted && safeItems.length > 0 && (
         <div className="fixed inset-x-0 bottom-0 z-40 border-t border-[#E5E5E5] bg-white lg:hidden">
-          <div className="mx-auto flex max-w-[640px] items-center justify-between gap-4 px-4 pb-[calc(0.75rem+env(safe-area-inset-bottom))] pt-3">
+          <div className="mx-auto flex max-w-[640px] items-center justify-between gap-4 px-4 pb-[calc(0.75rem+env(safe-area-inset-bottom))] pt-4">
             <div className="min-w-0">
-              <p className="text-[11px] text-[#5C5C5C]">
+              <p className="text-[11px] text-[#2A2A2A]">
                 Total · {itemCount} {itemsLabel}
               </p>
-              <p className="truncate text-xl font-bold tabular-nums text-[#111111]">
+              <p className="truncate text-xl font-bold tabular-nums text-[#0A0A0A]">
                 {formatINR(total)}
               </p>
             </div>
             <Link
               href="/checkout"
               onClick={handleCheckout}
-              className={`flex min-h-[48px] shrink-0 items-center bg-[#111111] px-5 text-[11px] font-bold uppercase tracking-[0.14em] text-white transition-colors hover:bg-[#2A2A2A] active:scale-[0.98] ${focusRing}`}
+              className={`flex min-h-[48px] shrink-0 items-center bg-[#0A0A0A] px-6 text-[11px] font-bold uppercase tracking-[0.14em] text-white transition-colors hover:bg-[#2A2A2A] active:scale-[0.98] ${focusRing}`}
             >
               Proceed to checkout
             </Link>

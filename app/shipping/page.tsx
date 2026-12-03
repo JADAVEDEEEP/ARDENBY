@@ -75,40 +75,40 @@ const faqish = [
 
 export default function ShippingPage() {
   return (
-    <div className="bg-white text-[#111111]">
+    <div className="bg-white text-[#0A0A0A]">
       {/* Hero + the three numbers that matter */}
       <header className="bg-[#F5F5F5]">
-        <Container className="py-14 md:py-20 lg:py-24">
+        <Container className="py-16 md:py-24 lg:py-24">
           <Eyebrow>Policy · Shipping</Eyebrow>
           <PageTitle className="mt-6">
-            Shipping <span className="text-[#C62828]">&amp;</span> Delivery
+            Shipping <span className="text-[#E10600]">&amp;</span> Delivery
           </PageTitle>
-          <p className="mt-8 max-w-[58ch] text-[19px] leading-[1.65] text-[#444444] md:text-[22px]">
+          <p className="mt-8 max-w-[58ch] text-[19px] leading-[1.65] text-[#2A2A2A] md:text-[22px]">
             What delivery costs, when it is free, and how your order travels from our hands to yours.
           </p>
 
           <dl className="mt-12 grid gap-4 md:grid-cols-2">
-            <div className="bg-white p-7 md:p-8">
-              <dt className="text-[13px] font-bold uppercase tracking-[0.2em] text-[#555555]">Every order</dt>
-              <dd className="mt-3 font-oswald text-[clamp(48px,8vw,72px)] font-bold leading-none text-[#111111]">{inr(SHIPPING_FEE)}</dd>
-              <dd className="mt-3 text-[16px] leading-[1.6] text-[#555555]">Flat shipping fee per order, added at checkout. There is no minimum order value.</dd>
+            <div className="bg-white p-8 md:p-8">
+              <dt className="text-[13px] font-bold uppercase tracking-[0.2em] text-[#2A2A2A]">Every order</dt>
+              <dd className="mt-4 text-[clamp(48px,8vw,72px)] font-bold leading-none text-[#0A0A0A]">{inr(SHIPPING_FEE)}</dd>
+              <dd className="mt-4 text-[16px] leading-[1.6] text-[#2A2A2A]">Flat shipping fee per order, added at checkout. There is no minimum order value.</dd>
             </div>
-            <div className="bg-[#C62828] p-7 text-white md:p-8">
+            <div className="bg-[#E10600] p-8 text-white md:p-8">
               <dt className="text-[13px] font-bold uppercase tracking-[0.2em] text-white/85">KOVENIK MEMBERS</dt>
-              <dd className="mt-3 font-oswald text-[clamp(48px,8vw,72px)] font-bold uppercase leading-none">Free</dd>
-              <dd className="mt-3 text-[16px] leading-[1.6] text-white/90">Free shipping on every order while your membership is active.</dd>
+              <dd className="mt-4 text-[clamp(48px,8vw,72px)] font-bold uppercase leading-none">Free</dd>
+              <dd className="mt-4 text-[16px] leading-[1.6] text-white">Free shipping on every order while your membership is active.</dd>
             </div>
           </dl>
         </Container>
       </header>
 
       {/* Journey */}
-      <section aria-labelledby="journey-title" className="border-b border-[#E5E5E5] py-14 md:py-20">
+      <section aria-labelledby="journey-title" className="border-b border-[#E5E5E5] py-16 md:py-24">
         <Container>
           <Eyebrow>The journey</Eyebrow>
           <h2
             id="journey-title"
-            className="mt-4 max-w-[16ch] font-oswald text-[clamp(34px,7vw,64px)] font-bold uppercase leading-[0.98]"
+            className="mt-4 max-w-[16ch] text-[clamp(34px,7vw,64px)] font-bold uppercase leading-[0.98]"
           >
             From order to your door
           </h2>
@@ -117,30 +117,30 @@ export default function ShippingPage() {
             {/* Desktop connecting line */}
             <span aria-hidden="true" className="absolute left-0 right-0 top-[27px] hidden h-[2px] bg-[#E5E5E5] lg:block" />
             {journey.map((j, i) => (
-              <li key={j.step} className="relative flex gap-5 pb-10 last:pb-0 lg:block lg:pb-0">
+              <li key={j.step} className="relative flex gap-6 pb-8 last:pb-0 lg:block lg:pb-0">
                 {/* Mobile connecting line */}
                 {i < journey.length - 1 && (
                   <span aria-hidden="true" className="absolute left-[27px] top-14 h-[calc(100%-3.5rem)] w-[2px] bg-[#E5E5E5] lg:hidden" />
                 )}
                 <span
                   className={
-                    'relative z-10 flex h-14 w-14 shrink-0 items-center justify-center rounded-full border-2 font-oswald text-[20px] font-bold ' +
+                    'relative z-10 flex h-14 w-14 shrink-0 items-center justify-center rounded-full border-2 text-[20px] font-bold ' +
                     (i === journey.length - 1
-                      ? 'border-[#C62828] bg-[#C62828] text-white'
-                      : 'border-[#111111] bg-white text-[#111111]')
+                      ? 'border-[#E10600] bg-[#E10600] text-white'
+                      : 'border-[#0A0A0A] bg-white text-[#0A0A0A]')
                   }
                 >
                   {i + 1}
                 </span>
                 <div className="lg:mt-6">
-                  <h3 className="font-oswald text-[24px] font-semibold uppercase tracking-[0.04em]">{j.step}</h3>
-                  <p className="mt-2 max-w-[34ch] text-[16px] leading-[1.7] text-[#444444]">{j.text}</p>
+                  <h3 className="text-[24px] font-semibold uppercase tracking-[0.04em]">{j.step}</h3>
+                  <p className="mt-2 max-w-[34ch] text-[16px] leading-[1.7] text-[#2A2A2A]">{j.text}</p>
                 </div>
               </li>
             ))}
           </ol>
 
-          <Callout title="About delivery time" className="mt-14 max-w-[78ch]">
+          <Callout title="About delivery time" className="mt-16 max-w-[78ch]">
             We do not promise a fixed number of days for processing or delivery, because it depends on the item, your
             location and the delivery partner. The most reliable guide is the live status of your order in{' '}
             <Link href="/orders">your orders</Link>.
@@ -149,14 +149,14 @@ export default function ShippingPage() {
       </section>
 
       {/* Charges in detail */}
-      <section aria-labelledby="charges-title" className="py-14 md:py-20">
+      <section aria-labelledby="charges-title" className="py-16 md:py-24">
         <Container>
-          <div className="grid gap-12 lg:grid-cols-[minmax(0,420px)_minmax(0,1fr)] lg:gap-20">
+          <div className="grid gap-12 lg:grid-cols-[minmax(0,420px)_minmax(0,1fr)] lg:gap-24">
             <div>
               <Eyebrow>Charges</Eyebrow>
               <h2
                 id="charges-title"
-                className="mt-4 font-oswald text-[clamp(34px,6vw,56px)] font-bold uppercase leading-[0.98]"
+                className="mt-4 text-[clamp(34px,6vw,56px)] font-bold uppercase leading-[0.98]"
               >
                 How shipping is charged
               </h2>
@@ -187,14 +187,14 @@ export default function ShippingPage() {
       </section>
 
       {/* Tracking + problems */}
-      <section aria-labelledby="tracking-title" className="bg-[#F5F5F5] py-14 md:py-20">
+      <section aria-labelledby="tracking-title" className="bg-[#F5F5F5] py-16 md:py-24">
         <Container>
-          <div className="grid gap-12 lg:grid-cols-[minmax(0,420px)_minmax(0,1fr)] lg:gap-20">
+          <div className="grid gap-12 lg:grid-cols-[minmax(0,420px)_minmax(0,1fr)] lg:gap-24">
             <div>
               <Eyebrow>Tracking</Eyebrow>
               <h2
                 id="tracking-title"
-                className="mt-4 font-oswald text-[clamp(34px,6vw,56px)] font-bold uppercase leading-[0.98]"
+                className="mt-4 text-[clamp(34px,6vw,56px)] font-bold uppercase leading-[0.98]"
               >
                 Follow your order
               </h2>
@@ -215,11 +215,11 @@ export default function ShippingPage() {
             </div>
           </div>
 
-          <div className="mt-16 grid gap-px bg-[#D9D9D9] md:grid-cols-3">
+          <div className="mt-16 grid gap-px bg-[#E5E5E5] md:grid-cols-3">
             {faqish.map((f) => (
-              <article key={f.q} className="bg-white p-7 md:p-8">
-                <h3 className="font-oswald text-[24px] font-semibold uppercase leading-tight tracking-[0.03em]">{f.q}</h3>
-                <p className="mt-4 text-[16px] leading-[1.75] text-[#444444] [&_a]:font-semibold [&_a]:text-[#C62828] [&_a]:underline [&_a]:underline-offset-4">
+              <article key={f.q} className="bg-white p-8 md:p-8">
+                <h3 className="text-[24px] font-semibold uppercase leading-tight tracking-[0.03em]">{f.q}</h3>
+                <p className="mt-4 text-[16px] leading-[1.75] text-[#2A2A2A] [&_a]:font-semibold [&_a]:text-[#E10600] [&_a]:underline [&_a]:underline-offset-4">
                   {f.a}
                 </p>
               </article>
@@ -228,9 +228,9 @@ export default function ShippingPage() {
         </Container>
       </section>
 
-      <section className="bg-[#111111] py-14 text-white md:py-16">
+      <section className="bg-[#0A0A0A] py-16 text-white md:py-16">
         <Container className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-center">
-          <p className="max-w-[24ch] font-oswald text-[clamp(30px,5vw,48px)] font-bold uppercase leading-[1]">
+          <p className="max-w-[24ch] text-[clamp(30px,5vw,48px)] font-bold uppercase leading-[1]">
             Something not right with a delivery?
           </p>
           <CtaLink href="/contact" variant="light">

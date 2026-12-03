@@ -28,11 +28,11 @@ export function ConfirmClient() {
 
   return (
     <div aria-live="polite">
-      <h1 className="mt-6 font-oswald text-[clamp(36px,8vw,64px)] font-bold uppercase leading-[1]">{heading}</h1>
+      <h1 className="mt-6 text-[clamp(36px,8vw,64px)] font-bold uppercase leading-[1]">{heading}</h1>
 
       {(state === 'ready' || state === 'loading') && (
         <>
-          <p className="mt-4 max-w-[52ch] text-[17px] leading-[1.7] text-[#444444]">
+          <p className="mt-4 max-w-[52ch] text-[17px] leading-[1.7] text-[#2A2A2A]">
             One last step. Confirm that you want to receive KOVENIK updates, new arrivals and limited-drop announcements.
             You can unsubscribe anytime.
           </p>
@@ -40,7 +40,7 @@ export function ConfirmClient() {
             type="button"
             onClick={confirm}
             disabled={state === 'loading'}
-            className="mt-8 inline-flex min-h-[52px] items-center justify-center bg-[#111111] px-8 text-[14px] font-bold uppercase tracking-[0.14em] text-white transition-colors hover:bg-[#C62828] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#111111] disabled:cursor-not-allowed disabled:opacity-60"
+            className="mt-8 inline-flex min-h-[48px] items-center justify-center bg-[#0A0A0A] px-8 text-[14px] font-bold uppercase tracking-[0.14em] text-white transition-colors hover:bg-[#E10600] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A0A0A] disabled:cursor-not-allowed disabled:opacity-60"
           >
             {state === 'loading' ? 'Confirming…' : 'Confirm my email'}
           </button>
@@ -48,7 +48,7 @@ export function ConfirmClient() {
       )}
 
       {state === 'done' && (
-        <p role="status" className="mt-4 max-w-[52ch] text-[17px] leading-[1.7] text-[#444444]">
+        <p role="status" className="mt-4 max-w-[52ch] text-[17px] leading-[1.7] text-[#2A2A2A]">
           {message}
         </p>
       )}
@@ -56,7 +56,7 @@ export function ConfirmClient() {
       {state === 'error' && (
         <p
           role="alert"
-          className="mt-4 max-w-[52ch] border-l-[4px] border-[#B3261E] bg-[#FDECEA] px-5 py-4 text-[16px] leading-[1.6] text-[#5F140F]"
+          className="mt-4 max-w-[52ch] border-l-[4px] border-[#E10600] bg-[#F5F5F5] px-6 py-4 text-[16px] leading-[1.6] text-[#2A2A2A]"
         >
           {message}
         </p>
@@ -65,7 +65,7 @@ export function ConfirmClient() {
       {(state === 'done' || state === 'error') && (
         <Link
           href="/"
-          className="mt-8 inline-flex min-h-[52px] items-center justify-center border-2 border-[#111111] px-8 text-[14px] font-bold uppercase tracking-[0.14em] transition-colors hover:bg-[#111111] hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#111111]"
+          className="mt-8 inline-flex min-h-[48px] items-center justify-center border-2 border-[#0A0A0A] px-8 text-[14px] font-bold uppercase tracking-[0.14em] transition-colors hover:bg-[#0A0A0A] hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A0A0A]"
         >
           Back to KOVENIK
         </Link>

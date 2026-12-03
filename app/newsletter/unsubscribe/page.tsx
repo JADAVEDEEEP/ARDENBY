@@ -12,10 +12,10 @@ export const metadata: Metadata = {
 
 export default function NewsletterUnsubscribePage() {
   return (
-    <main className="bg-white py-16 text-[#111111] md:py-24">
+    <main className="bg-white py-16 text-[#0A0A0A] md:py-24">
       <Container className="max-w-[760px]">
         <Eyebrow>Newsletter</Eyebrow>
-        <Suspense fallback={<p className="mt-6 text-[17px] text-[#444444]">Loading…</p>}>
+        <Suspense fallback={<p className="mt-6 text-[17px] text-[#2A2A2A]">Loading…</p>}>
           <UnsubscribeClient />
         </Suspense>
       </Container>

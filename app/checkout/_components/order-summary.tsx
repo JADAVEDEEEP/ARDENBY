@@ -36,12 +36,12 @@ const itemsLabel = (n: number) => `${n} ${n === 1 ? 'item' : 'items'}`;
 
 function Thumb({ item }: { item: CartItem }) {
   return (
-    <span className="relative block h-[88px] w-[72px] shrink-0 overflow-hidden rounded-[10px] border border-[#EDEDED] bg-[#F5F5F5]">
+    <span className="relative block h-[88px] w-[72px] shrink-0 overflow-hidden rounded-md border border-[#E5E5E5] bg-[#F5F5F5]">
       {item.image ? (
         // eslint-disable-next-line @next/next/no-img-element
-        <img src={item.image} alt={item.name} className="h-full w-full object-cover" />
+        <img loading="lazy" decoding="async" src={item.image} alt={item.name} className="h-full w-full object-cover" />
       ) : (
-        <ShoppingBag className="m-auto h-5 w-5 text-[#666666]" aria-hidden />
+        <ShoppingBag className="m-auto h-5 w-5 text-[#2A2A2A]" aria-hidden />
       )}
     </span>
   );
@@ -56,15 +56,15 @@ function PromoField({ promo }: { promo: PromoControls }) {
 
   if (promo.couponCode) {
     return (
-      <div className="flex min-h-[48px] items-center justify-between gap-2 rounded-[10px] border border-[#E5E5E5] bg-[#F5F5F5] px-3 text-[15px]">
-        <span className="flex items-center gap-2 font-semibold text-[#111111]">
-          <Tag className="h-4 w-4" /> {promo.couponCode} <span className="font-normal text-[#666666]">applied</span>
+      <div className="flex min-h-[48px] items-center justify-between gap-2 rounded-md border border-[#E5E5E5] bg-[#F5F5F5] px-4 text-[15px]">
+        <span className="flex items-center gap-2 font-semibold text-[#0A0A0A]">
+          <Tag className="h-4 w-4" /> {promo.couponCode} <span className="font-normal text-[#2A2A2A]">applied</span>
         </span>
         <button
           type="button"
           onClick={promo.remove}
           aria-label="Remove coupon"
-          className="flex h-11 w-11 items-center justify-center text-[#111111] rounded-full hover:bg-white"
+          className="flex h-11 w-11 items-center justify-center text-[#0A0A0A] rounded-full hover:bg-white"
         >
           <X className="h-4 w-4" />
         </button>
@@ -107,7 +107,7 @@ function PromoField({ promo }: { promo: PromoControls }) {
         </button>
       </div>
       {promo.error && (
-        <p id="promo-error" role="alert" className="mt-2 text-[15px] font-medium text-[#C8211F]">
+        <p id="promo-error" role="alert" className="mt-2 text-[15px] font-medium text-[#E10600]">
           {promo.error}
         </p>
       )}
@@ -121,33 +121,33 @@ export function PriceLines({ pricing, couponCode }: { pricing: SummaryPricing; c
   const memberSavings = pricing.memberSavings ?? 0;
 
   return (
-    <dl className="space-y-3 text-[15px] leading-6 sm:text-[16px]">
-      <div className="flex justify-between gap-3 text-[#444444]">
+    <dl className="space-y-4 text-[15px] leading-6 sm:text-[16px]">
+      <div className="flex justify-between gap-4 text-[#2A2A2A]">
         <dt>Subtotal ({itemsLabel(itemCount)})</dt>
-        <dd className="font-medium tabular-nums text-[#111111]">{formatINR(subtotal)}</dd>
+        <dd className="font-medium tabular-nums text-[#0A0A0A]">{formatINR(subtotal)}</dd>
       </div>
       {discount > 0 && (
-        <div className="flex justify-between gap-3 text-[#444444]">
+        <div className="flex justify-between gap-4 text-[#2A2A2A]">
           <dt>Coupon{couponCode ? ` (${couponCode})` : ''}</dt>
-          <dd className="font-medium tabular-nums text-[#C8211F]">−{formatINR(discount)}</dd>
+          <dd className="font-medium tabular-nums text-[#E10600]">−{formatINR(discount)}</dd>
         </div>
       )}
-      <div className="flex justify-between gap-3 text-[#444444]">
+      <div className="flex justify-between gap-4 text-[#2A2A2A]">
         <dt>Shipping · Standard</dt>
-        <dd className="font-bold tabular-nums text-[#111111]">{shipping === 0 ? 'FREE' : formatINR(shipping)}</dd>
+        <dd className="font-bold tabular-nums text-[#0A0A0A]">{shipping === 0 ? 'FREE' : formatINR(shipping)}</dd>
       </div>
-      <div className="flex justify-between gap-3 text-[#444444]">
+      <div className="flex justify-between gap-4 text-[#2A2A2A]">
         <dt>GST (5%)</dt>
-        <dd className="font-medium tabular-nums text-[#111111]">{formatINR(gst)}</dd>
+        <dd className="font-medium tabular-nums text-[#0A0A0A]">{formatINR(gst)}</dd>
       </div>
       {(pricing.codFee ?? 0) > 0 && (
-        <div className="flex justify-between gap-3 text-[#444444]">
+        <div className="flex justify-between gap-4 text-[#2A2A2A]">
           <dt>COD handling fee (incl. GST)</dt>
-          <dd className="font-medium tabular-nums text-[#111111]">{formatINR(pricing.codFee ?? 0)}</dd>
+          <dd className="font-medium tabular-nums text-[#0A0A0A]">{formatINR(pricing.codFee ?? 0)}</dd>
         </div>
       )}
       {memberSavings > 0 && (
-        <div className="flex items-center justify-between gap-3 rounded-[10px] bg-[#F5F5F5] px-3 py-2.5 font-semibold text-[#111111]">
+        <div className="flex items-center justify-between gap-4 rounded-md bg-[#F5F5F5] px-4 py-2 font-semibold text-[#0A0A0A]">
           <dt className="flex min-w-0 items-center gap-2">
             <MemberBadge size={20} label={false} tone="ink" />
             <span>Member Savings{pricing.memberTier ? ` · ${pricing.memberTier}` : ''}</span>
@@ -172,12 +172,12 @@ function SavingsPill({ pricing }: { pricing: SummaryPricing }) {
 
 function TotalRow({ total }: { total: number }) {
   return (
-    <div className="flex items-end justify-between gap-3 border-t border-[#E5E5E5] pt-5">
+    <div className="flex items-end justify-between gap-4 border-t border-[#E5E5E5] pt-6">
       <div>
-        <p className="text-[18px] font-bold text-[#111111]">Total payable</p>
-        <p className="text-[15px] text-[#666666]">Inclusive of all taxes</p>
+        <p className="kv-h text-[18px] font-bold text-[#0A0A0A]">Total payable</p>
+        <p className="text-[15px] text-[#2A2A2A]">Inclusive of all taxes</p>
       </div>
-      <strong className="text-[30px] font-bold leading-none tabular-nums text-[#111111] sm:text-[34px]">
+      <strong className="text-[30px] font-bold leading-none tabular-nums text-[#0A0A0A] sm:text-[34px]">
         {formatINR(total)}
       </strong>
     </div>
@@ -186,30 +186,30 @@ function TotalRow({ total }: { total: number }) {
 
 function ItemRows({ items }: { items: CartItem[] }) {
   return (
-    <ul className="ck-scroll max-h-[380px] space-y-4 overflow-y-auto pb-1 pl-2 pr-1 pt-3">
+    <ul className="ck-scroll max-h-[380px] space-y-4 overflow-y-auto pb-1 pl-2 pr-1 pt-4">
       {items.map((item) => {
         const lineMrp = (item.mrp || 0) * item.quantity;
         const linePrice = item.price * item.quantity;
         return (
-          <li key={itemKey(item)} className="flex items-start gap-3.5">
+          <li key={itemKey(item)} className="flex items-start gap-4">
             <span className="relative block shrink-0">
               <Thumb item={item} />
-              <span className="absolute -left-2 -top-2 flex h-6 min-w-6 items-center justify-center rounded-full bg-[#111111] px-1 text-[12px] font-bold text-white ring-2 ring-white">
+              <span className="absolute -left-2 -top-2 flex h-6 min-w-6 items-center justify-center rounded-full bg-[#0A0A0A] px-1 text-[12px] font-bold text-white ring-2 ring-white">
                 {item.quantity}
               </span>
             </span>
             <div className="min-w-0 flex-1">
-              <p className="line-clamp-2 text-[15px] font-semibold leading-[21px] text-[#111111]">{item.name}</p>
-              <p className="mt-1 text-[14px] leading-5 text-[#666666]">
+              <p className="line-clamp-2 text-[15px] font-semibold leading-[21px] text-[#0A0A0A]">{item.name}</p>
+              <p className="mt-1 text-[14px] leading-5 text-[#2A2A2A]">
                 {[item.size && `Size ${item.size}`, item.color && String(item.color), `Qty ${item.quantity}`]
                   .filter(Boolean)
                   .join(' · ')}
               </p>
             </div>
             <span className="shrink-0 text-right">
-              <span className="block text-[16px] font-bold tabular-nums text-[#111111]">{formatINR(linePrice)}</span>
+              <span className="block text-[16px] font-bold tabular-nums text-[#0A0A0A]">{formatINR(linePrice)}</span>
               {lineMrp > linePrice && (
-                <span className="block text-[14px] tabular-nums text-[#666666] line-through">{formatINR(lineMrp)}</span>
+                <span className="block text-[14px] tabular-nums text-[#2A2A2A] line-through">{formatINR(lineMrp)}</span>
               )}
             </span>
           </li>
@@ -237,7 +237,7 @@ export function SummaryBody({
       <div className="mt-4">
         <PromoField promo={promo} />
       </div>
-      <div className="mt-5">
+      <div className="mt-6">
         <PriceLines pricing={pricing} couponCode={couponCode} />
       </div>
     </>
@@ -290,13 +290,13 @@ const TRUST = [
 /** 2×2 trust grid. */
 export function TrustRow() {
   return (
-    <ul className="grid grid-cols-2 border-t border-[#EDEDED] bg-[#FAFAFA]">
+    <ul className="grid grid-cols-2 border-t border-[#E5E5E5] bg-[#F5F5F5]">
       {TRUST.map(({ Icon, title }, i) => (
         <li
           key={title}
-          className={`flex min-h-[60px] items-center gap-3 px-4 py-3 text-[14px] font-semibold leading-5 text-[#111111] ${
-            i % 2 === 0 ? 'border-r border-[#EDEDED]' : ''
-          } ${i < 2 ? 'border-b border-[#EDEDED]' : ''}`}
+          className={`flex min-h-[60px] items-center gap-4 px-4 py-4 text-[14px] font-semibold leading-5 text-[#0A0A0A] ${
+            i % 2 === 0 ? 'border-r border-[#E5E5E5]' : ''
+          } ${i < 2 ? 'border-b border-[#E5E5E5]' : ''}`}
         >
           <Icon className="h-5 w-5 shrink-0" strokeWidth={1.6} aria-hidden />
           {title}
@@ -323,10 +323,10 @@ export function DesktopSummary({
 }) {
   return (
     <section aria-label="Order summary" className="ck-panel overflow-hidden">
-      <div className="p-5 sm:p-6">
-        <header className="flex items-baseline justify-between gap-3">
+      <div className="p-6 sm:p-6">
+        <header className="flex items-baseline justify-between gap-4">
           <h2 className="ck-h">Order summary</h2>
-          <span className="text-[16px] font-semibold text-[#666666]">{itemsLabel(pricing.itemCount)}</span>
+          <span className="text-[16px] font-semibold text-[#2A2A2A]">{itemsLabel(pricing.itemCount)}</span>
         </header>
 
         <div className="mt-4">
@@ -337,11 +337,11 @@ export function DesktopSummary({
           <PromoField promo={promo} />
         </div>
 
-        <div className="mt-5">
+        <div className="mt-6">
           <PriceLines pricing={pricing} couponCode={couponCode} />
         </div>
 
-        <div className="mt-5">
+        <div className="mt-6">
           <TotalRow total={pricing.total} />
         </div>
 
@@ -349,7 +349,7 @@ export function DesktopSummary({
 
         <SavingsPill pricing={pricing} />
 
-        <p className="mt-3 text-center text-[14px] leading-5 text-[#666666]">{paymentNote}</p>
+        <p className="mt-4 text-center text-[14px] leading-5 text-[#2A2A2A]">{paymentNote}</p>
         <AcceptedRow />
       </div>
 
@@ -379,13 +379,13 @@ export function MobileSummaryBar({
         aria-expanded={open}
         aria-controls="ck-mobile-summary"
         onClick={() => setOpen((v) => !v)}
-        className="flex min-h-[56px] w-full items-center gap-3 px-4 py-3 text-left"
+        className="flex min-h-[56px] w-full items-center gap-4 px-4 py-4 text-left"
       >
         <ShoppingBag className="h-5 w-5 shrink-0" aria-hidden />
-        <span className="min-w-0 flex-1 text-[16px] font-semibold text-[#111111]">
-          {open ? 'Hide summary' : 'Show summary'} <span className="font-normal text-[#666666]">· {itemsLabel(pricing.itemCount)}</span>
+        <span className="min-w-0 flex-1 text-[16px] font-semibold text-[#0A0A0A]">
+          {open ? 'Hide summary' : 'Show summary'} <span className="font-normal text-[#2A2A2A]">· {itemsLabel(pricing.itemCount)}</span>
         </span>
-        <strong className="text-[18px] font-bold tabular-nums text-[#111111]">{formatINR(pricing.total)}</strong>
+        <strong className="text-[18px] font-bold tabular-nums text-[#0A0A0A]">{formatINR(pricing.total)}</strong>
         <ChevronDown className={`h-5 w-5 shrink-0 transition-transform ${open ? 'rotate-180' : ''}`} aria-hidden />
       </button>
 

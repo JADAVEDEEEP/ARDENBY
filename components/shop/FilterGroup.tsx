@@ -29,7 +29,7 @@ export function FilterGroup({
           {open ? <ChevronUp className="h-4 w-4" aria-hidden /> : <Plus className="h-4 w-4" aria-hidden />}
         </button>
       </h3>
-      <div id={panelId} hidden={!open} className="pt-3.5">
+      <div id={panelId} hidden={!open} className="pt-4">
         {children}
       </div>
     </section>

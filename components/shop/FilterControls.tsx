@@ -27,13 +27,13 @@ export function CheckRow({
       aria-checked={checked}
       disabled={off}
       onClick={onToggle}
-      className={cn('group flex min-h-[34px] w-full items-center gap-3 text-left', off && 'cursor-not-allowed opacity-45')}
+      className={cn('group flex min-h-[34px] w-full items-center gap-4 text-left', off && 'cursor-not-allowed opacity-45')}
     >
       <span
         aria-hidden
         className={cn(
-          'flex h-4 w-4 shrink-0 items-center justify-center rounded-[3px] border-[1.2px] transition-colors',
-          checked ? 'border-[var(--ink)] bg-[var(--ink)]' : 'border-[#B1B1B1] group-hover:border-[var(--ink)]'
+          'flex h-4 w-4 shrink-0 items-center justify-center rounded-md border-[1.2px] transition-colors',
+          checked ? 'border-[var(--ink)] bg-[var(--ink)]' : 'border-[#8A8A8A] group-hover:border-[var(--ink)]'
         )}
       >
         {checked && <Check className="h-3 w-3 stroke-[3] text-[var(--ivory)]" />}

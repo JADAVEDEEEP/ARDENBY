@@ -43,10 +43,10 @@ export function MembershipSection() {
     void load();
   }, [load]);
 
-  if (error) return <p className="text-[15px] text-[#B42318]">{error}</p>;
+  if (error) return <p className="text-[15px] text-[#E10600]">{error}</p>;
   if (!data) {
     return (
-      <div className="flex items-center gap-2 text-[14px] text-[#666666]">
+      <div className="flex items-center gap-2 text-[14px] text-[#2A2A2A]">
         <Loader2 className="h-4 w-4 animate-spin" /> Loading your membership…
       </div>
     );
@@ -68,43 +68,43 @@ export function MembershipSection() {
           action={
             <Link
               href="/membership"
-              className="inline-flex min-h-[44px] items-center rounded-[3px] bg-[#E53935] px-6 text-[13px] font-bold uppercase tracking-[0.14em] text-white hover:bg-[#C62E2B]"
+              className="inline-flex min-h-[44px] items-center rounded-md bg-[#E10600] px-6 text-[13px] font-bold uppercase tracking-[0.14em] text-white hover:brightness-90"
             >
               Join now
             </Link>
           }
         />
       ) : (
-        <div className="rounded border border-[#E5E5E5] bg-white p-5 md:p-6">
-          <div className="flex flex-wrap items-start justify-between gap-3">
+        <div className="rounded border border-[#E5E5E5] bg-white p-6 md:p-6">
+          <div className="flex flex-wrap items-start justify-between gap-4">
             <div className="flex items-center gap-4">
               <MemberBadge size={44} />
               <div>
-                <p className="text-[12px] font-semibold uppercase tracking-[0.16em] text-[#666666]">Current membership</p>
+                <p className="text-[12px] font-semibold uppercase tracking-[0.16em] text-[#2A2A2A]">Current membership</p>
                 <h3 className="mt-1 text-[26px] font-bold leading-none">{current.planName}</h3>
               </div>
             </div>
-            <span className="rounded-full bg-[#1B7A43]/10 px-3 py-1 text-[13px] font-semibold text-[#14602F]">Active</span>
+            <span className="rounded-full bg-[#1B7A43]/10 px-4 py-1 text-[13px] font-semibold text-[#14602F]">Active</span>
           </div>
 
-          <dl className="mt-5 grid gap-4 text-[14px] sm:grid-cols-3">
+          <dl className="mt-6 grid gap-4 text-[14px] sm:grid-cols-3">
             <div>
-              <dt className="text-[#666666]">Activated</dt>
+              <dt className="text-[#2A2A2A]">Activated</dt>
               <dd className="font-semibold">{formatDate(current.startDate)}</dd>
             </div>
             <div>
-              <dt className="text-[#666666]">Expires</dt>
+              <dt className="text-[#2A2A2A]">Expires</dt>
               <dd className="font-semibold">{formatDate(current.endDate)}</dd>
             </div>
             <div>
-              <dt className="text-[#666666]">Member discount</dt>
+              <dt className="text-[#2A2A2A]">Member discount</dt>
               <dd className="font-semibold">{current.discountPercent}% on eligible products</dd>
             </div>
           </dl>
 
-          <ul className="mt-5 grid gap-2 text-[14.5px] sm:grid-cols-2">
+          <ul className="mt-6 grid gap-2 text-[14.5px] sm:grid-cols-2">
             {current.benefits.filter(isBenefitLive).map((b) => (
-              <li key={b.id} className="flex gap-2.5">
+              <li key={b.id} className="flex gap-2">
                 <Check className="mt-1 h-4 w-4 shrink-0 text-[#1B7A43]" strokeWidth={2.4} aria-hidden />
                 <span>{b.description}</span>
               </li>
@@ -112,17 +112,17 @@ export function MembershipSection() {
           </ul>
 
           {queued && (
-            <p className="mt-5 rounded bg-[#F7F7F7] px-4 py-3 text-[14px]">
+            <p className="mt-6 rounded bg-[#F5F5F5] px-4 py-4 text-[14px]">
               Renewal paid: your next term starts on <strong>{formatDate(queued.startDate)}</strong> and runs until{' '}
               <strong>{formatDate(queued.endDate)}</strong>.
             </p>
           )}
 
-          <div className="mt-6 flex flex-wrap gap-3">
+          <div className="mt-6 flex flex-wrap gap-4">
             {!queued && (
               <Link
                 href="/membership"
-                className="inline-flex min-h-[44px] items-center rounded-[3px] bg-[#111111] px-6 text-[13px] font-bold uppercase tracking-[0.14em] text-white hover:bg-[#2A2A2A]"
+                className="inline-flex min-h-[44px] items-center rounded-md bg-[#0A0A0A] px-6 text-[13px] font-bold uppercase tracking-[0.14em] text-white hover:bg-[#2A2A2A]"
               >
                 Renew
               </Link>
@@ -175,15 +175,15 @@ function HistoryTable({
   empty: string;
 }) {
   return (
-    <div className="mt-6 rounded border border-[#E5E5E5] bg-white p-5 md:p-6">
+    <div className="mt-6 rounded border border-[#E5E5E5] bg-white p-6 md:p-6">
       <h3 className="text-[16px] font-bold">{title}</h3>
       {rows.length === 0 ? (
-        <p className="mt-2 text-[14px] text-[#666666]">{empty}</p>
+        <p className="mt-2 text-[14px] text-[#2A2A2A]">{empty}</p>
       ) : (
-        <div className="mt-3 overflow-x-auto">
+        <div className="mt-4 overflow-x-auto">
           <table className="w-full min-w-[480px] text-left text-[14px]">
             <thead>
-              <tr className="border-b border-[#E5E5E5] text-[12px] uppercase tracking-wide text-[#666666]">
+              <tr className="border-b border-[#E5E5E5] text-[12px] uppercase tracking-wide text-[#2A2A2A]">
                 {headings.map((h) => (
                   <th key={h} className="py-2 pr-4 font-semibold">
                     {h}
@@ -193,9 +193,9 @@ function HistoryTable({
             </thead>
             <tbody>
               {rows.map((row) => (
-                <tr key={row.key} className="border-b border-[#F0F0F0] last:border-0">
+                <tr key={row.key} className="border-b border-[#F5F5F5] last:border-0">
                   {row.cells.map((cell, i) => (
-                    <td key={i} className="max-w-[220px] truncate py-2.5 pr-4">
+                    <td key={i} className="max-w-[220px] truncate py-2 pr-4">
                       {cell}
                     </td>
                   ))}

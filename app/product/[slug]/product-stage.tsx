@@ -13,7 +13,7 @@ type ProductStageProps = {
 };
 
 const ZOOM_SCALE = 1.9;
-const OVERLAY = 'bg-white/[0.92] text-[#111111]';
+const OVERLAY = 'bg-white/[0.92] text-[#0A0A0A]';
 
 /**
  * Product gallery. The real product photography is never replaced or
@@ -84,7 +84,7 @@ export function ProductStage({ images, name, onOpenFullscreen }: ProductStagePro
       {/* ------------------------------ DESKTOP ------------------------------ */}
       <div className="hidden lg:block">
         <div className="grid grid-cols-[76px_minmax(0,1fr)] items-start gap-4">
-          <div className="flex flex-col gap-[10px]">
+          <div className="flex flex-col gap-[8px]">
             {images.map((image, index) => (
               <button
                 key={`${image}-${index}`}
@@ -92,13 +92,13 @@ export function ProductStage({ images, name, onOpenFullscreen }: ProductStagePro
                 aria-label={`View image ${index + 1}`}
                 aria-current={active === index}
                 onClick={() => go(index)}
-                className={`kv-opt aspect-[4/5] w-full overflow-hidden border bg-white p-[2px] ${
+                className={`kv-opt aspect-[4/5] w-full overflow-hidden rounded-lg border bg-white p-[4px] ${
                   active === index
                     ? 'border-[var(--ink)]'
                     : 'border-transparent opacity-60 hover:opacity-100'
                 }`}
               >
-                <img src={image} alt={`${name} ${index + 1}`} className="h-full w-full object-cover" />
+                <img loading="lazy" decoding="async" src={image} alt={`${name} ${index + 1}`} className="h-full w-full object-cover" />
               </button>
             ))}
           </div>
@@ -106,7 +106,7 @@ export function ProductStage({ images, name, onOpenFullscreen }: ProductStagePro
           <div
             onPointerMove={handlePointerMove}
             onPointerLeave={resetZoom}
-            className="relative aspect-[4/5] overflow-hidden bg-white"
+            className="relative aspect-[4/5] overflow-hidden rounded-lg bg-white"
           >
             <div ref={imageRef} className="kv-zoom-layer h-full w-full">
               <img
@@ -235,12 +235,12 @@ export function ProductStage({ images, name, onOpenFullscreen }: ProductStagePro
         </div>
 
         {count > 1 && (
-          <div className="flex items-center justify-center gap-1.5 py-3" aria-hidden="true">
+          <div className="flex items-center justify-center gap-2 py-4" aria-hidden="true">
             {images.map((_, index) => (
               <span
                 key={index}
                 className={`h-1.5 rounded-full transition-all duration-300 ${
-                  active === index ? 'w-5 bg-[#111111]' : 'w-1.5 bg-[#111111]/35'
+                  active === index ? 'w-5 bg-[#0A0A0A]' : 'w-1.5 bg-[#0A0A0A]/35'
                 }`}
               />
             ))}

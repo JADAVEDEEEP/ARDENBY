@@ -26,7 +26,7 @@ export const HAS_SOCIAL_LINKS = LINKS.length > 0;
 export function SocialLinks({ className }: { className?: string }) {
   if (!HAS_SOCIAL_LINKS) return null;
   return (
-    <div className={cn('flex items-center gap-3', className)}>
+    <div className={cn('flex items-center gap-4', className)}>
       {LINKS.map(({ label, href, icon }) => (
         <a
           key={label}

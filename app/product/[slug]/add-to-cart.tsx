@@ -58,10 +58,10 @@ export function AddToCart({ product }: { product: Product }) {
 };
 
   return (
-    <div className="mt-8 space-y-7">
+    <div className="mt-8 space-y-8">
       {/* SIZE */}
       <div>
-        <div className="mb-3 flex items-center justify-between">
+        <div className="mb-4 flex items-center justify-between">
           <div>
             <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-ink">
               Select Size
@@ -114,7 +114,7 @@ export function AddToCart({ product }: { product: Product }) {
 
       {/* COLOR */}
       <div>
-        <div className="mb-3">
+        <div className="mb-4">
           <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-ink">
             Color
           </p>
@@ -135,7 +135,7 @@ export function AddToCart({ product }: { product: Product }) {
                 onClick={() => setColor(item)}
                 aria-pressed={selected}
                 className={[
-                  'min-h-11 rounded-none border px-4 py-2.5',
+                  'min-h-11 rounded-none border px-4 py-2',
                   'text-[11px] font-medium uppercase tracking-[0.08em]',
                   'transition-all duration-300',
                   'focus:outline-none focus-visible:ring-2',
@@ -172,7 +172,7 @@ export function AddToCart({ product }: { product: Product }) {
         disabled={status !== 'idle'}
         aria-busy={status === 'adding'}
         className="
-          group relative flex w-full items-center justify-center gap-3
+          group relative flex w-full items-center justify-center gap-4
           overflow-hidden rounded-none
           bg-ink px-6 py-4
           text-[11px] font-semibold uppercase tracking-[0.18em]
@@ -187,7 +187,7 @@ export function AddToCart({ product }: { product: Product }) {
           focus-visible:ring-offset-2
         "
       >
-        <span className="absolute inset-0 -translate-x-full bg-[#111111]/10 transition-transform duration-500 group-hover:translate-x-0" />
+        <span className="absolute inset-0 -translate-x-full bg-[#0A0A0A]/10 transition-transform duration-500 group-hover:translate-x-0" />
 
         <ShoppingBag
           className="relative h-[17px] w-[17px] transition-transform duration-300 group-hover:-translate-y-0.5"

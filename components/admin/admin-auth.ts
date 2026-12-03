@@ -1,6 +1,7 @@
 'use client';
 
 import { apiUrl } from '@/lib/api-url';
+import { serverSignOut, tokenFromSignIn } from '@/lib/auth-session';
 
 export type AdminRole = 'admin' | 'superadmin';
 
@@ -67,6 +68,7 @@ export async function endAdminSession() {
 }
 
 export const clearAdminToken = () => {
+  void serverSignOut();
   localStorage.removeItem(ADMIN_TOKEN_KEY);
   window.dispatchEvent(new Event('ardenby-auth-changed'));
 };
@@ -135,13 +137,8 @@ export async function adminApiRequest<T = any>(
 }
 
 export function readToken(response: AuthResponse) {
-  return (
-    response.token ||
-    response.accessToken ||
-    response.jwt ||
-    response.data?.token ||
-    response.data?.accessToken
-  );
+  // Cookie mode: a placeholder (the real session is in HttpOnly cookies). Token mode: the token.
+  return tokenFromSignIn(response);
 }
 
 export function normalizeAdminUser(rawUser: any): AdminUser {

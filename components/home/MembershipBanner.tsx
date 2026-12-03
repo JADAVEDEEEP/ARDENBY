@@ -24,12 +24,12 @@ export function MembershipBanner() {
 
   return (
     <section aria-labelledby="home-join" className="on-dark w-full bg-kv-ink text-white">
-      <div className="mx-auto grid w-full max-w-[1280px] items-center gap-8 px-4 py-10 md:grid-cols-[1.2fr_1fr] md:gap-16 md:px-6 md:py-14">
+      <div className="mx-auto grid w-full max-w-[1280px] items-center gap-8 px-4 py-8 md:grid-cols-[1.2fr_1fr] md:gap-16 md:px-6 md:py-16">
         <div>
-          <p className="text-[12px] font-bold uppercase tracking-[0.2em] text-kv-gold-dark md:text-[13px]">KOVENIK Membership</p>
+          <p className="text-[12px] font-bold uppercase tracking-[0.2em] text-[#8A8A8A] md:text-[13px]">KOVENIK Membership</p>
           <h2
             id="home-join"
-            className="mt-2 font-oswald text-[32px] font-bold uppercase leading-none tracking-[0.04em] text-white md:text-[44px]"
+            className="mt-2 text-[32px] font-bold uppercase leading-none tracking-[0.04em] text-white md:text-[44px]"
           >
             Join the inner circle.
           </h2>
@@ -39,7 +39,7 @@ export function MembershipBanner() {
           </p>
           <Link
             href="/membership"
-            className="mt-6 inline-flex min-h-[48px] items-center justify-center bg-kv-gold px-8 text-[14px] font-bold uppercase tracking-[0.1em] text-white transition-colors duration-200 hover:bg-[#B91F18] md:min-h-[52px] md:text-[15px]"
+            className="mt-6 inline-flex min-h-[48px] items-center justify-center bg-kv-gold px-8 text-[14px] font-bold uppercase tracking-[0.1em] text-white transition-colors duration-200 hover:bg-[#E10600] md:min-h-[48px] md:text-[15px]"
           >
             Join now
           </Link>
@@ -52,8 +52,8 @@ export function MembershipBanner() {
               'Free shipping on every order',
               'Member price shown right on every product',
             ].map((t) => (
-              <li key={t} className="flex items-start gap-3 text-[15px] leading-[1.5] text-white md:text-[16px]">
-                <Check className="mt-0.5 h-5 w-5 shrink-0 text-kv-gold-dark" strokeWidth={2.2} aria-hidden="true" />
+              <li key={t} className="flex items-start gap-4 text-[15px] leading-[1.5] text-white md:text-[16px]">
+                <Check className="mt-1 h-5 w-5 shrink-0 text-kv-gold-dark" strokeWidth={2.2} aria-hidden="true" />
                 {t}
               </li>
             ))}

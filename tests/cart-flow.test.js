@@ -389,7 +389,7 @@ test('checkout totals: UI pricing == server order pricing, with no double counti
         ? Math.min((subtotal * coupon.discount_value) / 100, coupon.max_discount ?? Infinity)
         : coupon.discount_value,
       subtotal);
-    const shipping = subtotal >= 999 ? 0 : 79;
+    const shipping = 49; // flat fee for non-members (lib/pricing.ts SHIPPING_FEE); the old 999/79 rule is gone
     const gst = Math.round((subtotal - discount) * 0.05);
 
     assert.equal(ui.subtotal, subtotal);

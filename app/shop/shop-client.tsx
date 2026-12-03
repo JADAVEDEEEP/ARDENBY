@@ -419,8 +419,9 @@ export function ShopClient() {
 
         <section aria-label="Products" className="min-w-0">
           <h1 className="sr-only">{categoryName || 'All Products'}</h1>
+          <h2 className="sr-only">Product list</h2>
 
-          <div className="px-4 pt-3 lg:pl-10 lg:pr-12 lg:pt-[30px]">
+          <div className="px-4 pt-4 lg:pl-8 lg:pr-12 lg:pt-[32px]">
             <ListingToolbarRow
               current={categoryName}
               shown={visible.length}
@@ -432,7 +433,7 @@ export function ShopClient() {
             />
           </div>
 
-          <div className="mt-3 lg:hidden">
+          <div className="mt-4 lg:hidden">
             <MobileFilterBar
               activeCount={activeCount}
               sort={filters.sort}
@@ -445,17 +446,17 @@ export function ShopClient() {
           </div>
 
           {chips.length > 0 && (
-            <div className="hidden pt-4 lg:block lg:pl-10 lg:pr-12">
+            <div className="hidden pt-4 lg:block lg:pl-8 lg:pr-12">
               <ActiveFilterRow chips={chips} onClear={clearAll} />
             </div>
           )}
 
-          <div className="px-4 pb-[60px] pt-4 lg:pl-10 lg:pr-12 lg:pt-6">
+          <div className="px-4 pb-[64px] pt-4 lg:pl-8 lg:pr-12 lg:pt-6">
             {isLoading ? (
               <ProductGridSkeleton density={density} />
             ) : filtered.length === 0 ? (
               <div className="flex min-h-[360px] flex-col items-center justify-center text-center">
-                <p className="text-[20px] font-semibold text-[var(--ink)]">No products match these filters</p>
+                <p className="kv-h text-[20px] font-semibold text-[var(--ink)]">No products match these filters</p>
                 <p className="mt-2 max-w-sm text-[14px] text-[var(--muted)]">
                   Try removing a filter or two to see more of the collection.
                 </p>
@@ -479,7 +480,7 @@ export function ShopClient() {
                   onToast={push}
                 />
 
-                <div className="mt-14 flex flex-col items-center gap-4 text-center">
+                <div className="mt-16 flex flex-col items-center gap-4 text-center">
                   <p className="text-[14px] text-[var(--muted)]" aria-live="polite">
                     You&apos;ve viewed {visible.length} of {filtered.length} products
                   </p>
@@ -493,7 +494,7 @@ export function ShopClient() {
                     <button
                       type="button"
                       onClick={() => setVisibleCount((c) => c + PAGE_SIZE)}
-                      className="mt-2 h-12 border border-[var(--ink)] px-14 text-[14px] font-semibold uppercase tracking-[0.18em] text-[var(--ink)] transition-colors hover:bg-[var(--ink)] hover:text-[var(--ivory)]"
+                      className="mt-2 h-12 border border-[var(--ink)] px-16 text-[14px] font-semibold uppercase tracking-[0.18em] text-[var(--ink)] transition-colors hover:bg-[var(--ink)] hover:text-[var(--ivory)]"
                     >
                       Load more
                     </button>

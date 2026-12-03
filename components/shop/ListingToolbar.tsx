@@ -112,10 +112,10 @@ export function ListingToolbarRow({
       </div>
 
       {/* Desktop second row: existing title + count on the left, density and sort on the right. */}
-      <div className="mt-3 hidden items-center justify-between gap-6 lg:flex">
-        <div className="flex min-w-0 items-baseline gap-3">
+      <div className="mt-4 hidden items-center justify-between gap-6 lg:flex">
+        <div className="flex min-w-0 items-baseline gap-4">
           {/* Visual copy of the page's h1 (the real, screen-reader h1 stays in the page). */}
-          <p aria-hidden className="truncate text-[22px] font-semibold leading-tight text-[var(--ink)]">
+          <p aria-hidden className="kv-h truncate text-[22px] font-semibold leading-tight text-[var(--ink)]">
             {current}
           </p>
           <p className="shrink-0 text-[14px] text-[var(--muted)]" aria-live="polite">
@@ -154,7 +154,7 @@ function ChipButton({ chip }: { chip: FilterChip }) {
       type="button"
       onClick={chip.remove}
       aria-label={`Remove filter ${chip.label}`}
-      className="inline-flex h-9 shrink-0 items-center gap-2 border border-[var(--line)] px-3 text-[13px] lg:text-[14px] text-[var(--ink)] hover:border-[var(--ink)]"
+      className="inline-flex h-9 shrink-0 items-center gap-2 border border-[var(--line)] px-4 text-[13px] lg:text-[14px] text-[var(--ink)] hover:border-[var(--ink)]"
     >
       {chip.label}
       <X className="h-3 w-3 text-[var(--muted)]" aria-hidden />
@@ -166,7 +166,7 @@ function ChipButton({ chip }: { chip: FilterChip }) {
 export function ActiveFilterRow({ chips, onClear }: { chips: FilterChip[]; onClear: () => void }) {
   if (chips.length === 0) return null;
   return (
-    <div className="flex flex-wrap items-center gap-2.5">
+    <div className="flex flex-wrap items-center gap-2">
       {chips.map((c) => (
         <ChipButton key={c.key} chip={c} />
       ))}
@@ -227,7 +227,7 @@ export function MobileFilterBar({
 export function ChipRow({ chips }: { chips: FilterChip[] }) {
   if (chips.length === 0) return null;
   return (
-    <div className="no-scrollbar -mx-4 flex gap-2 overflow-x-auto px-4 py-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+    <div className="no-scrollbar -mx-4 flex gap-2 overflow-x-auto px-4 py-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
       {chips.map((c) => (
         <ChipButton key={c.key} chip={c} />
       ))}

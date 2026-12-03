@@ -62,7 +62,7 @@ export function MobileFilterSheet({
         </button>
       }
       footer={
-        <div className="grid grid-cols-[1fr_1.7fr] gap-3">
+        <div className="grid grid-cols-[1fr_1.7fr] gap-4">
           <button
             type="button"
             onClick={clear}
@@ -97,7 +97,7 @@ export function MobileFilterSheet({
                 aria-controls="kvl-filter-pane"
                 onClick={() => setGroup(g.id)}
                 className={cn(
-                  'relative flex h-[46px] w-full items-center justify-between px-5 text-left text-[15px]',
+                  'relative flex h-[46px] w-full items-center justify-between px-6 text-left text-[15px]',
                   on ? 'bg-[var(--ivory)] font-semibold text-[var(--ink)]' : 'text-[var(--charcoal)]'
                 )}
               >
@@ -114,9 +114,9 @@ export function MobileFilterSheet({
           id="kvl-filter-pane"
           role="tabpanel"
           aria-labelledby={`kvl-tab-${active.id}`}
-          className="min-w-0 flex-1 overflow-y-auto overscroll-contain px-5 pb-6 pt-5"
+          className="min-w-0 flex-1 overflow-y-auto overscroll-contain px-6 pb-6 pt-6"
         >
-          <p className="kvl-eyebrow mb-3 !text-[11px] text-[var(--soft)]">{active.label}</p>
+          <p className="kvl-eyebrow mb-4 !text-[11px] text-[var(--soft)]">{active.label}</p>
           <GroupBody
             id={active.id}
             filters={draft}

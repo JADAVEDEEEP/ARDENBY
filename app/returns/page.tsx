@@ -59,26 +59,26 @@ const notEligible = [
 
 export default function ReturnsPage() {
   return (
-    <div className="bg-white text-[#111111]">
+    <div className="bg-white text-[#0A0A0A]">
       {/* Hero with the window as the hero number */}
       <header className="border-b border-[#E5E5E5]">
-        <Container className="py-14 md:py-20 lg:py-24">
+        <Container className="py-16 md:py-24 lg:py-24">
           <div className="grid gap-12 lg:grid-cols-[minmax(0,1fr)_340px] lg:items-end lg:gap-16">
             <div>
               <Eyebrow>Policy · Returns</Eyebrow>
               <PageTitle className="mt-6">
-                Return <span className="text-[#C62828]">&amp;</span> Refund
+                Return <span className="text-[#E10600]">&amp;</span> Refund
               </PageTitle>
-              <p className="mt-8 max-w-[56ch] text-[19px] leading-[1.65] text-[#444444] md:text-[22px]">
+              <p className="mt-8 max-w-[56ch] text-[19px] leading-[1.65] text-[#2A2A2A] md:text-[22px]">
                 Changed your mind before it ships, or something is not right once it arrives? Here is exactly how
                 cancellations, returns and refunds work.
               </p>
             </div>
-            <div className="bg-[#111111] p-8 text-white">
-              <p className="text-[13px] font-bold uppercase tracking-[0.2em] text-[#FF8A80]">Return window</p>
-              <p className="mt-3 font-oswald text-[clamp(72px,12vw,120px)] font-bold leading-[0.9]">{RETURN_WINDOW_DAYS}</p>
-              <p className="font-oswald text-[28px] font-semibold uppercase tracking-[0.06em]">days from delivery</p>
-              <p className="mt-4 text-[15px] leading-[1.6] text-[#D6D6D6]">
+            <div className="bg-[#0A0A0A] p-8 text-white">
+              <p className="text-[13px] font-bold uppercase tracking-[0.2em] text-white">Return window</p>
+              <p className="mt-4 text-[clamp(72px,12vw,120px)] font-bold leading-[0.9]">{RETURN_WINDOW_DAYS}</p>
+              <p className="kv-h text-[28px] font-semibold uppercase tracking-[0.06em]">days from delivery</p>
+              <p className="mt-4 text-[15px] leading-[1.6] text-[#E5E5E5]">
                 Your order page always shows how many days you have left.
               </p>
             </div>
@@ -87,66 +87,66 @@ export default function ReturnsPage() {
       </header>
 
       {/* Steps */}
-      <section aria-labelledby="steps-title" className="py-14 md:py-20">
+      <section aria-labelledby="steps-title" className="py-16 md:py-24">
         <Container>
           <Eyebrow>How to return</Eyebrow>
           <h2
             id="steps-title"
-            className="mt-4 max-w-[14ch] font-oswald text-[clamp(34px,7vw,64px)] font-bold uppercase leading-[0.98]"
+            className="mt-4 max-w-[14ch] text-[clamp(34px,7vw,64px)] font-bold uppercase leading-[0.98]"
           >
             Five steps, tracked online
           </h2>
 
-          <ol className="mt-12 grid gap-0 border-t-2 border-[#111111] md:grid-cols-2 lg:grid-cols-5">
+          <ol className="mt-12 grid gap-0 border-t-2 border-[#0A0A0A] md:grid-cols-2 lg:grid-cols-5">
             {steps.map((s, i) => (
               <li
                 key={s.title}
                 className="relative border-b border-[#E5E5E5] py-8 md:pr-6 lg:border-b-0 lg:border-r lg:px-6 lg:first:pl-0 lg:last:border-r-0 lg:last:pr-0"
               >
-                <span className="font-oswald text-[56px] font-bold leading-none text-[#C62828]">
+                <span className="text-[56px] font-bold leading-none text-[#E10600]">
                   {String(i + 1).padStart(2, '0')}
                 </span>
-                <h3 className="mt-4 font-oswald text-[24px] font-semibold uppercase tracking-[0.04em]">{s.title}</h3>
-                <p className="mt-3 text-[16px] leading-[1.7] text-[#444444]">{s.text}</p>
+                <h3 className="mt-4 text-[24px] font-semibold uppercase tracking-[0.04em]">{s.title}</h3>
+                <p className="mt-4 text-[16px] leading-[1.7] text-[#2A2A2A]">{s.text}</p>
               </li>
             ))}
           </ol>
 
-          <div className="mt-10">
+          <div className="mt-8">
             <CtaLink href="/orders">Start a return from my orders</CtaLink>
           </div>
         </Container>
       </section>
 
       {/* Eligibility */}
-      <section aria-labelledby="eligibility-title" className="bg-[#F5F5F5] py-14 md:py-20">
+      <section aria-labelledby="eligibility-title" className="bg-[#F5F5F5] py-16 md:py-24">
         <Container>
           <Eyebrow>Eligibility</Eyebrow>
           <h2
             id="eligibility-title"
-            className="mt-4 font-oswald text-[clamp(34px,7vw,64px)] font-bold uppercase leading-[0.98]"
+            className="mt-4 text-[clamp(34px,7vw,64px)] font-bold uppercase leading-[0.98]"
           >
             What can be returned
           </h2>
 
-          <div className="mt-10 grid gap-6 md:grid-cols-2">
-            <div className="border-t-[6px] border-[#111111] bg-white p-7 md:p-9">
-              <h3 className="font-oswald text-[26px] font-semibold uppercase tracking-[0.04em]">Eligible when</h3>
-              <ul className="mt-5 space-y-4">
+          <div className="mt-8 grid gap-6 md:grid-cols-2">
+            <div className="border-t-[6px] border-[#0A0A0A] bg-white p-8 md:p-9">
+              <h3 className="text-[26px] font-semibold uppercase tracking-[0.04em]">Eligible when</h3>
+              <ul className="mt-6 space-y-4">
                 {eligible.map((t) => (
-                  <li key={t} className="flex gap-3 text-[17px] leading-[1.65] text-[#333333]">
-                    <span aria-hidden="true" className="mt-[3px] flex h-6 w-6 shrink-0 items-center justify-center bg-[#111111] text-[14px] font-bold text-white">✓</span>
+                  <li key={t} className="flex gap-4 text-[17px] leading-[1.65] text-[#2A2A2A]">
+                    <span aria-hidden="true" className="mt-[4px] flex h-6 w-6 shrink-0 items-center justify-center bg-[#0A0A0A] text-[14px] font-bold text-white">✓</span>
                     {t}
                   </li>
                 ))}
               </ul>
             </div>
-            <div className="border-t-[6px] border-[#C62828] bg-white p-7 md:p-9">
-              <h3 className="font-oswald text-[26px] font-semibold uppercase tracking-[0.04em]">Not eligible when</h3>
-              <ul className="mt-5 space-y-4">
+            <div className="border-t-[6px] border-[#E10600] bg-white p-8 md:p-9">
+              <h3 className="text-[26px] font-semibold uppercase tracking-[0.04em]">Not eligible when</h3>
+              <ul className="mt-6 space-y-4">
                 {notEligible.map((t) => (
-                  <li key={t} className="flex gap-3 text-[17px] leading-[1.65] text-[#333333]">
-                    <span aria-hidden="true" className="mt-[3px] flex h-6 w-6 shrink-0 items-center justify-center bg-[#C62828] text-[14px] font-bold text-white">✕</span>
+                  <li key={t} className="flex gap-4 text-[17px] leading-[1.65] text-[#2A2A2A]">
+                    <span aria-hidden="true" className="mt-[4px] flex h-6 w-6 shrink-0 items-center justify-center bg-[#E10600] text-[14px] font-bold text-white">✕</span>
                     {t}
                   </li>
                 ))}
@@ -154,7 +154,7 @@ export default function ReturnsPage() {
             </div>
           </div>
 
-          <Callout title="Non-returnable items" className="mt-10 max-w-[78ch] bg-white">
+          <Callout title="Non-returnable items" className="mt-8 max-w-[78ch] bg-white">
             No product category is excluded from returns on the website today. Whether a returned item is refundable
             depends on the inspection result above.
           </Callout>
@@ -162,12 +162,12 @@ export default function ReturnsPage() {
       </section>
 
       {/* Refunds, cancellation, exchange */}
-      <section className="py-14 md:py-20">
+      <section className="py-16 md:py-24">
         <Container className="space-y-16 md:space-y-24">
-          <div className="grid gap-8 lg:grid-cols-[minmax(0,420px)_minmax(0,1fr)] lg:gap-20">
+          <div className="grid gap-8 lg:grid-cols-[minmax(0,420px)_minmax(0,1fr)] lg:gap-24">
             <div>
               <Eyebrow>Refunds</Eyebrow>
-              <h2 className="mt-4 font-oswald text-[clamp(34px,6vw,56px)] font-bold uppercase leading-[0.98]">
+              <h2 className="mt-4 text-[clamp(34px,6vw,56px)] font-bold uppercase leading-[0.98]">
                 How refunds work
               </h2>
             </div>
@@ -206,10 +206,10 @@ export default function ReturnsPage() {
             </div>
           </div>
 
-          <div className="grid gap-8 border-t-2 border-[#111111] pt-16 lg:grid-cols-[minmax(0,420px)_minmax(0,1fr)] lg:gap-20 md:pt-24">
+          <div className="grid gap-8 border-t-2 border-[#0A0A0A] pt-16 lg:grid-cols-[minmax(0,420px)_minmax(0,1fr)] lg:gap-24 md:pt-24">
             <div>
               <Eyebrow>Cancellations</Eyebrow>
-              <h2 className="mt-4 font-oswald text-[clamp(34px,6vw,56px)] font-bold uppercase leading-[0.98]">
+              <h2 className="mt-4 text-[clamp(34px,6vw,56px)] font-bold uppercase leading-[0.98]">
                 Cancel before dispatch
               </h2>
             </div>
@@ -235,10 +235,10 @@ export default function ReturnsPage() {
             </div>
           </div>
 
-          <div className="grid gap-8 border-t-2 border-[#111111] pt-16 lg:grid-cols-[minmax(0,420px)_minmax(0,1fr)] lg:gap-20 md:pt-24">
+          <div className="grid gap-8 border-t-2 border-[#0A0A0A] pt-16 lg:grid-cols-[minmax(0,420px)_minmax(0,1fr)] lg:gap-24 md:pt-24">
             <div>
               <Eyebrow>Exchanges</Eyebrow>
-              <h2 className="mt-4 font-oswald text-[clamp(34px,6vw,56px)] font-bold uppercase leading-[0.98]">
+              <h2 className="mt-4 text-[clamp(34px,6vw,56px)] font-bold uppercase leading-[0.98]">
                 No exchanges, for now
               </h2>
             </div>
@@ -253,12 +253,12 @@ export default function ReturnsPage() {
         </Container>
       </section>
 
-      <section className="bg-[#111111] py-14 text-white md:py-16">
+      <section className="bg-[#0A0A0A] py-16 text-white md:py-16">
         <Container className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-center">
-          <p className="max-w-[22ch] font-oswald text-[clamp(30px,5vw,48px)] font-bold uppercase leading-[1]">
+          <p className="max-w-[22ch] text-[clamp(30px,5vw,48px)] font-bold uppercase leading-[1]">
             Not sure what applies to you?
           </p>
-          <div className="flex flex-col gap-3 sm:flex-row">
+          <div className="flex flex-col gap-4 sm:flex-row">
             <CtaLink href="/faqs" variant="light">Read the FAQ</CtaLink>
             <CtaLink href="/contact" variant="solid">Contact support</CtaLink>
           </div>

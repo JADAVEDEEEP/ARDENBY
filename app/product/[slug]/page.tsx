@@ -227,10 +227,10 @@ function normalizeProduct(input: unknown): ProductData {
 const FADE_CSS = `
 @keyframes kvFade{from{opacity:0}to{opacity:1}}
 .kv-fade{animation:kvFade .35s ease both}
-body:has([data-kovenik-product]){background:#F7F7F7}
+body:has([data-kovenik-product]){background:#F5F5F5}
 
-[data-kovenik-product]{--ivory:#F7F7F7;--ivory-2:#E5E5E5;--ink:#111111;--charcoal:#222222;--gold:#E53935;
-  --line:#D2D2D2;--line-2:#E5E5E5;--muted:#5A5A5A;--soft:#828282;--ok:#3E7B4F}
+[data-kovenik-product]{--ivory:#F5F5F5;--ivory-2:#E5E5E5;--ink:#0A0A0A;--charcoal:#2A2A2A;--gold:#E10600;
+  --line:#E5E5E5;--line-2:#E5E5E5;--muted:#2A2A2A;--soft:#2A2A2A;--ok:#3E7B4F}
 [data-kovenik-product] *:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 
 .kv-zoom-layer{transition:transform .35s cubic-bezier(.2,.8,.2,1);will-change:transform}
@@ -607,7 +607,7 @@ export default function ProductPage() {
 
   if (loading) {
     return (
-      <main className="min-h-screen bg-[#F7F7F7] px-4 py-12">
+      <main className="min-h-screen bg-[#F5F5F5] px-4 py-12">
         <div className="mx-auto max-w-[1500px] animate-pulse">
           <div className="grid gap-8 lg:grid-cols-[1fr_452px] lg:gap-16">
             <div className="aspect-[4/5] bg-[#E5E5E5]" />
@@ -625,14 +625,14 @@ export default function ProductPage() {
 
   if (!product) {
     return (
-      <main className="flex min-h-screen items-center justify-center bg-[#F7F7F7] px-6 text-center">
+      <main className="flex min-h-screen items-center justify-center bg-[#F5F5F5] px-6 text-center">
         <div>
           <div className="flex justify-center"><KovenikWordmark height={56} /></div>
-          <h1 className="mt-3 text-3xl text-[#111111]">Product not found</h1>
-          <p className="mt-2 text-sm text-[#5A5A5A]">This piece may have been removed or the link is incorrect.</p>
+          <h1 className="mt-4 text-3xl text-[#0A0A0A]">Product not found</h1>
+          <p className="mt-2 text-sm text-[#2A2A2A]">This piece may have been removed or the link is incorrect.</p>
           <Link
             href="/shop"
-            className="mt-6 inline-flex bg-[#111111] px-6 py-3 text-[14px] font-semibold uppercase tracking-[0.16em] text-[#F7F7F7]"
+            className="mt-6 inline-flex bg-[#0A0A0A] px-6 py-4 text-[14px] font-semibold uppercase tracking-[0.16em] text-[#F5F5F5]"
           >
             Back to shop
           </Link>
@@ -654,7 +654,7 @@ export default function ProductPage() {
 
   const stockView = (() => {
     const pluralItems = (n: number) => (n === 1 ? 'item' : 'items');
-    const red = { text: 'text-[#B3261E]', sub: 'text-[#B3261E]/80', dot: 'bg-[#B3261E]' };
+    const red = { text: 'text-[#E10600]', sub: 'text-[#E10600]/80', dot: 'bg-[#E10600]' };
     switch (stockState) {
       case 'in':
         return {
@@ -697,7 +697,7 @@ export default function ProductPage() {
         return {
           headline: `Select ${missing} to check availability`,
           detail: '',
-          text: needSelection ? 'text-[#B3261E]' : 'text-[var(--ink)]',
+          text: needSelection ? 'text-[#E10600]' : 'text-[var(--ink)]',
           sub: 'text-[var(--muted)]',
           dot: 'bg-[var(--line)]',
           short: 'Select variant',
@@ -851,7 +851,7 @@ export default function ProductPage() {
         role="status"
         aria-live="polite"
         data-stock-state={stockState}
-        className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[14px] leading-6"
+        className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[14px] leading-6"
       >
         <span aria-hidden="true" className={`h-2 w-2 shrink-0 rounded-full ${stockView.dot}`} />
         <span className={`font-semibold ${stockView.text}`}>{stockView.headline}</span>
@@ -924,7 +924,7 @@ export default function ProductPage() {
     specRows.length > 0 ? (
       <dl className="border-t border-[var(--line-2)]">
         {specRows.map(([term, value]) => (
-          <div key={term} className="grid grid-cols-[40%_minmax(0,1fr)] gap-x-4 border-b border-[var(--line-2)] py-3.5 text-[14px] lg:text-[15px]">
+          <div key={term} className="grid grid-cols-[40%_minmax(0,1fr)] gap-x-4 border-b border-[var(--line-2)] py-4 text-[14px] lg:text-[15px]">
             <dt className="text-[var(--soft)]">{term}</dt>
             <dd className="break-words text-[var(--ink)]">{value}</dd>
           </div>
@@ -936,16 +936,16 @@ export default function ProductPage() {
     switch (key) {
       case 'description':
         return (
-          <div className={fabricImage ? 'lg:grid lg:grid-cols-[minmax(0,1fr)_220px] lg:gap-10' : ''}>
+          <div className={fabricImage ? 'lg:grid lg:grid-cols-[minmax(0,1fr)_220px] lg:gap-8' : ''}>
             <div>
-              <h3 className="mb-2 text-[18px] font-bold text-[var(--ink)]">Product Description</h3>
+              <h2 className="mb-2 text-[18px] font-bold text-[var(--ink)]">Product Description</h2>
               <p>{product.description || 'No specific description provided for this style.'}</p>
               {product.fabricDetails && (
-                <p className="mt-3">
+                <p className="mt-4">
                   <strong className="font-semibold text-[var(--ink)]">Fabric details:</strong> {product.fabricDetails}
                 </p>
               )}
-              <p className="mt-3 text-[13px] text-[var(--soft)]">
+              <p className="mt-4 text-[13px] text-[var(--soft)]">
                 Product images are for illustration. Actual colour, print placement and fit may vary slightly.
               </p>
               {stripCols.length > 0 && (
@@ -985,14 +985,14 @@ export default function ProductPage() {
               <p>Size information is not available for this product.</p>
             )}
             {product.fit && (
-              <p className="mt-3">
+              <p className="mt-4">
                 <strong className="font-semibold text-[var(--ink)]">Fit:</strong> {product.fit}
               </p>
             )}
             <button
               type="button"
               onClick={openSizeGuide}
-              className="mt-4 inline-flex items-center gap-1.5 text-[14px] text-[var(--ink)] underline underline-offset-4"
+              className="mt-4 inline-flex items-center gap-2 text-[14px] text-[var(--ink)] underline underline-offset-4"
             >
               <Ruler className="h-4 w-4" /> Open size guide
             </button>
@@ -1005,7 +1005,7 @@ export default function ProductPage() {
               Easy 7-day returns from the date of delivery. Items must be
               unused, unwashed, and with all original tags intact.
             </p>
-            <p className="mt-3">Cash on delivery is available. Shipping is a flat ₹49 per order, and free for KOVENIK members.</p>
+            <p className="mt-4">Cash on delivery is available. Shipping is a flat ₹49 per order, and free for KOVENIK members.</p>
           </>
         );
     }
@@ -1020,12 +1020,12 @@ export default function ProductPage() {
   return (
     <main
       data-kovenik-product
-      style={{ fontFamily: 'Inter, Manrope, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif' }}
+      style={{ fontFamily: 'var(--font-inter), system-ui, -apple-system, "Segoe UI", sans-serif' }}
       className="relative min-h-screen overflow-x-clip bg-[var(--ivory)] pb-[calc(10rem+env(safe-area-inset-bottom))] text-[var(--ink)] md:pb-28 lg:pb-16"
     >
       <style>{FADE_CSS}</style>
 
-      <section className="mx-auto w-full max-w-[1500px] lg:px-12 lg:pt-10">
+      <section className="mx-auto w-full max-w-[1500px] lg:px-12 lg:pt-8">
         <div className="grid items-start lg:grid-cols-[minmax(0,1fr)_452px] lg:gap-x-16">
           {/* GALLERY */}
           <ProductStage key={product.id} images={images} name={product.name} onOpenFullscreen={openLightbox} />
@@ -1034,13 +1034,13 @@ export default function ProductPage() {
           <div
             ref={panelRef}
             style={{ top: stickyTop }}
-            className="min-w-0 px-4 pb-8 pt-5 sm:px-6 lg:sticky lg:self-start lg:p-0"
+            className="min-w-0 px-4 pb-8 pt-6 sm:px-6 lg:sticky lg:self-start lg:p-0"
           >
-            <div className="flex flex-col gap-[22px]">
+            <div className="flex flex-col gap-[24px]">
               {/* Breadcrumb */}
               <nav aria-label="Breadcrumb" className="text-[12px] text-[var(--soft)] lg:hidden">
                 <Link href="/shop" className="hover:text-[var(--ink)]">Shop</Link>
-                <span className="mx-1.5">/</span>
+                <span className="mx-2">/</span>
                 <Link href={categoryHref} className="hover:text-[var(--ink)]">{collectionName || 'Products'}</Link>
               </nav>
               <nav aria-label="Breadcrumb" className="hidden flex-wrap items-center gap-x-2 text-[13px] text-[var(--soft)] lg:flex">
@@ -1059,7 +1059,7 @@ export default function ProductPage() {
                   {badges.map((label, index) => (
                     <span
                       key={label}
-                      className={`border border-[var(--ink)] px-3 py-1.5 text-[10px] font-semibold uppercase leading-none tracking-[0.14em] lg:text-[11px] ${
+                      className={`border border-[var(--ink)] px-4 py-2 text-[10px] font-semibold uppercase leading-none tracking-[0.14em] lg:text-[11px] ${
                         index === 0 ? 'bg-[var(--ink)] text-[var(--ivory)]' : 'text-[var(--ink)]'
                       }`}
                     >
@@ -1083,13 +1083,13 @@ export default function ProductPage() {
                       window.history.replaceState(null, '', '#reviews');
                     }}
                     aria-label={`Rated ${Number(product.rating).toFixed(1)} out of 5 from ${product.review_count} reviews. Read reviews`}
-                    className="mt-3 inline-flex items-center gap-2 text-[14px] text-[var(--ink)] hover:underline"
+                    className="mt-4 inline-flex items-center gap-2 text-[14px] text-[var(--ink)] hover:underline"
                   >
                     <span className="flex items-center" aria-hidden="true">
                       {[1, 2, 3, 4, 5].map((n) => (
                         <Star
                           key={n}
-                          className={`h-4 w-4 ${n <= Math.round(Number(product.rating)) ? 'fill-[#E53935] text-[#E53935]' : 'text-[#D2D2D2]'}`}
+                          className={`h-4 w-4 ${n <= Math.round(Number(product.rating)) ? 'fill-[#E10600] text-[#E10600]' : 'text-[#E5E5E5]'}`}
                         />
                       ))}
                     </span>
@@ -1104,17 +1104,17 @@ export default function ProductPage() {
 
               {/* Price */}
               <div>
-                <p className="mb-1.5 text-[11px] uppercase tracking-[0.14em] text-[var(--soft)]">Selling price</p>
-                <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                <p className="mb-2 text-[11px] uppercase tracking-[0.14em] text-[var(--soft)]">Selling price</p>
+                <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
                   <span className="text-[26px] font-semibold leading-none tracking-tight text-[var(--ink)] lg:text-[30px]">{formatINR(price)}</span>
                   {mrp !== undefined && mrp > price && (
                     <span className="text-[14px] text-[var(--soft)] line-through lg:text-[16px]">{formatINR(mrp)}</span>
                   )}
                   {discount > 0 && (
-                    <span className="rounded-sm bg-[#EDEDED] px-2.5 py-1 text-[13px] font-semibold leading-none text-[var(--ink)] lg:text-[14px]">{discount}% OFF</span>
+                    <span className="rounded-sm bg-[#E5E5E5] px-2 py-1 text-[13px] font-semibold leading-none text-[var(--ink)] lg:text-[14px]">{discount}% OFF</span>
                   )}
                 </div>
-                <MemberPriceNote productId={product.id} price={price} className="mt-3" />
+                <MemberPriceNote productId={product.id} price={price} className="mt-4" />
                 <p className="mt-2 text-[12px] text-[var(--soft)] lg:text-[13px]">+ 5% GST at checkout</p>
               </div>
 
@@ -1127,7 +1127,7 @@ export default function ProductPage() {
                   {stripCols.map(([label, value], index) => (
                     <div
                       key={label}
-                      className={`min-w-0 py-3.5 ${index === 0 ? 'pr-3' : 'border-l border-[var(--line)] px-3 sm:px-4'}`}
+                      className={`min-w-0 py-4 ${index === 0 ? 'pr-4' : 'border-l border-[var(--line)] px-4 sm:px-4'}`}
                     >
                       <p className="text-[11px] uppercase tracking-[0.14em] text-[var(--soft)]">{label}</p>
                       <p className="mt-1 truncate text-[14px] font-semibold text-[var(--ink)]">{value}</p>
@@ -1140,13 +1140,13 @@ export default function ProductPage() {
               {hasBestOffer && <CouponOfferLine couponPrice={bestPrice} />}
 
               {/* COLOUR + SIZE */}
-              <div ref={selectorsRef} className="scroll-mt-[calc(var(--header-h,96px)+16px)] space-y-[22px]">
+              <div ref={selectorsRef} className="scroll-mt-[calc(var(--header-h,96px)+16px)] space-y-[24px]">
                 {colors.length > 0 && (
                   <div>
                     <p className="text-[14px] text-[var(--muted)]">
                       Colour: <span className="font-semibold text-[var(--ink)]">{selectedColorLabel}</span>
                     </p>
-                    <div className="mt-3 flex flex-wrap gap-x-5 gap-y-3 px-1.5 pb-1 pt-1.5" role="group" aria-label="Select colour">
+                    <div className="mt-4 flex flex-wrap gap-x-6 gap-y-4 px-2 pb-1 pt-2" role="group" aria-label="Select colour">
                       {colors.map((color) => {
                         const active = normalizeText(selectedColor) === normalizeText(color);
                         const soldOut = colorSoldOut(String(color));
@@ -1188,7 +1188,7 @@ export default function ProductPage() {
                             className={`kv-opt h-10 border px-4 text-[14px] font-semibold ${
                               active
                                 ? 'border-[var(--ink)] bg-[var(--ink)] text-[var(--ivory)]'
-                                : `border-[#C3C3C3] bg-white text-[var(--ink)] hover:border-[var(--ink)] ${soldOut ? 'opacity-55 line-through' : ''}`
+                                : `border-[#8A8A8A] bg-white text-[var(--ink)] hover:border-[var(--ink)] ${soldOut ? 'opacity-55 line-through' : ''}`
                             }`}
                           >
                             {color}
@@ -1201,19 +1201,19 @@ export default function ProductPage() {
 
                 {sizes.length > 0 && (
                   <div>
-                    <div className="flex items-center justify-between gap-3">
+                    <div className="flex items-center justify-between gap-4">
                       <p className="text-[14px] text-[var(--muted)]">
                         Size: <span className="font-semibold text-[var(--ink)]">{selectedSize ?? 'Choose your size'}</span>
                       </p>
                       <button
                         type="button"
                         onClick={openSizeGuide}
-                        className="inline-flex items-center gap-1.5 text-[14px] text-[var(--ink)] underline underline-offset-4"
+                        className="inline-flex items-center gap-2 text-[14px] text-[var(--ink)] underline underline-offset-4"
                       >
                         <Ruler className="h-4 w-4" /> Size guide
                       </button>
                     </div>
-                    <div className="mt-3 grid grid-cols-5 gap-[7px] lg:gap-2" role="group" aria-label="Select size">
+                    <div className="mt-4 grid grid-cols-5 gap-[8px] lg:gap-2" role="group" aria-label="Select size">
                       {sizes.map((size) => {
                         const active = normalizeText(selectedSize) === normalizeText(size);
                         const soldOut = sizeSoldOut(String(size));
@@ -1229,8 +1229,8 @@ export default function ProductPage() {
                               active
                                 ? 'border-[var(--ink)] bg-[var(--ink)] text-[var(--ivory)]'
                                 : soldOut
-                                  ? 'border-[var(--line-2)] bg-transparent text-[#B0B0B0]'
-                                  : 'border-[#C3C3C3] bg-white text-[var(--ink)] hover:border-[var(--ink)]'
+                                  ? 'border-[var(--line-2)] bg-transparent text-[#8A8A8A]'
+                                  : 'border-[#8A8A8A] bg-white text-[var(--ink)] hover:border-[var(--ink)]'
                             }`}
                           >
                             {size}
@@ -1240,7 +1240,7 @@ export default function ProductPage() {
                                 className="absolute inset-0"
                                 style={{
                                   background:
-                                    'linear-gradient(to top right, transparent calc(50% - 0.5px), #B0B0B0 calc(50% - 0.5px), #B0B0B0 calc(50% + 0.5px), transparent calc(50% + 0.5px))',
+                                    'linear-gradient(to top right, transparent calc(50% - 0.5px), #8A8A8A calc(50% - 0.5px), #8A8A8A calc(50% + 0.5px), transparent calc(50% + 0.5px))',
                                 }}
                               />
                             )}
@@ -1256,10 +1256,10 @@ export default function ProductPage() {
               {stockView && renderStockIndicator()}
 
               {/* BUY ROW: qty + wishlist on one line (mobile), full-width ADD TO CART below. Desktop: one row. */}
-              <div className="flex flex-wrap gap-3 lg:flex-nowrap">
+              <div className="flex flex-wrap gap-4 lg:flex-nowrap">
                 {variants.length > 0 && (
                   <div
-                    className="order-1 inline-flex h-[50px] w-[150px] flex-none items-center justify-between border border-[#C3C3C3] bg-white lg:h-[54px]"
+                    className="order-1 inline-flex h-[50px] w-[150px] flex-none items-center justify-between border border-[#8A8A8A] bg-white lg:h-[54px]"
                     role="group"
                     aria-label="Quantity"
                   >
@@ -1291,7 +1291,7 @@ export default function ProductPage() {
                   onClick={handleAddToCart}
                   disabled={stockBlocked || cartBusy}
                   aria-busy={cartBusy}
-                  className="order-2 hidden h-[54px] min-w-0 flex-1 items-center justify-center gap-3 bg-[var(--ink)] text-[14px] font-semibold uppercase tracking-[0.16em] text-[var(--ivory)] transition-colors hover:bg-[var(--charcoal)] disabled:cursor-not-allowed disabled:opacity-45 lg:flex"
+                  className="order-2 hidden h-[54px] min-w-0 flex-1 items-center justify-center gap-4 bg-[var(--ink)] text-[14px] font-semibold uppercase tracking-[0.16em] text-[var(--ivory)] transition-colors hover:bg-[var(--charcoal)] disabled:cursor-not-allowed disabled:opacity-45 lg:flex"
                 >
                   <ShoppingBag className="h-[18px] w-[18px]" />
                   {cartBusy ? 'Adding…' : 'Add to Cart'}
@@ -1303,7 +1303,7 @@ export default function ProductPage() {
                   aria-pressed={isWishlisted}
                   onClick={handleWishlistToggle}
                   disabled={wishlistBusy}
-                  className={`order-3 hidden h-[54px] w-[54px] shrink-0 items-center justify-center border border-[#C3C3C3] bg-white text-[var(--ink)] transition hover:border-[var(--ink)] lg:flex ${wishlistBusy ? 'opacity-60' : ''}`}
+                  className={`order-3 hidden h-[54px] w-[54px] shrink-0 items-center justify-center border border-[#8A8A8A] bg-white text-[var(--ink)] transition hover:border-[var(--ink)] lg:flex ${wishlistBusy ? 'opacity-60' : ''}`}
                 >
                   <Heart className={`h-5 w-5 ${isWishlisted ? 'fill-current' : ''}`} />
                 </button>
@@ -1318,12 +1318,12 @@ export default function ProductPage() {
                 ].map(({ Icon, label, sub }, index) => (
                   <div
                     key={label}
-                    className={`flex min-w-0 items-start gap-2 py-3.5 ${index === 0 ? 'pr-2' : 'border-l border-[var(--line)] px-2 sm:px-3'}`}
+                    className={`flex min-w-0 items-start gap-2 py-4 ${index === 0 ? 'pr-2' : 'border-l border-[var(--line)] px-2 sm:px-4'}`}
                   >
-                    <Icon className="mt-0.5 h-[18px] w-[18px] shrink-0 text-[var(--charcoal)]" strokeWidth={1.5} />
+                    <Icon className="mt-1 h-[18px] w-[18px] shrink-0 text-[var(--charcoal)]" strokeWidth={1.5} />
                     <span className="min-w-0">
                       <span className="block text-[12px] font-semibold leading-4 text-[var(--ink)] lg:text-[13px]">{label}</span>
-                      <span className="mt-0.5 block text-[12px] leading-4 text-[var(--soft)]">{sub}</span>
+                      <span className="mt-1 block text-[12px] leading-4 text-[var(--soft)]">{sub}</span>
                     </span>
                   </div>
                 ))}
@@ -1353,7 +1353,7 @@ export default function ProductPage() {
       {/* PRODUCT DETAILS */}
       <section
         id="kovenik-details"
-        className="mx-auto mt-4 w-full max-w-[1500px] scroll-mt-[calc(var(--header-h,96px)+16px)] px-4 sm:px-6 lg:mt-[88px] lg:px-12"
+        className="mx-auto mt-4 w-full max-w-[1500px] scroll-mt-[calc(var(--header-h,96px)+16px)] px-4 sm:px-6 lg:mt-[96px] lg:px-12"
       >
         {/* Mobile / tablet: accordions */}
         <div id="kovenik-details-m" className="scroll-mt-[calc(var(--header-h,96px)+16px)] border-t border-[var(--line)] lg:hidden">
@@ -1381,7 +1381,7 @@ export default function ProductPage() {
                   <div className="overflow-hidden">
                     <div className="pb-6 text-[14px] leading-[1.7] text-[var(--charcoal)]">
                       {renderTabBody(key)}
-                      {key === 'description' && specTable && <div className="mt-5">{specTable}</div>}
+                      {key === 'description' && specTable && <div className="mt-6">{specTable}</div>}
                     </div>
                   </div>
                 </div>
@@ -1401,7 +1401,7 @@ export default function ProductPage() {
         </div>
 
         {/* Desktop: tabs */}
-        <div className="hidden border-t border-[var(--line)] pt-10 lg:block">
+        <div className="hidden border-t border-[var(--line)] pt-8 lg:block">
           <div
             role="tablist"
             aria-label="Product details"
@@ -1413,7 +1413,7 @@ export default function ProductPage() {
               setActiveTab(tabs[next].key);
               document.getElementById(`tab-${tabs[next].key}`)?.focus();
             }}
-            className="flex flex-wrap gap-x-10 gap-y-2 border-b border-[var(--line)]"
+            className="flex flex-wrap gap-x-8 gap-y-2 border-b border-[var(--line)]"
           >
             {tabs.map(({ key, label }) => {
               const active = activeTab === key;
@@ -1446,7 +1446,7 @@ export default function ProductPage() {
             </button>
           </div>
 
-          <div className={`mt-10 grid gap-20 ${specTable ? 'grid-cols-[1.2fr_1fr]' : ''}`}>
+          <div className={`mt-8 grid gap-24 ${specTable ? 'grid-cols-[1.2fr_1fr]' : ''}`}>
             <div
               key={activeTab}
               id={`panel-${activeTab}`}
@@ -1471,18 +1471,18 @@ export default function ProductPage() {
 
       {/* RELATED PRODUCTS */}
       {related.length > 0 && (
-        <section className="mx-auto mt-14 w-full max-w-[1500px] px-4 sm:px-6 lg:mt-[88px] lg:px-12">
+        <section className="mx-auto mt-16 w-full max-w-[1500px] px-4 sm:px-6 lg:mt-[96px] lg:px-12">
           <div className="flex items-end justify-between gap-4">
             <div>
               <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[var(--gold)]">Complete the look</p>
-              <h2 className="mt-1.5 text-[22px] font-bold leading-tight tracking-[-0.01em] text-[var(--ink)] lg:text-[26px]">You may also like</h2>
+              <h2 className="mt-2 text-[22px] font-bold leading-tight tracking-[-0.01em] text-[var(--ink)] lg:text-[26px]">You may also like</h2>
             </div>
             <Link href={categoryHref} className="shrink-0 text-[14px] text-[var(--ink)] underline underline-offset-4">
               View all
             </Link>
           </div>
 
-          <div className="kv-swiper -mx-4 mt-6 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-1 sm:-mx-6 sm:px-6 md:mx-0 md:grid md:grid-cols-2 md:gap-5 md:overflow-visible md:px-0 lg:grid-cols-4 lg:gap-6">
+          <div className="kv-swiper -mx-4 mt-6 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-1 sm:-mx-6 sm:px-6 md:mx-0 md:grid md:grid-cols-2 md:gap-6 md:overflow-visible md:px-0 lg:grid-cols-4 lg:gap-6">
             {related.slice(0, 4).map((item, index) => {
               const itemPrice = Number(item.price ?? 0);
               const itemMrp = item.mrp == null ? undefined : Number(item.mrp);
@@ -1493,7 +1493,7 @@ export default function ProductPage() {
 
               return (
                 <article key={item.id || item.slug} className="group relative w-[168px] min-w-0 shrink-0 snap-start md:w-auto">
-                  <div className="relative aspect-[4/5] overflow-hidden bg-[var(--ivory-2)]">
+                  <div className="relative aspect-[4/5] overflow-hidden rounded-lg bg-[var(--ivory-2)]">
                     <Link href={href} aria-label={item.name} className="absolute inset-0 block">
                       {itemImage ? (
                         <img
@@ -1508,7 +1508,7 @@ export default function ProductPage() {
                     </Link>
 
                     {(item.bestSeller || item.best_seller) && (
-                      <span className="pointer-events-none absolute left-0 top-3.5 bg-[var(--ink)] px-2.5 py-[5px] text-[10px] font-semibold uppercase leading-none tracking-[0.14em] text-white lg:text-[11px]">
+                      <span className="rounded-md pointer-events-none absolute left-0 top-3.5 bg-[var(--ink)] px-2 py-[4px] text-[10px] font-semibold uppercase leading-none tracking-[0.14em] text-white lg:text-[11px]">
                         Bestseller
                       </span>
                     )}
@@ -1524,7 +1524,7 @@ export default function ProductPage() {
                     </button>
                   </div>
 
-                  <div className="flex min-w-0 flex-col gap-1.5 pt-3.5">
+                  <div className="flex min-w-0 flex-col gap-2 pt-4">
                     <p className="text-[12px] font-medium uppercase tracking-[0.16em] text-[var(--soft)]">Kovenik</p>
                     <Link
                       href={href}
@@ -1553,15 +1553,15 @@ export default function ProductPage() {
 
       {/* MOBILE STICKY BAR: always visible on mobile/tablet (wishlist + Add to Cart); hides at the footer */}
       {!footerInView && (
-        <div className="fixed inset-x-0 bottom-[calc(5.25rem+env(safe-area-inset-bottom))] z-40 border-t border-[var(--line)] bg-white px-4 py-3 md:bottom-0 md:pb-[calc(0.75rem+env(safe-area-inset-bottom))] lg:hidden">
-          <div className="mx-auto flex max-w-xl items-center gap-3">
+        <div className="fixed inset-x-0 bottom-[calc(5.25rem+env(safe-area-inset-bottom))] z-40 border-t border-[var(--line)] bg-white px-4 py-4 md:bottom-0 md:pb-[calc(0.75rem+env(safe-area-inset-bottom))] lg:hidden">
+          <div className="mx-auto flex max-w-xl items-center gap-4">
             <button
               type="button"
               aria-label={isWishlisted ? 'Remove from wishlist' : 'Add to wishlist'}
               aria-pressed={isWishlisted}
               onClick={handleWishlistToggle}
               disabled={wishlistBusy}
-              className={`flex h-[52px] w-[52px] shrink-0 items-center justify-center border border-[#C3C3C3] bg-white text-[var(--ink)] transition hover:border-[var(--ink)] ${wishlistBusy ? 'opacity-60' : ''}`}
+              className={`flex h-[52px] w-[52px] shrink-0 items-center justify-center border border-[#8A8A8A] bg-white text-[var(--ink)] transition hover:border-[var(--ink)] ${wishlistBusy ? 'opacity-60' : ''}`}
             >
               <Heart className={`h-5 w-5 ${isWishlisted ? 'fill-current' : ''}`} />
             </button>
@@ -1570,7 +1570,7 @@ export default function ProductPage() {
               onClick={handleAddToCart}
               disabled={stockBlocked || cartBusy}
               aria-busy={cartBusy}
-              className="flex h-[52px] min-w-0 flex-1 items-center justify-center gap-3 bg-[var(--ink)] text-[14px] font-semibold uppercase tracking-[0.16em] text-[var(--ivory)] transition-colors disabled:cursor-not-allowed disabled:opacity-45"
+              className="flex h-[52px] min-w-0 flex-1 items-center justify-center gap-4 bg-[var(--ink)] text-[14px] font-semibold uppercase tracking-[0.16em] text-[var(--ivory)] transition-colors disabled:cursor-not-allowed disabled:opacity-45"
             >
               <ShoppingBag className="h-[18px] w-[18px]" />
               {cartBusy ? 'Adding…' : 'Add to Cart'}
@@ -1587,15 +1587,15 @@ export default function ProductPage() {
           aria-live="polite"
         >
           <div
-            className={`relative flex items-start gap-3 border bg-white px-4 py-3.5 text-[var(--ink)] ${notice.tone === 'error' ? 'border-red-500/60' : 'border-[var(--ink)]/70'}`}
+            className={`relative flex items-start gap-4 border bg-white px-4 py-4 text-[var(--ink)] ${notice.tone === 'error' ? 'border-red-500/60' : 'border-[var(--ink)]/70'}`}
           >
-            <span className={`mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center ${notice.tone === 'error' ? 'text-red-600' : 'text-[var(--charcoal)]'}`}>
+            <span className={`mt-1 flex h-7 w-7 shrink-0 items-center justify-center ${notice.tone === 'error' ? 'text-red-600' : 'text-[var(--charcoal)]'}`}>
               {notice.icon === 'heart' ? <Heart className="h-[18px] w-[18px] fill-current" /> : <ShoppingBag className="h-[18px] w-[18px]" />}
             </span>
 
-            <div className="min-w-0 flex-1 pr-5">
+            <div className="min-w-0 flex-1 pr-6">
               <p className="text-[14px] font-semibold leading-5">{notice.title}</p>
-              {notice.body && <p className="mt-0.5 text-[13px] leading-5 text-[var(--muted)]">{notice.body}</p>}
+              {notice.body && <p className="mt-1 text-[13px] leading-5 text-[var(--muted)]">{notice.body}</p>}
             </div>
 
             <button
@@ -1626,7 +1626,7 @@ export default function ProductPage() {
             <X className="h-5 w-5" />
           </button>
 
-          <div className="absolute right-4 top-[calc(1rem+env(safe-area-inset-top))] z-20 rounded-full bg-white/[0.92] px-3 py-1.5 text-[12px] font-semibold text-[var(--ink)]">
+          <div className="absolute right-4 top-[calc(1rem+env(safe-area-inset-top))] z-20 rounded-full bg-white/[0.92] px-4 py-2 text-[12px] font-semibold text-[var(--ink)]">
             {lightboxImage + 1} / {images.length}
           </div>
 

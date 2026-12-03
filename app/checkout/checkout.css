@@ -1,19 +1,19 @@
 /* =========================================================
    KOVENIK checkout. Flat and light: white page, #F5F5F5 panels,
-   #E5E5E5 borders, #111 actions, 2-4px corners. Red (#EF3535) is only
-   used for the active-step ring; small red text uses #C8211F.
+   #E5E5E5 borders, #111 actions, 2-4px corners. Red (#E10600) is only
+   used for the active-step ring; small red text uses #E10600.
    Scoped under .ck / .ck-scope.
    ========================================================= */
 .ck,
 .ck-scope {
   --ck-bg: #ffffff;
-  --ck-page: #FAFAFA;
+  --ck-page: #F5F5F5;
   --ck-card: #F5F5F5;
   --ck-shadow: 0 1px 2px rgba(17,17,17,.04), 0 8px 24px -12px rgba(17,17,17,.10);
   --ck-line: #E5E5E5;
-  --ck-line-strong: #BDBDBD;
-  --ck-muted: #666666;
-  --ck-ink: #111111;
+  --ck-line-strong: #8A8A8A;
+  --ck-muted: #2A2A2A;
+  --ck-ink: #0A0A0A;
   color-scheme: light;
 }
 .ck {
@@ -41,13 +41,13 @@
   position: relative;
   background: var(--ck-card);
   border: 1px solid var(--ck-line);
-  border-radius: 4px;
+  border-radius: var(--r-sm);
 }
 .ck-tile {
   position: relative;
   background: var(--ck-bg);
   border: 1px solid var(--ck-line);
-  border-radius: 8px;
+  border-radius: var(--r-sm);
   transition: border-color 0.2s, box-shadow 0.2s;
 }
 .ck-tile:hover { border-color: var(--ck-line-strong); }
@@ -58,7 +58,7 @@
 
 /* ---------- type ---------- */
 .ck-display {
-  font-family: var(--font-oswald), Impact, sans-serif;
+  font-family: var(--font-inter), system-ui, -apple-system, "Segoe UI", sans-serif;
   font-weight: 700;
   text-transform: uppercase;
   line-height: 1.05;
@@ -67,7 +67,7 @@
 .ck-chip {
   display: inline-flex; align-items: center; gap: 6px; flex-shrink: 0;
   min-height: 34px; padding: 0 12px;
-  border: 1px solid var(--ck-line); border-radius: 999px; background: #FAFAFA;
+  border: 1px solid var(--ck-line); border-radius: 999px; background: #F5F5F5;
   font-size: 14px; font-weight: 600; color: var(--ck-ink);
 }
 
@@ -83,51 +83,51 @@
 .ck-cta {
   display: flex; width: 100%; min-height: 56px;
   align-items: center; justify-content: center; gap: 10px;
-  background: #111111;
+  background: #0A0A0A;
   color: #ffffff;
   border: 0;
-  border-radius: 8px;
+  border-radius: var(--r-sm);
   padding: 0 20px;
   font-size: 16px; font-weight: 700; letter-spacing: 0.02em;
   box-shadow: 0 8px 20px -10px rgba(17,17,17,.6);
   transition: background 0.2s, transform 0.1s;
 }
-.ck-cta:hover:not(:disabled) { background: #000000; }
+.ck-cta:hover:not(:disabled) { background: #0A0A0A; }
 .ck-cta:active:not(:disabled) { transform: scale(0.99); }
 .ck-cta:disabled { cursor: not-allowed; opacity: 0.6; }
 
 .ck-ghost {
   display: inline-flex; align-items: center; justify-content: center; gap: 8px;
   min-height: 48px;
-  border: 1px solid #111111;
-  border-radius: 8px;
+  border: 1px solid #0A0A0A;
+  border-radius: var(--r-sm);
   background: #ffffff;
   padding: 0 18px;
   font-size: 16px; font-weight: 600;
   color: var(--ck-ink);
   transition: background 0.2s, color 0.2s;
 }
-.ck-ghost:hover:not(:disabled) { background: #111111; color: #ffffff; }
+.ck-ghost:hover:not(:disabled) { background: #0A0A0A; color: #ffffff; }
 .ck-ghost:disabled { opacity: 0.5; cursor: not-allowed; }
 
 .ck-input {
   width: 100%;
   min-height: 52px;
   border: 1px solid var(--ck-line-strong);
-  border-radius: 8px;
+  border-radius: var(--r-sm);
   background: #ffffff;
   padding: 10px 14px;
   font-size: 16px; color: var(--ck-ink);
   outline: none;
 }
-.ck-input::placeholder { color: #767676; }
-.ck-input:focus { border-color: #111111; box-shadow: 0 0 0 1px #111111; }
-.ck-input[aria-invalid='true'] { border-color: #C8211F; box-shadow: 0 0 0 1px #C8211F; }
+.ck-input::placeholder { color: #2A2A2A; }
+.ck-input:focus { border-color: #0A0A0A; box-shadow: 0 0 0 1px #0A0A0A; }
+.ck-input[aria-invalid='true'] { border-color: #E10600; box-shadow: 0 0 0 1px #E10600; }
 select.ck-input { appearance: auto; }
 
 .ck-scroll::-webkit-scrollbar { width: 6px; }
 .ck-scroll::-webkit-scrollbar-thumb { background: var(--ck-line-strong); }
-.ck, .ck-scope { accent-color: #111111; }
+.ck, .ck-scope { accent-color: #0A0A0A; }
 
 /* Collapsible grid-rows trick */
 .ck-collapse { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.3s ease; }
@@ -141,7 +141,7 @@ select.ck-input { appearance: auto; }
 
 .ck-ico { border: 1px solid var(--ck-line); background: #ffffff; color: var(--ck-ink); }
 .ck-heading {
-  font-family: var(--font-oswald), Impact, sans-serif;
+  font-family: var(--font-inter), system-ui, -apple-system, "Segoe UI", sans-serif;
   font-weight: 700;
   text-transform: uppercase;
   line-height: 1.05;
@@ -153,7 +153,7 @@ select.ck-input { appearance: auto; }
 @media (min-width: 640px) { .ck-h { font-size: 22px; } }
 .ck-icon-sq {
   display: flex; align-items: center; justify-content: center; flex-shrink: 0;
-  width: 40px; height: 40px; border-radius: 8px;
+  width: 40px; height: 40px; border-radius: var(--r-sm);
   background: #F5F5F5; border: 1px solid var(--ck-line); color: var(--ck-ink);
 }
 /* Numbered step marker for section headers */

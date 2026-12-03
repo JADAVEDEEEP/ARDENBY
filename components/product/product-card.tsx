@@ -50,7 +50,7 @@ const SIZE_ORDER = ['XS', 'S', 'M', 'L', 'XL', 'XXL', '3XL', '4XL', '5XL'];
 /* Swatch colours for display only. Unknown colours fall back to a neutral
    swatch (the colour name is still shown via title / aria-label). */
 const COLOR_HEX: Record<string, string> = {
-  black: '#111111',
+  black: '#0A0A0A',
   white: '#FFFFFF',
   beige: '#D8C3A5',
   olive: '#6B705C',
@@ -58,12 +58,12 @@ const COLOR_HEX: Record<string, string> = {
   'royal blue': '#1e40d4',
   'sky blue': '#87CEEB',
   lilac: '#C8A2C8',
-  red: '#DC2626',
+  red: '#E10600',
   green: '#16a34a',
   'dark green': '#0f4d33',
   emerald: '#0e6d4c',
-  grey: '#6b7280',
-  gray: '#6b7280',
+  grey: '#2A2A2A',
+  gray: '#2A2A2A',
   brown: '#6f4e37',
   cream: '#F2E8D5',
   maroon: '#6d1f2c',
@@ -210,51 +210,51 @@ export function WishlistLoginModal({
         aria-modal="true"
         aria-labelledby={titleId}
         aria-describedby={descId}
-        className="kv-modal-panel relative max-h-[calc(100dvh-2rem)] w-full max-w-[440px] overflow-y-auto overscroll-contain rounded-[12px] bg-white px-6 pb-[max(1.5rem,env(safe-area-inset-bottom))] pt-9 text-center shadow-2xl sm:rounded-[8px] sm:px-9 sm:pb-8 sm:pt-10"
+        className="kv-modal-panel relative max-h-[calc(100dvh-2rem)] w-full max-w-[440px] overflow-y-auto overscroll-contain rounded-md bg-white px-6 pb-[max(1.5rem,env(safe-area-inset-bottom))] pt-9 text-center shadow-2xl sm:rounded-md sm:px-9 sm:pb-8 sm:pt-8"
       >
         {/* Brand-red top edge */}
-        <span aria-hidden="true" className="absolute inset-x-0 top-0 h-1 bg-[#E53935]" />
+        <span aria-hidden="true" className="absolute inset-x-0 top-0 h-1 bg-[#E10600]" />
 
         {/* Heart badge: solid red heart in a soft ring */}
-        <span className="mx-auto mb-5 flex h-[68px] w-[68px] items-center justify-center rounded-full bg-[#E53935]/10">
-          <span className="flex h-12 w-12 items-center justify-center rounded-full bg-[#E53935] shadow-[0_6px_16px_rgba(229,57,53,0.35)]">
+        <span className="mx-auto mb-6 flex h-[68px] w-[68px] items-center justify-center rounded-full bg-[#E10600]/10">
+          <span className="flex h-12 w-12 items-center justify-center rounded-full bg-[#E10600] shadow-[0_6px_16px_rgba(229,57,53,0.35)]">
             <Heart className="h-6 w-6 fill-white text-white" aria-hidden="true" />
           </span>
         </span>
 
         <h2
           id={titleId}
-          className="font-oswald text-[28px] font-bold uppercase leading-[1.1] tracking-[0.04em] text-[#111111] sm:text-[32px]"
+          className="text-[28px] font-bold uppercase leading-[1.1] tracking-[0.04em] text-[#0A0A0A] sm:text-[32px]"
         >
           Save it to your wishlist
         </h2>
 
-        <p id={descId} className="mx-auto mt-3 max-w-[330px] text-[15px] leading-relaxed text-[#555555]">
+        <p id={descId} className="mx-auto mt-4 max-w-[330px] text-[15px] leading-relaxed text-[#2A2A2A]">
           Sign in to keep the pieces you love in one place, on any device.
         </p>
 
         {product && (
-          <div className="mt-5 flex items-center gap-3 border border-[#E5E5E5] bg-[#FAFAFA] p-2.5 text-left">
-            <span className="relative h-[60px] w-[48px] shrink-0 overflow-hidden bg-[#EFEFED]">
+          <div className="mt-6 flex items-center gap-4 border border-[#E5E5E5] bg-[#F5F5F5] p-2 text-left">
+            <span className="relative h-[60px] w-[48px] shrink-0 overflow-hidden bg-[#F5F5F5]">
               {product.image && (
                 <Image src={product.image} alt="" fill sizes="48px" className="object-cover object-[50%_12%]" />
               )}
             </span>
             <span className="min-w-0">
-              <span className="block text-[11px] font-bold uppercase tracking-[0.14em] text-[#E53935]">You are saving</span>
-              <span className="mt-0.5 line-clamp-2 block text-[14px] font-bold leading-snug text-[#111111]">{product.name}</span>
+              <span className="block text-[11px] font-bold uppercase tracking-[0.14em] text-[#E10600]">You are saving</span>
+              <span className="mt-1 line-clamp-2 block text-[14px] font-bold leading-snug text-[#0A0A0A]">{product.name}</span>
             </span>
           </div>
         )}
 
-        <ul className="mt-5 space-y-2.5 text-left text-[14px] text-[#333333]">
+        <ul className="mt-6 space-y-2 text-left text-[14px] text-[#2A2A2A]">
           {[
             'Your wishlist follows you to any device',
             'Pick up right where you left off',
             'Saved details make checkout quicker',
           ].map((line) => (
-            <li key={line} className="flex items-start gap-2.5">
-              <span className="mt-[1px] flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#111111]">
+            <li key={line} className="flex items-start gap-2">
+              <span className="mt-[0px] flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#0A0A0A]">
                 <Check className="h-3 w-3 text-white" strokeWidth={3} aria-hidden="true" />
               </span>
               <span className="leading-5">{line}</span>
@@ -262,7 +262,7 @@ export function WishlistLoginModal({
           ))}
         </ul>
 
-        <div className="mt-7 flex flex-col gap-1.5">
+        <div className="mt-8 flex flex-col gap-2">
           <button
             type="button"
             data-autofocus
@@ -270,14 +270,14 @@ export function WishlistLoginModal({
               onClose();
               window.dispatchEvent(new Event('ardenby-open-auth'));
             }}
-            className="inline-flex min-h-[52px] w-full items-center justify-center bg-[#111111] px-6 text-[14px] font-bold uppercase tracking-[0.12em] text-white transition-colors hover:bg-[#E53935] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E53935]"
+            className="inline-flex min-h-[48px] w-full items-center justify-center bg-[#0A0A0A] px-6 text-[14px] font-bold uppercase tracking-[0.12em] text-white transition-colors hover:bg-[#E10600] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E10600]"
           >
             Sign in or create account
           </button>
           <button
             type="button"
             onClick={onClose}
-            className="inline-flex min-h-[44px] w-full items-center justify-center text-[14px] font-semibold text-[#111111]/70 transition-colors hover:text-[#111111] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#E53935]"
+            className="inline-flex min-h-[44px] w-full items-center justify-center text-[14px] font-semibold text-[#0A0A0A]/70 transition-colors hover:text-[#0A0A0A] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#E10600]"
           >
             Maybe later
           </button>
@@ -287,7 +287,7 @@ export function WishlistLoginModal({
           type="button"
           onClick={onClose}
           aria-label="Close"
-          className="absolute right-2 top-2 z-10 flex h-11 w-11 items-center justify-center rounded-full text-[#111111]/70 transition hover:text-[#111111] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#E53935]"
+          className="absolute right-2 top-2 z-10 flex h-11 w-11 items-center justify-center rounded-full text-[#0A0A0A]/70 transition hover:text-[#0A0A0A] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#E10600]"
         >
           <X className="h-5 w-5" />
         </button>
@@ -531,7 +531,7 @@ export function ProductCard({
           'group relative flex w-full min-w-0 flex-col',
           compact
             ? 'h-auto rounded-2xl'
-            : 'h-full overflow-hidden rounded-md border border-[#1B7A43] bg-gradient-to-b from-[#F7F7F7] to-[#FFFFFF]  transition-[border-color,box-shadow] duration-200 hover:border-[#1B7A43] '
+            : 'h-full overflow-hidden rounded-md border border-[#1B7A43] bg-gradient-to-b from-[#F5F5F5] to-[#FFFFFF]  transition-[border-color,box-shadow] duration-200 hover:border-[#1B7A43] '
         )}
       >
         {/* Image + overlays (wishlist is a sibling of the link, not nested) */}
@@ -543,7 +543,7 @@ export function ProductCard({
           >
             <div
               className={cn(
-                'relative w-full overflow-hidden bg-[#F7F7F7]',
+                'relative w-full overflow-hidden bg-[#F5F5F5]',
                 compact ? 'aspect-[4/5] rounded-2xl' : 'aspect-[10/9]'
               )}
             >
@@ -558,22 +558,22 @@ export function ProductCard({
                   )}
                 />
               ) : (
-                <div className="h-full w-full bg-gradient-to-br from-[#F7F7F7] to-[#F7F7F7]" />
+                <div className="h-full w-full bg-gradient-to-br from-[#F5F5F5] to-[#F5F5F5]" />
               )}
             </div>
           </Link>
 
           {/* Single primary badge */}
           {compact && hasDiscount ? (
-            <span className="pointer-events-none absolute left-2 top-2 z-10 rounded-full bg-[#F7F7F7]/75 px-2.5 py-1 text-[10px] font-semibold uppercase leading-none tracking-wider text-[#111111] backdrop-blur-sm">
+            <span className="pointer-events-none absolute left-2 top-2 z-10 rounded-full bg-[#F5F5F5]/75 px-2 py-1 text-[10px] font-semibold uppercase leading-none tracking-wider text-[#0A0A0A] backdrop-blur-sm">
               {discountPct}% off
             </span>
           ) : primaryBadge && (
             <span
               className={cn(
-                'pointer-events-none absolute left-1.5 top-1.5 z-10 max-w-[calc(100%-3rem)] truncate rounded-[3px] px-1.5 py-1 text-[10px] font-bold uppercase leading-none tracking-wider',
+                'pointer-events-none absolute left-1.5 top-1.5 z-10 max-w-[calc(100%-3rem)] truncate rounded-md px-2 py-1 text-[10px] font-bold uppercase leading-none tracking-wider',
                 primaryBadge.tone === 'gold'
-                  ? 'bg-[#E53935] text-[#FFFFFF]'
+                  ? 'bg-[#E10600] text-[#FFFFFF]'
                   : 'border border-[#1B7A43] bg-[#1B7A43] text-[#FFFFFF]'
               )}
             >
@@ -589,14 +589,14 @@ export function ProductCard({
               isWishlisted ? 'Remove from wishlist' : 'Add to wishlist'
             }
             aria-pressed={isWishlisted}
-            className="absolute right-1.5 top-1.5 z-10 flex h-8 w-8 items-center justify-center rounded-full border border-[#111111]/10 bg-[#FFFFFF]/70 backdrop-blur-md transition-all duration-300 hover:scale-105 hover:border-[#E53935]/70 active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#E53935]"
+            className="absolute right-1.5 top-1.5 z-10 flex h-8 w-8 items-center justify-center rounded-full border border-[#0A0A0A]/10 bg-[#FFFFFF]/70 backdrop-blur-md transition-all duration-300 hover:scale-105 hover:border-[#E10600]/70 active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#E10600]"
           >
             <Heart
               className={cn(
                 'h-4 w-4 transition-all duration-300',
                 isWishlisted
                   ? 'fill-rose-500 text-rose-500'
-                  : 'text-[#111111]'
+                  : 'text-[#0A0A0A]'
               )}
             />
           </button>
@@ -606,7 +606,7 @@ export function ProductCard({
         <div
           className={cn(
             'flex flex-1 flex-col',
-            compact ? 'gap-1 px-0.5 pb-1 pt-3' : 'gap-1.5 p-2.5'
+            compact ? 'gap-1 px-1 pb-1 pt-4' : 'gap-2 p-2'
           )}
         >
           {/* Name */}
@@ -617,9 +617,9 @@ export function ProductCard({
             <h3
               title={product.name}
               className={cn(
-                'line-clamp-1 text-[14px] font-medium leading-snug tracking-tight text-[#111111] transition-colors group-hover:text-[#1B7A43] sm:text-[15px]',
+                'line-clamp-1 text-[14px] font-medium leading-snug tracking-tight text-[#0A0A0A] transition-colors group-hover:text-[#1B7A43] sm:text-[15px]',
                 compact &&
-                  'font-semibold uppercase tracking-[0.02em] group-hover:text-[#E53935]'
+                  'font-semibold uppercase tracking-[0.02em] group-hover:text-[#E10600]'
               )}
             >
               {product.name}
@@ -628,18 +628,18 @@ export function ProductCard({
 
           {/* Price + cart button */}
           <div className="flex items-center justify-between gap-2">
-            <div className="flex min-w-0 flex-wrap items-center gap-x-1.5 gap-y-0.5">
-              <span className="text-[16px] font-semibold leading-none tracking-tight text-[#111111] sm:text-[17px]">
+            <div className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1">
+              <span className="text-[16px] font-semibold leading-none tracking-tight text-[#0A0A0A] sm:text-[17px]">
                 {formatINR(price)}
               </span>
 
               {hasDiscount && (
                 <>
-                  <span className="text-[12px] leading-none text-[#5C5C5C] line-through">
+                  <span className="text-[12px] leading-none text-[#2A2A2A] line-through">
                     {formatINR(product.mrp)}
                   </span>
                   {!compact && (
-                    <span className="rounded-[3px] border border-[#1B7A43]/50 bg-[#1B7A43]/10 px-1.5 py-1 text-[11px] font-bold uppercase leading-none tracking-wide text-[#1B7A43]">
+                    <span className="rounded-md border border-[#1B7A43]/50 bg-[#1B7A43]/10 px-2 py-1 text-[11px] font-bold uppercase leading-none tracking-wide text-[#1B7A43]">
                       {discountPct}% off
                     </span>
                   )}
@@ -660,7 +660,7 @@ export function ProductCard({
             <div
               role="group"
               aria-label="Colour"
-              className="-mx-0.5 flex flex-wrap items-center"
+              className="-mx-1 flex flex-wrap items-center"
             >
               {colors.map((color) => {
                 const available = isColorAvailable(color);
@@ -682,7 +682,7 @@ export function ProductCard({
                   >
                     <span
                       className={cn(
-                        'relative block h-4 w-4 overflow-hidden rounded-full border border-[#111111]/25 transition-all',
+                        'relative block h-4 w-4 overflow-hidden rounded-full border border-[#0A0A0A]/25 transition-all',
                         active &&
                           'ring-2 ring-[#1B7A43] ring-offset-1 ring-offset-[#0a1812]',
                         !available && 'opacity-40'
@@ -690,7 +690,7 @@ export function ProductCard({
                       style={{ backgroundColor: colorToHex(color) }}
                     >
                       {!available && (
-                        <span className="absolute left-1/2 top-1/2 h-px w-5 -translate-x-1/2 -translate-y-1/2 rotate-45 bg-[#111111]/80" />
+                        <span className="absolute left-1/2 top-1/2 h-px w-5 -translate-x-1/2 -translate-y-1/2 rotate-45 bg-[#0A0A0A]/80" />
                       )}
                     </span>
                   </button>
@@ -700,7 +700,7 @@ export function ProductCard({
           )}
 
           {/* Sizes (real variant sizes only) + cart button */}
-          <div className="mt-auto flex flex-wrap items-end justify-between gap-x-2 gap-y-1.5 pt-1">
+          <div className="mt-auto flex flex-wrap items-end justify-between gap-x-2 gap-y-2 pt-1">
           {sizes.length > 0 ? (
             <div
               role="group"
@@ -723,12 +723,12 @@ export function ProductCard({
                     aria-pressed={active}
                     aria-label={available ? `Size ${size}` : `Size ${size}, sold out`}
                     className={cn(
-                      'h-7 min-w-[30px] rounded-[4px] border px-1.5 text-[12px] font-semibold transition-colors disabled:cursor-not-allowed',
+                      'h-7 min-w-[30px] rounded-md border px-2 text-[12px] font-semibold transition-colors disabled:cursor-not-allowed',
                       active
-                        ? 'border-[#1B7A43] bg-[#1B7A43]/15 text-[#111111]'
-                        : 'border-[#CCCCCC] text-[#4A4A4A] hover:border-[#1B7A43]',
+                        ? 'border-[#1B7A43] bg-[#1B7A43]/15 text-[#0A0A0A]'
+                        : 'border-[#E5E5E5] text-[#2A2A2A] hover:border-[#1B7A43]',
                       !available &&
-                        'border-[#E5E5E5] text-[#5C5C5C] line-through hover:border-[#E5E5E5]'
+                        'border-[#E5E5E5] text-[#2A2A2A] line-through hover:border-[#E5E5E5]'
                     )}
                   >
                     {size}
@@ -745,7 +745,7 @@ export function ProductCard({
                 disabled
                 aria-label="Out of stock"
                 title="Out of stock"
-                className="flex h-9 w-9 shrink-0 cursor-not-allowed items-center justify-center rounded-[5px] border border-[#CCCCCC] bg-[#F7F7F7] text-[#5C5C5C]"
+                className="flex h-9 w-9 shrink-0 cursor-not-allowed items-center justify-center rounded-md border border-[#E5E5E5] bg-[#F5F5F5] text-[#2A2A2A]"
               >
                 <ShoppingCart className="h-4 w-4" />
               </button>
@@ -757,7 +757,7 @@ export function ProductCard({
                 aria-busy={addStatus === 'adding'}
                 aria-label={addStatus === 'added' ? 'Added to cart' : 'Add to cart'}
                 title={addStatus === 'added' ? 'Added' : 'Add to cart'}
-                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[5px] border border-[#E53935] bg-[#F7F7F7] text-[#E53935] transition hover:bg-[#E53935]/15 active:scale-95 disabled:cursor-not-allowed disabled:opacity-60 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E53935]"
+                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md border border-[#E10600] bg-[#F5F5F5] text-[#E10600] transition hover:bg-[#E10600]/15 active:scale-95 disabled:cursor-not-allowed disabled:opacity-60 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E10600]"
               >
                 <ShoppingCart className="h-4 w-4" />
               </button>
@@ -768,7 +768,7 @@ export function ProductCard({
                 href={`/product/${product.slug}`}
                 aria-label="View details"
                 title="View details"
-                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[5px] border border-[#E53935]/70 text-[#E53935] transition hover:bg-[#E53935]/10"
+                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md border border-[#E10600]/70 text-[#E10600] transition hover:bg-[#E10600]/10"
               >
                 <ShoppingCart className="h-4 w-4" />
               </Link>
@@ -779,17 +779,17 @@ export function ProductCard({
           {stockState !== 'in' && (
             <p
               className={cn(
-                'flex items-center gap-1.5 text-[12px] font-medium leading-tight',
-                stockState === 'out' && 'text-[#B3261E]',
-                stockState === 'low' && 'text-[#E53935]'
+                'flex items-center gap-2 text-[12px] font-medium leading-tight',
+                stockState === 'out' && 'text-[#E10600]',
+                stockState === 'low' && 'text-[#E10600]'
               )}
             >
               <span
                 aria-hidden
                 className={cn(
                   'h-1.5 w-1.5 shrink-0 rounded-full',
-                  stockState === 'out' && 'bg-[#B3261E]',
-                  stockState === 'low' && 'bg-[#E53935]'
+                  stockState === 'out' && 'bg-[#E10600]',
+                  stockState === 'low' && 'bg-[#E10600]'
                 )}
               />
               <span>

@@ -7,7 +7,7 @@ import type { Product } from '@/types';
 
 export const dynamic = 'force-dynamic';
 
-const SERIF = { fontFamily: 'var(--font-oswald), Impact, sans-serif' };
+const SERIF = { fontFamily: 'var(--font-inter), system-ui, sans-serif' };
 
 async function searchProducts(query: string): Promise<{ products: Product[]; failed: boolean }> {
   try {
@@ -40,12 +40,12 @@ export default async function SearchPage({ searchParams }: { searchParams: { q?:
 
   return (
     <main
-      className="min-h-[70vh] bg-white px-4 py-12 text-[#111111] sm:px-8 lg:px-10 lg:py-16"
+      className="min-h-[70vh] bg-white px-4 py-12 text-[#0A0A0A] sm:px-8 lg:px-8 lg:py-16"
     >
       <div className="mx-auto max-w-[1360px]">
-        <div className="mb-3 flex items-center gap-2">
-          <span className="h-1.5 w-1.5 rotate-45 bg-[#E53935]" />
-          <p className="text-[10px] font-semibold uppercase tracking-[0.25em] text-[#E53935]">
+        <div className="mb-4 flex items-center gap-2">
+          <span className="h-1.5 w-1.5 rotate-45 bg-[#E10600]" />
+          <p className="text-[10px] font-semibold uppercase tracking-[0.25em] text-[#E10600]">
             Search
           </p>
         </div>
@@ -55,27 +55,27 @@ export default async function SearchPage({ searchParams }: { searchParams: { q?:
         </h1>
 
         {!failed && (
-          <p className="mt-2 text-[13px] text-[#111111]/60">
+          <p className="mt-2 text-[13px] text-[#0A0A0A]/60">
             {results.length} {results.length === 1 ? 'product' : 'products'} found
           </p>
         )}
 
         {results.length ? (
-          <div className="mt-10 grid grid-cols-2 gap-4 lg:grid-cols-4 lg:gap-6">
+          <div className="mt-8 grid grid-cols-2 gap-4 lg:grid-cols-4 lg:gap-6">
             {results.map((product, index) => (
               <ProductCard key={product.id} product={product} index={index} />
             ))}
           </div>
         ) : (
-          <div className="mt-12 rounded-2xl border border-dashed border-[#E53935]/30 bg-[#FFFFFF] px-6 py-16 text-center">
-            <p className="text-[15px] text-[#111111]/70">
+          <div className="mt-12 rounded-2xl border border-dashed border-[#E10600]/30 bg-[#FFFFFF] px-6 py-16 text-center">
+            <p className="text-[15px] text-[#0A0A0A]/70">
               {failed
                 ? 'Search is temporarily unavailable. Please try again shortly.'
                 : 'No products matched your search.'}
             </p>
             <Link
               href="/shop"
-              className="mt-6 inline-flex min-h-[48px] items-center rounded-[2px] bg-[#222222] px-8 text-[11px] font-bold uppercase tracking-[0.16em] text-[#FFFFFF] transition hover:brightness-110"
+              className="mt-6 inline-flex min-h-[48px] items-center rounded-md bg-[#2A2A2A] px-8 text-[11px] font-bold uppercase tracking-[0.16em] text-[#FFFFFF] transition hover:brightness-110"
             >
               Browse all products
             </Link>

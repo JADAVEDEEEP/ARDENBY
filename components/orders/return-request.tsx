@@ -58,12 +58,12 @@ type ReturnState = {
   requests: ReturnRow[];
 };
 
-const PANEL = 'rounded-2xl border border-[#E53935]/20 bg-[#F7F7F7] p-5 sm:p-6';
-const LABEL = 'text-[10px] font-semibold uppercase tracking-[0.2em] text-[#E53935]';
+const PANEL = 'border border-[#E5E5E5] bg-white p-5 sm:p-6';
+const LABEL = 'text-[13px] font-semibold uppercase tracking-[0.12em] text-[#2A2A2A]';
 const BUTTON =
-  'inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full bg-[#E53935] px-6 text-sm font-semibold tracking-wide text-white transition-colors hover:bg-[#C62E2B] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E53935] disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto';
+  'inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full bg-[#E10600] px-6 text-sm font-semibold tracking-wide text-white transition-colors hover:brightness-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E10600] disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto';
 const OUTLINE =
-  'inline-flex min-h-[48px] w-full items-center justify-center rounded-full border border-[#111111]/25 px-6 text-sm font-semibold transition-colors hover:border-[#111111] disabled:opacity-50 sm:w-auto';
+  'inline-flex min-h-[48px] w-full items-center justify-center rounded-full border border-[#0A0A0A]/25 px-6 text-sm font-semibold transition-colors hover:border-[#0A0A0A] disabled:opacity-50 sm:w-auto';
 
 const STATUS_STYLE: Record<string, { icon: typeof Clock3; tone: string }> = {
   Requested: { icon: Clock3, tone: 'border-[#C47A16]/40 bg-[#C47A16]/10 text-[#8A540C]' },
@@ -72,7 +72,7 @@ const STATUS_STYLE: Record<string, { icon: typeof Clock3; tone: string }> = {
   Received: { icon: CheckCircle2, tone: 'border-[#2563EB]/40 bg-[#2563EB]/10 text-[#1D4ED8]' },
   Inspected: { icon: CheckCircle2, tone: 'border-[#2563EB]/40 bg-[#2563EB]/10 text-[#1D4ED8]' },
   Completed: { icon: CheckCircle2, tone: 'border-[#16845B]/40 bg-[#16845B]/10 text-[#0F6446]' },
-  Rejected: { icon: XCircle, tone: 'border-[#D92D20]/40 bg-[#D92D20]/10 text-[#B42318]' },
+  Rejected: { icon: XCircle, tone: 'border-[#E10600]/40 bg-[#E10600]/10 text-[#E10600]' },
 };
 
 const REFUND_LABEL = { pending: 'Pending', processing: 'Processing', refunded: 'Refunded', failed: 'Failed' } as const;
@@ -80,7 +80,7 @@ const REFUND_TONE = {
   pending: 'border-[#C47A16]/40 bg-[#C47A16]/10 text-[#8A540C]',
   processing: 'border-[#2563EB]/40 bg-[#2563EB]/10 text-[#1D4ED8]',
   refunded: 'border-[#16845B]/40 bg-[#16845B]/10 text-[#0F6446]',
-  failed: 'border-[#D92D20]/40 bg-[#D92D20]/10 text-[#B42318]',
+  failed: 'border-[#E10600]/40 bg-[#E10600]/10 text-[#E10600]',
 } as const;
 
 const when = (iso: string | null) =>
@@ -141,8 +141,8 @@ export function ReturnSection({
   if (loading && !state) {
     return (
       <section className={PANEL} aria-busy="true" aria-label="Returns">
-        <div className="flex items-center gap-2 text-sm text-[#111111]/60">
-          <Loader2 className="h-4 w-4 animate-spin text-[#E53935]" /> Checking return options…
+        <div className="flex items-center gap-2 text-sm text-[#0A0A0A]/60">
+          <Loader2 className="h-4 w-4 animate-spin text-[#E10600]" /> Checking return options…
         </div>
       </section>
     );
@@ -151,10 +151,10 @@ export function ReturnSection({
   if (loadError && !state) {
     return (
       <section className={PANEL} aria-label="Returns">
-        <p className="text-sm text-[#111111]/70" role="alert">
+        <p className="text-sm text-[#0A0A0A]/70" role="alert">
           {loadError}
         </p>
-        <button type="button" onClick={() => void load()} className="mt-3 text-sm font-semibold text-[#E53935] underline">
+        <button type="button" onClick={() => void load()} className="mt-4 text-sm font-semibold text-[#E10600] underline">
           Try again
         </button>
       </section>
@@ -180,7 +180,7 @@ export function ReturnSection({
   return (
     <>
       {success && (
-        <p role="status" className="rounded-lg border border-[#16845B]/30 bg-[#16845B]/10 px-3 py-2 text-sm font-medium text-[#0F6446]">
+        <p role="status" className="rounded-lg border border-[#16845B]/30 bg-[#16845B]/10 px-4 py-2 text-sm font-medium text-[#0F6446]">
           {success}
         </p>
       )}
@@ -194,7 +194,7 @@ export function ReturnSection({
           <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
             <div>
               <p className={LABEL}>Returns</p>
-              <p className="mt-1 text-sm text-[#111111]/75">
+              <p className="mt-1 text-sm text-[#0A0A0A]/75">
                 {hasRequests ? 'You can return other items from this order' : 'Something not right? You can return items from this order'}
                 {state.daysLeft != null ? ` for the next ${state.daysLeft} day${state.daysLeft === 1 ? '' : 's'}` : ''}.
               </p>
@@ -208,8 +208,8 @@ export function ReturnSection({
 
       {closedNote && (
         <section className={PANEL} aria-label="Returns">
-          <p className="flex items-start gap-2 text-sm text-[#111111]/65">
-            <PackageX className="mt-0.5 h-4 w-4 shrink-0 text-[#E53935]" aria-hidden /> {closedNote}
+          <p className="flex items-start gap-2 text-sm text-[#0A0A0A]/65">
+            <PackageX className="mt-1 h-4 w-4 shrink-0 text-[#E10600]" aria-hidden /> {closedNote}
           </p>
         </section>
       )}
@@ -265,44 +265,44 @@ function RequestCard({
 
   return (
     <section className={PANEL} aria-label="Return status">
-      <div className="flex flex-wrap items-center justify-between gap-3">
+      <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
           <p className={LABEL}>Return</p>
-          <p className="mt-1 text-xs text-[#111111]/55">Requested {when(request.requestedAt)}</p>
+          <p className="mt-1 text-xs text-[#0A0A0A]/55">Requested {when(request.requestedAt)}</p>
         </div>
-        <span className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-semibold ${style.tone}`}>
+        <span className={`inline-flex items-center gap-2 rounded-full border px-4 py-1 text-xs font-semibold ${style.tone}`}>
           <Icon className="h-3.5 w-3.5" aria-hidden /> {request.customerStatus}
         </span>
       </div>
 
-      <p className="mt-3 text-sm text-[#111111]/75">{request.note}</p>
+      <p className="mt-4 text-sm text-[#0A0A0A]/75">{request.note}</p>
 
-      <ul className="mt-4 divide-y divide-[#111111]/10 rounded-xl border border-[#111111]/10 bg-white">
+      <ul className="mt-4 divide-y divide-[#0A0A0A]/10 rounded-xl border border-[#0A0A0A]/10 bg-white">
         {request.items.map((item) => (
-          <li key={item.orderItemId} className="flex items-center justify-between gap-3 px-4 py-3 text-sm">
+          <li key={item.orderItemId} className="flex items-center justify-between gap-4 px-4 py-4 text-sm">
             <span className="min-w-0">
               <span className="block truncate font-medium">{item.name}</span>
-              <span className="text-xs text-[#111111]/55">{[item.size, item.color].filter(Boolean).join(' · ')}</span>
-              {item.outcome && <span className="block text-xs text-[#111111]/65">Check result: {item.outcome}</span>}
+              <span className="text-xs text-[#0A0A0A]/55">{[item.size, item.color].filter(Boolean).join(' · ')}</span>
+              {item.outcome && <span className="block text-xs text-[#0A0A0A]/65">Check result: {item.outcome}</span>}
             </span>
-            <span className="shrink-0 text-xs font-semibold text-[#111111]/70">Qty {item.quantity}</span>
+            <span className="shrink-0 text-xs font-semibold text-[#0A0A0A]/70">Qty {item.quantity}</span>
           </li>
         ))}
       </ul>
 
-      <p className="mt-4 text-sm text-[#111111]/70">
-        <span className="font-semibold text-[#111111]">Your reason: </span>
+      <p className="mt-4 text-sm text-[#0A0A0A]/70">
+        <span className="font-semibold text-[#0A0A0A]">Your reason: </span>
         <span className="break-words">{request.reason}</span>
       </p>
       {request.decisionReason && (
-        <p className="mt-2 text-sm text-[#111111]/70">
-          <span className="font-semibold text-[#111111]">Our note: </span>
+        <p className="mt-2 text-sm text-[#0A0A0A]/70">
+          <span className="font-semibold text-[#0A0A0A]">Our note: </span>
           <span className="break-words">{request.decisionReason}</span>
         </p>
       )}
       {request.trackingReference && (
-        <p className="mt-2 text-sm text-[#111111]/70">
-          <span className="font-semibold text-[#111111]">Your tracking number: </span>
+        <p className="mt-2 text-sm text-[#0A0A0A]/70">
+          <span className="font-semibold text-[#0A0A0A]">Your tracking number: </span>
           {request.trackingReference}
         </p>
       )}
@@ -310,36 +310,36 @@ function RequestCard({
       {request.tracking ? (
         <ReturnTimeline tracking={request.tracking} />
       ) : request.refund?.status && request.refund.amount > 0 ? (
-        <div className="mt-3 rounded-xl border border-[#111111]/10 bg-white p-4 text-sm" aria-label="Refund">
+        <div className="mt-4 rounded-xl border border-[#0A0A0A]/10 bg-white p-4 text-sm" aria-label="Refund">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <span className="font-semibold">Refund {formatINR(request.refund.amount)}</span>
-            <span className={`rounded-full border px-2.5 py-0.5 text-xs font-semibold ${REFUND_TONE[request.refund.status]}`}>
+            <span className={`rounded-full border px-2 py-1 text-xs font-semibold ${REFUND_TONE[request.refund.status]}`}>
               {REFUND_LABEL[request.refund.status]}
             </span>
           </div>
-          <p className="mt-1.5 text-[#111111]/70">{request.refund.note}</p>
-          <p className="mt-1 text-xs text-[#111111]/55">
+          <p className="mt-2 text-[#0A0A0A]/70">{request.refund.note}</p>
+          <p className="mt-1 text-xs text-[#0A0A0A]/55">
             Refund method: {request.refund.method || 'UPI'}
             {request.refund.destination ? ` · ${request.refund.destination}` : ''}
             {request.refund.reference ? ` · Reference ${request.refund.reference}` : ''}
           </p>
         </div>
       ) : request.refund && request.refund.state !== 'none' && request.refund.amount > 0 ? (
-        <p className="mt-3 text-sm font-medium text-[#111111]">
+        <p className="mt-4 text-sm font-medium text-[#0A0A0A]">
           {request.refund.state === 'refunded'
             ? `Your refund of ${formatINR(request.refund.amount)} has been issued.`
             : `Your refund of ${formatINR(request.refund.amount)} is being processed. It can take a few days to reach you.`}
         </p>
       ) : request.refundTo ? (
-        <p className="mt-3 text-xs text-[#111111]/60">
+        <p className="mt-4 text-xs text-[#0A0A0A]/60">
           Refund method: {request.refundTo.method} · {request.refundTo.destination}
         </p>
       ) : null}
 
       {request.canMarkShipped && (
-        <div className="mt-4 rounded-xl border border-[#111111]/10 bg-white p-4">
+        <div className="mt-4 rounded-xl border border-[#0A0A0A]/10 bg-white p-4">
           <p className="text-sm font-semibold">Sent the items back?</p>
-          <label htmlFor={`track-${request.id}`} className="mt-2 block text-xs text-[#111111]/60">
+          <label htmlFor={`track-${request.id}`} className="mt-2 block text-xs text-[#0A0A0A]/60">
             Tracking number (optional)
           </label>
           <input
@@ -348,14 +348,14 @@ function RequestCard({
             onChange={(e) => setTracking(e.target.value)}
             maxLength={100}
             disabled={busy}
-            className="mt-1 min-h-[44px] w-full rounded-xl border border-[#111111]/20 px-3.5 text-sm outline-none focus:border-[#E53935] focus:ring-2 focus:ring-[#E53935]/20"
+            className="mt-1 min-h-[44px] w-full rounded-xl border border-[#0A0A0A]/20 px-4 text-sm outline-none focus:border-[#E10600] focus:ring-2 focus:ring-[#E10600]/20"
           />
           {error && (
-            <p role="alert" className="mt-2 text-sm text-[#B42318]">
+            <p role="alert" className="mt-2 text-sm text-[#E10600]">
               {error}
             </p>
           )}
-          <button type="button" className={`${BUTTON} mt-3`} onClick={() => void markShipped()} disabled={busy}>
+          <button type="button" className={`${BUTTON} mt-4`} onClick={() => void markShipped()} disabled={busy}>
             {busy ? <Loader2 className="h-4 w-4 animate-spin" aria-hidden /> : <Truck className="h-4 w-4" aria-hidden />}
             I have sent the items
           </button>
@@ -363,10 +363,10 @@ function RequestCard({
       )}
 
       {!request.tracking && request.timeline.length > 0 && (
-        <ol className="mt-5 space-y-2 border-l-2 border-[#E53935]/25 pl-4" aria-label="Return progress">
+        <ol className="mt-6 space-y-2 border-l-2 border-[#E10600]/25 pl-4" aria-label="Return progress">
           {request.timeline.map((step, index) => (
-            <li key={`${step.status}-${index}`} className="text-xs text-[#111111]/70">
-              <span className="font-semibold text-[#111111]">{step.label}</span> · {when(step.at)}
+            <li key={`${step.status}-${index}`} className="text-xs text-[#0A0A0A]/70">
+              <span className="font-semibold text-[#0A0A0A]">{step.label}</span> · {when(step.at)}
             </li>
           ))}
         </ol>
@@ -476,17 +476,17 @@ function ReturnDialog({
         aria-labelledby="return-title"
         className="relative flex max-h-[92vh] w-full flex-col overflow-hidden rounded-t-3xl bg-white shadow-2xl sm:max-w-lg sm:rounded-2xl"
       >
-        <header className="border-b border-[#111111]/10 px-5 py-4 sm:px-6">
+        <header className="border-b border-[#0A0A0A]/10 px-6 py-4 sm:px-6">
           <p className={LABEL}>Return</p>
-          <h2 id="return-title" className="mt-1 font-serif text-2xl">
+          <h2 id="return-title" className="mt-1 text-2xl">
             {step === 'form' ? 'Request a return' : 'Review your request'}
           </h2>
-          <p className="mt-1 text-xs text-[#111111]/60">
+          <p className="mt-1 text-xs text-[#0A0A0A]/60">
             {step === 'form' ? 'Choose what you want to send back and tell us why.' : 'Check the details, then send it.'}
           </p>
         </header>
 
-        <div className="flex-1 space-y-5 overflow-y-auto px-5 py-4 sm:px-6">
+        <div className="flex-1 space-y-6 overflow-y-auto px-6 py-4 sm:px-6">
           {step === 'form' ? (
             <>
               <ItemPicker
@@ -507,7 +507,7 @@ function ReturnDialog({
                   value={reasonCode}
                   onChange={(e) => setReasonCode(e.target.value)}
                   disabled={submitting}
-                  className="min-h-[48px] w-full rounded-xl border border-[#111111]/20 bg-white px-3.5 text-sm outline-none transition focus:border-[#E53935] focus:ring-2 focus:ring-[#E53935]/20"
+                  className="min-h-[48px] w-full rounded-xl border border-[#0A0A0A]/20 bg-white px-4 text-sm outline-none transition focus:border-[#E10600] focus:ring-2 focus:ring-[#E10600]/20"
                 >
                   <option value="">Choose a reason…</option>
                   {reasons.map((r) => (
@@ -520,7 +520,7 @@ function ReturnDialog({
 
               <div>
                 <label htmlFor="return-description" className="mb-2 block text-sm font-semibold">
-                  Tell us more <span className="font-normal text-[#111111]/55">(optional{reasonCode === 'other' ? ' — needed for “Other”' : ''})</span>
+                  Tell us more <span className="font-normal text-[#0A0A0A]/55">(optional{reasonCode === 'other' ? ' — needed for “Other”' : ''})</span>
                 </label>
                 <textarea
                   id="return-description"
@@ -530,9 +530,9 @@ function ReturnDialog({
                   rows={3}
                   maxLength={REASON_MAX}
                   placeholder="For example: the size is too small."
-                  className="w-full rounded-xl border border-[#111111]/20 bg-white px-3.5 py-3 text-sm outline-none transition focus:border-[#E53935] focus:ring-2 focus:ring-[#E53935]/20 disabled:bg-[#111111]/5"
+                  className="w-full rounded-xl border border-[#0A0A0A]/20 bg-white px-4 py-4 text-sm outline-none transition focus:border-[#E10600] focus:ring-2 focus:ring-[#E10600]/20 disabled:bg-[#0A0A0A]/5"
                 />
-                <p className="mt-1 text-right text-xs text-[#111111]/55">
+                <p className="mt-1 text-right text-xs text-[#0A0A0A]/55">
                   {description.length}/{REASON_MAX}
                 </p>
               </div>
@@ -555,16 +555,16 @@ function ReturnDialog({
                     placeholder="name@bank"
                     aria-invalid={touched && !isValidUpi(upiId)}
                     aria-describedby="return-upi-help"
-                    className="min-h-[48px] w-full rounded-xl border border-[#111111]/20 bg-white px-3.5 text-sm outline-none transition focus:border-[#E53935] focus:ring-2 focus:ring-[#E53935]/20"
+                    className="min-h-[48px] w-full rounded-xl border border-[#0A0A0A]/20 bg-white px-4 text-sm outline-none transition focus:border-[#E10600] focus:ring-2 focus:ring-[#E10600]/20"
                   />
-                  <p id="return-upi-help" className="mt-1 text-xs text-[#111111]/60">
+                  <p id="return-upi-help" className="mt-1 text-xs text-[#0A0A0A]/60">
                     You paid cash on delivery, so we send your refund to this UPI ID. {touched && !isValidUpi(upiId) ? UPI_HELP : ''}
                   </p>
                 </div>
               )}
 
               {estimating && !estimate ? (
-                <p className="flex items-center gap-2 text-sm text-[#111111]/60">
+                <p className="flex items-center gap-2 text-sm text-[#0A0A0A]/60">
                   <Loader2 className="h-4 w-4 animate-spin" aria-hidden /> Working out your refund…
                 </p>
               ) : estimate?.breakdown ? (
@@ -580,20 +580,20 @@ function ReturnDialog({
               ) : null}
 
               {touched && problem && (
-                <p role="alert" className="rounded-lg border border-[#D92D20]/30 bg-[#D92D20]/8 px-3 py-2 text-sm text-[#B42318]">
+                <p role="alert" className="rounded-lg border border-[#E10600]/30 bg-[#E10600]/8 px-4 py-2 text-sm text-[#E10600]">
                   {problem}
                 </p>
               )}
             </>
           ) : (
             <div className="space-y-4 text-sm">
-              <ul className="divide-y divide-[#111111]/10 rounded-xl border border-[#111111]/10">
+              <ul className="divide-y divide-[#0A0A0A]/10 rounded-xl border border-[#0A0A0A]/10">
                 {picked.map((p) => {
                   const item = items.find((i) => i.orderItemId === p.orderItemId);
                   return (
-                    <li key={p.orderItemId} className="flex items-center justify-between gap-3 px-4 py-3">
+                    <li key={p.orderItemId} className="flex items-center justify-between gap-4 px-4 py-4">
                       <span className="min-w-0 truncate font-medium">{item?.name}</span>
-                      <span className="shrink-0 text-xs font-semibold text-[#111111]/70">Qty {p.quantity}</span>
+                      <span className="shrink-0 text-xs font-semibold text-[#0A0A0A]/70">Qty {p.quantity}</span>
                     </li>
                   );
                 })}
@@ -612,20 +612,20 @@ function ReturnDialog({
               {estimate?.breakdown && (
                 <p>
                   <span className="font-semibold">Estimated refund: </span>
-                  {formatINR(estimate.estimate)} <span className="text-xs text-[#111111]/55">(confirmed after we check the items)</span>
+                  {formatINR(estimate.estimate)} <span className="text-xs text-[#0A0A0A]/55">(confirmed after we check the items)</span>
                 </p>
               )}
             </div>
           )}
 
           {error && (
-            <p role="alert" className="rounded-lg border border-[#D92D20]/30 bg-[#D92D20]/8 px-3 py-2 text-sm text-[#B42318]">
+            <p role="alert" className="rounded-lg border border-[#E10600]/30 bg-[#E10600]/8 px-4 py-2 text-sm text-[#E10600]">
               {error}
             </p>
           )}
         </div>
 
-        <footer className="flex flex-col-reverse gap-3 border-t border-[#111111]/10 px-5 py-4 sm:flex-row sm:justify-end sm:px-6">
+        <footer className="flex flex-col-reverse gap-4 border-t border-[#0A0A0A]/10 px-6 py-4 sm:flex-row sm:justify-end sm:px-6">
           {step === 'form' ? (
             <>
               <button type="button" onClick={onClose} disabled={submitting} className={OUTLINE}>

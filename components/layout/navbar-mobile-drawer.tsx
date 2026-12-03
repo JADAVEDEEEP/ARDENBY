@@ -101,13 +101,13 @@ function Accordion({
           onClick={() => setOpen((v) => !v)}
           aria-expanded={open}
           aria-controls={id}
-          className="flex min-h-[56px] w-full items-center justify-between px-5 text-left text-[20px] font-bold text-kv-ink"
+          className="flex min-h-[56px] w-full items-center justify-between px-6 text-left text-[20px] font-bold text-kv-ink"
         >
           {title}
           <ChevronDown className={cn('h-6 w-6 transition-transform', open && 'rotate-180')} aria-hidden="true" />
         </button>
       </h3>
-      <div id={id} hidden={!open} className="px-5 pb-5">
+      <div id={id} hidden={!open} className="px-6 pb-6">
         {children}
       </div>
     </section>
@@ -254,7 +254,7 @@ export function NavbarMobileDrawer({
             className="kv-flat kv-thin-scroll absolute inset-y-0 left-0 flex w-[88vw] max-w-[420px] flex-col overflow-y-auto bg-kv-bg md:w-[440px] md:max-w-none"
           >
             {/* a) header row */}
-            <div className="relative flex flex-wrap items-center justify-between gap-3 p-5 pr-[68px]">
+            <div className="relative flex flex-wrap items-center justify-between gap-4 p-6 pr-[64px]">
               <Link href="/" onClick={close} aria-label="Kovenik home" className="shrink-0">
                 <KovenikWordmark size="sm" />
               </Link>
@@ -272,7 +272,7 @@ export function NavbarMobileDrawer({
                 <button
                   type="button"
                   onClick={openProfile}
-                  className="min-h-[48px] border-[1.5px] border-kv-ink px-5 text-[16px] font-semibold text-kv-ink transition-colors hover:bg-kv-ink hover:text-white"
+                  className="min-h-[48px] border-[1.5px] border-kv-ink px-6 text-[16px] font-semibold text-kv-ink transition-colors hover:bg-kv-ink hover:text-white"
                 >
                   LOG IN / REGISTER
                 </button>
@@ -290,7 +290,7 @@ export function NavbarMobileDrawer({
             </div>
 
             {/* b) offer strip */}
-            <p className="rounded-b-[16px] bg-kv-gold px-4 py-3 text-center text-[15px] font-bold leading-5 text-white">
+            <p className="rounded-b-md bg-kv-gold px-4 py-4 text-center text-[15px] font-bold leading-5 text-white">
               Get 10% off your first order — join the inner circle
             </p>
 
@@ -306,8 +306,8 @@ export function NavbarMobileDrawer({
                     aria-selected={active}
                     onClick={() => setTab(t.key)}
                     className={cn(
-                      'relative min-h-[56px] whitespace-nowrap px-1 font-oswald text-[18px] font-semibold uppercase tracking-[0.03em]',
-                      active ? 'text-kv-ink' : 'text-[#757575]'
+                      'relative min-h-[56px] whitespace-nowrap px-1 text-[18px] font-semibold uppercase tracking-[0.03em]',
+                      active ? 'text-kv-ink' : 'text-[#2A2A2A]'
                     )}
                   >
                     {t.label}
@@ -318,17 +318,17 @@ export function NavbarMobileDrawer({
             </div>
 
             {/* d) collection cards */}
-            <div className="px-5 pb-1 pt-5">
+            <div className="px-6 pb-1 pt-6">
               <ul
                 ref={cardsRef}
                 onScroll={updatePages}
                 aria-label="Collections"
-                className="kv-rail -mx-5 flex gap-4 overflow-x-auto px-5"
+                className="kv-rail -mx-6 flex gap-4 overflow-x-auto px-6"
               >
                 {COLLECTIONS.map((c) => (
                   <li key={c.label} className="w-[110px] shrink-0">
                     <Link href={c.href} onClick={close} className="block">
-                      <span className="relative block h-[110px] w-[110px] overflow-hidden rounded-[8px] bg-kv-img">
+                      <span className="relative block h-[110px] w-[110px] overflow-hidden rounded-md bg-kv-img">
                         <SafeImage
                           src={c.label === 'Best Sellers' && bestSellerImage ? bestSellerImage : c.image}
                           fallback={PRODUCT_FALLBACK_IMAGE}
@@ -344,7 +344,7 @@ export function NavbarMobileDrawer({
                 ))}
               </ul>
               {pages > 1 && (
-                <div className="mt-3 flex items-center justify-center" role="group" aria-label="Collection pages">
+                <div className="mt-4 flex items-center justify-center" role="group" aria-label="Collection pages">
                   {Array.from({ length: pages }).map((_, i) => (
                     <button
                       key={i}
@@ -379,11 +379,11 @@ export function NavbarMobileDrawer({
                   />
                 </button>
                 {categoriesOpen && (
-                  <ul className="mt-2 grid grid-cols-3 gap-x-3 gap-y-5">
+                  <ul className="mt-2 grid grid-cols-3 gap-x-4 gap-y-6">
                     {tiles.map((t) => (
                       <li key={t.id}>
                         <Link href={t.href} onClick={close} className="block">
-                          <span className="relative block aspect-[3/4] overflow-hidden rounded-[6px] bg-kv-img">
+                          <span className="relative block aspect-[3/4] overflow-hidden rounded-md bg-kv-img">
                             <SafeImage
                               src={t.image}
                               fallback={t.fallback}
@@ -446,11 +446,11 @@ export function NavbarMobileDrawer({
                   <Link
                     href={l.href}
                     onClick={close}
-                    className="flex min-h-[52px] items-center justify-between px-5 text-[16px] font-medium text-kv-ink hover:text-kv-gold-text"
+                    className="flex min-h-[52px] items-center justify-between px-6 text-[16px] font-medium text-kv-ink hover:text-kv-gold-text"
                   >
                     {l.label}
                     {'badge' in l && wishlistCount > 0 && (
-                      <span className="flex h-6 min-w-[24px] items-center justify-center rounded-full bg-kv-gold px-1.5 text-[13px] font-bold text-white">
+                      <span className="flex h-6 min-w-[24px] items-center justify-center rounded-full bg-kv-gold px-2 text-[13px] font-bold text-white">
                         {wishlistCount}
                       </span>
                     )}
@@ -461,8 +461,8 @@ export function NavbarMobileDrawer({
 
             {/* h) follow us */}
             {HAS_SOCIAL_LINKS && (
-              <div className="px-5 pb-8 pt-6">
-                <p className="mb-3 text-[16px] font-bold text-kv-ink">Follow Us</p>
+              <div className="px-6 pb-8 pt-6">
+                <p className="mb-4 text-[16px] font-bold text-kv-ink">Follow Us</p>
                 <SocialLinks />
               </div>
             )}

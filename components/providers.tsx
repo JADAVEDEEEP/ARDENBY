@@ -1,6 +1,7 @@
 'use client';
 
 import { ReactNode } from 'react';
+import '@/components/auth/auth-fetch-installer';
 import { Toaster } from '@/components/ui/sonner';
 import { TooltipProvider } from '@/components/ui/tooltip';
 

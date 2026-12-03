@@ -37,6 +37,8 @@ type Coupon = {
   discount_value: number | string;
   min_order: number | string;
   max_discount?: number | string | null;
+  usage_limit?: number | null;
+  per_user_limit?: number | null;
   expiry: string;
   active: number | boolean;
   created_at?: string;
@@ -49,6 +51,8 @@ type CouponForm = {
   discount_value: string;
   min_order: string;
   max_discount: string;
+  usage_limit: string;
+  per_user_limit: string;
   expiry: string;
   active: boolean;
 };
@@ -60,6 +64,8 @@ const emptyForm: CouponForm = {
   discount_value: '',
   min_order: '0',
   max_discount: '',
+  usage_limit: '',
+  per_user_limit: '',
   expiry: '',
   active: true,
 };
@@ -149,6 +155,10 @@ export default function CouponManagementPage() {
     const value = Number(form.discount_value);
     const minimum = form.min_order.trim() === '' ? 0 : Number(form.min_order);
     const maximum = form.max_discount.trim() === '' ? null : Number(form.max_discount);
+    const limit = (raw: string) => (raw.trim() === '' ? null : Number(raw));
+    const usageLimit = limit(form.usage_limit);
+    const perUserLimit = limit(form.per_user_limit);
+    const badLimit = (n: number | null) => n !== null && (!Number.isInteger(n) || n < 1);
     const fail = (text: string) => setNotice({ type: 'error', text });
 
     if (!CODE_PATTERN.test(code))
@@ -159,6 +169,8 @@ export default function CouponManagementPage() {
     if (!Number.isFinite(minimum) || minimum < 0) return fail('Minimum order must be 0 or more.');
     if (maximum !== null && (!Number.isFinite(maximum) || maximum <= 0))
       return fail('Maximum discount must be greater than 0, or left empty.');
+    if (badLimit(usageLimit)) return fail('Total uses must be a whole number of 1 or more, or empty for no limit.');
+    if (badLimit(perUserLimit)) return fail('Uses per customer must be a whole number of 1 or more, or empty for no limit.');
     if (!form.expiry || Number.isNaN(new Date(form.expiry).getTime())) return fail('Choose a valid expiry date.');
     if (!editingId && new Date(form.expiry).getTime() <= Date.now())
       return fail('Expiry must be in the future for a new coupon.');
@@ -170,6 +182,8 @@ export default function CouponManagementPage() {
       discount_value: value,
       min_order: minimum,
       max_discount: form.discount_type === 'percentage' ? maximum : null,
+      usage_limit: usageLimit,
+      per_user_limit: perUserLimit,
       expiry: form.expiry,
       active: form.active,
     };
@@ -208,6 +222,8 @@ export default function CouponManagementPage() {
       discount_value: String(coupon.discount_value ?? ''),
       min_order: String(coupon.min_order ?? 0),
       max_discount: coupon.max_discount == null ? '' : String(coupon.max_discount),
+      usage_limit: coupon.usage_limit == null ? '' : String(coupon.usage_limit),
+      per_user_limit: coupon.per_user_limit == null ? '' : String(coupon.per_user_limit),
       expiry: localDateTime,
       active: isActive(coupon),
     });
@@ -357,6 +373,40 @@ export default function CouponManagementPage() {
                 placeholder={form.discount_type === 'flat' ? 'Not used for flat coupons' : 'Empty = no limit'}
                 className={fieldClass}
               />
+            </div>
+
+            <div>
+              <label htmlFor="c-usage" className={labelClass}>
+                Total uses
+              </label>
+              <input
+                id="c-usage"
+                type="number"
+                min="1"
+                step="1"
+                value={form.usage_limit}
+                onChange={(e) => updateForm('usage_limit', e.target.value)}
+                placeholder="Empty = unlimited"
+                className={fieldClass}
+              />
+              <p className="mt-1.5 text-[13px] text-[#5A6075]">Across all customers. Cancelled orders give the use back.</p>
+            </div>
+
+            <div>
+              <label htmlFor="c-peruser" className={labelClass}>
+                Uses per customer
+              </label>
+              <input
+                id="c-peruser"
+                type="number"
+                min="1"
+                step="1"
+                value={form.per_user_limit}
+                onChange={(e) => updateForm('per_user_limit', e.target.value)}
+                placeholder="Empty = unlimited"
+                className={fieldClass}
+              />
+              <p className="mt-1.5 text-[13px] text-[#5A6075]">1 = a one-time welcome code.</p>
             </div>
 
             <div>

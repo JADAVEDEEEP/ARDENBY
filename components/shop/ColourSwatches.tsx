@@ -30,7 +30,7 @@ export function ColourSwatches({
   return (
     <div role="group" aria-label="Colour">
       {showSearch && (
-        <label className="mb-2 flex h-10 items-center gap-2 border border-[var(--line)] px-3 focus-within:border-[var(--ink)]">
+        <label className="mb-2 flex h-10 items-center gap-2 border border-[var(--line)] px-4 focus-within:border-[var(--ink)]">
           <Search className="h-4 w-4 shrink-0 text-[var(--soft)]" aria-hidden />
           <input
             type="search"
@@ -55,7 +55,7 @@ export function ColourSwatches({
               aria-label={empty ? `${c.label}, none available` : c.label}
               disabled={empty}
               onClick={() => onToggle(c.key)}
-              className={cn('flex min-h-[36px] w-full items-center gap-3 py-1 text-left', empty && 'cursor-not-allowed opacity-40')}
+              className={cn('flex min-h-[36px] w-full items-center gap-4 py-1 text-left', empty && 'cursor-not-allowed opacity-40')}
             >
               <span
                 aria-hidden

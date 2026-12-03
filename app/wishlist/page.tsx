@@ -230,7 +230,7 @@ function WishlistPageView() {
   const isEmpty = status === 'ready' && items.length === 0;
 
   return (
-    <div className="kv-page text-[#111111]">
+    <div className="kv-page text-[#0A0A0A]">
       <WishlistHero
         count={live.length}
         total={totalValue}
@@ -247,23 +247,23 @@ function WishlistPageView() {
         <EmptyWishlist />
       ) : (
         <>
-          <section ref={gridRef} aria-label="Saved pieces" className={`${CONTAINER} pb-28 lg:pb-20`}>
+          <section ref={gridRef} aria-label="Saved pieces" className={`${CONTAINER} pb-28 lg:pb-24`}>
             {/* Toolbar */}
-            <div className="flex items-center justify-between gap-4 pb-[14px] pt-4 sm:pb-6 sm:pt-8">
-              <div className="flex flex-wrap items-center gap-x-5 gap-y-1 sm:gap-x-7">
-                <p className="text-[13px] font-bold uppercase tracking-[0.16em] text-[#111111]">
+            <div className="flex items-center justify-between gap-4 pb-[16px] pt-4 sm:pb-6 sm:pt-8">
+              <div className="flex flex-wrap items-center gap-x-6 gap-y-1 sm:gap-x-8">
+                <p className="text-[13px] font-bold uppercase tracking-[0.16em] text-[#0A0A0A]">
                   {live.length} {live.length === 1 ? 'ITEM' : 'ITEMS'}
                 </p>
 
                 {live.length > 0 &&
                   (confirmClear ? (
-                    <div className="flex items-center gap-3 text-[12px] font-bold uppercase tracking-[0.16em]" role="alert">
-                      <span className="text-[#595959]">Clear all?</span>
+                    <div className="flex items-center gap-4 text-[12px] font-bold uppercase tracking-[0.16em]" role="alert">
+                      <span className="text-[#2A2A2A]">Clear all?</span>
                       <button
                         type="button"
                         onClick={clearAll}
                         disabled={clearing}
-                        className={`min-h-[44px] text-[#B3261E] disabled:opacity-60 ${FOCUS}`}
+                        className={`min-h-[44px] text-[#E10600] disabled:opacity-60 ${FOCUS}`}
                       >
                         {clearing ? 'Clearing…' : 'Yes, clear'}
                       </button>
@@ -271,7 +271,7 @@ function WishlistPageView() {
                         type="button"
                         onClick={() => setConfirmClear(false)}
                         disabled={clearing}
-                        className={`min-h-[44px] text-[#111111] ${FOCUS}`}
+                        className={`min-h-[44px] text-[#0A0A0A] ${FOCUS}`}
                       >
                         Cancel
                       </button>
@@ -280,7 +280,7 @@ function WishlistPageView() {
                     <button
                       type="button"
                       onClick={() => setConfirmClear(true)}
-                      className={`min-h-[44px] border-b border-[#E5E5E5] text-[12px] font-bold uppercase tracking-[0.16em] text-[#828282] hover:text-[#111111] ${FOCUS}`}
+                      className={`min-h-[44px] border-b border-[#E5E5E5] text-[12px] font-bold uppercase tracking-[0.16em] text-[#2A2A2A] hover:text-[#0A0A0A] ${FOCUS}`}
                     >
                       Clear all
                     </button>
@@ -289,11 +289,11 @@ function WishlistPageView() {
 
               {live.length > 0 && (
                 <label className="relative flex min-h-[44px] shrink-0 cursor-pointer items-center gap-2 text-[15px]">
-                  <span className="hidden text-[#828282] sm:inline">Sort by</span>
-                  <span className="font-semibold text-[#111111]">
+                  <span className="hidden text-[#2A2A2A] sm:inline">Sort by</span>
+                  <span className="font-semibold text-[#0A0A0A]">
                     {SORT_OPTIONS.find((o) => o.value === sort)?.label}
                   </span>
-                  <ChevronDown className="h-4 w-4 text-[#111111]" aria-hidden />
+                  <ChevronDown className="h-4 w-4 text-[#0A0A0A]" aria-hidden />
                   <select
                     aria-label="Sort wishlist"
                     value={sort}
@@ -313,7 +313,7 @@ function WishlistPageView() {
             {showSkeleton ? (
               <WishlistSkeleton />
             ) : (
-              <ul className="grid grid-cols-2 gap-x-3 gap-y-5 sm:grid-cols-3 sm:gap-5 lg:grid-cols-4 lg:gap-7">
+              <ul className="grid grid-cols-2 gap-x-4 gap-y-6 sm:grid-cols-3 sm:gap-6 lg:grid-cols-4 lg:gap-8">
                 {sorted.map((item) => (
                   <WishlistCard
                     key={item.productId}

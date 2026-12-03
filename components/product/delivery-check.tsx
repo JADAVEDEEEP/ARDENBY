@@ -34,7 +34,7 @@ export function DeliveryAndTrust({ fit, productName }: { fit?: string; productNa
   return (
     <div className="space-y-4 text-[13px] text-[var(--charcoal)]">
       <form onSubmit={check} noValidate>
-        <label htmlFor="pdp-pincode" className="mb-1.5 flex items-center gap-1.5 text-[12px] font-semibold uppercase tracking-[0.14em] text-[var(--ink)]">
+        <label htmlFor="pdp-pincode" className="mb-2 flex items-center gap-2 text-[12px] font-semibold uppercase tracking-[0.14em] text-[var(--ink)]">
           <MapPin className="h-4 w-4" aria-hidden="true" /> Delivery
         </label>
         <div className="flex gap-2">
@@ -50,17 +50,17 @@ export function DeliveryAndTrust({ fit, productName }: { fit?: string; productNa
             }}
             placeholder="Enter pincode"
             aria-describedby={result ? 'pdp-pincode-result' : undefined}
-            className="h-11 min-w-0 flex-1 border border-[#C3C3C3] bg-white px-3 text-[16px] text-[var(--ink)] outline-none focus:border-[var(--ink)]"
+            className="h-11 min-w-0 flex-1 border border-[#8A8A8A] bg-white px-4 text-[16px] text-[var(--ink)] outline-none focus:border-[var(--ink)]"
           />
           <button
             type="submit"
-            className="h-11 shrink-0 border border-[var(--ink)] px-5 text-[13px] font-semibold uppercase tracking-[0.12em] text-[var(--ink)] transition-colors duration-200 hover:bg-[var(--ink)] hover:text-white"
+            className="h-11 shrink-0 border border-[var(--ink)] px-6 text-[13px] font-semibold uppercase tracking-[0.12em] text-[var(--ink)] transition-colors duration-200 hover:bg-[var(--ink)] hover:text-white"
           >
             Check
           </button>
         </div>
         {result && (
-          <p id="pdp-pincode-result" role="status" className={`mt-2 ${result.ok ? 'text-[var(--charcoal)]' : 'text-[#B3261E]'}`}>
+          <p id="pdp-pincode-result" role="status" className={`mt-2 ${result.ok ? 'text-[var(--charcoal)]' : 'text-[#E10600]'}`}>
             {result.text}
           </p>
         )}
@@ -68,7 +68,7 @@ export function DeliveryAndTrust({ fit, productName }: { fit?: string; productNa
 
       {fit && (
         <p className="flex items-start gap-2">
-          <Ruler className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
+          <Ruler className="mt-1 h-4 w-4 shrink-0" aria-hidden="true" />
           <span>
             <strong className="font-semibold text-[var(--ink)]">{fit} fit.</strong> Model is 6&apos;0&quot;, wears L.
           </span>
@@ -76,7 +76,7 @@ export function DeliveryAndTrust({ fit, productName }: { fit?: string; productNa
       )}
 
       <p className="flex items-start gap-2">
-        <Lock className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
+        <Lock className="mt-1 h-4 w-4 shrink-0" aria-hidden="true" />
         <span>Secure checkout. Pay by UPI, card or net banking, or choose cash on delivery.</span>
       </p>
       <p className="text-[var(--soft)]">
