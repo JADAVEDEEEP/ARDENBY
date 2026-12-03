@@ -41,3 +41,8 @@ next-env.d.ts
 
 # keep the documented variable list (contains no secrets)
 !.env.example
+
+# audit build output and local logs
+/.next-audit/
+dev*.log
+_backup-*/
