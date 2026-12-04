@@ -38,7 +38,7 @@ export function DeleteAccountModal({ profile }: { profile: ProfileState }) {
           <span className="kv-disc mb-6 h-12 w-12">
             <ShieldAlert className="h-5 w-5 text-[#E10600]" strokeWidth={1.7} />
           </span>
-          <p className="text-[10px] font-semibold uppercase tracking-[0.24em] text-[#E10600]">KOVENIK — Danger zone</p>
+          <p className="text-[13px] font-semibold uppercase tracking-[0.24em] text-[#E10600]">KOVENIK — Danger zone</p>
           <h2
             id="kv-delete-title"
             className="mt-4 text-[28px] font-normal leading-tight text-[#0A0A0A]"
@@ -95,7 +95,7 @@ export function DeleteAccountModal({ profile }: { profile: ProfileState }) {
           )}
 
           {profile.error && (
-            <div role="alert" className="mt-6 flex items-start gap-4 rounded-xl border border-[#E10600] bg-[#F5F5F5] px-4 py-4 text-[12px] text-[#E10600]">
+            <div role="alert" className="mt-6 flex items-start gap-4 rounded-xl border border-[#E10600] bg-[#F5F5F5] px-4 py-4 text-[13px] text-[#E10600]">
               <AlertCircle className="mt-1 h-4 w-4 shrink-0" />
               <span className="leading-5">{profile.error}</span>
             </div>
@@ -116,7 +116,7 @@ export function DeleteAccountModal({ profile }: { profile: ProfileState }) {
             </button>
           </div>
 
-          <p className="mt-6 text-center text-[10px] font-medium uppercase tracking-[0.2em] text-[#2A2A2A]">
+          <p className="mt-6 text-center text-[13px] font-medium uppercase tracking-[0.2em] text-[#2A2A2A]">
             This action cannot be undone
           </p>
         </div>

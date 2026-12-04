@@ -6,7 +6,7 @@ import type { UserProfile } from './types';
 export function ProfileHeader({ user, displayName }: { user: UserProfile; displayName: string }) {
   return (
     <header className="mb-8 border-b border-[#2A2A2A] pb-6 sm:mb-9 sm:pb-8">
-      <p className="text-[9px] font-medium uppercase tracking-[0.34em] text-[#E10600]">
+      <p className="text-[13px] font-medium uppercase tracking-[0.34em] text-[#E10600]">
         KOVENIK / PRIVATE ACCOUNT
       </p>
       <div className="mt-2 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
@@ -19,9 +19,9 @@ export function ProfileHeader({ user, displayName }: { user: UserProfile; displa
           </p>
         </div>
         <div className="hidden border-l border-[#2A2A2A] pl-6 text-right sm:block">
-          <p className="text-[9px] uppercase tracking-[0.22em] text-[#E10600]">Customer</p>
+          <p className="text-[13px] uppercase tracking-[0.22em] text-[#E10600]">Customer</p>
           <p className="mt-1 text-sm font-medium">{displayName}</p>
-          <p className="mt-1 text-[11px] text-[#2A2A2A]">{user.email}</p>
+          <p className="mt-1 text-[13px] text-[#2A2A2A]">{user.email}</p>
         </div>
       </div>
     </header>

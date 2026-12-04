@@ -46,6 +46,8 @@ export const BUSINESS = {
   jurisdictionCity: clean(process.env.NEXT_PUBLIC_JURISDICTION_CITY),
   /** Grievance Officer name (India IT Rules), for the Privacy Policy. */
   grievanceOfficer: clean(process.env.NEXT_PUBLIC_GRIEVANCE_OFFICER),
+  /** Seller GSTIN, shown in the checkout footer only when configured. */
+  gstin: clean(process.env.NEXT_PUBLIC_GSTIN),
 };
 
 /** KOVENIK has one membership plan. These are the launch defaults seeded by

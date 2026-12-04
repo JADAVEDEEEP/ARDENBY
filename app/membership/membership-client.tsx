@@ -138,7 +138,7 @@ export function MembershipClient() {
       {/* Hero */}
       <section className="bg-[#0A0A0A] text-white">
         <div className="mx-auto max-w-[1100px] px-4 py-16 text-center md:px-8 md:py-24">
-          <p className="inline-flex items-center gap-2 text-[12px] font-semibold uppercase tracking-[0.28em] text-white">
+          <p className="inline-flex items-center gap-2 text-[13px] font-semibold uppercase tracking-[0.28em] text-white">
             <MemberBadge size={20} label={false} /> KOVENIK MEMBER
           </p>
           <h1 className="mx-auto mt-6 max-w-[14ch] text-[clamp(40px,8vw,84px)] font-bold uppercase leading-[0.98] tracking-tight">
@@ -216,7 +216,7 @@ export function MembershipClient() {
         {plan && (
           <>
             {/* What you get */}
-            <h2 className="text-center text-[12px] font-semibold uppercase tracking-[0.24em] text-[#2A2A2A]">What you get</h2>
+            <h2 className="text-center text-[13px] font-semibold uppercase tracking-[0.24em] text-[#2A2A2A]">What you get</h2>
             <ul className="mx-auto mt-8 flex max-w-[1100px] flex-wrap justify-center gap-4">
               {benefits.map((b) => {
                 const Icon = BENEFIT_ICON[b.type.toUpperCase()] ?? Check;
@@ -237,7 +237,7 @@ export function MembershipClient() {
             )}
 
             {/* How it works */}
-            <h2 className="mt-16 text-center text-[12px] font-semibold uppercase tracking-[0.24em] text-[#2A2A2A]">How it works</h2>
+            <h2 className="mt-16 text-center text-[13px] font-semibold uppercase tracking-[0.24em] text-[#2A2A2A]">How it works</h2>
             <ol className="mt-8 grid gap-8 md:grid-cols-3">
               {[
                 ['Join', `Pay ${formatINR(plan.price)} once. Your membership is active straight away.`],

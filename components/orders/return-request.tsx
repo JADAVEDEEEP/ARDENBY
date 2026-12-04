@@ -268,9 +268,9 @@ function RequestCard({
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
           <p className={LABEL}>Return</p>
-          <p className="mt-1 text-xs text-[#0A0A0A]/55">Requested {when(request.requestedAt)}</p>
+          <p className="mt-1 text-[13px] text-[#0A0A0A]/55">Requested {when(request.requestedAt)}</p>
         </div>
-        <span className={`inline-flex items-center gap-2 rounded-full border px-4 py-1 text-xs font-semibold ${style.tone}`}>
+        <span className={`inline-flex items-center gap-2 rounded-full border px-4 py-1 text-[13px] font-semibold ${style.tone}`}>
           <Icon className="h-3.5 w-3.5" aria-hidden /> {request.customerStatus}
         </span>
       </div>
@@ -282,10 +282,10 @@ function RequestCard({
           <li key={item.orderItemId} className="flex items-center justify-between gap-4 px-4 py-4 text-sm">
             <span className="min-w-0">
               <span className="block truncate font-medium">{item.name}</span>
-              <span className="text-xs text-[#0A0A0A]/55">{[item.size, item.color].filter(Boolean).join(' · ')}</span>
-              {item.outcome && <span className="block text-xs text-[#0A0A0A]/65">Check result: {item.outcome}</span>}
+              <span className="text-[13px] text-[#0A0A0A]/55">{[item.size, item.color].filter(Boolean).join(' · ')}</span>
+              {item.outcome && <span className="block text-[13px] text-[#0A0A0A]/65">Check result: {item.outcome}</span>}
             </span>
-            <span className="shrink-0 text-xs font-semibold text-[#0A0A0A]/70">Qty {item.quantity}</span>
+            <span className="shrink-0 text-[13px] font-semibold text-[#0A0A0A]/70">Qty {item.quantity}</span>
           </li>
         ))}
       </ul>
@@ -313,12 +313,12 @@ function RequestCard({
         <div className="mt-4 rounded-xl border border-[#0A0A0A]/10 bg-white p-4 text-sm" aria-label="Refund">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <span className="font-semibold">Refund {formatINR(request.refund.amount)}</span>
-            <span className={`rounded-full border px-2 py-1 text-xs font-semibold ${REFUND_TONE[request.refund.status]}`}>
+            <span className={`rounded-full border px-2 py-1 text-[13px] font-semibold ${REFUND_TONE[request.refund.status]}`}>
               {REFUND_LABEL[request.refund.status]}
             </span>
           </div>
           <p className="mt-2 text-[#0A0A0A]/70">{request.refund.note}</p>
-          <p className="mt-1 text-xs text-[#0A0A0A]/55">
+          <p className="mt-1 text-[13px] text-[#0A0A0A]/55">
             Refund method: {request.refund.method || 'UPI'}
             {request.refund.destination ? ` · ${request.refund.destination}` : ''}
             {request.refund.reference ? ` · Reference ${request.refund.reference}` : ''}
@@ -331,7 +331,7 @@ function RequestCard({
             : `Your refund of ${formatINR(request.refund.amount)} is being processed. It can take a few days to reach you.`}
         </p>
       ) : request.refundTo ? (
-        <p className="mt-4 text-xs text-[#0A0A0A]/60">
+        <p className="mt-4 text-[13px] text-[#0A0A0A]/60">
           Refund method: {request.refundTo.method} · {request.refundTo.destination}
         </p>
       ) : null}
@@ -339,7 +339,7 @@ function RequestCard({
       {request.canMarkShipped && (
         <div className="mt-4 rounded-xl border border-[#0A0A0A]/10 bg-white p-4">
           <p className="text-sm font-semibold">Sent the items back?</p>
-          <label htmlFor={`track-${request.id}`} className="mt-2 block text-xs text-[#0A0A0A]/60">
+          <label htmlFor={`track-${request.id}`} className="mt-2 block text-[13px] text-[#0A0A0A]/60">
             Tracking number (optional)
           </label>
           <input
@@ -365,7 +365,7 @@ function RequestCard({
       {!request.tracking && request.timeline.length > 0 && (
         <ol className="mt-6 space-y-2 border-l-2 border-[#E10600]/25 pl-4" aria-label="Return progress">
           {request.timeline.map((step, index) => (
-            <li key={`${step.status}-${index}`} className="text-xs text-[#0A0A0A]/70">
+            <li key={`${step.status}-${index}`} className="text-[13px] text-[#0A0A0A]/70">
               <span className="font-semibold text-[#0A0A0A]">{step.label}</span> · {when(step.at)}
             </li>
           ))}
@@ -481,7 +481,7 @@ function ReturnDialog({
           <h2 id="return-title" className="mt-1 text-2xl">
             {step === 'form' ? 'Request a return' : 'Review your request'}
           </h2>
-          <p className="mt-1 text-xs text-[#0A0A0A]/60">
+          <p className="mt-1 text-[13px] text-[#0A0A0A]/60">
             {step === 'form' ? 'Choose what you want to send back and tell us why.' : 'Check the details, then send it.'}
           </p>
         </header>
@@ -532,7 +532,7 @@ function ReturnDialog({
                   placeholder="For example: the size is too small."
                   className="w-full rounded-xl border border-[#0A0A0A]/20 bg-white px-4 py-4 text-sm outline-none transition focus:border-[#E10600] focus:ring-2 focus:ring-[#E10600]/20 disabled:bg-[#0A0A0A]/5"
                 />
-                <p className="mt-1 text-right text-xs text-[#0A0A0A]/55">
+                <p className="mt-1 text-right text-[13px] text-[#0A0A0A]/55">
                   {description.length}/{REASON_MAX}
                 </p>
               </div>
@@ -557,7 +557,7 @@ function ReturnDialog({
                     aria-describedby="return-upi-help"
                     className="min-h-[48px] w-full rounded-xl border border-[#0A0A0A]/20 bg-white px-4 text-sm outline-none transition focus:border-[#E10600] focus:ring-2 focus:ring-[#E10600]/20"
                   />
-                  <p id="return-upi-help" className="mt-1 text-xs text-[#0A0A0A]/60">
+                  <p id="return-upi-help" className="mt-1 text-[13px] text-[#0A0A0A]/60">
                     You paid cash on delivery, so we send your refund to this UPI ID. {touched && !isValidUpi(upiId) ? UPI_HELP : ''}
                   </p>
                 </div>
@@ -593,7 +593,7 @@ function ReturnDialog({
                   return (
                     <li key={p.orderItemId} className="flex items-center justify-between gap-4 px-4 py-4">
                       <span className="min-w-0 truncate font-medium">{item?.name}</span>
-                      <span className="shrink-0 text-xs font-semibold text-[#0A0A0A]/70">Qty {p.quantity}</span>
+                      <span className="shrink-0 text-[13px] font-semibold text-[#0A0A0A]/70">Qty {p.quantity}</span>
                     </li>
                   );
                 })}
@@ -612,7 +612,7 @@ function ReturnDialog({
               {estimate?.breakdown && (
                 <p>
                   <span className="font-semibold">Estimated refund: </span>
-                  {formatINR(estimate.estimate)} <span className="text-xs text-[#0A0A0A]/55">(confirmed after we check the items)</span>
+                  {formatINR(estimate.estimate)} <span className="text-[13px] text-[#0A0A0A]/55">(confirmed after we check the items)</span>
                 </p>
               )}
             </div>

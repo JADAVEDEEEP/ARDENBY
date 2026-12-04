@@ -1,42 +1,33 @@
 'use client';
 
+import { useDeliveryWindow } from '@/hooks/use-delivery-window';
 import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
-import { motion } from 'framer-motion';
-import {
-  ArrowLeft,
-  ArrowRight,
-  Check,
-  Loader2,
-  Lock,
-  MapPin,
-  ShieldCheck,
-  ShoppingBag,
-  Truck,
-  Zap,
-  CreditCard,
-} from 'lucide-react';
+import { ArrowRight, ShieldCheck, ShoppingBag } from 'lucide-react';
 import { toast } from 'sonner';
 import { useCartStore, waitForPendingCartUpdates } from '@/store/cart-store';
 import { startRazorpayPayment } from '@/lib/razorpay-checkout';
-import { calculateCartPricing, SHIPPING_FEE, COD_LIMIT_MESSAGE } from '@/lib/pricing';
+import { calculateCartPricing, COD_LIMIT_MESSAGE } from '@/lib/pricing';
 import { useMemberCartItems } from '@/hooks/use-member-pricing';
-import { formatINR } from '@/lib/format';
 import { useCartCoupon } from '@/features/cart/use-cart-coupon';
+import { track } from '@/lib/analytics';
+import { useOnline } from '@/hooks/use-online';
 
-import './checkout.css';
 import { AddressManager } from './_components/address-manager';
 import { PaymentSection } from './_components/payment-section';
+import { DeliveryOption } from './_components/delivery-option';
+import { SectionCard } from './_components/section-card';
+import { Hero } from './_components/hero';
+import { Steps } from './_components/steps';
 import {
-  DesktopSummary,
-  MobilePriceDetails,
-  MobileSummaryBar,
+  OrderSummary,
   PlaceOrderButton,
+  StickyPayBar,
+  TrustRow,
 } from './_components/order-summary';
-import { SegmentedProgress, StepProgress } from './_components/progress';
-import { AcceptedRow } from './_components/payment-logos';
-import { ConfirmedCard, StatusPanel } from './_components/status-panel';
+import { ChangeNotice, ConfirmedCard, StatusPanel, type ChangeNoticeData } from './_components/status-panel';
 import {
+  ApiError,
   apiRequest,
   friendlyError,
   type Address,
@@ -46,50 +37,37 @@ import {
 import { CustomerAuthGate } from '@/components/auth/customer-auth-gate';
 
 function Shell({ children }: { children: React.ReactNode }) {
-  return <div className="ck min-h-screen">{children}</div>;
+  return <div className="ck">{children}</div>;
 }
 
-function SectionCard({
-  index,
-  done,
-  title,
-  sub,
-  badge,
-  children,
-  id,
-}: {
-  index: string;
-  /** Shows a tick instead of the step number once the step is complete. */
-  done?: boolean;
-  title: string;
-  sub: string;
-  badge?: React.ReactNode;
-  children: React.ReactNode;
-  id: string;
-}) {
+function CenterCard({ children }: { children: React.ReactNode }) {
   return (
-    <section className="ck-panel p-4 sm:p-6" aria-labelledby={id}>
-      <header className="mb-6 flex items-center justify-between gap-4 border-b border-[#E5E5E5] pb-4">
-        <div className="flex min-w-0 items-center gap-4">
-          <span aria-hidden className="ck-step">
-            {done ? <Check className="h-4 w-4" strokeWidth={3} /> : index}
-          </span>
-          <div className="min-w-0">
-            <h2 id={id} className="ck-h">
-              {title}
-            </h2>
-            <p className="mt-1 text-[14px] leading-5 text-[#2A2A2A]">{sub}</p>
-          </div>
-        </div>
-        <span className="hidden sm:block">{badge}</span>
-      </header>
-      {children}
-    </section>
+    <div className="mx-auto flex min-h-[55vh] max-w-xl items-center justify-center px-4 py-16">
+      <div className="ck-card w-full" style={{ textAlign: 'center' }}>{children}</div>
+    </div>
   );
 }
 
-function Badge({ children }: { children: React.ReactNode }) {
-  return <span className="inline-flex items-center gap-2 text-[13px] font-medium text-[#2A2A2A]">{children}</span>;
+function CheckoutSkeleton() {
+  return (
+    <Shell>
+      <div className="ck-main" aria-busy="true" aria-label="Loading checkout">
+        <div className="ck-left">
+          <div className="ck-skel" style={{ height: 300, borderRadius: 20 }} />
+          <div className="ck-skel" style={{ height: 130, borderRadius: 20 }} />
+          <div className="ck-skel" style={{ height: 360, borderRadius: 20 }} />
+        </div>
+        <div className="ck-aside">
+          <div className="ck-skel" style={{ height: 520, borderRadius: 20 }} />
+        </div>
+      </div>
+    </Shell>
+  );
+}
+
+function newIdempotencyKey(): string {
+  if (typeof crypto !== 'undefined' && 'randomUUID' in crypto) return crypto.randomUUID();
+  return `k${Date.now().toString(36)}${Math.random().toString(36).slice(2, 12)}`;
 }
 
 type PendingOrder = { id: string; number: string; addressId: string };
@@ -156,13 +134,28 @@ function CheckoutPageView() {
   const [pendingOrder, setPendingOrder] = useState<PendingOrder | null>(null);
   const [selectedPayment, setSelectedPayment] = useState<PaymentId>('online');
   const [selectedAddress, setSelectedAddress] = useState<Address | null>(null);
+  const placedWindow = useDeliveryWindow(selectedAddress?.pincode);
+  const [notice, setNotice] = useState<ChangeNoticeData | null>(null);
+  const online = useOnline();
+  // One Idempotency-Key per distinct attempt: a double click, refresh-and-retry or flaky-network resend of the
+  // SAME order reuses it (the server then creates only one order); changing address, method or total starts a new one.
+  const attempt = useRef<{ sig: string; key: string } | null>(null);
 
   // A ref (not state) so a double click can never start two orders before
   // React re-renders with the disabled button.
   const lock = useRef(false);
   const statusRef = useRef<HTMLDivElement>(null);
 
+  const startedTracked = useRef(false);
+
   const busy = phase === 'creating' || phase === 'opening' || phase === 'awaiting' || phase === 'verifying';
+
+  useEffect(() => {
+    if (mounted && items.length > 0 && !startedTracked.current) {
+      startedTracked.current = true;
+      track('checkout_started', { items: items.reduce((n, i) => n + i.quantity, 0), value: rawSubtotal });
+    }
+  }, [mounted, items, rawSubtotal]);
 
   useEffect(() => {
     if (phase === 'failed') {
@@ -184,11 +177,13 @@ function CheckoutPageView() {
   ) => {
     setPhase('opening');
 
+    track('payment_initiated', { method: 'online' });
     const result = await startRazorpayPayment(id, prefill, (p) =>
       setPhase(p === 'opened' ? 'awaiting' : 'verifying')
     );
 
     if (result.status === 'paid') {
+      track('order_placed', { method: 'online' });
       setOrderNumber(result.orderNumber);
       setPendingOrder(null);
       clearCart();
@@ -197,6 +192,7 @@ function CheckoutPageView() {
       return;
     }
 
+    track('payment_failed', { method: 'online', reason: result.status });
     if (result.status === 'failed') {
       fail(result.message);
     } else {
@@ -249,11 +245,19 @@ function CheckoutPageView() {
 
       await waitForPendingCartUpdates();
 
+      const sig = `${addressId}|${isOnline ? 'online' : 'cod'}|${totalPaise}|${items.map((i) => `${i.variantId}x${i.quantity}`).join(',')}`;
+      if (attempt.current?.sig !== sig) attempt.current = { sig, key: newIdempotencyKey() };
+
       const data = await apiRequest('/api/orders', {
         method: 'POST',
+        headers: { 'Idempotency-Key': attempt.current.key },
         body: JSON.stringify({
           paymentMethod: isOnline ? 'online' : 'cod',
+          // The saved address is referenced by id (the server checks it is yours and validates it again).
+          addressId,
           shippingAddress: { name, phone, pincode, address, city, state },
+          // What this screen shows. Display only: the server prices the order itself and only compares.
+          expectedTotal: total,
         }),
       });
 
@@ -261,6 +265,7 @@ function CheckoutPageView() {
       setOrderNumber(order?.orderNumber ?? null);
 
       if (!isOnline) {
+        track('order_placed', { method: 'cod' });
         clearCart();
         setPhase('confirmed');
         setPlaced(true);
@@ -272,6 +277,22 @@ function CheckoutPageView() {
       setPendingOrder({ id: order.id, number: order.orderNumber, addressId });
       await payPendingOrder(order.id, order.orderNumber, { name, contact: phone });
     } catch (error) {
+      // Price or stock moved while the customer was on this page: say so, refresh the bag, and let them
+      // review the new total before ordering again (nothing was created on the server).
+      if (error instanceof ApiError && (error.code === 'PRICE_CHANGED' || error.code === 'OUT_OF_STOCK')) {
+        attempt.current = null;
+        setPhase('idle');
+        setNotice({
+          kind: error.code,
+          message: error.message,
+          currentTotal: error.currentTotal,
+          items: error.items,
+        });
+        void useCartStore.getState().loadUserCart();
+        window.setTimeout(() => statusRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' }), 50);
+        return;
+      }
+      track('payment_failed', { method: isOnline ? 'online' : 'cod', reason: error instanceof ApiError ? error.code ?? 'api' : 'error' });
       fail(
         error instanceof Error && error.message === 'AUTH_REQUIRED'
           ? 'Please sign in to place your order.'
@@ -289,6 +310,12 @@ function CheckoutPageView() {
 
     if (lock.current) return;
 
+    if (!navigator.onLine) {
+      toast.error('You are offline. Reconnect to place your order.');
+      return;
+    }
+
+    setNotice(null);
     const signedIn = Boolean(localStorage.getItem('ardenby_token'));
 
     if (!selectedAddress) {
@@ -308,7 +335,7 @@ function CheckoutPageView() {
   const baseOptions = { freeShipping: memberCart.freeShipping };
   const { codAvailable } = calculateCartPricing(items, coupon.pricingCoupon, baseOptions);
   const codSelected = selectedPayment === 'cod' && codAvailable;
-  const { subtotal, discount, shipping, gst, codFee, codFeeTax, total, totalSavings } = calculateCartPricing(
+  const { subtotal, taxableAmount, taxIncluded, totalPaise, productSavings: calcProductSavings, discount, shipping, gst, codFee, codFeeTax, total, totalSavings } = calculateCartPricing(
     items,
     coupon.pricingCoupon,
     { ...baseOptions, cod: codSelected }
@@ -319,66 +346,53 @@ function CheckoutPageView() {
     if (!codAvailable && selectedPayment === 'cod') setSelectedPayment('online');
   }, [codAvailable, selectedPayment]);
   const itemCount = items.reduce((acc, item) => acc + item.quantity, 0);
+  const productSavings = calcProductSavings;
+  const memberSavings = Math.min(memberCart.memberSavings, productSavings);
   const pricing = {
+    mrpTotal: subtotal + productSavings,
+    memberSavings,
+    saleSavings: Math.max(0, productSavings - memberSavings),
+    memberTier: memberCart.member?.planName ?? null,
     subtotal,
     discount,
     shipping,
     gst,
+    taxIncluded,
     codFee: codFee + codFeeTax,
     total,
     itemCount,
     totalSavings,
-    memberSavings: memberCart.memberSavings,
-    memberTier: memberCart.member?.planName ?? null,
   };
 
-  const step: 1 | 2 | 3 = placed ? 3 : selectedAddress ? 2 : 1;
   const isOnline = selectedPayment === 'online';
   const ctaLabel =
-    BUSY_LABEL[phase] ??
-    (phase === 'failed' ? 'Try again' : isOnline ? 'Place order' : 'Place COD order');
+    BUSY_LABEL[phase] ?? (phase === 'failed' ? 'Try again' : isOnline ? 'Place order' : 'Place COD order');
   const resumable = Boolean(pendingOrder);
 
   // All hooks are declared above, so these early returns are safe.
-  if (!mounted) {
-    return (
-      <Shell>
-        <div className="flex min-h-[70vh] items-center justify-center">
-          <Loader2 className="h-6 w-6 animate-spin text-[#2A2A2A]" aria-label="Loading checkout" />
-        </div>
-      </Shell>
-    );
-  }
+  if (!mounted) return <CheckoutSkeleton />;
 
   if (placed) {
     return (
       <Shell>
-        <div className="flex min-h-[70vh] items-center justify-center px-6 py-16">
-          <motion.div
-            initial={{ opacity: 0, scale: 0.97 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.35 }}
-            className="ck-panel w-full max-w-md p-8 sm:p-12"
-          >
-            <div className="mb-8 flex justify-center">
-              <div className="w-full max-w-[240px]">
-                <SegmentedProgress step={3} />
-              </div>
-            </div>
-            <ConfirmedCard orderNumber={orderNumber} />
-            <p className="mb-8 mt-6 text-center text-sm leading-relaxed text-[#2A2A2A]">
-              Thank you for shopping with KOVENIK. Your order is confirmed. You can track it anytime from My Orders.
-            </p>
-            <div className="grid gap-4">
-              <Link href="/shop" className="ck-cta">
-                Continue shopping <ArrowRight className="h-4 w-4" />
-              </Link>
-              <Link href="/orders" className="ck-ghost !py-3.5">
-                View my orders
-              </Link>
-            </div>
-          </motion.div>
-        </div>
+        <CenterCard>
+          <div style={{ display: 'flex', justifyContent: 'center', marginBottom: 28 }}>
+            <Steps placed />
+          </div>
+          <ConfirmedCard orderNumber={orderNumber} />
+          <p style={{ margin: '24px 0 28px', fontSize: 15, lineHeight: 1.6, color: 'var(--ck-g600)' }}>
+            Thank you for shopping with KOVENIK. Your order is confirmed. You can track it anytime from My Orders.
+            {placedWindow.label && <> Estimated delivery: <strong>{placedWindow.label}</strong>.</>}
+          </p>
+          <div style={{ display: 'grid', gap: 12 }}>
+            <Link href="/shop" className="ck-cta">
+              Continue shopping <ArrowRight className="ck-ico-s" aria-hidden />
+            </Link>
+            <Link href="/orders" className="ck-ghost" style={{ minHeight: 52 }}>
+              View my orders
+            </Link>
+          </div>
+        </CenterCard>
       </Shell>
     );
   }
@@ -386,199 +400,85 @@ function CheckoutPageView() {
   if (!items.length) {
     return (
       <Shell>
-        <div className="flex min-h-[70vh] items-center justify-center px-6 py-16">
-          <motion.div
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="ck-panel w-full max-w-md p-8 text-center"
-          >
-            <span className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full ck-ico">
-              <ShoppingBag className="h-6 w-6" />
-            </span>
-            <h1 className="mb-2 text-2xl font-semibold text-[#0A0A0A]">Your cart is empty</h1>
-            <p className="mb-6 text-sm text-[#2A2A2A]">
-              Please add items to your shopping bag before proceeding to checkout.
-            </p>
-            <Link href="/shop" className="ck-cta">
-              Shop now
-            </Link>
-          </motion.div>
-        </div>
+        <CenterCard>
+          <span className="ck-icobox" style={{ margin: '0 auto 16px', width: 56, height: 56 }} aria-hidden>
+            <ShoppingBag />
+          </span>
+          <h1 className="ck-h" style={{ marginBottom: 8 }}>Your bag is empty</h1>
+          <p style={{ margin: '0 0 24px', fontSize: 15, color: 'var(--ck-g600)' }}>
+            Add something to your bag before heading to checkout.
+          </p>
+          <Link href="/shop" className="ck-cta">
+            Shop now
+          </Link>
+        </CenterCard>
       </Shell>
     );
   }
 
-  const paymentNote = isOnline
-    ? 'Razorpay opens securely · verified on our server'
-    : 'Pay when your order arrives · no advance payment';
-
-  const cta = (
-    <PlaceOrderButton
-      label={ctaLabel}
-      busy={busy}
-      total={total}
-    />
-  );
+  const cta = <PlaceOrderButton label={ctaLabel} busy={busy} total={total} disabled={!online} />;
 
   return (
     <Shell>
-      <div className="mx-auto max-w-[1280px] px-4 pb-[calc(7.5rem+env(safe-area-inset-bottom))] pt-6 sm:px-8 lg:px-12 lg:pb-24 lg:pt-8">
-        {/* ---------- header ---------- */}
-        <Link
-          href="/cart"
-          className="inline-flex min-h-[44px] items-center gap-2 text-[16px] text-[#2A2A2A] transition-colors hover:text-[#0A0A0A]"
-        >
-          <ArrowLeft className="h-4 w-4" /> Back to bag
-        </Link>
+      <Hero itemCount={itemCount} memberShipping={memberCart.freeShipping} savings={totalSavings} />
 
-        {/* desktop / tablet-landscape header */}
-        <header className="mb-8 mt-2 hidden items-end justify-between gap-8 lg:flex">
-          <div>
-            <h1 className="ck-display text-[40px]">Checkout</h1>
-            <p className="mt-2 flex items-center gap-2 text-[16px] text-[#2A2A2A]">
-              <Lock className="h-4 w-4 shrink-0" aria-hidden /> Complete your order in a few simple steps.
+      <form id="checkout-form" onSubmit={onSubmit} className="ck-main" noValidate>
+        <div className="ck-left">
+          {!online && (
+            <p role="alert" className="ck-offline">
+              You are offline. Your bag is safe; reconnect to place your order.
             </p>
-          </div>
-          <StepProgress step={step} />
-        </header>
+          )}
 
-        {/* mobile / tablet header */}
-        <header className="mb-6 mt-1 lg:hidden">
-          <h1 className="ck-display text-[30px]">Checkout</h1>
-          <div className="mt-4">
-            <SegmentedProgress step={step} />
-          </div>
-        </header>
+          <AddressManager
+            selectedAddressId={selectedAddress?.id || null}
+            onSelect={(address) => {
+              if (address && address.id !== selectedAddress?.id) track('address_selected', { addressType: address.address_type });
+              setSelectedAddress(address);
+            }}
+          />
 
-        {/* ---------- body ---------- */}
-        <form
-          id="checkout-form"
-          onSubmit={onSubmit}
-          className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_400px] lg:gap-8 xl:grid-cols-[minmax(0,1fr)_420px]"
-        >
-          <div className="min-w-0 space-y-6 lg:space-y-6">
-            <div className="lg:hidden">
-              <MobileSummaryBar
-                items={items}
-                pricing={pricing}
-                couponCode={coupon.couponCode}
-                promo={coupon}
-              />
-            </div>
+          <SectionCard id="delivery-method-heading" number={2} title="Delivery method">
+            <DeliveryOption shipping={shipping} address={selectedAddress} />
+          </SectionCard>
 
-            <SectionCard
-              id="delivery-heading"
-              index="1"
-              done={Boolean(selectedAddress)}
-              title="Delivery address"
-              sub="Where should we send your KOVENIK drop?"
-              badge={
-                <Badge>
-                  <Truck className="h-4 w-4" /> Pan-India delivery
-                </Badge>
-              }
-            >
-              <AddressManager selectedAddressId={selectedAddress?.id || null} onSelect={setSelectedAddress} />
+          <SectionCard
+            id="payment-heading"
+            number={3}
+            title="Payment"
+            aside={
+              <span className="ck-card-note">
+                <ShieldCheck className="ck-ico-s" aria-hidden /> Encrypted and secure
+              </span>
+            }
+          >
+            <PaymentSection value={selectedPayment} onChange={setSelectedPayment} disabled={busy} codAvailable={codAvailable} goodsValue={taxableAmount} />
+          </SectionCard>
 
-              <div className="mt-6 border-t border-[#E5E5E5] pt-6">
-                <h3 className="mb-4 flex items-center gap-2 text-[16px] font-bold leading-6 text-[#0A0A0A]">
-                  <Truck className="h-5 w-5" aria-hidden /> Delivery options
-                </h3>
-                <div className="space-y-2">
-                  <div className="ck-tile flex min-h-[72px] items-center gap-4 p-4" data-on="true">
-                    <span aria-hidden className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full border-2 border-[#0A0A0A]">
-                      <span className="h-3 w-3 rounded-full bg-[#0A0A0A]" />
-                    </span>
-                    <span className="min-w-0 flex-1">
-                      <span className="block text-[16px] font-bold leading-6 text-[#0A0A0A]">Standard delivery</span>
-                      <span className="block text-[14px] leading-5 text-[#2A2A2A]">{memberCart.freeShipping ? 'Free for KOVENIK members' : `Flat ₹${SHIPPING_FEE} per order · free for members`}</span>
-                    </span>
-                    <span className="shrink-0 rounded-full bg-[#0A0A0A] px-2 py-1 text-[12px] font-bold tracking-[0.06em] text-white">
-                      {shipping === 0 ? 'FREE' : formatINR(shipping)}
-                    </span>
-                  </div>
-
-                  <p className="flex items-center gap-2 text-[13px] text-[#2A2A2A]">
-                    <Zap className="h-4 w-4 shrink-0" aria-hidden /> Express delivery is coming soon.
-                  </p>
-                </div>
-
-                {selectedAddress && (
-                  <p className="mt-4 flex items-start gap-2 text-[14px] leading-5 text-[#2A2A2A] sm:text-[15px]">
-                    <MapPin className="mt-1 h-4 w-4 shrink-0" aria-hidden />
-                    <span>
-                      Delivering to pincode <strong className="font-semibold text-[#0A0A0A]">{selectedAddress.pincode}</strong> ·{' '}
-                      {selectedAddress.city}, {selectedAddress.state}
-                    </span>
-                  </p>
-                )}
-              </div>
-            </SectionCard>
-
-            <SectionCard
-              id="payment-heading"
-              index="2"
-              title="Payment"
-              sub="Choose how you’d like to pay"
-              badge={
-                <Badge>
-                  <ShieldCheck className="h-4 w-4" /> 256-bit encrypted
-                </Badge>
-              }
-            >
-              <PaymentSection value={selectedPayment} onChange={setSelectedPayment} disabled={busy} codAvailable={codAvailable} />
-            </SectionCard>
-
-            <div ref={statusRef} className="scroll-mt-28">
-              <StatusPanel
-                phase={phase}
-                message={failure}
-                orderNumber={pendingOrder?.number ?? orderNumber}
-                retryLabel={resumable && isOnline ? 'Retry payment' : 'Retry'}
-                onRetry={() => (resumable && isOnline ? void retryPayment() : void placeOrder())}
-                onReset={() => {
-                  setPhase('idle');
-                  setFailure('');
-                }}
-              />
-            </div>
-
-            <div className="space-y-4 lg:hidden">
-              <MobilePriceDetails pricing={pricing} couponCode={coupon.couponCode} />
-              <div className="ck-panel p-4">
-                <p className="text-center text-[15px] text-[#2A2A2A]">{paymentNote}</p>
-                <AcceptedRow />
-              </div>
-            </div>
-          </div>
-
-          {/* desktop summary */}
-          <aside className="hidden min-w-0 lg:sticky lg:top-[148px] lg:block">
-            <DesktopSummary
-              items={items}
-              pricing={pricing}
-              couponCode={coupon.couponCode}
-              promo={coupon}
-              cta={cta}
-              paymentNote={paymentNote}
+          <div ref={statusRef} style={{ scrollMarginTop: 96 }}>
+            {notice && <ChangeNotice notice={notice} onDismiss={() => setNotice(null)} />}
+            <StatusPanel
+              phase={phase}
+              message={failure}
+              orderNumber={pendingOrder?.number ?? orderNumber}
+              retryLabel={resumable && isOnline ? 'Retry payment' : 'Retry'}
+              onRetry={() => (resumable && isOnline ? void retryPayment() : void placeOrder())}
+              onReset={() => {
+                setPhase('idle');
+                setFailure('');
+              }}
             />
-          </aside>
-        </form>
-      </div>
-
-      {/* mobile dock */}
-      <div className="fixed inset-x-0 bottom-0 z-40 rounded-t-2xl border-t border-[#E5E5E5] bg-white shadow-[0_-10px_30px_-12px_rgba(17,17,17,.18)] lg:hidden">
-        <div className="mx-auto flex max-w-[640px] items-center gap-4 px-4 pb-[calc(0.75rem+env(safe-area-inset-bottom))] pt-4">
-          <div className="shrink-0">
-            <p className="text-[13px] text-[#2A2A2A]">Total payable</p>
-            <strong className="text-[24px] font-bold leading-none tabular-nums text-[#0A0A0A]">{formatINR(total)}</strong>
-            {totalSavings > 0 && (
-              <p className="mt-1 text-[12px] font-semibold text-[#0A0A0A]">You save {formatINR(totalSavings)}</p>
-            )}
           </div>
-          <PlaceOrderButton label={ctaLabel} busy={busy} total={total} showTotal={false} className="!min-h-[52px] min-w-0 flex-1 !px-3" />
+
+          <TrustRow className="ck-lg-down" />
         </div>
-      </div>
+
+        <aside className="ck-aside" aria-label="Order summary and payment">
+          <OrderSummary items={items} pricing={pricing} couponCode={coupon.couponCode} promo={coupon} cta={cta} />
+        </aside>
+      </form>
+
+      <StickyPayBar total={total} label={ctaLabel} busy={busy} disabled={!online} />
     </Shell>
   );
 }

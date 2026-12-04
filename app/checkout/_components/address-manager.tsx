@@ -14,6 +14,7 @@ import {
   type AddressForm,
 } from './shared';
 import { CurrentLocationButton, SavedPinNotice, type PickedAddress } from '../../../components/profile/CurrentLocationButton';
+import { SectionCard } from './section-card';
 import { pincodeMismatch } from '../../../lib/ola-client';
 
 const EMPTY_FORM: AddressForm = {
@@ -137,7 +138,7 @@ function AddressModal({
         role="dialog"
         aria-modal="true"
         aria-labelledby="address-modal-title"
-        className="flex w-full max-w-xl flex-col overflow-hidden rounded-md border border-[#E5E5E5] bg-white md:max-w-5xl"
+        className="flex w-full max-w-xl flex-col overflow-hidden rounded-2xl border-2 border-[#0A0A0A] bg-white md:max-w-5xl"
         style={{ maxHeight: 'calc(100dvh - 1.5rem)' }}
       >
         <div className="flex shrink-0 items-center justify-between border-b border-[#E5E5E5] px-6 py-4 sm:px-6">
@@ -234,7 +235,7 @@ function AddressModal({
                       role="radio"
                       aria-checked={active}
                       onClick={() => set({ address_type: type })}
-                      className={`min-h-[44px] border text-[15px] font-semibold transition-colors ${
+                      className={`min-h-[44px] rounded-lg border-2 text-[14px] font-bold transition-colors ${
                         active ? 'border-[#0A0A0A] bg-[#0A0A0A] text-white' : 'border-[#8A8A8A] bg-white text-[#0A0A0A] hover:border-[#0A0A0A]'
                       }`}
                     >
@@ -250,7 +251,7 @@ function AddressModal({
                 type="checkbox"
                 checked={form.is_default}
                 onChange={(e) => set({ is_default: e.target.checked })}
-                className="h-5 w-5 accent-[#0A0A0A]"
+                className="h-5 w-5 accent-[#E10600]"
               />
               Make this my default address
             </label>
@@ -457,12 +458,21 @@ export function AddressManager({
 
   return (
     <>
-      <div className="space-y-4">
+      <SectionCard
+        id="delivery-heading"
+        number={1}
+        title="Delivery address"
+        aside={
+          <button type="button" onClick={openAdd} className="ck-ghost ck-md-up">
+            <Plus className="ck-ico-s" aria-hidden /> Add new
+          </button>
+        }
+      >
 
         {error && (
           <div
             role="alert"
-            className="flex flex-wrap items-center justify-between gap-4 rounded-md border border-[#E10600] bg-white px-4 py-4 text-[15px] text-[#E10600]"
+            className="mb-4 flex flex-wrap items-center justify-between gap-4 rounded-md border-2 border-[#E10600] bg-white px-4 py-4 text-[15px] font-semibold text-[#E10600]"
           >
             <span className="flex items-center gap-2">
               <AlertCircle className="h-4 w-4 shrink-0" />
@@ -490,101 +500,76 @@ export function AddressManager({
         )}
 
         {loading ? (
-          <div
-            className="flex min-h-[140px] items-center justify-center rounded-md border border-[#E5E5E5] bg-[#F5F5F5]"
-            aria-busy="true"
-            aria-label="Loading addresses"
-          >
-            <Loader2 className="h-6 w-6 animate-spin text-[#2A2A2A]" />
+          <div className="ck-grid-2" aria-busy="true" aria-label="Loading addresses">
+            <div className="ck-skel" style={{ height: 168, borderRadius: 14 }} />
+            <div className="ck-skel" style={{ height: 168, borderRadius: 14 }} />
           </div>
         ) : (
-          <div className="grid gap-4 md:grid-cols-2">
-            {addresses.map((a) => {
-              const on = selectedAddressId === a.id;
+          <>
+            <div role="radiogroup" aria-label="Delivery address" className="ck-grid-2">
+              {addresses.map((a) => {
+                const on = selectedAddressId === a.id;
 
-              return (
-                <div key={a.id} className="ck-tile flex min-w-0 flex-col" data-on={on}>
-                  <button
-                    type="button"
-                    onClick={() => onSelect(a)}
-                    role="radio"
-                    aria-checked={on}
-                    className="flex-1 rounded-t-md p-4 text-left sm:p-6"
-                  >
-                    <div className="flex items-start gap-4">
-                      <span
-                        aria-hidden
-                        className={`mt-1 flex h-6 w-6 shrink-0 items-center justify-center rounded-full border-2 ${
-                          on ? 'border-[#0A0A0A]' : 'border-[#8A8A8A]'
-                        }`}
-                      >
-                        {on && <span className="h-3 w-3 rounded-full bg-[#0A0A0A]" />}
-                      </span>
-
-                      <div className="min-w-0 flex-1">
-                        <div className="flex flex-wrap items-center gap-2">
-                          <p className="break-words text-[16px] font-bold leading-6 text-[#0A0A0A]">{a.name}</p>
-                          <span className="rounded-full border border-[#E5E5E5] bg-[#F5F5F5] px-2 py-1 text-[12px] font-semibold text-[#0A0A0A]">
-                            {a.address_type || 'Address'}
-                          </span>
-                          {Boolean(a.is_default) && (
-                            <span className="rounded-full bg-[#0A0A0A] px-2 py-1 text-[12px] font-semibold text-white">Default</span>
-                          )}
-                        </div>
-                        <p className="mt-2 break-words text-[15px] leading-6 text-[#2A2A2A]">
+                return (
+                  <div key={a.id} className="ck-opt" data-on={on}>
+                    <label className="ck-opt-label">
+                      <input
+                        type="radio"
+                        name="address"
+                        value={a.id}
+                        checked={on}
+                        onChange={() => onSelect(a)}
+                      />
+                      <span className="ck-opt-body">
+                        <span className="ck-opt-row" style={{ flexWrap: 'wrap', gap: 8 }}>
+                          <span className="ck-opt-title">{a.name}</span>
+                          <span className="ck-pill">{a.address_type || 'Address'}</span>
+                          {Boolean(a.is_default) && <span className="ck-pill-dark">Default</span>}
+                        </span>
+                        <span className="ck-opt-text" style={{ display: 'block' }}>
                           {a.address}
                           <br />
                           {a.city}, {a.state} {a.pincode}
-                        </p>
-                        <p className="mt-2 text-[15px] text-[#2A2A2A]">{maskPhone(a.phone)}</p>
-                      </div>
-                    </div>
-                  </button>
+                        </span>
+                        <span className="ck-opt-text" style={{ display: 'block' }}>{maskPhone(a.phone)}</span>
+                      </span>
+                    </label>
 
-                  <div className="flex flex-wrap items-center gap-x-4 border-t border-[#E5E5E5] px-4 pl-[48px] sm:pl-[64px] sm:pr-6">
-                    <button
-                      type="button"
-                      onClick={() => openEdit(a)}
-                      className="min-h-[44px] text-[15px] font-semibold text-[#0A0A0A] underline underline-offset-4"
-                    >
-                      Edit
-                    </button>
-                    {!a.is_default && (
+                    <div className="ck-opt-actions">
+                      <button type="button" onClick={() => openEdit(a)} className="ck-link">
+                        Edit
+                      </button>
+                      {!a.is_default && (
+                        <button type="button" onClick={() => void makeDefault(a.id)} disabled={saving} className="ck-link">
+                          Set as default
+                        </button>
+                      )}
                       <button
                         type="button"
-                        onClick={() => void makeDefault(a.id)}
+                        onClick={() => void removeAddress(a.id)}
                         disabled={saving}
-                        className="min-h-[44px] text-[15px] font-medium text-[#2A2A2A] underline underline-offset-4 disabled:opacity-40"
+                        className="ck-link ck-spacer"
+                        data-danger="true"
+                        aria-label={`Remove address for ${a.name}`}
                       >
-                        Set as default
+                        Remove
                       </button>
-                    )}
-                    <button
-                      type="button"
-                      onClick={() => void removeAddress(a.id)}
-                      disabled={saving}
-                      className="ml-auto min-h-[44px] text-[15px] font-semibold text-[#E10600] underline underline-offset-4 disabled:opacity-40"
-                    >
-                      Delete
-                    </button>
+                    </div>
                   </div>
-                </div>
-              );
-            })}
+                );
+              })}
+            </div>
 
-            <button
-              type="button"
-              onClick={openAdd}
-              className="group flex min-h-[48px] items-center justify-center gap-2 rounded-md border border-dashed border-[#8A8A8A] bg-[#F5F5F5] px-4 text-[15px] font-semibold text-[#0A0A0A] transition hover:border-[#0A0A0A] md:col-span-2"
-            >
-              <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[#0A0A0A] text-white">
-                <Plus className="h-4 w-4" />
-              </span>
-              Add new address
+            {addresses.length === 0 && !error && (
+              <p className="ck-note" style={{ marginTop: 0 }}>You have no saved address yet. Add one to continue.</p>
+            )}
+
+            <button type="button" onClick={openAdd} className="ck-add ck-add-wide ck-md-down">
+              <Plus className="ck-ico-s" aria-hidden /> Add new address
             </button>
-          </div>
+          </>
         )}
-      </div>
+      </SectionCard>
 
       {modalOpen && (
         <AddressModal

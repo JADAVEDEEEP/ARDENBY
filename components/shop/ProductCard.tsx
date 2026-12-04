@@ -51,7 +51,7 @@ function ColourDots({
   }
   if (status === 'error') {
     return (
-      <span role="alert" className="text-[11px] text-[var(--muted)]">
+      <span role="alert" className="text-[13px] text-[var(--muted)]">
         Colours couldn&apos;t load ·{' '}
         <button type="button" onClick={onRetry} className="font-semibold uppercase tracking-[0.1em] text-[var(--ink)] underline">
           Retry
@@ -73,7 +73,7 @@ function ColourDots({
           style={{ background: swatchBackground(c.hex, c.hex2) }}
         />
       ))}
-      {extra > 0 && <span className="text-[10.5px] font-medium text-[var(--muted)]">+{extra}</span>}
+      {extra > 0 && <span className="text-[13px] font-medium text-[var(--muted)]">+{extra}</span>}
     </span>
   );
 }
@@ -231,8 +231,8 @@ export function ProductCard({
   const hasSecond = images.length > 1;
 
   return (
-    <article className="group relative flex h-full min-w-0 flex-col">
-      <div className="relative aspect-[4/5] overflow-hidden rounded-lg bg-[var(--ivory-2)]">
+    <article className="group relative flex h-full min-w-0 flex-col transition-transform duration-200 ease-out motion-reduce:transition-none md:hover:-translate-y-0.5">
+      <div className="relative aspect-[3/4] overflow-hidden rounded-lg bg-[var(--ivory-2)] transition-shadow duration-200 group-hover:shadow-[0_12px_28px_rgba(10,10,10,0.14)] motion-reduce:transition-none">
         <Link href={href} aria-label={product.name} className="absolute inset-0 block">
           {images[0] && (
             <Image
@@ -240,7 +240,7 @@ export function ProductCard({
               alt={product.name}
               fill
               priority={priority}
-              sizes="(min-width: 1280px) 22vw, (min-width: 1024px) 24vw, (min-width: 768px) 33vw, 50vw"
+              sizes="(min-width: 1536px) 18vw, (min-width: 1024px) 24vw, (min-width: 768px) 33vw, 50vw"
               className={cn(
                 'object-cover transition duration-500',
                 !hasSecond && 'lg:group-hover:scale-[1.03]',
@@ -266,7 +266,7 @@ export function ProductCard({
         {tag && (
           <span
             className={cn(
-              'pointer-events-none absolute left-0 top-3 px-2 py-1 text-[10px] font-semibold uppercase leading-none tracking-[0.12em] text-white',
+              'pointer-events-none absolute left-0 top-3 px-2 py-1 text-[13px] font-semibold uppercase leading-none tracking-[0.12em] text-white',
               tag === 'NEW' || tag === 'LIMITED DROP' ? 'bg-[var(--gold)]' : 'bg-[var(--ink)]'
             )}
           >
@@ -376,11 +376,10 @@ export function ProductCard({
         {/* Text hierarchy, strongest to quietest:
             1. name (bold, one line) over a hairline  2. category (larger, grey)  3. price  4. member-price pill
             then the small extras (brand, rating, colours) kept light. */}
-        <p className="-mb-1 text-[10px] font-medium uppercase leading-none tracking-[0.16em] text-[var(--soft)]">Kovenik</p>
         <Link
           href={href}
           title={product.name}
-          className="block border-b border-[var(--line-2)] pb-2 text-[14px] font-bold leading-[1.3] text-[var(--ink)] lg:text-[15px]"
+          className="block border-b border-[var(--line-2)] pb-2 text-[14px] font-bold leading-[1.3] text-[var(--ink)] transition-colors hover:border-[var(--ink)] lg:text-[15px]"
         >
           <span className="line-clamp-1">{product.name}</span>
         </Link>
@@ -401,7 +400,7 @@ export function ProductCard({
           {mrp && <span className="whitespace-nowrap text-[13px] text-[var(--soft)] line-through lg:text-[14px]">{formatINR(mrp)}</span>}
           {pct > 0 && <span className="whitespace-nowrap text-[13px] font-semibold text-[var(--gold)] lg:text-[14px]">{pct}% OFF</span>}
         </div>
-        <MemberPriceTag productId={product.id} price={price} pill className="mt-0 gap-x-2 px-2 text-[11px]" />
+        <MemberPriceTag productId={product.id} price={price} pill className="mt-0 gap-x-2 px-2 text-[13px]" />
         {/* Rating sits last (pinned to the bottom so rows line up); no extra padding, so no dead space below. */}
         <div className="mt-auto">
           <RatingLink slug={product.slug} rating={product.rating} reviewCount={product.reviewCount} />

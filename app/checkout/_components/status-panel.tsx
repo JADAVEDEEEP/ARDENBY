@@ -1,6 +1,8 @@
 'use client';
 
+import Link from 'next/link';
 import { AlertCircle, CheckCircle2, Loader2, RotateCcw, ShieldCheck } from 'lucide-react';
+import { formatINR } from '@/lib/format';
 import type { Phase } from './shared';
 
 // Live feedback for the async order / payment steps. Hidden while idle.
@@ -58,10 +60,10 @@ export function StatusPanel({
           <p className="text-sm font-medium text-[#0A0A0A]">
             {failed ? 'Something went wrong' : copy[phase]?.title}
             {orderNumber && !failed && (
-              <span className="ml-2 text-xs font-semibold text-[#2A2A2A]/70">{orderNumber}</span>
+              <span className="ml-2 text-[13px] font-semibold text-[#6B6B6B]">{orderNumber}</span>
             )}
           </p>
-          <p className="mt-1 text-xs leading-relaxed text-[#2A2A2A] sm:text-sm">
+          <p className="mt-1 text-[13px] leading-relaxed text-[#2A2A2A] sm:text-sm">
             {failed ? message : copy[phase]?.body}
           </p>
           {!failed && (
@@ -100,11 +102,60 @@ export function ConfirmedCard({ orderNumber }: { orderNumber: string | null }) {
       <span className="flex h-16 w-16 items-center justify-center rounded-full ck-ico">
         <CheckCircle2 className="h-8 w-8" />
       </span>
-      <p className="mt-6 text-[11px] font-medium tracking-[0.14em] text-[#2A2A2A]/70">ORDER CONFIRMATION</p>
+      <p className="mt-6 text-[13px] font-medium tracking-[0.14em] text-[#6B6B6B]">ORDER CONFIRMATION</p>
       <h1 className="ck-heading mt-2 text-3xl sm:text-4xl">Order placed</h1>
       {orderNumber && (
         <p className="mt-4 text-sm font-medium tracking-wider text-[#2A2A2A]">{orderNumber}</p>
       )}
     </div>
+  );
+}
+
+export type ChangeNoticeData = {
+  kind: 'PRICE_CHANGED' | 'OUT_OF_STOCK' | string;
+  message: string;
+  currentTotal?: number;
+  items?: { name: string; size?: string; color?: string; requested?: number; available?: number }[];
+};
+
+/** Price or stock moved while the customer was checking out. Nothing was ordered; this says what changed. */
+export function ChangeNotice({ notice, onDismiss }: { notice: ChangeNoticeData; onDismiss: () => void }) {
+  const priceChanged = notice.kind === 'PRICE_CHANGED';
+  return (
+    <section role="alert" aria-live="assertive" className="ck-panel ck-notice">
+      <div className="flex flex-wrap items-start gap-4">
+        <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full ck-ico">
+          <AlertCircle className="h-5 w-5" aria-hidden />
+        </span>
+        <div className="min-w-0 flex-1">
+          <p className="text-[16px] font-bold text-[#0A0A0A]">
+            {priceChanged ? 'Your total changed' : 'Some items need your attention'}
+          </p>
+          <p className="mt-1 text-[14px] leading-6 text-[#2A2A2A]">{notice.message}</p>
+          {priceChanged && notice.currentTotal != null && (
+            <p className="mt-2 text-[15px] font-bold text-[#0A0A0A]">New total: {formatINR(notice.currentTotal)}</p>
+          )}
+          {notice.items && notice.items.length > 0 && (
+            <ul className="mt-2 list-disc pl-5 text-[14px] text-[#2A2A2A]">
+              {notice.items.map((item) => (
+                <li key={`${item.name}-${item.size}-${item.color}`}>
+                  {item.name} ({[item.size, item.color].filter(Boolean).join(' / ')}): you asked for {item.requested}, {item.available ?? 0} left
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+        <div className="flex w-full gap-2 sm:w-auto">
+          {!priceChanged && (
+            <Link href="/cart" className="ck-ghost flex-1 sm:flex-none">
+              Update bag
+            </Link>
+          )}
+          <button type="button" onClick={onDismiss} className="ck-ghost flex-1 sm:flex-none">
+            {priceChanged ? 'Got it' : 'Dismiss'}
+          </button>
+        </div>
+      </div>
+    </section>
   );
 }

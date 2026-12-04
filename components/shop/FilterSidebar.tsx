@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 
 import { FilterGroup } from './FilterGroup';
-import { GROUPS, GroupBody, groupHasOptions, type CategoryOption, type FilterPatch } from './FilterGroups';
+import { GROUPS, GroupBody, groupActive, groupCount, groupHasOptions, type CategoryOption, type FilterPatch } from './FilterGroups';
 import type { Facets, ShopFilters } from './shop-filters';
 
 const GAP_TOP = 16;
@@ -67,20 +67,20 @@ export function FilterSidebar({
 
   return (
     <aside aria-label="Filters" className="relative z-0 hidden border-r border-[var(--line)] lg:block">
-      <div ref={innerRef} className="sticky self-start pb-8 pl-6 pr-6 pt-6" style={{ top }}>
-        <div className="flex items-center justify-between border-b border-[var(--line-2)] pb-4">
-          <h2 className="kvl-eyebrow text-[15px] text-[var(--ink)]">Filters</h2>
-          <button
-            type="button"
-            onClick={onClear}
-            disabled={!hasActive}
-            className="text-[14px] text-[var(--gold)] underline underline-offset-4 disabled:opacity-50"
-          >
-            Clear all
-          </button>
-        </div>
+      <div ref={innerRef} className="sticky self-start pb-8 pl-6 pr-6 pt-0" style={{ top }}>
+        {hasActive && (
+          <div className="flex justify-end border-b border-[var(--line-2)]">
+            <button
+              type="button"
+              onClick={onClear}
+              className="inline-flex min-h-[44px] items-center text-[14px] font-medium text-[var(--ink)] underline underline-offset-4 hover:text-[var(--red)]"
+            >
+              Clear all
+            </button>
+          </div>
+        )}
         {GROUPS.filter((g) => groupHasOptions(g.id, facets)).map((g) => (
-          <FilterGroup key={g.id} title={g.label} defaultOpen={g.defaultOpen}>
+          <FilterGroup key={g.id} title={g.label} defaultOpen={g.defaultOpen || groupActive(g.id, filters)} badge={groupCount(g.id, filters)}>
             <GroupBody id={g.id} filters={filters} facets={facets} categories={categories} onChange={onChange} />
           </FilterGroup>
         ))}

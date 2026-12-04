@@ -2,7 +2,7 @@
 
 import { COLLECTION_LINKS } from '@/components/layout/navbar-links';
 
-import { CheckRow, ToggleRow } from './FilterControls';
+import { CheckRow, ShowMore, ToggleRow } from './FilterControls';
 import { ColourSwatches } from './ColourSwatches';
 import { PriceRange } from './PriceRange';
 import { SizeGrid } from './SizeGrid';
@@ -17,6 +17,7 @@ import {
 
 export type GroupId =
   | 'category'
+  | 'brand'
   | 'price'
   | 'size'
   | 'colour'
@@ -31,17 +32,21 @@ export type FilterPatch = Partial<ShopFilters>;
 
 export type GroupMeta = { id: GroupId; label: string; railLabel: string; defaultOpen: boolean };
 
+/** Only the essentials start open; the rest are one click away and show a count badge when something is selected. */
 export const GROUPS: GroupMeta[] = [
   { id: 'category', label: 'Category', railLabel: 'Category', defaultOpen: true },
+  { id: 'brand', label: 'Collection', railLabel: 'Collection', defaultOpen: false },
   { id: 'price', label: 'Price', railLabel: 'Price', defaultOpen: true },
   { id: 'size', label: 'Size', railLabel: 'Size', defaultOpen: true },
-  { id: 'colour', label: 'Colour', railLabel: 'Colour', defaultOpen: true },
-  { id: 'fit', label: 'Fit type', railLabel: 'Fit Type', defaultOpen: true },
-  { id: 'availability', label: 'Availability', railLabel: 'Availability', defaultOpen: true },
+  { id: 'colour', label: 'Colour', railLabel: 'Colour', defaultOpen: false },
+  { id: 'fit', label: 'Fit type', railLabel: 'Fit Type', defaultOpen: false },
+  { id: 'availability', label: 'Availability', railLabel: 'Availability', defaultOpen: false },
   { id: 'fabric', label: 'Fabric', railLabel: 'Fabric', defaultOpen: false },
   { id: 'print', label: 'Print type', railLabel: 'Print Type', defaultOpen: false },
   { id: 'collection', label: 'Drops', railLabel: 'Drops', defaultOpen: false },
 ];
+
+const COLLECTION_SLUGS = new Set<string>(COLLECTION_LINKS.map((c) => c.slug));
 
 /** Groups with no data behind them (e.g. no fabric on any product) are hidden. */
 export function groupHasOptions(id: GroupId, facets: Facets): boolean {
@@ -61,29 +66,34 @@ export function groupHasOptions(id: GroupId, facets: Facets): boolean {
   }
 }
 
-/** True when the group holds a selection (drives the gold dot in the mobile rail). */
-export function groupActive(id: GroupId, f: ShopFilters): boolean {
+/** How many filters are selected inside a group (drives the badge on the group header and the dot in the mobile rail). */
+export function groupCount(id: GroupId, f: ShopFilters): number {
   switch (id) {
     case 'category':
-      return f.category !== ALL_CATEGORY || f.collections.includes('bestSeller');
+      return f.category !== ALL_CATEGORY && !COLLECTION_SLUGS.has(f.category) ? 1 : 0;
+    case 'brand':
+      return (COLLECTION_SLUGS.has(f.category) ? 1 : 0) + (f.collections.includes('bestSeller') ? 1 : 0);
     case 'price':
-      return f.min !== null || f.max !== null;
+      return f.min !== null || f.max !== null ? 1 : 0;
     case 'size':
-      return f.sizes.length > 0;
+      return f.sizes.length;
     case 'colour':
-      return f.colors.length > 0;
+      return f.colors.length;
     case 'fit':
-      return f.fits.length > 0;
+      return f.fits.length;
     case 'availability':
-      return f.inStock || f.onSale;
+      return (f.inStock ? 1 : 0) + (f.onSale ? 1 : 0);
     case 'fabric':
-      return f.fabrics.length > 0;
+      return f.fabrics.length;
     case 'print':
-      return f.coverages.length > 0;
+      return f.coverages.length;
     case 'collection':
-      return f.collections.some((c) => c !== 'bestSeller');
+      return f.collections.filter((c) => c !== 'bestSeller').length;
   }
 }
+
+/** True when the group holds a selection. */
+export const groupActive = (id: GroupId, f: ShopFilters): boolean => groupCount(id, f) > 0;
 
 function OptionList({
   options,
@@ -95,11 +105,13 @@ function OptionList({
   onToggle: (key: string) => void;
 }) {
   return (
-    <div>
-      {options.map((o) => (
+    <ShowMore
+      items={options}
+      isSelected={(o) => selected.includes(o.key)}
+      render={(o) => (
         <CheckRow key={o.key} label={o.label} count={o.count} disabled={o.count === 0} checked={selected.includes(o.key)} onToggle={() => onToggle(o.key)} />
-      ))}
-    </div>
+      )}
+    />
   );
 }
 
@@ -118,14 +130,16 @@ export function GroupBody({
   onChange: (patch: FilterPatch) => void;
 }) {
   switch (id) {
-    case 'category': {
-      // Brand collections vs. product types (same source as the navbar's collection links).
-      const collectionSlugs = new Set<string>(COLLECTION_LINKS.map((c) => c.slug));
+    case 'category':
+    case 'brand': {
+      // Product types vs. brand collections (same source as the navbar's collection links).
       // Plus Size is listed only once it has products (or while it is the selected category).
-      const typeRows = categories.filter(
-        (c) => !collectionSlugs.has(c.slug) && (c.slug !== 'plus-size' || (c.count ?? 0) > 0 || filters.category === c.slug)
-      );
-      const collectionRows = categories.filter((c) => collectionSlugs.has(c.slug));
+      const rows =
+        id === 'category'
+          ? categories.filter(
+              (c) => !COLLECTION_SLUGS.has(c.slug) && (c.slug !== 'plus-size' || (c.count ?? 0) > 0 || filters.category === c.slug)
+            )
+          : categories.filter((c) => COLLECTION_SLUGS.has(c.slug));
       const row = (c: CategoryOption) => (
         <CheckRow
           key={c.slug}
@@ -136,20 +150,18 @@ export function GroupBody({
           onToggle={() => onChange({ category: filters.category === c.slug ? ALL_CATEGORY : c.slug })}
         />
       );
-      const heading = 'mb-1 text-[12px] font-semibold uppercase tracking-[0.14em] text-[var(--soft)]';
       return (
         <div>
-          <p className={heading}>Product type</p>
-          {typeRows.map(row)}
-          <p className={`${heading} mt-4`}>Collections</p>
-          {collectionRows.map(row)}
-          <CheckRow
-            label="Best Sellers"
-            count={facets.collections.bestSeller}
-            disabled={facets.collections.bestSeller === 0}
-            checked={filters.collections.includes('bestSeller')}
-            onToggle={() => onChange({ collections: toggleIn(filters.collections, 'bestSeller') })}
-          />
+          <ShowMore items={rows} limit={6} isSelected={(c) => filters.category === c.slug} render={row} />
+          {id === 'brand' && (
+            <CheckRow
+              label="Best Sellers"
+              count={facets.collections.bestSeller}
+              disabled={facets.collections.bestSeller === 0}
+              checked={filters.collections.includes('bestSeller')}
+              onToggle={() => onChange({ collections: toggleIn(filters.collections, 'bestSeller') })}
+            />
+          )}
         </div>
       );
     }

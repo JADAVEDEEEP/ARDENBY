@@ -82,7 +82,7 @@ export function CustomerAuthGate({
           <button
             type="button"
             onClick={() => window.dispatchEvent(new Event('ardenby-open-auth'))}
-            className="mt-6 rounded-xl bg-[#E10600] px-6 py-4 text-xs font-semibold uppercase tracking-[0.22em] text-[#FFFFFF] transition hover:brightness-110"
+            className="mt-6 rounded-xl bg-[#E10600] px-6 py-4 text-[13px] font-semibold uppercase tracking-[0.22em] text-[#FFFFFF] transition hover:brightness-110"
           >
             Sign in
           </button>

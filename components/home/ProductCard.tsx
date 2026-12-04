@@ -34,9 +34,14 @@ const FIT_LABEL: Record<string, string> = {
   Relaxed: 'Relaxed fit',
 };
 
-/** The ribbon only ever says "Limited drop", and only for products flagged limited. */
-function ribbonText(product: Product): string {
-  return product.limitedEdition ? 'Limited drop' : '';
+/** Photo badges: only the ones that apply to this product (max two), never an empty or always-on tag. */
+function badgesFor(product: Product, onSale: boolean): { label: string; sale?: boolean }[] {
+  const list: { label: string; sale?: boolean }[] = [];
+  if (onSale) list.push({ label: 'Sale', sale: true });
+  if (product.newArrival) list.push({ label: 'New' });
+  if (product.bestSeller) list.push({ label: 'Best seller' });
+  if (product.limitedEdition) list.push({ label: 'Limited drop' });
+  return list.slice(0, 2);
 }
 
 export const ProductCard = memo(function ProductCard({ product, variant = 'grid', priority = false, className, textClassName }: ProductCardProps) {
@@ -51,12 +56,13 @@ export const ProductCard = memo(function ProductCard({ product, variant = 'grid'
   const onSale = mrp > price && price > 0;
   const discount = onSale ? discountPercent(mrp, price) : 0;
   const fit = FIT_LABEL[product.fit];
-  const ribbon = ribbonText(product);
+  const badges = badgesFor(product, onSale);
+  const meta = [product.categoryLabel, fit].filter(Boolean).join(' · ');
 
   return (
     <>
-      <article className={cn('group relative flex h-full min-w-0 flex-col', className)}>
-        <div className="relative aspect-[3/4] overflow-hidden rounded-lg bg-kv-img">
+      <article className={cn('group relative flex h-full min-w-0 flex-col transition-transform duration-200 ease-out motion-reduce:transition-none md:hover:-translate-y-0.5', className)}>
+        <div className="relative aspect-[3/4] overflow-hidden rounded-lg bg-kv-img transition-shadow duration-200 ease-out group-hover:shadow-[0_12px_28px_rgba(10,10,10,0.14)] motion-reduce:transition-none">
           <Link href={`/product/${product.slug}`} aria-label={product.name} className="absolute inset-0 block">
             <SafeImage
               src={image}
@@ -97,23 +103,26 @@ export const ProductCard = memo(function ProductCard({ product, variant = 'grid'
           >
             <span className={cn('flex items-center justify-center', arrival && 'h-9 w-9 rounded-full bg-white/75')}>
               <Heart
-                className={cn('h-6 w-6 transition duration-200 group-hover/wish:scale-110 group-active/wish:scale-90 motion-reduce:transition-none', isWishlisted ? 'fill-kv-gold text-kv-gold' : 'text-kv-ink')}
+                className={cn('h-6 w-6 transition duration-200 group-hover/wish:scale-110 group-active/wish:scale-90 motion-reduce:transition-none', isWishlisted ? 'kv-heart-pop fill-kv-gold text-kv-gold' : 'text-kv-ink')}
                 strokeWidth={1.8}
               />
             </span>
           </button>
 
-          {(catalog || variant === 'arrival') && (ribbon || fit) && (
-            <span className="rounded-md pointer-events-none absolute bottom-0 left-0 z-[5] max-w-[90%] bg-black/70 px-2 py-2 text-[10px] font-semibold uppercase leading-[1.2] tracking-[0.06em] text-white md:text-[11px]">
-              {[ribbon, fit].filter(Boolean).join(' · ')}
-            </span>
-          )}
-
-
-          {!arrival && ribbon && (
-            <span className="pointer-events-none absolute inset-x-0 bottom-0 bg-kv-ink px-2 py-2 text-center text-[12px] font-bold uppercase tracking-[0.1em] text-white">
-              {ribbon}
-            </span>
+          {badges.length > 0 && (
+            <ul className="pointer-events-none absolute left-2 top-2 z-[5] flex max-w-[calc(100%-64px)] flex-wrap gap-1">
+              {badges.map((b) => (
+                <li
+                  key={b.label}
+                  className={cn(
+                    'rounded-full px-2 py-1 text-[13px] font-semibold leading-none text-white',
+                    b.sale ? 'bg-[#E10600]' : 'bg-[#0A0A0A]'
+                  )}
+                >
+                  {b.label}
+                </li>
+              ))}
+            </ul>
           )}
         </div>
 
@@ -125,8 +134,8 @@ export const ProductCard = memo(function ProductCard({ product, variant = 'grid'
                 {product.name}
               </h3>
             </Link>
-            {product.categoryLabel && (
-              <p className="mt-2 line-clamp-1 text-[13px] leading-5 text-kv-sub md:text-[14px]">{product.categoryLabel}</p>
+            {meta && (
+              <p className="mt-2 line-clamp-1 text-[13px] leading-5 text-kv-sub md:text-[14px]">{meta}</p>
             )}
             {/* Regular price always shown as-is; the member price is an extra offer, never a strike-through of what a shopper pays today. */}
             <div className="mt-2 flex flex-wrap items-baseline gap-x-2">
@@ -147,8 +156,8 @@ export const ProductCard = memo(function ProductCard({ product, variant = 'grid'
                 {product.name}
               </h3>
             </Link>
-            {product.categoryLabel && (
-              <p className="mt-2 line-clamp-1 text-[13px] leading-5 text-kv-sub md:text-[14px]">{product.categoryLabel}</p>
+            {meta && (
+              <p className="mt-2 line-clamp-1 text-[13px] leading-5 text-kv-sub md:text-[14px]">{meta}</p>
             )}
             <div className="mt-2 flex flex-wrap items-baseline gap-x-2">
               <span className="whitespace-nowrap text-[16px] font-bold leading-6 text-kv-ink md:text-[17px]">{formatINR(price)}</span>
@@ -163,32 +172,26 @@ export const ProductCard = memo(function ProductCard({ product, variant = 'grid'
           </div>
         ) : (
         <div className="flex flex-1 flex-col pt-4">
-          <p className="mb-1 text-[12px] font-bold uppercase tracking-[0.24em] text-kv-gold-text">Kovenik</p>
+          <p className="mb-1 text-[13px] font-bold uppercase tracking-[0.24em] text-kv-gold-text">Kovenik</p>
           <Link href={`/product/${product.slug}`} className="block transition-colors hover:text-kv-gold-text">
             <h3 title={product.name} className="kv-card-title line-clamp-2 text-[14px] font-semibold leading-[1.35] text-kv-ink md:text-[16px]">
               {product.name}
             </h3>
           </Link>
-          {product.categoryLabel && (
-            <p className="mt-1 line-clamp-1 text-[13px] leading-5 text-kv-sub md:text-[14px]">{product.categoryLabel}</p>
+          {meta && (
+            <p className="mt-1 line-clamp-1 text-[13px] leading-5 text-kv-sub md:text-[14px]">{meta}</p>
           )}
 
           <RatingLink slug={product.slug} rating={product.rating} reviewCount={product.reviewCount} className="mt-1" />
 
           {/* Pricing is pinned to the bottom so rows line up whatever the title length. */}
           <div className="mt-auto pt-2">
-            {fit && (
-              // The fit tag sits above the price (not on the photo) at every screen size, so it never covers the model.
-              <span className="rounded-md mb-2 inline-block bg-kv-gold px-2 py-1 text-[11px] font-bold uppercase leading-none tracking-[0.08em] text-white md:text-[12px]">
-                {fit}
-              </span>
-            )}
             <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
               <span className="whitespace-nowrap text-[16px] font-bold leading-6 text-kv-ink md:text-[18px]">{formatINR(price)}</span>
               {onSale && (
                 <>
-                  <span className="whitespace-nowrap text-[12px] leading-6 text-kv-sub line-through md:text-[14px]">{formatINR(mrp)}</span>
-                  <span className="whitespace-nowrap text-[12px] font-bold uppercase leading-6 text-kv-gold-text md:text-[14px]">
+                  <span className="whitespace-nowrap text-[13px] leading-6 text-kv-sub line-through md:text-[14px]">{formatINR(mrp)}</span>
+                  <span className="whitespace-nowrap text-[13px] font-bold uppercase leading-6 text-kv-gold-text md:text-[14px]">
                     {discount}% off
                   </span>
                 </>

@@ -256,7 +256,7 @@ export function ProductReviews({
             />
           )}
           <div className="min-w-0">
-            <p className="text-[12px] font-semibold uppercase tracking-[0.2em] text-[#E10600]">Reviews</p>
+            <p className="text-[13px] font-semibold uppercase tracking-[0.2em] text-[#E10600]">Reviews</p>
             <h2 id="reviews-heading" className="mt-1 text-[26px] font-semibold uppercase tracking-[0.04em] text-[#0A0A0A] lg:text-[34px]">
               Customer Reviews
             </h2>
@@ -300,7 +300,7 @@ export function ProductReviews({
               setLoading(true);
               load(1, false).finally(() => setLoading(false));
             }}
-            className="mt-4 border border-[#0A0A0A] px-6 py-2 text-[12px] font-semibold uppercase tracking-[0.16em] text-[#0A0A0A] hover:bg-[#0A0A0A] hover:text-[#FFFFFF]"
+            className="mt-4 border border-[#0A0A0A] px-6 py-2 text-[13px] font-semibold uppercase tracking-[0.16em] text-[#0A0A0A] hover:bg-[#0A0A0A] hover:text-[#FFFFFF]"
           >
             Try again
           </button>
@@ -352,13 +352,13 @@ export function ProductReviews({
                     <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
                       <Stars value={review.rating} />
                       {review.verified && (
-                        <span className="inline-flex items-center gap-1 bg-[#0A0A0A] px-2 py-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-[#FFFFFF]">
+                        <span className="inline-flex items-center gap-1 bg-[#0A0A0A] px-2 py-1 text-[13px] font-semibold uppercase tracking-[0.12em] text-[#FFFFFF]">
                           <BadgeCheck className="h-3.5 w-3.5" aria-hidden="true" />
                           Verified Purchase
                         </span>
                       )}
                       {mine && (
-                        <span className="border border-[#0A0A0A] px-2 py-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-[#0A0A0A]">
+                        <span className="border border-[#0A0A0A] px-2 py-1 text-[13px] font-semibold uppercase tracking-[0.12em] text-[#0A0A0A]">
                           Your review
                         </span>
                       )}
@@ -388,13 +388,13 @@ export function ProductReviews({
                         ))}
                       </ul>
                     )}
-                    <p className="mt-4 text-[12px] uppercase tracking-[0.1em] text-[#2A2A2A]">
+                    <p className="mt-4 text-[13px] uppercase tracking-[0.1em] text-[#2A2A2A]">
                       <span className="font-semibold text-[#0A0A0A]">{review.authorName || 'KOVENIK Customer'}</span>
                       {formatDate(review.date) && <> · {formatDate(review.date)}</>}
                       {review.variant && <> · {review.variant}</>}
                     </p>
                     {mine && (
-                      <div className="mt-4 flex flex-wrap items-center gap-4 text-[12px] font-semibold uppercase tracking-[0.14em]">
+                      <div className="mt-4 flex flex-wrap items-center gap-4 text-[13px] font-semibold uppercase tracking-[0.14em]">
                         {confirmDelete ? (
                           <>
                             <span className="normal-case tracking-normal text-[#0A0A0A]">Delete your review?</span>
@@ -444,7 +444,7 @@ export function ProductReviews({
                     await load(page + 1, true);
                     setLoadingMore(false);
                   }}
-                  className="border border-[#0A0A0A] px-8 py-4 text-[12px] font-semibold uppercase tracking-[0.18em] text-[#0A0A0A] transition hover:bg-[#0A0A0A] hover:text-[#FFFFFF] disabled:opacity-50"
+                  className="border border-[#0A0A0A] px-8 py-4 text-[13px] font-semibold uppercase tracking-[0.18em] text-[#0A0A0A] transition hover:bg-[#0A0A0A] hover:text-[#FFFFFF] disabled:opacity-50"
                 >
                   {loadingMore ? 'Loading…' : 'Load more reviews'}
                 </button>
@@ -656,7 +656,7 @@ function ReviewForm({
 
         <form onSubmit={submit} className="mt-6 space-y-6" noValidate>
           <fieldset>
-            <legend className="text-[12px] font-semibold uppercase tracking-[0.14em] text-[#0A0A0A]">Your rating</legend>
+            <legend className="text-[13px] font-semibold uppercase tracking-[0.14em] text-[#0A0A0A]">Your rating</legend>
             <div className="mt-2 flex items-center gap-1" onMouseLeave={() => setHover(0)}>
               {[1, 2, 3, 4, 5].map((n) => (
                 <button
@@ -680,7 +680,7 @@ function ReviewForm({
           </fieldset>
 
           <div>
-            <label htmlFor="review-title" className="text-[12px] font-semibold uppercase tracking-[0.14em] text-[#0A0A0A]">
+            <label htmlFor="review-title" className="text-[13px] font-semibold uppercase tracking-[0.14em] text-[#0A0A0A]">
               Title
             </label>
             <input
@@ -694,7 +694,7 @@ function ReviewForm({
           </div>
 
           <div>
-            <label htmlFor="review-comment" className="text-[12px] font-semibold uppercase tracking-[0.14em] text-[#0A0A0A]">
+            <label htmlFor="review-comment" className="text-[13px] font-semibold uppercase tracking-[0.14em] text-[#0A0A0A]">
               Review
             </label>
             <textarea
@@ -706,14 +706,14 @@ function ReviewForm({
               placeholder="How is the fit, fabric and quality?"
               className={`${inputClass} mt-2 resize-y`}
             />
-            <p className="mt-1 text-right text-[12px] text-[#2A2A2A]">
+            <p className="mt-1 text-right text-[13px] text-[#2A2A2A]">
               {comment.length}/{COMMENT_MAX}
             </p>
           </div>
 
           {photosEnabled && (
             <div>
-              <p className="text-[12px] font-semibold uppercase tracking-[0.14em] text-[#0A0A0A]">
+              <p className="text-[13px] font-semibold uppercase tracking-[0.14em] text-[#0A0A0A]">
                 Photos <span className="font-normal normal-case tracking-normal text-[#2A2A2A]">(optional, up to {MAX_PHOTOS})</span>
               </p>
               <ul className="mt-2 flex flex-wrap gap-2">
@@ -753,7 +753,7 @@ function ReviewForm({
                 ))}
                 {photoCount < MAX_PHOTOS && (
                   <li>
-                    <label className="flex h-20 w-20 cursor-pointer flex-col items-center justify-center gap-1 border border-dashed border-[#2A2A2A] text-[11px] text-[#2A2A2A] hover:border-[#0A0A0A]">
+                    <label className="flex h-20 w-20 cursor-pointer flex-col items-center justify-center gap-1 border border-dashed border-[#2A2A2A] text-[13px] text-[#2A2A2A] hover:border-[#0A0A0A]">
                       <ImagePlus className="h-5 w-5" aria-hidden="true" />
                       Add
                       <input
@@ -770,7 +770,7 @@ function ReviewForm({
                   </li>
                 )}
               </ul>
-              <p className="mt-1 text-[12px] text-[#2A2A2A]">JPG, PNG, WEBP or AVIF, up to 5 MB each.</p>
+              <p className="mt-1 text-[13px] text-[#2A2A2A]">JPG, PNG, WEBP or AVIF, up to 5 MB each.</p>
             </div>
           )}
 

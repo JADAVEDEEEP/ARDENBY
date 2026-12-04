@@ -60,7 +60,7 @@ const GOLD_BUTTON_CLASS =
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
-const FIELD_ERROR_CLASS = 'mt-2 text-[12px] font-medium text-[#E10600]';
+const FIELD_ERROR_CLASS = 'mt-2 text-[13px] font-medium text-[#E10600]';
 
 const LABEL_CLASS =
   'mb-2 block text-[13px] font-bold text-[#2A2A2A]';
@@ -357,7 +357,7 @@ export function NavbarAuthModal({
                             </label>
 
                             <div className="flex items-center justify-between gap-4">
-                              <label className="flex cursor-pointer items-center gap-2 text-[12px] text-[#2A2A2A]">
+                              <label className="flex cursor-pointer items-center gap-2 text-[13px] text-[#2A2A2A]">
                                 <input
                                   type="checkbox"
                                   checked={rememberMe}
@@ -371,7 +371,7 @@ export function NavbarAuthModal({
                                 type="button"
                                 onClick={handleForgotPassword}
                                 disabled={isLoading}
-                                className="shrink-0 text-[12px] font-medium text-[#E10600] underline underline-offset-2 transition hover:text-[#0A0A0A] focus-visible:outline-none disabled:opacity-50"
+                                className="shrink-0 text-[13px] font-medium text-[#E10600] underline underline-offset-2 transition hover:text-[#0A0A0A] focus-visible:outline-none disabled:opacity-50"
                               >
                                 Forgot password?
                               </button>
@@ -389,7 +389,7 @@ export function NavbarAuthModal({
                             </button>
                           </form>
 
-                          <p className="my-4 text-center text-[12px] text-[#2A2A2A]">or</p>
+                          <p className="my-4 text-center text-[13px] text-[#2A2A2A]">or</p>
 
                           <div
                             className={`group relative mx-auto h-[50px] w-full rounded-none focus-within:ring-4 focus-within:ring-[#0A0A0A]/15 ${
@@ -415,7 +415,7 @@ export function NavbarAuthModal({
                             />
                           </div>
 
-                          <p className="mt-6 text-center text-[12px] leading-5 text-[#2A2A2A]">
+                          <p className="mt-6 text-center text-[13px] leading-5 text-[#2A2A2A]">
                             By continuing, you agree to our{' '}
                             <Link href="/terms" onClick={() => setIsOpen(false)} className="text-[#E10600] underline underline-offset-2">
                               Terms
@@ -443,7 +443,7 @@ export function NavbarAuthModal({
                               <Mail className="h-5 w-5 text-[#E10600]" strokeWidth={1.4} />
                             </div>
 
-                            <p className="mb-4 text-[10px] font-bold uppercase tracking-[0.3em] text-[#E10600]">
+                            <p className="mb-4 text-[13px] font-bold uppercase tracking-[0.3em] text-[#E10600]">
                               Secure Verification
                             </p>
 
@@ -498,7 +498,7 @@ export function NavbarAuthModal({
                               ))}
                             </div>
 
-                            <div className="flex items-center justify-between text-[12px] text-[#2A2A2A]">
+                            <div className="flex items-center justify-between text-[13px] text-[#2A2A2A]">
                               {canResend ? (
                                 <button
                                   type="button"
@@ -567,7 +567,7 @@ export function NavbarAuthModal({
                               <Lock className="h-5 w-5 text-[#E10600]" strokeWidth={1.4} />
                             </div>
 
-                            <p className="mb-4 text-[10px] font-bold uppercase tracking-[0.3em] text-[#E10600]">
+                            <p className="mb-4 text-[13px] font-bold uppercase tracking-[0.3em] text-[#E10600]">
                               Secure Reset
                             </p>
 
@@ -651,7 +651,7 @@ export function NavbarAuthModal({
                                 setOtpPurpose('login');
                                 setStep('LOGIN');
                               }}
-                              className="w-full text-center text-[12px] text-[#2A2A2A] hover:text-[#0A0A0A]"
+                              className="w-full text-center text-[13px] text-[#2A2A2A] hover:text-[#0A0A0A]"
                             >
                               ← Back to login
                             </button>

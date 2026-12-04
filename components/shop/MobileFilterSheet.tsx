@@ -116,7 +116,7 @@ export function MobileFilterSheet({
           aria-labelledby={`kvl-tab-${active.id}`}
           className="min-w-0 flex-1 overflow-y-auto overscroll-contain px-6 pb-6 pt-6"
         >
-          <p className="kvl-eyebrow mb-4 !text-[11px] text-[var(--soft)]">{active.label}</p>
+          <p className="kvl-eyebrow mb-4 !text-[13px] text-[var(--soft)]">{active.label}</p>
           <GroupBody
             id={active.id}
             filters={draft}

@@ -41,7 +41,7 @@ export function PromoBanner({ products }: { products: Product[] }) {
         </div>
 
         <div className="order-2 flex flex-col justify-center px-4 py-8 md:order-1 md:px-16 md:py-12 lg:py-[clamp(16px,4svh,48px)]">
-          <p className="text-[12px] font-bold uppercase tracking-[0.28em] text-kv-gold-dark md:text-[13px]">
+          <p className="text-[13px] font-bold uppercase tracking-[0.28em] text-kv-gold-dark md:text-[13px]">
             Featured collection
           </p>
           <h2 id="home-featured" className="mt-4 text-[48px] font-bold uppercase leading-[0.95] text-white md:text-[84px] lg:mt-[clamp(8px,2svh,16px)] lg:text-[clamp(44px,11svh,84px)]">
@@ -70,7 +70,7 @@ export function PromoBanner({ products }: { products: Product[] }) {
 
           {drop.length > 0 && (
             <div className="mt-9 lg:mt-[clamp(12px,4svh,36px)]">
-              <p className="text-[12px] font-bold uppercase tracking-[0.2em] text-kv-gold-dark md:text-[13px]">In this drop</p>
+              <p className="text-[13px] font-bold uppercase tracking-[0.2em] text-kv-gold-dark md:text-[13px]">In this drop</p>
               <ul className="mt-4 grid grid-cols-3 gap-4 md:flex md:gap-4">
                 {drop.map((p) => (
                   <li key={p.id} className="min-w-0 md:w-[104px] lg:w-[clamp(72px,13svh,104px)]">

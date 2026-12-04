@@ -241,7 +241,7 @@ export function WishlistLoginModal({
               )}
             </span>
             <span className="min-w-0">
-              <span className="block text-[11px] font-bold uppercase tracking-[0.14em] text-[#E10600]">You are saving</span>
+              <span className="block text-[13px] font-bold uppercase tracking-[0.14em] text-[#E10600]">You are saving</span>
               <span className="mt-1 line-clamp-2 block text-[14px] font-bold leading-snug text-[#0A0A0A]">{product.name}</span>
             </span>
           </div>
@@ -565,13 +565,13 @@ export function ProductCard({
 
           {/* Single primary badge */}
           {compact && hasDiscount ? (
-            <span className="pointer-events-none absolute left-2 top-2 z-10 rounded-full bg-[#F5F5F5]/75 px-2 py-1 text-[10px] font-semibold uppercase leading-none tracking-wider text-[#0A0A0A] backdrop-blur-sm">
+            <span className="pointer-events-none absolute left-2 top-2 z-10 rounded-full bg-[#F5F5F5]/75 px-2 py-1 text-[13px] font-semibold uppercase leading-none tracking-wider text-[#0A0A0A] backdrop-blur-sm">
               {discountPct}% off
             </span>
           ) : primaryBadge && (
             <span
               className={cn(
-                'pointer-events-none absolute left-1.5 top-1.5 z-10 max-w-[calc(100%-3rem)] truncate rounded-md px-2 py-1 text-[10px] font-bold uppercase leading-none tracking-wider',
+                'pointer-events-none absolute left-1.5 top-1.5 z-10 max-w-[calc(100%-3rem)] truncate rounded-md px-2 py-1 text-[13px] font-bold uppercase leading-none tracking-wider',
                 primaryBadge.tone === 'gold'
                   ? 'bg-[#E10600] text-[#FFFFFF]'
                   : 'border border-[#1B7A43] bg-[#1B7A43] text-[#FFFFFF]'
@@ -635,11 +635,11 @@ export function ProductCard({
 
               {hasDiscount && (
                 <>
-                  <span className="text-[12px] leading-none text-[#2A2A2A] line-through">
+                  <span className="text-[13px] leading-none text-[#2A2A2A] line-through">
                     {formatINR(product.mrp)}
                   </span>
                   {!compact && (
-                    <span className="rounded-md border border-[#1B7A43]/50 bg-[#1B7A43]/10 px-2 py-1 text-[11px] font-bold uppercase leading-none tracking-wide text-[#1B7A43]">
+                    <span className="rounded-md border border-[#1B7A43]/50 bg-[#1B7A43]/10 px-2 py-1 text-[13px] font-bold uppercase leading-none tracking-wide text-[#1B7A43]">
                       {discountPct}% off
                     </span>
                   )}
@@ -723,7 +723,7 @@ export function ProductCard({
                     aria-pressed={active}
                     aria-label={available ? `Size ${size}` : `Size ${size}, sold out`}
                     className={cn(
-                      'h-7 min-w-[30px] rounded-md border px-2 text-[12px] font-semibold transition-colors disabled:cursor-not-allowed',
+                      'h-7 min-w-[30px] rounded-md border px-2 text-[13px] font-semibold transition-colors disabled:cursor-not-allowed',
                       active
                         ? 'border-[#1B7A43] bg-[#1B7A43]/15 text-[#0A0A0A]'
                         : 'border-[#E5E5E5] text-[#2A2A2A] hover:border-[#1B7A43]',
@@ -779,7 +779,7 @@ export function ProductCard({
           {stockState !== 'in' && (
             <p
               className={cn(
-                'flex items-center gap-2 text-[12px] font-medium leading-tight',
+                'flex items-center gap-2 text-[13px] font-medium leading-tight',
                 stockState === 'out' && 'text-[#E10600]',
                 stockState === 'low' && 'text-[#E10600]'
               )}

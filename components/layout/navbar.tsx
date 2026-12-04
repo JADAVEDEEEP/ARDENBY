@@ -288,7 +288,7 @@ declare global {
 
 
 
-export function Navbar() {
+export function Navbar({ headless = false }: { headless?: boolean } = {}) {
 
   const [mobileOpen, setMobileOpen] = useState(false);
 
@@ -1674,7 +1674,9 @@ const handleLogout = () => {
 
     <>
 
-      <NavbarHeader
+      {!headless && (
+<>
+<NavbarHeader
 
         setMobileOpen={setMobileOpen}
 
@@ -1723,8 +1725,8 @@ const handleLogout = () => {
         user={user}
 
       />
-
-
+</>
+)}
 
       <NavbarAuthModal
 

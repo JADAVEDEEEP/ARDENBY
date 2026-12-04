@@ -15,7 +15,7 @@ export function SizeGrid({
   onToggle: (size: string) => void;
 }) {
   return (
-    <div className="flex flex-wrap gap-2" role="group" aria-label="Size">
+    <div className="flex flex-wrap gap-2 pt-1" role="group" aria-label="Size">
       {sizes.map(({ size, state, carrying }) => {
         const on = selected.includes(size);
         const out = state === 'out';
@@ -24,10 +24,11 @@ export function SizeGrid({
             key={size}
             type="button"
             aria-pressed={on}
+            title={`${carrying} ${carrying === 1 ? 'product' : 'products'}`}
             aria-label={out ? `${size}, sold out` : state === 'low' ? `${size}, low stock` : size}
             onClick={() => onToggle(size)}
             className={cn(
-              'relative inline-flex h-[36px] items-center gap-1 overflow-hidden rounded-full border px-4 text-[14px] font-medium transition-colors',
+              'relative inline-flex h-11 min-w-[48px] items-center justify-center overflow-hidden rounded-full border px-3 text-[14px] font-medium transition-colors lg:h-10',
               on
                 ? 'border-[var(--ink)] bg-[var(--ink)] text-[var(--ivory)]'
                 : out
@@ -36,7 +37,6 @@ export function SizeGrid({
             )}
           >
             {size}
-            <span className={cn('text-[11px] font-normal tabular-nums', on ? 'text-[var(--ivory)]/75' : 'text-[var(--soft)]')}>({carrying})</span>
             {out && !on && (
               <span
                 aria-hidden

@@ -390,13 +390,15 @@ test('checkout totals: UI pricing == server order pricing, with no double counti
         : coupon.discount_value,
       subtotal);
     const shipping = 49; // flat fee for non-members (lib/pricing.ts SHIPPING_FEE); the old 999/79 rule is gone
-    const gst = Math.round((subtotal - discount) * 0.05);
+    // GST is inside the prices (inclusive mode): extracted per line, never added to the total.
+    const gst = ui.gst;
+    assert.ok(Math.abs(gst - (subtotal - discount) * 5 / 105) <= 0.03, 'GST is the 5% slab extracted from the price');
 
     assert.equal(ui.subtotal, subtotal);
     assert.equal(ui.discount, discount);
     assert.equal(ui.shipping, shipping);
     assert.equal(ui.gst, gst, 'GST charged once, on the discounted amount');
-    assert.equal(ui.total, subtotal - discount + shipping + gst);
+    assert.equal(ui.total, subtotal - discount + shipping);
     assert.equal(ui.productSavings, mrpTotal - subtotal);
     assert.equal(ui.totalSavings, mrpTotal - subtotal + discount, 'savings = MRP gap + coupon, once');
 
@@ -404,7 +406,8 @@ test('checkout totals: UI pricing == server order pricing, with no double counti
     const serverCart = db.carts.find((c) => c.user_id === id);
     const server = calculateOrderTotals(
       subtotal,
-      serverCart.coupon_code ? ui.discount : 0
+      serverCart.coupon_code ? ui.discount : 0,
+      { lines: lines.map(([v, q]) => ({ unitPrice: v.price, quantity: q })) }
     );
     assert.equal(serverCart.coupon_code, code, 'server cart holds the coupon the UI shows');
     assert.equal(server.totalAmount, ui.total, 'UI total == order total');

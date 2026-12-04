@@ -110,7 +110,7 @@ function ToastItem({ toast, onDismiss }: { toast: KvToast; onDismiss: (id: numbe
           />
         ) : (
           <span
-            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border"
+            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border"
             style={{ borderColor: s.border, color: s.accent, background: 'rgba(17, 17, 17,.06)' }}
           >
             <ToastIcon variant={toast.variant} />
@@ -118,7 +118,7 @@ function ToastItem({ toast, onDismiss }: { toast: KvToast; onDismiss: (id: numbe
         )}
         <div className="min-w-0 flex-1">
           <p
-            className="text-[10px] font-extrabold uppercase tracking-[0.2em]"
+            className="text-[13px] font-extrabold uppercase tracking-[0.2em]"
             style={{ color: s.accent }}
           >
             {TOAST_LABEL[toast.variant]}
@@ -128,7 +128,7 @@ function ToastItem({ toast, onDismiss }: { toast: KvToast; onDismiss: (id: numbe
             <div className="mt-2 flex flex-wrap gap-2">
               {toast.actions.map((a) => {
                 const cls = cn(
-                  'inline-flex min-h-[32px] items-center rounded-full border px-4 text-[10px] font-extrabold uppercase tracking-[0.14em] transition hover:brightness-125',
+                  'inline-flex min-h-[32px] items-center rounded-full border px-4 text-[13px] font-extrabold uppercase tracking-[0.14em] transition hover:brightness-125',
                   a.primary
                     ? 'border-transparent bg-[#2A2A2A] text-[#FFFFFF]'
                     : 'border-[#0A0A0A]/25 bg-transparent text-[#0A0A0A]'

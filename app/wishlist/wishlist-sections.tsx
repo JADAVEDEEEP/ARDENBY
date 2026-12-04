@@ -13,7 +13,7 @@ export const CONTAINER = 'mx-auto w-full max-w-[1440px] px-4 sm:px-8 lg:px-24';
 function Stat({ label, value, gold = false }: { label: string; value: string; gold?: boolean }) {
   return (
     <div className="min-w-0">
-      <dt className="text-[12px] font-bold uppercase tracking-[0.16em] text-[#2A2A2A]">{label}</dt>
+      <dt className="text-[13px] font-bold uppercase tracking-[0.16em] text-[#2A2A2A]">{label}</dt>
       <dd
         className={`mt-2 whitespace-nowrap text-[26px] font-bold leading-none lg:text-[34px] ${
           gold ? 'text-[#E10600]' : 'text-[#0A0A0A]'
@@ -94,7 +94,7 @@ export function WishlistHero({
             </span>
           </nav>
 
-          <p className="mt-4 text-[12px] font-bold uppercase tracking-[0.22em] text-[#E10600] lg:mt-8">
+          <p className="mt-4 text-[13px] font-bold uppercase tracking-[0.22em] text-[#E10600] lg:mt-8">
             KOVENIK — SAVED PIECES
           </p>
 
@@ -155,7 +155,7 @@ export function WishlistHero({
 export function ExploreTile() {
   return (
     <li className="col-span-2 flex min-w-0 flex-col justify-center border border-[#E5E5E5] bg-white p-6 sm:col-span-1 lg:p-9">
-      <p className="text-[12px] font-bold uppercase tracking-[0.22em] text-[#E10600]">KEEP EXPLORING</p>
+      <p className="text-[13px] font-bold uppercase tracking-[0.22em] text-[#E10600]">KEEP EXPLORING</p>
       <h2
         className="mt-4 text-[28px] font-bold uppercase leading-[0.95] text-[#0A0A0A] lg:text-[40px]"
         style={DISPLAY}
@@ -197,7 +197,7 @@ export function StickyCartBar({
       style={{ paddingBottom: 'calc(12px + env(safe-area-inset-bottom))' }}
     >
       <div className="shrink-0">
-        <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#2A2A2A]">TOTAL</p>
+        <p className="text-[13px] font-bold uppercase tracking-[0.16em] text-[#2A2A2A]">TOTAL</p>
         <p className="mt-1 whitespace-nowrap text-[22px] font-bold leading-none text-[#0A0A0A]" style={DISPLAY}>
           {formatINR(total)}
         </p>

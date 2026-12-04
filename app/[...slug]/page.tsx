@@ -26,7 +26,7 @@ export default function InformationalPage({ params }: { params: { slug: string[]
       <div className="mx-auto max-w-3xl">
         <div className="mb-4 flex items-center gap-2">
           <span className="h-1.5 w-1.5 rotate-45 bg-[#E10600]" />
-          <p className="text-[10px] font-semibold uppercase tracking-[0.25em] text-[#E10600]">
+          <p className="text-[13px] font-semibold uppercase tracking-[0.25em] text-[#E10600]">
             KOVENIK
           </p>
         </div>
@@ -44,7 +44,7 @@ export default function InformationalPage({ params }: { params: { slug: string[]
 
         <Link
           href="/shop"
-          className={"mt-8 inline-flex min-h-[48px] items-center rounded-lg px-8 text-[11px] font-bold uppercase tracking-[0.16em]  transition hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E10600]/70 " + GOLD_SURFACE}
+          className={"mt-8 inline-flex min-h-[48px] items-center rounded-lg px-8 text-[13px] font-bold uppercase tracking-[0.16em]  transition hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E10600]/70 " + GOLD_SURFACE}
         >
           Back to shop
         </Link>

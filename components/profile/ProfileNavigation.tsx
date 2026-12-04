@@ -49,7 +49,7 @@ export function ProfileNavigation({
             <button
               key={item.id}
               onClick={() => onSectionChange(item.id)}
-              className={`whitespace-nowrap border-b-2 px-4 pb-4 text-[9px] uppercase tracking-[0.14em] ${
+              className={`whitespace-nowrap border-b-2 px-4 pb-4 text-[13px] uppercase tracking-[0.14em] ${
                 activeSection === item.id
                   ? 'border-[#E5E5E5] text-[#FFFFFF]'
                   : 'border-transparent text-[#2A2A2A]'
@@ -71,10 +71,10 @@ export function ProfileNavigation({
             {initial}
           </div>
           <div className="min-w-0">
-            <p className="truncate text-[12px] font-semibold uppercase tracking-[0.08em]">
+            <p className="truncate text-[13px] font-semibold uppercase tracking-[0.08em]">
               {displayName}
             </p>
-            <p className="mt-1 truncate text-[10px] text-[#2A2A2A]">{user.email}</p>
+            <p className="mt-1 truncate text-[13px] text-[#2A2A2A]">{user.email}</p>
           </div>
         </div>
 
@@ -94,7 +94,7 @@ export function ProfileNavigation({
                   active ? 'bg-[#E10600]' : 'bg-transparent group-hover:brightness-90'
                 }`} />
                 <Icon className={`ml-2 h-[15px] w-[15px] ${active ? 'text-[#E10600]' : ''}`} strokeWidth={1.5} />
-                <span className="text-[11px] uppercase tracking-[0.13em]">{item.label}</span>
+                <span className="text-[13px] uppercase tracking-[0.13em]">{item.label}</span>
                 {active && <ChevronRight className="ml-auto h-3.5 w-3.5 text-[#E10600]" />}
               </button>
             );
@@ -103,7 +103,7 @@ export function ProfileNavigation({
 
         <button
           onClick={onLogout}
-          className="mt-4 flex w-full items-center gap-4 px-1 py-4 text-left text-[11px] uppercase tracking-[0.13em] text-[#E10600] transition hover:text-[#E10600]"
+          className="mt-4 flex w-full items-center gap-4 px-1 py-4 text-left text-[13px] uppercase tracking-[0.13em] text-[#E10600] transition hover:text-[#E10600]"
         >
           <LogOut className="ml-2 h-[15px] w-[15px]" strokeWidth={1.5} />
           Logout

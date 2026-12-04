@@ -88,7 +88,7 @@ export function HeaderMember({ className }: { className?: string }) {
         />
         <span
           className={cn(
-            'text-[8px] font-bold uppercase leading-none tracking-[0.3em] transition-opacity sm:text-[10px]',
+            'text-[8px] font-bold uppercase leading-none tracking-[0.3em] transition-opacity sm:text-[13px]',
             open ? 'opacity-100' : 'opacity-90 group-hover:opacity-100'
           )}
           style={{ paddingLeft: '0.3em' }}

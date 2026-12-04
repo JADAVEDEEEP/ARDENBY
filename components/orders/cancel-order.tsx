@@ -107,7 +107,7 @@ export function CancelSection({ orderId, onChanged }: { orderId: string; onChang
                   <span className="font-semibold">{h.wholeOrder ? 'Order cancelled' : 'Items cancelled'}</span>
                   <span className="text-[#0A0A0A]/60"> · {h.reason}</span>
                   {h.refundAmount ? (
-                    <span className="block text-xs text-[#0A0A0A]/65">
+                    <span className="block text-[13px] text-[#0A0A0A]/65">
                       Refund {formatINR(h.refundAmount)} — {h.refund === 'refunded' ? 'sent to your payment method' : 'on its way'}
                     </span>
                   ) : null}
@@ -276,7 +276,7 @@ function CancelDialog({
           <h2 id="cancel-title" className="mt-1 text-2xl">
             {step === 'form' ? 'Cancel order' : 'Are you sure?'}
           </h2>
-          <p className="mt-1 text-xs text-[#0A0A0A]/60">
+          <p className="mt-1 text-[13px] text-[#0A0A0A]/60">
             {step === 'form' ? 'Choose what to cancel and tell us why.' : 'This cannot be undone.'}
           </p>
         </header>

@@ -12,7 +12,7 @@ export type FilterChip = { key: string; label: string; remove: () => void };
 
 export function Breadcrumb({ current }: { current: string }) {
   return (
-    <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-[13px] text-[var(--soft)] lg:text-[14px]">
+    <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-[13px] text-[#B5B5B5]">
       <Link href="/" className="hover:text-[var(--ink)]">
         Home
       </Link>
@@ -23,7 +23,7 @@ export function Breadcrumb({ current }: { current: string }) {
       {current.trim() && (
         <>
           <span aria-hidden>/</span>
-          <span aria-current="page" className="text-[var(--ink)]">
+          <span aria-current="page" className="text-[#B5B5B5]">
             {current}
           </span>
         </>
@@ -58,7 +58,7 @@ function DensityIcon({ cols }: { cols: 3 | 4 }) {
 export function SortDropdown({ value, onChange }: { value: SortKey; onChange: (v: SortKey) => void }) {
   const current = SORT_OPTIONS.find((o) => o.value === value)?.label ?? 'Relevance';
   return (
-    <div className="relative h-11 w-[230px] border border-[var(--line)] bg-transparent focus-within:outline focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-[var(--ink)]">
+    <div className="relative h-11 w-[210px] border border-[var(--line)] bg-transparent focus-within:outline focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-[var(--ink)]">
       <div aria-hidden className="pointer-events-none flex h-full items-center gap-2 px-4 text-[15px]">
         <span className="text-[var(--soft)]">Sort by</span>
         <span className="flex-1 truncate font-medium text-[var(--ink)]">{current}</span>
@@ -100,7 +100,7 @@ export function ListingToolbarRow({
   onSort: (s: SortKey) => void;
 }) {
   return (
-    <div className="lg:border-b lg:border-[var(--line)] lg:pb-4">
+    <div className="lg:border-b lg:border-[var(--line)] lg:pb-3">
       {/* Breadcrumb (all sizes) and, on mobile, the product count beside it. */}
       <div className="flex items-center justify-between gap-6">
         <div className="min-w-0">
@@ -112,15 +112,15 @@ export function ListingToolbarRow({
       </div>
 
       {/* Desktop second row: existing title + count on the left, density and sort on the right. */}
-      <div className="mt-4 hidden items-center justify-between gap-6 lg:flex">
-        <div className="flex min-w-0 items-baseline gap-4">
+      <div className="mt-2 hidden items-center justify-between gap-6 lg:flex">
+        <div className="flex min-w-0 items-baseline gap-2">
           {/* Visual copy of the page's h1 (the real, screen-reader h1 stays in the page). */}
-          <p aria-hidden className="kv-h truncate text-[22px] font-semibold leading-tight text-[var(--ink)]">
+          <p aria-hidden className="truncate text-[16px] font-medium leading-tight text-[var(--ink)]">
             {current}
           </p>
-          <p className="shrink-0 text-[14px] text-[var(--muted)]" aria-live="polite">
-            Showing <b className="font-semibold text-[var(--ink)]">{shown}</b> of{' '}
-            <b className="font-semibold text-[var(--ink)]">{total}</b> products
+          <p className="shrink-0 text-[13px] text-[#8A8A8A]" aria-live="polite">
+            Showing <b className="font-medium">{shown}</b> of{' '}
+            <b className="font-medium">{total}</b> products
           </p>
         </div>
         <div className="flex shrink-0 items-center gap-4">
@@ -203,7 +203,7 @@ export function MobileFilterBar({
         {activeCount > 0 && (
           <span
             aria-label={`${activeCount} active`}
-            className="flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-[var(--gold)] px-1 text-[10.5px] font-semibold text-white"
+            className="flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-[var(--gold)] px-1 text-[13px] font-semibold text-white"
           >
             {activeCount}
           </span>

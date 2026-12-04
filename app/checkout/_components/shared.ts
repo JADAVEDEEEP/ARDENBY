@@ -41,6 +41,21 @@ export type Phase =
   | 'confirmed'
   | 'failed';
 
+/** An API error that keeps what the server said about it (HTTP status, machine code, details). */
+export class ApiError extends Error {
+  status: number;
+  code?: string;
+  currentTotal?: number;
+  items?: { name: string; size?: string; color?: string; requested?: number; available?: number }[];
+
+  constructor(message: string, status: number, extra: Partial<ApiError> = {}) {
+    super(message);
+    this.name = 'ApiError';
+    this.status = status;
+    Object.assign(this, extra);
+  }
+}
+
 export async function apiRequest(path: string, options: RequestInit = {}) {
   const token =
     typeof window !== 'undefined' ? localStorage.getItem('ardenby_token') : null;
@@ -61,7 +76,11 @@ export async function apiRequest(path: string, options: RequestInit = {}) {
   const data = await response.json().catch(() => ({}));
 
   if (!response.ok) {
-    throw new Error(data?.message || data?.error || 'Something went wrong');
+    throw new ApiError(data?.message || data?.error || 'Something went wrong', response.status, {
+      code: typeof data?.code === 'string' ? data.code : undefined,
+      currentTotal: typeof data?.currentTotal === 'number' ? data.currentTotal : undefined,
+      items: Array.isArray(data?.items) ? data.items : undefined,
+    });
   }
 
   return data;

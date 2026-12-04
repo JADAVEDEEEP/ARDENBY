@@ -25,14 +25,14 @@ const footerColumns = [
       { label: "Track Order", href: "/orders" },
       { label: "Returns & Refunds", href: "/returns" },
       { label: "Shipping & Delivery", href: "/shipping" },
-      { label: "FAQs", href: "/faqs" },
-      { label: "Size Guide", href: "/size-guide" },
     ],
   },
   {
     title: "Company",
     links: [
       { label: "About Us", href: "/about" },
+      { label: "FAQs", href: "/faqs" },
+      { label: "Size Guide", href: "/size-guide" },
     ],
   },
   {
@@ -90,7 +90,7 @@ function FooterColumn({
           <li key={link.label}>
             <Link
               href={link.href}
-              className="inline-flex min-h-[44px] items-center text-[15px] text-[#8A8A8A] transition-colors hover:text-white md:min-h-[40px] md:text-[16px]"
+              className="inline-flex min-h-[44px] min-w-[44px] items-center text-[15px] text-[#B5B5B5] transition-colors hover:text-white md:min-h-[44px] md:text-[16px]"
             >
               {link.label}
             </Link>
@@ -109,7 +109,7 @@ const PAYMENT_LOGOS: LogoName[] = ["razorpay", "gpay", "phonepe", "upi", "paytm"
 
 export function Footer() {
   return (
-    <footer className="kv-flat kv-footer relative w-full overflow-x-hidden bg-kv-footer text-[#8A8A8A]">
+    <footer className="kv-flat kv-footer relative w-full overflow-x-hidden bg-kv-footer text-[#B5B5B5]">
       <style jsx global>{`
         [data-sonner-toaster] {
           --width: min(356px, calc(100vw - 32px));
@@ -203,7 +203,7 @@ export function Footer() {
             <Link href="/" aria-label="Kovenik home" className="inline-block">
               <KovenikWordmark size="md" />
             </Link>
-            <span className="text-[14px] font-semibold uppercase tracking-[0.12em] text-[#8A8A8A]">Est. 2026 · India</span>
+            <span className="text-[14px] font-semibold uppercase tracking-[0.12em] text-[#B5B5B5]">Est. 2026 · India</span>
           </div>
 
           {HAS_SOCIAL_LINKS && (
@@ -214,9 +214,9 @@ export function Footer() {
           )}
 
           {/* Payment methods, at the far end of the brand row. Same logos as the checkout page. */}
-          <div className="flex flex-wrap items-center gap-2" role="group" aria-label="Payment methods we accept">
+          <div className="flex flex-wrap items-center gap-3 [&>span]:h-10" role="group" aria-label="Payment methods we accept">
             {PAYMENT_LOGOS.map((name) => (
-              <LogoChip key={name} name={name} />
+              <LogoChip key={name} name={name} tall />
             ))}
           </div>
         </div>
@@ -237,7 +237,7 @@ export function Footer() {
               textLength="1000"
               lengthAdjust="spacingAndGlyphs"
               fill="#FFFFFF"
-              fillOpacity="0.06"
+              fillOpacity="0.10"
               style={{
                 fontFamily: "var(--font-inter), Inter, Arial, system-ui, sans-serif",
                 fontWeight: 900,
@@ -249,7 +249,7 @@ export function Footer() {
           </svg>
         </div>
 
-        <p className="mt-8 border-t border-[#2A2A2A] pt-6 text-center text-[14px] text-[#8A8A8A]">© 2026 KOVENIK. All rights reserved.</p>
+        <p className="mt-8 border-t border-[#2A2A2A] pt-6 text-center text-[14px] text-[#B5B5B5]">© 2026 KOVENIK. All rights reserved.</p>
       </div>
     </footer>
   );

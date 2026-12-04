@@ -2,11 +2,12 @@
 
 import Link from 'next/link';
 import { useEffect, useMemo, useRef, useState, type MouseEvent } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 import {
   ArrowLeft,
   ArrowRight,
   Bookmark,
+  CircleAlert,
   Check,
   ChevronDown,
   Loader2,
@@ -23,24 +24,80 @@ import {
 import { toast } from 'sonner';
 
 import { useCartStore } from '@/store/cart-store';
+import { useDeliveryWindow } from '@/hooks/use-delivery-window';
 import { useMemberCartItems } from '@/hooks/use-member-pricing';
 import { MemberBadge } from '@/components/membership/member-badge';
-import { MemberLineSaving } from '@/components/membership/member-price-tag';
 import { useCartCoupon } from '@/features/cart/use-cart-coupon';
+import { useStockAvailability } from '@/features/cart/use-stock-availability';
 import { useHomeProducts } from '@/hooks/use-home-products';
 import {
   calculateCartPricing,
-  GST_RATE,
+  roundRupee,
   SHIPPING_FEE,
 } from '@/lib/pricing';
 import { formatINR } from '@/lib/format';
 import type { CartItem } from '@/types';
 
-const PANEL = 'bg-[#F5F5F5]';
 const RED = 'text-[#E10600]';
+
+const CARD = 'rounded-2xl bg-[#F5F5F5]';
 
 const focusRing =
   'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0A0A0A]/70 focus-visible:ring-offset-2 focus-visible:ring-offset-white';
+
+// Below this many units the row shows "Only N left".
+const LOW_STOCK = 5;
+// Estimated delivery window, in days from today (placeholder until Shiprocket gives real ETAs).
+const UNDO_MS = 5000;
+
+// "RED" / "dark brown & cream" -> "Red" / "Dark Brown & Cream"; sizes stay upper-case.
+const tidyColour = (value: string) =>
+  value.trim().toLowerCase().replace(/(^|[\s/&-])([a-z])/g, (_, sep, ch) => sep + ch.toUpperCase());
+const tidySize = (value: string) => value.trim().toUpperCase();
+
+/**
+ * Shows an amount that eases to its new value (~250 ms). The visible number is aria-hidden;
+ * a hidden live region announces only the final figure, once.
+ */
+function AnimatedAmount({ value, className }: { value: number; className?: string }) {
+  const reduce = useReducedMotion();
+  const [shown, setShown] = useState(value);
+  const from = useRef(value);
+
+  useEffect(() => {
+    if (reduce || from.current === value) {
+      from.current = value;
+      setShown(value);
+      return;
+    }
+    const start = performance.now();
+    const origin = from.current;
+    let frame = 0;
+    const tick = (now: number) => {
+      const t = Math.min(1, (now - start) / 250);
+      const eased = 1 - Math.pow(1 - t, 3);
+      setShown(origin + (value - origin) * eased);
+      if (t < 1) frame = requestAnimationFrame(tick);
+      else from.current = value;
+    };
+    frame = requestAnimationFrame(tick);
+    return () => {
+      cancelAnimationFrame(frame);
+      from.current = value;
+    };
+  }, [value, reduce]);
+
+  return (
+    <>
+      <span aria-hidden="true" className={className}>
+        {formatINR(Number.isInteger(value) ? Math.round(shown) : shown)}
+      </span>
+      <span className="sr-only" aria-live="polite" aria-atomic="true">
+        {formatINR(value)}
+      </span>
+    </>
+  );
+}
 
 const lineKey = (item: CartItem) =>
   `${item.productId}-${item.variantId}-${item.size}-${item.color}`;
@@ -51,7 +108,7 @@ const stockKey = (item: CartItem) =>
 
 function Eyebrow({ children }: { children: React.ReactNode }) {
   return (
-    <p className="text-[10px] font-bold uppercase tracking-[0.24em] text-[#2A2A2A]">
+    <p className="text-[13px] font-bold uppercase tracking-[0.24em] text-[#2A2A2A]">
       {children}
     </p>
   );
@@ -60,20 +117,21 @@ function Eyebrow({ children }: { children: React.ReactNode }) {
 /** Temporary shipping rule: flat fee for everyone, free for an active member (decided by the server). */
 function ShippingNote({ free }: { free: boolean }) {
   return (
-    <div className={`px-4 py-4 sm:px-6 ${PANEL}`}>
+    <div className={`px-4 py-4 sm:px-6 ${CARD}`}>
       <div className="flex items-center gap-4">
-        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#0A0A0A] text-white">
+        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white text-[#E10600]">
           {free ? <Check className="h-4 w-4" strokeWidth={2.5} /> : <Truck className="h-4 w-4" strokeWidth={1.75} />}
         </span>
         <p className="min-w-0 text-sm text-[#2A2A2A]">
           {free ? (
             <>
-              <span className="font-bold text-[#0A0A0A]">Free shipping on this order.</span> KOVENIK MEMBER benefit.
+              <span className={`font-bold ${RED}`}>Free shipping on this order.</span>{' '}
+              <span className={RED}>KOVENIK MEMBER benefit.</span>
             </>
           ) : (
             <>
-              <span className="font-bold text-[#0A0A0A]">Flat {formatINR(SHIPPING_FEE)} shipping</span> on this order.{' '}
-              <Link href="/membership" className="font-bold text-[#0A0A0A] underline underline-offset-2">
+              <span className={`font-bold ${RED}`}>Flat {formatINR(SHIPPING_FEE)} shipping</span> on this order.{' '}
+              <Link href="/membership" className={`rounded-sm font-bold underline underline-offset-2 transition-colors duration-200 hover:text-[#0A0A0A] ${RED} ${focusRing}`}>
                 KOVENIK members ship free
               </Link>
               .
@@ -95,7 +153,7 @@ function MemberSavingsBanner({
   memberSavings: number;
   joinSavings: number;
 }) {
-  const shell = 'flex items-center gap-4 bg-gradient-to-r from-[#EADCF5] via-[#D9ECFA] to-[#F6E1EE] px-4 py-4 sm:px-6';
+  const shell = `flex items-center gap-4 px-4 py-4 sm:px-6 ${CARD}`;
 
   if (tier) {
     if (memberSavings <= 0) return null;
@@ -103,8 +161,8 @@ function MemberSavingsBanner({
       <div className={shell}>
         <MemberBadge size={26} />
         <p className="text-sm text-[#0A0A0A]">
-          <span className="font-bold text-[#E10600]">Member Savings</span> on this order are{' '}
-          <strong className="tabular-nums">{formatINR(memberSavings)}</strong>
+          <span className={`font-bold ${RED}`}>Member Savings</span> on this order are{' '}
+          <strong className={`tabular-nums ${RED}`}>{formatINR(memberSavings)}</strong>
           <span className="text-[#2A2A2A]"> · {tier}</span>
         </p>
       </div>
@@ -118,7 +176,7 @@ function MemberSavingsBanner({
       <p className="min-w-0 text-sm text-[#0A0A0A]">
         Join KOVENIK Membership and save{' '}
         <strong className="tabular-nums text-[#E10600]">{formatINR(joinSavings)}</strong> on this order.{' '}
-        <Link href="/membership" className="font-semibold underline underline-offset-2">
+        <Link href="/membership" className={`rounded-sm font-semibold underline underline-offset-2 transition-colors duration-200 hover:text-[#E10600] ${focusRing}`}>
           View plans
         </Link>
       </p>
@@ -129,17 +187,19 @@ function MemberSavingsBanner({
 type LineProps = {
   item: CartItem;
   busy: boolean;
-  stockLimit?: number;
+  /** Units on hand, when known (stock check or a rejected increase). */
+  maxQuantity?: number;
   onQuantity: (item: CartItem, quantity: number) => void;
   onRemove: (item: CartItem) => void;
 };
 
-function CartLine({ item, busy, stockLimit, onQuantity, onRemove }: LineProps) {
-  const atLimit = stockLimit !== undefined && item.quantity >= stockLimit;
-  const off =
-    item.mrp > item.price ? Math.round((1 - item.price / item.mrp) * 100) : 0;
+function CartLine({ item, busy, maxQuantity, onQuantity, onRemove }: LineProps) {
+  const outOfStock = maxQuantity !== undefined && maxQuantity <= 0;
+  const atLimit = maxQuantity !== undefined && item.quantity >= maxQuantity;
+  const lowStock = maxQuantity !== undefined && maxQuantity > 0 && maxQuantity <= LOW_STOCK;
   const href = item.slug ? `/product/${item.slug}` : undefined;
-  const regularPrice = (item as CartItem & { regularPrice?: number }).regularPrice;
+  // Sale + member saving on this line (MRP minus what the customer pays).
+  const saving = item.mrp > item.price ? roundRupee((item.mrp - item.price) * item.quantity) : 0;
 
   const imageBox = (
     <div className="aspect-[4/5] w-[88px] overflow-hidden rounded-lg bg-[#F5F5F5] sm:w-[112px] lg:w-[128px]">
@@ -148,16 +208,17 @@ function CartLine({ item, busy, stockLimit, onQuantity, onRemove }: LineProps) {
         <img loading="lazy" decoding="async"
           src={item.image}
           alt={item.name}
-          className="h-full w-full object-cover object-center"
+          className={`h-full w-full object-cover object-center ${outOfStock ? 'opacity-50' : ''}`}
         />
       ) : null}
     </div>
   );
 
   const stepBtn =
-    'flex h-11 w-11 items-center justify-center bg-white text-[#0A0A0A] transition-colors hover:bg-[#F5F5F5] disabled:cursor-not-allowed disabled:opacity-35 disabled:hover:bg-white';
+    'flex h-11 w-11 items-center justify-center bg-white text-[#0A0A0A] transition-colors duration-200 hover:bg-[#F5F5F5] active:bg-[#E5E5E5] disabled:cursor-not-allowed disabled:opacity-35 disabled:hover:bg-white';
 
-  const textBtn = `items-center gap-2 text-xs font-medium text-[#2A2A2A] underline-offset-2 transition-colors hover:text-[#0A0A0A] hover:underline disabled:cursor-not-allowed disabled:opacity-45 disabled:no-underline disabled:hover:text-[#2A2A2A] ${focusRing}`;
+  // 44px tap area, 13px text, visible hover / pressed states.
+  const textBtn = `min-h-[44px] items-center gap-2 whitespace-nowrap rounded-lg px-3 text-[13px] font-medium text-[#2A2A2A] transition-colors duration-200 hover:bg-[#F5F5F5] hover:text-[#0A0A0A] active:bg-[#E5E5E5] disabled:cursor-not-allowed disabled:opacity-45 disabled:hover:bg-transparent disabled:hover:text-[#2A2A2A] ${focusRing}`;
 
   const saveBtn = (extra: string) => (
     <button
@@ -167,7 +228,7 @@ function CartLine({ item, busy, stockLimit, onQuantity, onRemove }: LineProps) {
       aria-label={`Save ${item.name} for later (coming soon)`}
       className={`${textBtn} ${extra}`}
     >
-      <Bookmark className="h-3.5 w-3.5" strokeWidth={1.75} />
+      <Bookmark className="h-4 w-4" strokeWidth={1.75} />
       Save for later
     </button>
   );
@@ -179,13 +240,14 @@ function CartLine({ item, busy, stockLimit, onQuantity, onRemove }: LineProps) {
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, height: 0, marginBottom: 0 }}
       transition={{ duration: 0.22 }}
+      aria-busy={busy || undefined}
       className="grid grid-cols-[88px_minmax(0,1fr)] gap-x-4 gap-y-4 border-b border-[#E5E5E5] py-6 sm:grid-cols-[112px_minmax(0,1fr)] lg:grid-cols-[minmax(0,1fr)_170px_120px] lg:items-start lg:gap-x-6 lg:py-6"
     >
       {/* Product: image + details */}
       <div className="contents lg:flex lg:min-w-0 lg:gap-6">
         <div className="shrink-0">
           {href ? (
-            <Link href={href} className={`block ${focusRing}`} aria-label={item.name}>
+            <Link href={href} className={`block rounded-lg ${focusRing}`} aria-label={item.name}>
               {imageBox}
             </Link>
           ) : (
@@ -193,11 +255,11 @@ function CartLine({ item, busy, stockLimit, onQuantity, onRemove }: LineProps) {
           )}
         </div>
 
-        <div className="relative min-w-0 pr-9 lg:flex-1 lg:pr-0">
+        <div className="relative min-w-0 pr-11 lg:flex-1 lg:pr-0">
           {href ? (
             <Link
               href={href}
-              className={`line-clamp-2 block text-base font-semibold uppercase leading-snug tracking-wide text-[#0A0A0A] hover:underline sm:text-lg ${focusRing}`}
+              className={`line-clamp-2 block rounded-sm text-base font-semibold uppercase leading-snug tracking-wide text-[#0A0A0A] transition-colors duration-200 hover:underline sm:text-lg ${focusRing}`}
             >
               {item.name}
             </Link>
@@ -207,41 +269,41 @@ function CartLine({ item, busy, stockLimit, onQuantity, onRemove }: LineProps) {
             </span>
           )}
 
-          <div className="mt-2 flex flex-wrap gap-2 text-[11px] text-[#0A0A0A]">
-            <span className="border border-[#0A0A0A] px-2 py-1">Size {item.size}</span>
-            <span className="border border-[#0A0A0A] px-2 py-1">Colour {item.color}</span>
+          <div className="mt-2 flex flex-wrap gap-2 text-[13px] text-[#0A0A0A]">
+            <span className="rounded-lg border border-[#E5E5E5] bg-white px-2 py-1">Size: {tidySize(item.size)}</span>
+            <span className="rounded-lg border border-[#E5E5E5] bg-white px-2 py-1">Colour: {tidyColour(item.color)}</span>
           </div>
 
           <p className="mt-2 flex flex-wrap items-baseline gap-x-2 text-sm tabular-nums">
             <span className="font-bold text-[#0A0A0A]">{formatINR(item.price)}</span>
-            {off > 0 && (
-              <>
-                <span className="text-xs text-[#2A2A2A] line-through">{formatINR(item.mrp)}</span>
-                <span className={`text-xs font-bold ${RED}`}>{off}% OFF</span>
-              </>
+            {item.mrp > item.price && (
+              <span className="text-[13px] text-[#2A2A2A] line-through">{formatINR(item.mrp)}</span>
             )}
           </p>
-          {regularPrice !== undefined && regularPrice > item.price && (
-            <div className="mt-2 space-y-1">
-              <p className="text-xs tabular-nums text-[#2A2A2A]">
-                Regular price {formatINR(regularPrice)} · Member price{' '}
-                <span className="font-semibold text-[#0A0A0A]">{formatINR(item.price)}</span>
-              </p>
-              <MemberLineSaving saving={(regularPrice - item.price) * item.quantity} />
-            </div>
+          {saving > 0 && (
+            <p className={`mt-1 text-[13px] font-semibold tabular-nums ${RED}`}>You save {formatINR(saving)}</p>
           )}
 
-          <p className="mt-2 text-xs text-[#2A2A2A]">In stock · Ready to ship · Ship only</p>
+          {outOfStock ? (
+            <p role="alert" className={`mt-2 flex items-center gap-2 text-[13px] font-semibold ${RED}`}>
+              <CircleAlert className="h-4 w-4 shrink-0" strokeWidth={2} />
+              Out of stock. Remove it to continue.
+            </p>
+          ) : (
+            lowStock && (
+              <p className={`mt-2 text-[13px] font-semibold ${RED}`}>Only {maxQuantity} left</p>
+            )
+          )}
 
-          <div className="mt-4 hidden items-center gap-6 lg:flex">
-            {saveBtn('inline-flex')}
+          <div className="mt-2 hidden items-center gap-2 lg:flex">
+            {saveBtn('inline-flex -ml-3')}
             <button
               type="button"
               onClick={() => onRemove(item)}
               aria-label={`Remove ${item.name} from bag`}
               className={`${textBtn} inline-flex`}
             >
-              <Trash2 className="h-3.5 w-3.5" strokeWidth={1.75} />
+              <Trash2 className="h-4 w-4" strokeWidth={1.75} />
               Remove
             </button>
           </div>
@@ -250,7 +312,7 @@ function CartLine({ item, busy, stockLimit, onQuantity, onRemove }: LineProps) {
             type="button"
             onClick={() => onRemove(item)}
             aria-label={`Remove ${item.name} from bag`}
-            className={`absolute right-0 top-0 flex h-9 w-9 items-center justify-center text-[#2A2A2A] hover:text-[#0A0A0A] lg:hidden ${focusRing}`}
+            className={`absolute right-0 top-0 flex h-11 w-11 items-center justify-center rounded-lg text-[#2A2A2A] transition-colors duration-200 hover:bg-[#F5F5F5] hover:text-[#0A0A0A] active:bg-[#E5E5E5] lg:hidden ${focusRing}`}
           >
             <Trash2 className="h-[18px] w-[18px]" strokeWidth={1.5} />
           </button>
@@ -261,15 +323,15 @@ function CartLine({ item, busy, stockLimit, onQuantity, onRemove }: LineProps) {
       <div className="col-span-2 flex items-center justify-between gap-4 lg:contents">
         <div className="flex flex-col items-start gap-2 lg:items-center lg:justify-self-center">
           <div
-            className="flex items-center border border-[#0A0A0A]"
+            className="flex items-center overflow-hidden rounded-lg border border-[#0A0A0A]"
             role="group"
             aria-label={`Quantity for ${item.name}`}
           >
             <button
               type="button"
               onClick={() => onQuantity(item, item.quantity - 1)}
-              disabled={busy || item.quantity <= 1}
-              aria-label="Decrease quantity"
+              disabled={busy || outOfStock || item.quantity <= 1}
+              aria-label={`Decrease quantity of ${item.name}`}
               className={`${stepBtn} ${focusRing}`}
             >
               <Minus className="h-4 w-4" />
@@ -279,7 +341,7 @@ function CartLine({ item, busy, stockLimit, onQuantity, onRemove }: LineProps) {
               aria-live="polite"
             >
               {busy ? (
-                <Loader2 className="h-4 w-4 animate-spin text-[#2A2A2A]" />
+                <Loader2 className="h-4 w-4 animate-spin text-[#2A2A2A] motion-reduce:animate-none" aria-label="Updating" />
               ) : (
                 item.quantity
               )}
@@ -287,31 +349,28 @@ function CartLine({ item, busy, stockLimit, onQuantity, onRemove }: LineProps) {
             <button
               type="button"
               onClick={() => onQuantity(item, item.quantity + 1)}
-              disabled={busy || atLimit}
-              aria-label="Increase quantity"
+              disabled={busy || outOfStock || atLimit}
+              aria-label={`Increase quantity of ${item.name}`}
               className={`${stepBtn} ${focusRing}`}
             >
               <Plus className="h-4 w-4" />
             </button>
           </div>
-          {atLimit && (
-            <p
-              role="alert"
-              className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#0A0A0A]"
-            >
-              {stockLimit! > 0 ? `Only ${stockLimit} in stock` : 'Out of stock'}
+          {atLimit && !outOfStock && !lowStock && (
+            <p role="status" className="text-[13px] font-semibold text-[#0A0A0A]">
+              Maximum available: {maxQuantity}
             </p>
           )}
         </div>
 
         {saveBtn('inline-flex lg:hidden')}
 
-        <div className="text-right lg:pt-2">
+        <div className={`text-right transition-opacity duration-200 lg:pt-2 ${busy ? 'opacity-50' : ''}`}>
           <p className="text-lg font-bold tabular-nums text-[#0A0A0A] lg:text-xl">
             {formatINR(item.price * item.quantity)}
           </p>
           {item.quantity > 1 && (
-            <p className="text-xs tabular-nums text-[#2A2A2A]">
+            <p className="text-[13px] tabular-nums text-[#2A2A2A]">
               {item.quantity} × {formatINR(item.price)}
             </p>
           )}
@@ -334,6 +393,7 @@ function CouponPanel({
 }) {
   const [input, setInput] = useState('');
   const { couponCode, applying, error, apply, remove, clearError } = coupon;
+  const expired = /expired/i.test(error);
 
   const submit = async () => {
     if (await apply(input)) setInput('');
@@ -342,84 +402,103 @@ function CouponPanel({
   return (
     <div className="border-t border-[#E5E5E5] pt-6">
       <p className="text-sm font-bold text-[#0A0A0A]">Promotion code</p>
-      <p className="mb-4 mt-1 text-xs text-[#2A2A2A]">
-        Remove any spaces or dashes before applying.
-      </p>
 
-      {couponCode && (
-        <div className="mb-2 flex items-center justify-between gap-2 border border-[#E5E5E5] bg-white px-4 py-2">
-          <div className="flex min-w-0 items-center gap-2">
-            <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#0A0A0A] text-white">
-              <Check className="h-3.5 w-3.5" strokeWidth={3} />
-            </span>
-            <div className="min-w-0">
-              <span className="block truncate text-sm font-bold uppercase tracking-[0.12em] text-[#0A0A0A]">
+      {couponCode ? (
+        // Applied: a removable chip replaces the input.
+        <div className="mt-4">
+          <div
+            role="status"
+            className="flex items-center justify-between gap-2 rounded-full border border-[#E5E5E5] bg-white py-1 pl-4 pr-1"
+          >
+            <div className="flex min-w-0 items-center gap-2">
+              <Check className={`h-4 w-4 shrink-0 ${RED}`} strokeWidth={3} aria-hidden="true" />
+              <span className="truncate text-sm font-bold uppercase tracking-[0.12em] text-[#0A0A0A]">
                 {couponCode}
               </span>
-              <span className="block text-[11px] text-[#2A2A2A]">
-                {minOrderShortfall > 0
-                  ? `Add ${formatINR(minOrderShortfall)} more to use this coupon`
-                  : discount > 0
-                    ? `Applied · you save ${formatINR(discount)}`
-                    : 'Applied'}
-              </span>
+              {discount > 0 && (
+                <span className={`shrink-0 text-[13px] font-semibold tabular-nums ${RED}`}>
+                  Saved {formatINR(discount)}
+                </span>
+              )}
             </div>
+            <button
+              type="button"
+              onClick={remove}
+              aria-label={`Remove coupon ${couponCode}`}
+              className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-[#2A2A2A] transition-colors duration-200 hover:bg-[#F5F5F5] hover:text-[#0A0A0A] active:bg-[#E5E5E5] ${focusRing}`}
+            >
+              <X className="h-4 w-4" />
+            </button>
           </div>
-          <button
-            type="button"
-            onClick={remove}
-            aria-label={`Remove coupon ${couponCode}`}
-            className={`flex h-11 w-11 shrink-0 items-center justify-center text-[#2A2A2A] transition-colors hover:text-[#0A0A0A] ${focusRing}`}
-          >
-            <X className="h-4 w-4" />
-          </button>
+          {minOrderShortfall > 0 && (
+            <p role="alert" className="mt-2 text-[13px] text-[#0A0A0A]">
+              Add {formatINR(minOrderShortfall)} more to use this coupon.
+            </p>
+          )}
         </div>
-      )}
-
-      {signedIn ? (
-        <form
-          onSubmit={(e) => {
-            e.preventDefault();
-            void submit();
-          }}
-          className="flex gap-2"
-        >
-          <input
-            value={input}
-            onChange={(e) => {
-              setInput(e.target.value);
-              if (error) clearError();
+      ) : signedIn ? (
+        <>
+          <p className="mb-4 mt-1 text-[13px] text-[#2A2A2A]">
+            Spaces and dashes are removed automatically.
+          </p>
+          <form
+            onSubmit={(e) => {
+              e.preventDefault();
+              void submit();
             }}
-            aria-label="Coupon code"
-            aria-invalid={error ? true : undefined}
-            placeholder="ENTER CODE"
-            autoCapitalize="characters"
-            autoComplete="off"
-            disabled={applying}
-            className="h-11 min-w-0 flex-1 border border-[#E5E5E5] bg-white px-4 text-sm uppercase tracking-wider text-[#0A0A0A] placeholder:text-[#2A2A2A]/60 focus:border-[#0A0A0A] focus:outline-none focus:ring-1 focus:ring-[#0A0A0A]/60 disabled:opacity-60"
-          />
-          <button
-            type="submit"
-            disabled={applying || !input.trim()}
-            className={`flex h-12 min-w-[88px] shrink-0 items-center justify-center border border-[#0A0A0A] bg-white px-4 text-xs font-bold uppercase tracking-[0.14em] text-[#0A0A0A] transition-colors hover:bg-[#0A0A0A] hover:text-white disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:bg-white disabled:hover:text-[#0A0A0A] ${focusRing}`}
+            className="flex gap-2"
           >
-            {applying ? <Loader2 className="h-4 w-4 animate-spin" /> : 'Apply'}
-          </button>
-        </form>
+            <input
+              value={input}
+              onChange={(e) => {
+                setInput(e.target.value);
+                if (error) clearError();
+              }}
+              aria-label="Coupon code"
+              aria-invalid={error ? true : undefined}
+              aria-describedby={error ? 'coupon-message' : undefined}
+              placeholder="ENTER CODE"
+              autoCapitalize="characters"
+              autoComplete="off"
+              disabled={applying}
+              className={`h-12 min-w-0 flex-1 rounded-lg border bg-white px-4 text-sm uppercase tracking-wider text-[#0A0A0A] transition-colors duration-200 placeholder:text-[#2A2A2A]/60 focus:border-[#0A0A0A] focus:outline-none focus:ring-1 focus:ring-[#0A0A0A]/60 disabled:opacity-60 ${
+                error ? 'border-[#E10600]' : 'border-[#E5E5E5]'
+              }`}
+            />
+            <button
+              type="submit"
+              disabled={applying || !input.trim()}
+              aria-busy={applying}
+              className={`flex h-12 min-w-[88px] shrink-0 items-center justify-center rounded-lg border border-[#0A0A0A] bg-white px-4 text-[13px] font-bold uppercase tracking-[0.14em] text-[#0A0A0A] transition-colors duration-200 hover:bg-[#0A0A0A] hover:text-white active:bg-[#2A2A2A] active:text-white disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:bg-white disabled:hover:text-[#0A0A0A] ${focusRing}`}
+            >
+              {applying ? (
+                <>
+                  <Loader2 className="h-4 w-4 animate-spin motion-reduce:animate-none" aria-hidden="true" />
+                  <span className="sr-only">Applying</span>
+                </>
+              ) : (
+                'Apply'
+              )}
+            </button>
+          </form>
+          <p id="coupon-message" aria-live="polite" className="min-h-0">
+            {applying && <span className="mt-2 block text-[13px] text-[#2A2A2A]">Checking your code…</span>}
+            {error && !applying && (
+              <span className={`mt-2 flex items-start gap-2 text-[13px] font-semibold leading-snug ${RED}`}>
+                <CircleAlert className="mt-0.5 h-4 w-4 shrink-0" strokeWidth={2} aria-hidden="true" />
+                {expired ? `${error} Try another code.` : error}
+              </span>
+            )}
+          </p>
+        </>
       ) : (
         <button
           type="button"
           onClick={() => window.dispatchEvent(new Event('ardenby-open-auth'))}
-          className={`flex min-h-[48px] w-full items-center justify-center border border-[#E5E5E5] bg-white px-4 text-xs font-bold uppercase tracking-[0.16em] text-[#2A2A2A] transition-colors hover:border-[#0A0A0A] hover:text-[#0A0A0A] ${focusRing}`}
+          className={`mt-4 flex min-h-[48px] w-full items-center justify-center rounded-lg border border-[#E5E5E5] bg-white px-4 text-[13px] font-bold uppercase tracking-[0.16em] text-[#2A2A2A] transition-colors duration-200 hover:border-[#0A0A0A] hover:text-[#0A0A0A] active:bg-[#F5F5F5] ${focusRing}`}
         >
           Sign in to use a coupon
         </button>
-      )}
-
-      {error && (
-        <p role="alert" className="mt-2 text-xs leading-relaxed text-[#0A0A0A]">
-          {error}
-        </p>
       )}
     </div>
   );
@@ -452,7 +531,7 @@ function Recommendations({ exclude }: { exclude: Set<string> }) {
         </div>
         <Link
           href="/shop"
-          className={`shrink-0 pb-1 text-xs font-semibold text-[#0A0A0A] underline underline-offset-4 hover:text-[#2A2A2A] ${focusRing}`}
+          className={`shrink-0 pb-1 text-[13px] font-semibold text-[#0A0A0A] underline underline-offset-4 hover:text-[#2A2A2A] ${focusRing}`}
         >
           View all
         </Link>
@@ -478,7 +557,7 @@ function Recommendations({ exclude }: { exclude: Set<string> }) {
                     className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03] motion-reduce:transition-none"
                   />
                   {off > 0 && (
-                    <span className="absolute left-2 top-2 bg-[#E10600] px-2 py-1 text-[10px] font-bold uppercase tracking-wider text-white">
+                    <span className="absolute left-2 top-2 bg-[#E10600] px-2 py-1 text-[13px] font-bold uppercase tracking-wider text-white">
                       {off}% OFF
                     </span>
                   )}
@@ -488,7 +567,7 @@ function Recommendations({ exclude }: { exclude: Set<string> }) {
                   <p className="mt-1 flex items-center gap-2 text-sm tabular-nums">
                     <span className="font-bold text-[#0A0A0A]">{formatINR(p.price)}</span>
                     {p.mrp > p.price && (
-                      <span className="text-xs text-[#2A2A2A] line-through">
+                      <span className="text-[13px] text-[#2A2A2A] line-through">
                         {formatINR(p.mrp)}
                       </span>
                     )}
@@ -532,6 +611,7 @@ export default function CartPage() {
   const items = useCartStore((s) => s.items);
   const updateQuantity = useCartStore((s) => s.updateQuantity);
   const removeItem = useCartStore((s) => s.removeItem);
+  const addItem = useCartStore((s) => s.addItem);
 
   // The persisted cart only exists on the client; render a neutral shell first
   // so server and first client render match.
@@ -542,6 +622,8 @@ export default function CartPage() {
   // Max quantity per line, learned from the server's stock validation.
   const [stockLimits, setStockLimits] = useState<Record<string, number>>({});
   const pending = useRef<Set<string>>(new Set());
+  // Same server-computed window as checkout and the order confirmation.
+  const { label: eta } = useDeliveryWindow();
 
   useEffect(() => {
     setMounted(true);
@@ -560,11 +642,20 @@ export default function CartPage() {
   const memberCart = useMemberCartItems(baseItems);
   const safeItems = memberCart.items;
   const itemCount = safeItems.reduce((n, i) => n + i.quantity, 0);
+  const available = useStockAvailability(safeItems);
+  // Units we know are available for a line: the stock check, tightened by any rejected increase.
+  const maxFor = (item: CartItem): number | undefined => {
+    const checked = available[item.variantId];
+    const learned = stockLimits[stockKey(item)];
+    if (checked === undefined) return learned;
+    return learned === undefined ? checked : Math.min(checked, learned);
+  };
+  const hasOutOfStock = safeItems.some((i) => (maxFor(i) ?? 1) <= 0);
   const rawSubtotal = calculateCartPricing(safeItems).subtotal;
 
   const coupon = useCartCoupon(rawSubtotal);
   const pricing = calculateCartPricing(safeItems, coupon.pricingCoupon, { freeShipping: memberCart.freeShipping });
-  const { subtotal, productSavings, discount, shipping, gst, total, totalSavings } = pricing;
+  const { subtotal, productSavings, discount, shipping, gst, total, totalSavings, taxIncluded } = pricing;
   const bagTotalMrp = subtotal + productSavings;
   // productSavings (MRP - payable) already contains the member saving; show them separately.
   const memberSavings = Math.min(Math.round(memberCart.memberSavings * 100) / 100, productSavings);
@@ -578,7 +669,9 @@ export default function CartPage() {
 
   const handleQuantity = async (item: CartItem, quantity: number) => {
     const key = lineKey(item);
+    const max = maxFor(item);
     if (pending.current.has(key) || quantity < 1) return;
+    if (max !== undefined && quantity > max) return;
 
     pending.current.add(key);
     setBusyLines(new Set(pending.current));
@@ -610,9 +703,25 @@ export default function CartPage() {
 
   const handleRemove = (item: CartItem) => {
     removeItem(item.productId, item.size, item.color);
+    toast(`${item.name} removed from your bag`, {
+      position: 'top-right',
+      duration: UNDO_MS,
+      action: {
+        label: 'Undo',
+        onClick: () => {
+          const { quantity, ...rest } = item;
+          void addItem(rest, quantity);
+        },
+      },
+    });
   };
 
   const handleCheckout = (e: MouseEvent<HTMLAnchorElement>) => {
+    if (hasOutOfStock) {
+      e.preventDefault();
+      toast.error('Remove out-of-stock items to continue.', { position: 'top-right' });
+      return;
+    }
     if (localStorage.getItem('ardenby_token')) return;
     e.preventDefault();
     toast.message('Please sign in to your account before checkout.', {
@@ -626,7 +735,7 @@ export default function CartPage() {
     [safeItems]
   );
 
-  const checkoutClass = `group flex min-h-[48px] w-full items-center justify-center gap-4 bg-[#0A0A0A] text-sm font-bold uppercase tracking-[0.18em] text-white transition-colors duration-200 hover:bg-[#2A2A2A] active:scale-[0.99] ${focusRing}`;
+  const checkoutClass = `group flex min-h-[48px] w-full items-center justify-center gap-4 rounded-lg bg-[#0A0A0A] text-sm font-bold uppercase tracking-[0.18em] text-white transition-all duration-200 hover:bg-[#2A2A2A] active:scale-[0.99] active:bg-[#2A2A2A] motion-reduce:transition-none motion-reduce:active:scale-100 ${hasOutOfStock ? 'opacity-50' : ''} ${focusRing}`;
 
   return (
     <div className="min-h-screen bg-white py-8 text-[#2A2A2A] lg:py-12">
@@ -647,7 +756,7 @@ export default function CartPage() {
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
-              className={`flex flex-col items-center px-6 py-24 text-center sm:py-24 ${PANEL}`}
+              className={`flex flex-col items-center px-6 py-24 text-center sm:py-24 ${CARD}`}
             >
               <div className="mb-6 flex h-16 w-16 items-center justify-center rounded-full border border-[#E5E5E5] bg-white">
                 <ShoppingBag className="h-7 w-7 text-[#2A2A2A]" strokeWidth={1.5} />
@@ -660,9 +769,9 @@ export default function CartPage() {
               </p>
               <Link
                 href="/shop"
-                className={`inline-flex min-h-[48px] items-center gap-2 bg-[#0A0A0A] px-8 text-xs font-bold uppercase tracking-[0.18em] text-white transition-colors hover:bg-[#2A2A2A] ${focusRing}`}
+                className={`inline-flex min-h-[48px] items-center gap-2 rounded-lg bg-[#0A0A0A] px-8 text-[13px] font-bold uppercase tracking-[0.18em] text-white transition-colors duration-200 hover:bg-[#2A2A2A] active:bg-[#2A2A2A] ${focusRing}`}
               >
-                Explore Collections
+                Continue shopping
                 <ArrowRight className="h-4 w-4" />
               </Link>
             </motion.div>
@@ -679,7 +788,7 @@ export default function CartPage() {
                 </h1>
                 <Link
                   href="/shop"
-                  className={`hidden shrink-0 items-center gap-2 pb-1 text-xs font-semibold text-[#0A0A0A] underline-offset-4 hover:underline sm:inline-flex ${focusRing}`}
+                  className={`hidden min-h-[44px] shrink-0 items-center gap-2 rounded-lg px-2 text-[13px] font-semibold text-[#0A0A0A] transition-colors duration-200 hover:bg-[#F5F5F5] active:bg-[#E5E5E5] sm:inline-flex ${focusRing}`}
                 >
                   <ArrowLeft className="h-3.5 w-3.5" />
                   Continue shopping
@@ -697,7 +806,7 @@ export default function CartPage() {
 
               <div
                 aria-hidden="true"
-                className="hidden grid-cols-[minmax(0,1fr)_170px_120px] gap-x-6 border-b border-[#E5E5E5] pb-4 text-[10px] font-bold uppercase tracking-[0.22em] text-[#2A2A2A] lg:grid"
+                className="hidden grid-cols-[minmax(0,1fr)_170px_120px] gap-x-6 border-b border-[#E5E5E5] pb-4 text-[13px] font-bold uppercase tracking-[0.22em] text-[#2A2A2A] lg:grid"
               >
                 <span>Product</span>
                 <span className="text-center">Quantity</span>
@@ -711,7 +820,7 @@ export default function CartPage() {
                       key={lineKey(item)}
                       item={item}
                       busy={busyLines.has(lineKey(item))}
-                      stockLimit={stockLimits[stockKey(item)]}
+                      maxQuantity={maxFor(item)}
                       onQuantity={(it, q) => void handleQuantity(it, q)}
                       onRemove={handleRemove}
                     />
@@ -721,7 +830,7 @@ export default function CartPage() {
 
               <Link
                 href="/shop"
-                className={`mt-6 inline-flex items-center gap-2 text-xs font-semibold text-[#0A0A0A] underline-offset-4 hover:underline sm:hidden ${focusRing}`}
+                className={`mt-6 inline-flex min-h-[44px] items-center gap-2 rounded-lg px-2 text-[13px] font-semibold text-[#0A0A0A] transition-colors duration-200 hover:bg-[#F5F5F5] active:bg-[#E5E5E5] sm:hidden ${focusRing}`}
               >
                 <ArrowLeft className="h-3.5 w-3.5" />
                 Continue shopping
@@ -743,7 +852,7 @@ export default function CartPage() {
                     className="flex flex-col items-center justify-center gap-2 px-2 py-6 text-center sm:flex-row sm:gap-4"
                   >
                     <Icon className="h-5 w-5 shrink-0 text-[#0A0A0A]" strokeWidth={1.5} />
-                    <span className="text-[10px] font-bold uppercase leading-snug tracking-[0.16em] text-[#0A0A0A] sm:text-xs">
+                    <span className="text-[13px] font-bold uppercase leading-snug tracking-[0.16em] text-[#0A0A0A] sm:text-[13px]">
                       {label}
                     </span>
                   </li>
@@ -753,7 +862,10 @@ export default function CartPage() {
 
             <aside
               aria-label="Order summary"
-              className={`${PANEL} lg:sticky lg:top-28`}
+              // 68px sticky header + 24px breathing room; scrolls inside itself on short screens.
+              className={`${CARD} transition-opacity duration-200 lg:sticky lg:top-[92px] lg:max-h-[calc(100vh-108px)] lg:overflow-y-auto ${
+                busyLines.size > 0 ? 'opacity-70' : ''
+              }`}
             >
               {/* Phones: collapsible header that always shows the total */}
               <button
@@ -761,17 +873,15 @@ export default function CartPage() {
                 onClick={() => setSummaryOpen((o) => !o)}
                 aria-expanded={summaryOpen}
                 aria-controls="order-summary-body"
-                className={`flex w-full items-center justify-between gap-4 p-4 text-left sm:p-6 lg:hidden ${focusRing}`}
+                className={`flex w-full items-center justify-between gap-4 rounded-2xl p-4 text-left sm:p-6 lg:hidden ${focusRing}`}
               >
                 <span className="text-lg font-bold uppercase tracking-wide text-[#0A0A0A]">
                   Order summary
                 </span>
                 <span className="flex items-center gap-2">
-                  <span className="text-lg font-bold tabular-nums text-[#0A0A0A]">
-                    {formatINR(total)}
-                  </span>
+                  <AnimatedAmount value={total} className="text-lg font-bold tabular-nums text-[#0A0A0A]" />
                   <ChevronDown
-                    className={`h-5 w-5 text-[#0A0A0A] transition-transform ${
+                    className={`h-5 w-5 text-[#0A0A0A] transition-transform duration-200 motion-reduce:transition-none ${
                       summaryOpen ? 'rotate-180' : ''
                     }`}
                   />
@@ -786,11 +896,12 @@ export default function CartPage() {
                   <h2 className="text-2xl font-bold uppercase tracking-wide text-[#0A0A0A]">
                     Order summary
                   </h2>
-                  <span className="text-xs text-[#2A2A2A]">
+                  <span className="text-[13px] text-[#2A2A2A]">
                     {itemCount} {itemsLabel}
                   </span>
                 </div>
 
+                {/* Bag total - discounts = Subtotal; - coupon + shipping + GST = Total payable */}
                 <dl className="space-y-4 text-sm">
                   <SummaryRow label="Bag total (MRP)">{formatINR(bagTotalMrp)}</SummaryRow>
                   {saleSavings > 0 && (
@@ -803,6 +914,11 @@ export default function CartPage() {
                       −{formatINR(memberSavings)}
                     </SummaryRow>
                   )}
+                  <div className="border-t border-[#E5E5E5] pt-4">
+                    <SummaryRow label="Subtotal" strong>
+                      {formatINR(subtotal)}
+                    </SummaryRow>
+                  </div>
                   {discount > 0 && (
                     <SummaryRow
                       label={`Coupon${coupon.couponCode ? ` (${coupon.couponCode})` : ''}`}
@@ -811,15 +927,15 @@ export default function CartPage() {
                       −{formatINR(discount)}
                     </SummaryRow>
                   )}
-                  <div className="border-t border-[#E5E5E5] pt-4">
-                    <SummaryRow label="Subtotal" strong>
-                      {formatINR(subtotal)}
+                  <div>
+                    <SummaryRow label="Shipping">
+                      {shipping === 0 ? 'FREE' : formatINR(shipping)}
                     </SummaryRow>
+                    {eta && (
+                      <p className="mt-1 text-[13px] text-[#2A2A2A]">Estimated delivery: {eta}</p>
+                    )}
                   </div>
-                  <SummaryRow label="Shipping">
-                    {shipping === 0 ? 'FREE' : formatINR(shipping)}
-                  </SummaryRow>
-                  <SummaryRow label={`GST (${Math.round(GST_RATE * 100)}%)`}>
+                  <SummaryRow label={taxIncluded ? 'GST (included in prices)' : 'GST'}>
                     {formatINR(gst)}
                   </SummaryRow>
                 </dl>
@@ -837,10 +953,12 @@ export default function CartPage() {
                   <div className="flex items-end justify-between gap-4">
                     <div>
                       <span className="text-base font-bold text-[#0A0A0A]">Total payable</span>
-                      <p className="mt-1 text-xs text-[#2A2A2A]">Inclusive of GST and shipping</p>
+                      <p className="mt-1 text-[13px] text-[#2A2A2A]">
+                        {taxIncluded ? 'Inclusive of all taxes' : 'GST and shipping added above'}
+                      </p>
                     </div>
                     <strong className="text-3xl font-bold tabular-nums tracking-tight text-[#0A0A0A] sm:text-4xl">
-                      {formatINR(total)}
+                      <AnimatedAmount value={total} />
                     </strong>
                   </div>
                   {totalSavings > 0 && (
@@ -852,12 +970,17 @@ export default function CartPage() {
                 </div>
 
                 <div className="mt-6 hidden space-y-4 lg:block">
-                  <Link href="/checkout" onClick={handleCheckout} className={checkoutClass}>
+                  <Link
+                    href="/checkout"
+                    onClick={handleCheckout}
+                    aria-disabled={hasOutOfStock || undefined}
+                    className={checkoutClass}
+                  >
                     Proceed to checkout
-                    <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+                    <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 motion-reduce:transition-none" />
                   </Link>
-                  <p className="text-center text-xs text-[#2A2A2A]">
-                    Secure checkout · 7-day returns
+                  <p className="text-center text-[13px] text-[#2A2A2A]">
+                    {hasOutOfStock ? 'Remove out-of-stock items to continue' : 'Secure checkout · 7-day returns'}
                   </p>
                 </div>
               </div>
@@ -870,17 +993,21 @@ export default function CartPage() {
         <div className="fixed inset-x-0 bottom-0 z-40 border-t border-[#E5E5E5] bg-white lg:hidden">
           <div className="mx-auto flex max-w-[640px] items-center justify-between gap-4 px-4 pb-[calc(0.75rem+env(safe-area-inset-bottom))] pt-4">
             <div className="min-w-0">
-              <p className="text-[11px] text-[#2A2A2A]">
+              <p className="text-[13px] text-[#2A2A2A]">
                 Total · {itemCount} {itemsLabel}
               </p>
               <p className="truncate text-xl font-bold tabular-nums text-[#0A0A0A]">
                 {formatINR(total)}
               </p>
+              {hasOutOfStock && (
+                <p className={`text-[13px] font-semibold ${RED}`}>Remove out-of-stock items</p>
+              )}
             </div>
             <Link
               href="/checkout"
               onClick={handleCheckout}
-              className={`flex min-h-[48px] shrink-0 items-center bg-[#0A0A0A] px-6 text-[11px] font-bold uppercase tracking-[0.14em] text-white transition-colors hover:bg-[#2A2A2A] active:scale-[0.98] ${focusRing}`}
+              aria-disabled={hasOutOfStock || undefined}
+              className={`flex min-h-[48px] shrink-0 items-center rounded-lg bg-[#0A0A0A] px-6 text-[13px] font-bold uppercase tracking-[0.14em] text-white transition-all duration-200 hover:bg-[#2A2A2A] active:scale-[0.98] active:bg-[#2A2A2A] motion-reduce:transition-none motion-reduce:active:scale-100 ${hasOutOfStock ? 'opacity-50' : ''} ${focusRing}`}
             >
               Proceed to checkout
             </Link>

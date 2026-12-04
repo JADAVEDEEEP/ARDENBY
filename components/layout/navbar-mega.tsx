@@ -152,12 +152,12 @@ function ProductCard({ product, tag, onNavigate }: { product: Product; tag: stri
             sizes="170px"
             className="object-cover object-top transition duration-500 group-hover:scale-[1.06]"
           />
-          <span className="absolute left-2 top-2 rounded-full bg-kv-ink px-2 py-1 text-[11px] font-bold uppercase leading-none tracking-[0.12em] text-white">
+          <span className="absolute left-2 top-2 rounded-full bg-kv-ink px-2 py-1 text-[13px] font-bold uppercase leading-none tracking-[0.12em] text-white">
             {tag}
           </span>
           <span
             aria-hidden="true"
-            className="absolute inset-x-2 bottom-2 translate-y-[140%] rounded-full bg-kv-ink/90 py-2 text-center text-[12px] font-bold uppercase tracking-[0.14em] text-white transition-transform duration-300 group-hover:translate-y-0"
+            className="absolute inset-x-2 bottom-2 translate-y-[140%] rounded-full bg-kv-ink/90 py-2 text-center text-[13px] font-bold uppercase tracking-[0.14em] text-white transition-transform duration-300 group-hover:translate-y-0"
           >
             View
           </span>
@@ -167,7 +167,7 @@ function ProductCard({ product, tag, onNavigate }: { product: Product; tag: stri
         </span>
         <span className="mt-1 flex items-baseline gap-2 text-[14px]">
           <span className="font-bold text-kv-ink">{formatINR(product.price)}</span>
-          {discount && <span className="text-[12px] text-kv-sub line-through">{formatINR(product.mrp)}</span>}
+          {discount && <span className="text-[13px] text-kv-sub line-through">{formatINR(product.mrp)}</span>}
         </span>
       </Link>
     </li>
@@ -202,8 +202,8 @@ function CollectionTile({ tile, onNavigate }: { tile: Tile; onNavigate: () => vo
           <span className="kv-h block text-[19px] font-semibold uppercase leading-tight tracking-[0.05em] text-white">
             {tile.label}
           </span>
-          <span className="mt-1 line-clamp-2 block text-[12.5px] leading-snug text-white/90">{tile.desc}</span>
-          <span className="mt-2 flex items-center gap-1 text-[11px] font-bold uppercase tracking-[0.14em] text-kv-gold-dark">
+          <span className="mt-1 line-clamp-2 block text-[13px] leading-snug text-white/90">{tile.desc}</span>
+          <span className="mt-2 flex items-center gap-1 text-[13px] font-bold uppercase tracking-[0.14em] text-kv-gold-dark">
             {tile.count > 0 ? `${tile.count} ${tile.count === 1 ? 'style' : 'styles'}` : 'Explore'}
             <ArrowRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true" />
           </span>
@@ -272,7 +272,7 @@ function Panel({ id, panel, onNavigate, products, loading }: { id: PanelKey; pan
     <div className="kv-gutter flex w-full items-stretch gap-8 py-8 xl:gap-12">
       <div className="flex w-[220px] shrink-0 flex-col justify-between border-r border-kv-line pr-8 xl:w-[260px]">
         <div>
-          <p className="text-[12px] font-bold uppercase tracking-[0.22em] text-kv-gold-text">{panel.eyebrow}</p>
+          <p className="text-[13px] font-bold uppercase tracking-[0.22em] text-kv-gold-text">{panel.eyebrow}</p>
           <p className="kv-h mt-2 text-[29px] font-bold uppercase leading-none tracking-[0.03em] text-kv-ink xl:text-[34px]">
             {panel.title}
           </p>
@@ -282,7 +282,7 @@ function Panel({ id, panel, onNavigate, products, loading }: { id: PanelKey; pan
         <Link
           href={panel.href}
           onClick={onNavigate}
-          className="group mt-6 inline-flex min-h-[46px] items-center justify-center gap-2 whitespace-nowrap rounded-full bg-kv-ink px-4 text-[12px] font-bold uppercase tracking-[0.08em] text-white transition-colors hover:bg-black focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-kv-ink xl:px-6 xl:text-[13px] xl:tracking-[0.12em]"
+          className="group mt-6 inline-flex min-h-[46px] items-center justify-center gap-2 whitespace-nowrap rounded-full bg-kv-ink px-4 text-[13px] font-bold uppercase tracking-[0.08em] text-white transition-colors hover:bg-black focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-kv-ink xl:px-6 xl:text-[13px] xl:tracking-[0.12em]"
         >
           {panel.cta}
           <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true" />

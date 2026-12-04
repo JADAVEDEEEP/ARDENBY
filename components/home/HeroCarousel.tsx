@@ -97,7 +97,7 @@ function CollectionCards({ cards, loading }: { cards: Card[]; loading: boolean }
               >
                 <span
                   className={cn(
-                    'relative block aspect-[3/4] w-full overflow-hidden bg-white/10 ring-1 ring-white/15 transition duration-200 motion-reduce:transition-none',
+                    'relative block aspect-[3/4] w-full overflow-hidden bg-white/10 ring-1 ring-white/30 transition duration-200 motion-reduce:transition-none',
                     'group-hover:ring-white/60 group-focus-visible:ring-2 group-focus-visible:ring-white group-focus-visible:ring-offset-2 group-focus-visible:ring-offset-[#0a0a0a]',
                     RADIUS
                   )}
@@ -113,7 +113,7 @@ function CollectionCards({ cards, loading }: { cards: Card[]; loading: boolean }
                     />
                   )}
                 </span>
-                <span className="mt-2 line-clamp-2 block break-words text-center text-[11px] font-bold uppercase leading-tight tracking-[0.06em] text-white transition-colors group-hover:text-[#E10600] group-focus-visible:text-[#E10600] md:text-[12px]">
+                <span className="mt-2 line-clamp-2 block break-words text-center text-[13px] font-bold uppercase leading-tight tracking-[0.06em] text-white underline-offset-4 group-hover:underline group-focus-visible:underline md:text-[14px]">
                   {card.name}
                 </span>
               </Link>
@@ -127,7 +127,7 @@ function HeroButton({ banner, modern, className }: { banner: PublicBanner | null
   const href = banner && isSafeBannerLink(banner.linkUrl) ? banner.linkUrl : '/shop';
   const label = modern && banner?.buttonText ? banner.buttonText : 'Shop now';
   const cls = cn(
-    'inline-flex min-h-[48px] max-w-full items-center justify-center px-6 text-center text-[13px] font-bold uppercase leading-tight tracking-[0.1em] text-white transition-colors hover:brightness-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:text-[14px] sm:tracking-[0.12em]',
+    'inline-flex min-h-[56px] max-w-full items-center justify-center px-8 text-center text-[15px] font-bold uppercase leading-tight tracking-[0.1em] text-white transition duration-200 hover:brightness-90 active:translate-y-px focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:text-[16px] sm:tracking-[0.12em]',
     RADIUS,
     className
   );
@@ -285,12 +285,12 @@ export function HeroCarousel({ products, loading = false }: HeroCarouselProps) {
             onClick={() => go(i)}
             aria-label={`Show banner ${i + 1} of ${count}: ${banner.name}`}
             aria-current={i === current}
-            className="flex h-8 w-6 items-center justify-center focus-visible:outline focus-visible:outline-2 focus-visible:outline-white"
+            className="flex h-11 w-11 items-center justify-center focus-visible:outline focus-visible:outline-2 focus-visible:outline-white"
           >
             <span
               className={cn(
-                'block h-2 rounded-full transition-all duration-300',
-                i === current ? 'w-7 bg-[#E10600]' : 'w-2 bg-white/60'
+                'block h-3 rounded-full transition-all duration-300 group-hover:bg-white',
+                i === current ? 'w-8 bg-[#E10600]' : 'w-3 bg-white/70 hover:bg-white'
               )}
             />
           </button>
@@ -474,14 +474,14 @@ export function HeroCarousel({ products, loading = false }: HeroCarouselProps) {
                 key={active.id}
                 className="pointer-events-auto absolute left-8 top-1/2 hidden w-[min(42%,560px)] -translate-y-1/2 lg:left-12 lg:block"
               >
-                <p className="font-bold uppercase leading-[0.95] tracking-[0.01em] text-[clamp(36px,4.2vw,76px)] [overflow-wrap:anywhere]">
+                <p className="font-bold uppercase leading-[0.95] tracking-[0.01em] text-[clamp(44px,5vw,92px)] [overflow-wrap:anywhere]">
                   <span className="block line-clamp-2" style={{ color: RED }}>
                     {title.first}
                   </span>
                   {title.rest && <span className="block line-clamp-3 text-white">{title.rest}</span>}
                 </p>
                 {active.subtitle && (
-                  <p className="mt-4 line-clamp-3 max-w-[34ch] text-[clamp(15px,1.3vw,19px)] leading-snug text-white/90">
+                  <p className="mt-4 line-clamp-3 max-w-[34ch] text-[clamp(17px,1.5vw,22px)] leading-snug text-white">
                     {active.subtitle}
                   </p>
                 )}
@@ -491,8 +491,8 @@ export function HeroCarousel({ products, loading = false }: HeroCarouselProps) {
 
             {/* Heading + 3 collections: bottom right (from 1024px). Below that they sit under the stage. */}
             {showCardsHeading && (
-              <div className="pointer-events-auto absolute bottom-6 right-8 hidden w-[min(28vw,320px)] lg:right-12 lg:block">
-                <p className="mb-2 text-[clamp(14px,1.25vw,18px)] font-bold uppercase leading-none tracking-[0.08em] text-white/90">
+              <div className="pointer-events-auto absolute bottom-6 right-8 hidden w-[min(32vw,400px)] lg:right-12 lg:block">
+                <p className="mb-2 text-[clamp(16px,1.4vw,20px)] font-bold uppercase leading-none tracking-[0.08em] text-white">
                   Art you can wear
                 </p>
                 <CollectionCards cards={cards} loading={cardsLoading} />
@@ -517,21 +517,21 @@ export function HeroCarousel({ products, loading = false }: HeroCarouselProps) {
         <div className="mx-auto max-w-[560px] md:mx-0">
           {active && activeModern && (
             <>
-              <p className="text-[clamp(30px,9vw,48px)] font-bold uppercase leading-[1.02] [overflow-wrap:anywhere]">
+              <p className="text-[clamp(36px,10vw,56px)] font-bold uppercase leading-[1.02] [overflow-wrap:anywhere]">
                 <span className="line-clamp-2" style={{ color: RED }}>
                   {title.first}
                 </span>
                 {title.rest && <span className="line-clamp-3 text-white">{title.rest}</span>}
               </p>
               {active.subtitle && (
-                <p className="mt-2 line-clamp-3 text-[15px] leading-snug text-white/90">{active.subtitle}</p>
+                <p className="mt-3 line-clamp-3 text-[17px] leading-snug text-white">{active.subtitle}</p>
               )}
             </>
           )}
           <HeroButton banner={activeModern ? active : null} modern={activeModern} className="mt-6 w-full sm:w-auto" />
           <div className="mt-8">
             {showCardsHeading && (
-              <p className="mb-4 text-[16px] font-bold uppercase leading-none tracking-[0.08em] text-white/90">
+              <p className="mb-4 text-[18px] font-bold uppercase leading-none tracking-[0.08em] text-white">
                 Art you can wear
               </p>
             )}

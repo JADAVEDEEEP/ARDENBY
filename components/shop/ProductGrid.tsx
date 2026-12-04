@@ -27,8 +27,8 @@ export function ProductGrid({
   return (
     <ul
       className={cn(
-        'grid grid-cols-2 gap-6 md:grid-cols-3',
-        density === 4 ? 'lg:grid-cols-4' : 'lg:grid-cols-3'
+        'grid grid-cols-2 gap-x-2 gap-y-6 md:grid-cols-3 md:gap-x-4 md:gap-y-8',
+        density === 4 ? 'lg:grid-cols-4 2xl:grid-cols-5' : 'lg:grid-cols-3'
       )}
     >
       {products.map((p, i) => (
@@ -48,20 +48,20 @@ export function ProductGrid({
   );
 }
 
-/** Skeleton cards in the 4:5 image ratio. */
+/** Skeleton cards in the 3:4 image ratio. */
 export function ProductGridSkeleton({ density }: { density: GridDensity }) {
   return (
     <div
       aria-busy="true"
       aria-label="Loading products"
       className={cn(
-        'grid grid-cols-2 gap-6 md:grid-cols-3',
-        density === 4 ? 'lg:grid-cols-4' : 'lg:grid-cols-3'
+        'grid grid-cols-2 gap-x-2 gap-y-6 md:grid-cols-3 md:gap-x-4 md:gap-y-8',
+        density === 4 ? 'lg:grid-cols-4 2xl:grid-cols-5' : 'lg:grid-cols-3'
       )}
     >
       {Array.from({ length: 8 }).map((_, i) => (
         <div key={i}>
-          <div className="kvl-skeleton aspect-[4/5]" />
+          <div className="kvl-skeleton aspect-[3/4]" />
           <div className="kvl-skeleton mt-4 h-3 w-1/3" />
           <div className="kvl-skeleton mt-2 h-3.5 w-3/4" />
           <div className="kvl-skeleton mt-2 h-3.5 w-1/2" />

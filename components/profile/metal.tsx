@@ -92,7 +92,7 @@ export function MembershipCard({
           </div>
           {sinceText && (
             <div className="shrink-0 text-right">
-              <p className="text-[12px] tracking-[0.08em] text-[#E5E5E5]">{isMember ? 'MEMBER SINCE' : 'CUSTOMER SINCE'}</p>
+              <p className="text-[13px] tracking-[0.08em] text-[#E5E5E5]">{isMember ? 'MEMBER SINCE' : 'CUSTOMER SINCE'}</p>
               <p className="text-[16px] font-semibold text-white">{sinceText}</p>
             </div>
           )}

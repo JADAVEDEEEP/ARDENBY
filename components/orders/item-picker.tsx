@@ -65,7 +65,7 @@ export function ItemPicker({
             type="button"
             onClick={toggleAll}
             disabled={disabled}
-            className="text-xs font-semibold text-[#E10600] underline disabled:opacity-50"
+            className="text-[13px] font-semibold text-[#E10600] underline disabled:opacity-50"
           >
             {allChecked ? 'Clear all' : 'Select all'}
           </button>
@@ -104,17 +104,17 @@ export function ItemPicker({
                   )}
                   <span className="min-w-0">
                     <span className="block break-words text-sm font-medium">{item.name}</span>
-                    <span className="block text-xs text-[#0A0A0A]/55">
+                    <span className="block text-[13px] text-[#0A0A0A]/55">
                       {[item.size, item.color].filter(Boolean).join(' · ')} · {formatINR(item.unitPrice)} each
                     </span>
-                    <span className="block text-xs text-[#0A0A0A]/55">Available: {item.quantity}</span>
+                    <span className="block text-[13px] text-[#0A0A0A]/55">Available: {item.quantity}</span>
                   </span>
                 </label>
               </div>
 
               {checked && item.quantity > 1 && (
                 <div className="mt-4 flex items-center justify-between pl-8">
-                  <span className="text-xs font-semibold text-[#0A0A0A]/70">How many?</span>
+                  <span className="text-[13px] font-semibold text-[#0A0A0A]/70">How many?</span>
                   <div className="inline-flex items-center rounded-full border border-[#0A0A0A]/20">
                     <button
                       type="button"
@@ -166,7 +166,7 @@ export function RefundBreakdown({ breakdown, title, note }: { breakdown: Breakdo
   const row = 'flex justify-between gap-4 text-sm';
   return (
     <div className="rounded-xl border border-[#0A0A0A]/15 bg-[#F5F5F5] p-4" aria-live="polite">
-      <p className="text-xs font-semibold uppercase tracking-[0.15em] text-[#E10600]">{title}</p>
+      <p className="text-[13px] font-semibold uppercase tracking-[0.15em] text-[#E10600]">{title}</p>
       <div className="mt-4 space-y-2">
         <p className={row}>
           <span className="text-[#0A0A0A]/70">Items</span>
@@ -178,10 +178,12 @@ export function RefundBreakdown({ breakdown, title, note }: { breakdown: Breakdo
             <span>−{formatINR(discount)}</span>
           </p>
         )}
-        <p className={row}>
-          <span className="text-[#0A0A0A]/70">GST (your share)</span>
-          <span>{formatINR(tax)}</span>
-        </p>
+        {tax > 0 && (
+          <p className={row}>
+            <span className="text-[#0A0A0A]/70">GST (your share)</span>
+            <span>{formatINR(tax)}</span>
+          </p>
+        )}
         {breakdown.includesShipping && breakdown.shipping > 0 && (
           <p className={row}>
             <span className="text-[#0A0A0A]/70">Shipping</span>
@@ -199,7 +201,7 @@ export function RefundBreakdown({ breakdown, title, note }: { breakdown: Breakdo
           <span className="text-[#E10600]">{formatINR(breakdown.final)}</span>
         </p>
       </div>
-      <p className="mt-2 text-xs text-[#0A0A0A]/55">{note}</p>
+      <p className="mt-2 text-[13px] text-[#0A0A0A]/55">{note}</p>
     </div>
   );
 }

@@ -98,7 +98,8 @@ export function useCartCoupon(subtotal: number) {
 
   const apply = useCallback(
     async (rawCode: string) => {
-      const code = rawCode.trim().toUpperCase();
+      // Codes never contain spaces or dashes (pasted codes often do).
+      const code = rawCode.replace(/[\s-]+/g, '').toUpperCase();
       if (inFlight.current) return false;
 
       if (!code) {

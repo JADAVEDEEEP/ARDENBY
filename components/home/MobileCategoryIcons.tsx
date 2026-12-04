@@ -30,7 +30,7 @@ export function MobileCategoryIcons() {
               <span className="relative block h-[68px] w-[68px] overflow-hidden rounded-full border-2 border-kv-gold bg-kv-img">
                 <SafeImage src={categoryImage(item.slug)} alt="" fill sizes="68px" className="object-cover" />
               </span>
-              <span className="line-clamp-2 text-center text-[12px] font-bold leading-[1.25] text-kv-ink">{item.label}</span>
+              <span className="line-clamp-2 text-center text-[13px] font-bold leading-[1.25] text-kv-ink">{item.label}</span>
             </Link>
           </li>
         ))}

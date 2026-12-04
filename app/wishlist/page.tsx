@@ -257,7 +257,7 @@ function WishlistPageView() {
 
                 {live.length > 0 &&
                   (confirmClear ? (
-                    <div className="flex items-center gap-4 text-[12px] font-bold uppercase tracking-[0.16em]" role="alert">
+                    <div className="flex items-center gap-4 text-[13px] font-bold uppercase tracking-[0.16em]" role="alert">
                       <span className="text-[#2A2A2A]">Clear all?</span>
                       <button
                         type="button"
@@ -280,7 +280,7 @@ function WishlistPageView() {
                     <button
                       type="button"
                       onClick={() => setConfirmClear(true)}
-                      className={`min-h-[44px] border-b border-[#E5E5E5] text-[12px] font-bold uppercase tracking-[0.16em] text-[#2A2A2A] hover:text-[#0A0A0A] ${FOCUS}`}
+                      className={`min-h-[44px] border-b border-[#E5E5E5] text-[13px] font-bold uppercase tracking-[0.16em] text-[#2A2A2A] hover:text-[#0A0A0A] ${FOCUS}`}
                     >
                       Clear all
                     </button>

@@ -6,8 +6,8 @@ import Link from 'next/link';
 import { NEWSLETTER_CONSENT_TEXT, useNewsletterSubscribe } from '@/hooks/use-newsletter-subscribe';
 
 /**
- * Newsletter: a plain full-width row on white (no card, border or tinted background), so it stays distinct
- * from the off-white footer below. Sign-up is double opt-in: joining only sends a confirmation email, and the
+ * Newsletter: a full-width row on light grey (#F5F5F5), so it stays distinct from the black membership block above and
+ * the black footer below. Sign-up is double opt-in: joining only sends a confirmation email, and the
  * address becomes a subscriber when the visitor clicks the link in it. The success message never claims more.
  */
 export function Newsletter() {
@@ -16,11 +16,11 @@ export function Newsletter() {
   const hasError = status === 'error';
 
   return (
-    <section aria-labelledby="home-newsletter" className="w-full bg-kv-bg py-8 md:py-16">
-      <div className="kv-gutter w-full">
+    <section aria-labelledby="home-newsletter" className="w-full bg-brand-grey-50 py-12 md:py-24">
+      <div className="mx-auto w-full max-w-[1280px] px-4 md:px-6">
         <div className="grid w-full items-center gap-8 md:grid-cols-2 md:gap-16">
           <div>
-            <p className="flex items-center gap-2 text-[12px] font-bold uppercase tracking-[0.2em] text-kv-gold-text md:text-[13px]">
+            <p className="flex items-center gap-2 text-[13px] font-bold uppercase tracking-[0.2em] text-kv-gold-text md:text-[13px]">
               <Mail className="h-4 w-4" aria-hidden="true" /> Newsletter
             </p>
             <h2
@@ -37,7 +37,7 @@ export function Newsletter() {
           </div>
 
           <form onSubmit={handleSubscribe} noValidate className="relative w-full">
-            <label htmlFor="newsletter-email" className="mb-2 block text-[12px] font-bold uppercase tracking-[0.16em] text-kv-ink">
+            <label htmlFor="newsletter-email" className="mb-2 block text-[13px] font-bold uppercase tracking-[0.16em] text-kv-ink">
               Email address
             </label>
             <div className="flex w-full flex-col gap-4 sm:flex-row">
@@ -53,7 +53,7 @@ export function Newsletter() {
                 maxLength={254}
                 aria-invalid={hasError}
                 aria-describedby="newsletter-feedback newsletter-consent"
-                className="h-[52px] min-w-0 flex-none border border-kv-ink/30 bg-white px-4 text-[16px] text-kv-ink outline-none transition-colors placeholder:text-kv-sub focus:border-kv-ink disabled:cursor-not-allowed disabled:bg-white/60 aria-[invalid=true]:border-[#E10600] sm:flex-1"
+                className="h-[52px] min-w-0 flex-none border border-kv-ink/30 bg-white focus:shadow-[0_0_0_3px_rgba(10,10,10,0.12)] px-4 text-[16px] text-kv-ink outline-none transition-colors placeholder:text-kv-sub focus:border-kv-ink disabled:cursor-not-allowed disabled:bg-white/60 aria-[invalid=true]:border-[#E10600] sm:flex-1"
               />
               {/* Honeypot: invisible to people and screen readers; bots fill it in. */}
               <div aria-hidden="true" className="absolute left-[-9999px] h-0 w-0 overflow-hidden">
@@ -71,7 +71,7 @@ export function Newsletter() {
               <button
                 type="submit"
                 disabled={loading}
-                className="inline-flex h-[52px] shrink-0 items-center justify-center gap-2 bg-kv-gold px-8 text-[14px] font-bold uppercase tracking-[0.1em] text-white transition-colors duration-200 hover:bg-[#E10600] disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:bg-kv-gold md:text-[15px]"
+                className="inline-flex h-[52px] shrink-0 items-center justify-center gap-2 bg-kv-gold px-8 text-[14px] font-bold uppercase tracking-[0.1em] text-white transition duration-200 hover:brightness-90 active:translate-y-px disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:brightness-100 md:text-[15px]"
               >
                 {loading && <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />}
                 {loading ? 'Joining' : 'Join'}

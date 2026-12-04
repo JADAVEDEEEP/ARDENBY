@@ -58,7 +58,7 @@ export function MemberPriceTag({
         aria-label={`${info.isMember ? 'Your member price' : 'Member price'} ${rupees(info.memberPrice)}, ${info.isMember ? 'you save' : 'save'} ${rupees(info.saving)}${info.isMember ? '' : ', join membership'}`}
         // The ::before stretches the tap area to 44px tall without changing how big the pill looks.
         className={cn(
-          "relative mt-2 inline-flex max-w-full flex-wrap items-center gap-x-2 self-start rounded-md bg-gradient-to-r from-[#F5F5F5] via-[#F5F5F5] to-[#F5F5F5] px-2 py-1 text-[12px] leading-5 text-[#0A0A0A] before:absolute before:inset-x-0 before:-inset-y-2 before:content-[''] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#0A0A0A]",
+          "group/pill relative mt-2 inline-flex max-w-full flex-wrap items-center gap-x-2 self-start rounded-md bg-[#F5F5F5] px-2 py-1 text-[13px] leading-5 text-[#0A0A0A] transition-colors duration-200 hover:bg-[#E5E5E5] before:absolute before:inset-x-0 before:-inset-y-2 before:content-[''] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#0A0A0A]",
           className
         )}
       >
@@ -66,8 +66,13 @@ export function MemberPriceTag({
         <strong className="whitespace-nowrap font-bold tabular-nums">{rupees(info.memberPrice)}</strong>
         {/* "Save ₹X" and "Join" always travel together: on a very narrow card they drop to the second line as a pair. */}
         <span className="inline-flex gap-x-2 whitespace-nowrap">
-          <span>{info.isMember ? 'You save' : 'Save'} {rupees(info.saving)}</span>
-          {!info.isMember && <span className="font-semibold underline underline-offset-2">Join</span>}
+          <span className="font-semibold text-[#E10600]">{info.isMember ? 'You save' : 'Save'} {rupees(info.saving)}</span>
+          {!info.isMember && (
+            <ChevronRight
+              aria-hidden="true"
+              className="h-4 w-4 self-center transition-transform duration-200 group-hover/pill:translate-x-0.5 motion-reduce:transition-none"
+            />
+          )}
         </span>
       </Link>
     );
@@ -78,17 +83,17 @@ export function MemberPriceTag({
       <MemberBadge size={18} label={false} tone="ink" className="shrink-0" />
       <div className="min-w-0 flex-1 text-[#0A0A0A]">
         <p className="flex flex-col leading-tight md:flex-row md:items-baseline md:gap-2 md:whitespace-nowrap">
-          <span className="text-[11px] font-medium text-[#2A2A2A] md:text-[12px]">Member price</span>
+          <span className="text-[13px] font-medium text-[#2A2A2A] md:text-[13px]">Member price</span>
           <strong className="text-[14px] font-bold tabular-nums">{rupees(info.memberPrice)}</strong>
         </p>
         {info.isMember ? (
-          <p className="mt-1 truncate text-[11px] font-medium leading-tight text-[#2A2A2A] md:text-[12px]">
+          <p className="mt-1 truncate text-[13px] font-semibold leading-tight text-[#E10600] md:text-[13px]">
             You save {rupees(info.saving)}
           </p>
         ) : (
           <Link
             href="/membership"
-            className="mt-1 block truncate text-[11px] font-medium leading-tight text-[#2A2A2A] underline underline-offset-2 hover:text-[#0A0A0A] md:text-[12px]"
+            className="mt-1 block truncate text-[13px] font-semibold leading-tight text-[#E10600] underline underline-offset-2 hover:text-[#0A0A0A] md:text-[13px]"
           >
             Save {rupees(info.saving)} · Join
           </Link>
@@ -152,7 +157,7 @@ export function CouponOfferLine({ couponPrice, className }: { couponPrice: numbe
         className
       )}
     >
-      <span className="border border-[var(--gold)] px-2 py-1 text-[11px] font-semibold uppercase leading-none tracking-[0.14em] text-[var(--gold)]">
+      <span className="border border-[var(--gold)] px-2 py-1 text-[13px] font-semibold uppercase leading-none tracking-[0.14em] text-[var(--gold)]">
         Coupon
       </span>
       {member ? (
@@ -173,9 +178,71 @@ export function CouponOfferLine({ couponPrice, className }: { couponPrice: numbe
 export function MemberLineSaving({ saving, className }: { saving: number; className?: string }) {
   if (saving <= 0) return null;
   return (
-    <p className={cn('flex items-center gap-2 text-xs font-semibold', className)} style={{ color: MEMBER_RED }}>
+    <p className={cn('flex items-center gap-2 text-[13px] font-semibold', className)} style={{ color: MEMBER_RED }}>
       <MemberBadge size={14} label={false} />
       Member savings {formatINR(saving)}
     </p>
+  );
+}
+
+/**
+ * Product-page price block.
+ * With a member price: a highlighted pill leads (as the headline price), the regular price follows
+ * (struck through only for active members, who do not pay it). Without one: a plain price row.
+ */
+export function PdpPriceBlock({
+  productId,
+  price,
+  mrp,
+  discount,
+}: {
+  productId: string;
+  price: number;
+  mrp?: number;
+  discount: number;
+}) {
+  const info = useProductMemberPrice(productId, price);
+
+  if (!info) {
+    return (
+      <div>
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
+          <span className="text-[26px] font-bold leading-none tracking-tight text-[#0A0A0A] lg:text-[28px]">{formatINR(price)}</span>
+          {mrp !== undefined && mrp > price && (
+            <span className="text-[16px] text-[#2A2A2A] line-through">
+              <span className="sr-only">Regular price </span>
+              {formatINR(mrp)}
+            </span>
+          )}
+          {discount > 0 && (
+            <span className="rounded-full bg-[#E10600] px-[12px] py-[6px] text-[13px] font-semibold leading-none text-white">{discount}% OFF</span>
+          )}
+        </div>
+        <p className="mt-2 text-[13px] text-[#2A2A2A]">+ 5% GST at checkout</p>
+      </div>
+    );
+  }
+
+  return (
+    <div>
+      <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
+        <Link
+          href="/membership"
+          aria-label={`${info.isMember ? 'Your member price' : 'Member price'} ${rupees(info.memberPrice)}. ${info.isMember ? 'View your membership' : 'View membership'}`}
+                    className="inline-flex min-h-[44px] items-center gap-2 rounded-[8px] bg-[#0A0A0A] px-4 py-2 text-[16px] text-white transition-colors duration-200 hover:bg-[#2A2A2A] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A0A0A]"
+        >
+          <span>{info.isMember ? 'Your member price' : 'KOVENIK Member'}</span>
+          <strong className="text-[20px] font-bold tabular-nums">{rupees(info.memberPrice)}</strong>
+        </Link>
+        <span className={`text-[16px] text-[#2A2A2A] ${info.isMember ? 'line-through' : ''}`}>
+          <span className="sr-only">Regular price </span>
+          {formatINR(price)}
+        </span>
+      </div>
+      <p className="mt-2 text-[13px] text-[#2A2A2A]">
+        {info.isMember ? `You save ${rupees(info.saving)}. ` : `Join KOVENIK Membership and save ${rupees(info.saving)}. `}
+        + 5% GST at checkout
+      </p>
+    </div>
   );
 }

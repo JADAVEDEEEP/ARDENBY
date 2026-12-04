@@ -80,7 +80,7 @@ export function MembershipSection() {
             <div className="flex items-center gap-4">
               <MemberBadge size={44} />
               <div>
-                <p className="text-[12px] font-semibold uppercase tracking-[0.16em] text-[#2A2A2A]">Current membership</p>
+                <p className="text-[13px] font-semibold uppercase tracking-[0.16em] text-[#2A2A2A]">Current membership</p>
                 <h3 className="mt-1 text-[26px] font-bold leading-none">{current.planName}</h3>
               </div>
             </div>
@@ -183,7 +183,7 @@ function HistoryTable({
         <div className="mt-4 overflow-x-auto">
           <table className="w-full min-w-[480px] text-left text-[14px]">
             <thead>
-              <tr className="border-b border-[#E5E5E5] text-[12px] uppercase tracking-wide text-[#2A2A2A]">
+              <tr className="border-b border-[#E5E5E5] text-[13px] uppercase tracking-wide text-[#2A2A2A]">
                 {headings.map((h) => (
                   <th key={h} className="py-2 pr-4 font-semibold">
                     {h}

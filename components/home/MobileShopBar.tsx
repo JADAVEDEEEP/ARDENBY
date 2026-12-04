@@ -12,7 +12,7 @@ import { getCartCount, useCartStore } from '@/store/cart-store';
 import { useWishlistStore } from '@/store/wishlist-store';
 
 const ITEM =
-  'chrome-focus relative flex min-h-[48px] min-w-[48px] flex-1 flex-col items-center justify-center gap-1 rounded-full text-[12px] font-semibold transition-colors';
+  'chrome-focus relative flex min-h-[48px] min-w-[48px] flex-1 flex-col items-center justify-center gap-1 rounded-full text-[13px] font-semibold transition-colors';
 
 /** Floating glass bottom bar, mobile only (hidden md+). It hides while the cart
  *  drawer is open. The mobile menu drawer sits above it (z-[9900]) and toasts
@@ -36,7 +36,7 @@ export function MobileShopBar({ variant = 'dark' }: { variant?: 'dark' | 'silver
 
   const badge = (count: number) =>
     mounted && count > 0 ? (
-      <span className="absolute right-2 top-1 flex h-4 min-w-[16px] items-center justify-center rounded-full bg-[#E10600] px-1 text-[12px] font-bold leading-none text-white">
+      <span className="absolute right-2 top-1 flex h-4 min-w-[16px] items-center justify-center rounded-full bg-[#E10600] px-1 text-[13px] font-bold leading-none text-white">
         {count}
       </span>
     ) : null;

@@ -45,8 +45,8 @@ export function RatingLink({
           />
         ))}
       </span>
-      <span className="text-[12px] font-medium text-[#0A0A0A]">{average.toFixed(1)}</span>
-      <span className="text-[12px] text-[#2A2A2A]">({count})</span>
+      <span className="text-[13px] font-medium text-[#0A0A0A]">{average.toFixed(1)}</span>
+      <span className="text-[13px] text-[#2A2A2A]">({count})</span>
     </Link>
   );
 }

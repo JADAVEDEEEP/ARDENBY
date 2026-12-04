@@ -20,7 +20,7 @@ const Toaster = ({ ...props }: ToasterProps) => {
           toast:
             'group toast !w-auto !min-w-[260px] !max-w-[340px] !gap-3 !rounded-md !border !border-[#E10600]/35 !border-l-2 !border-l-[#E10600] !bg-[#05221A] !px-4 !py-3 !text-[#F5F5F5] !shadow-[0_12px_32px_-12px_rgba(0,0,0,0.7)] [&_[data-icon]]:!text-[#34C48B]',
           title: '!text-[13px] !font-semibold !tracking-wide !text-[#FFFFFF]',
-          description: '!line-clamp-1 !text-[12.5px] !text-[#D5DDD6]',
+          description: '!line-clamp-1 !text-[13px] !text-[#D5DDD6]',
           actionButton:
             'group-[.toast]:bg-primary group-[.toast]:text-primary-foreground',
           cancelButton:

@@ -29,7 +29,7 @@ export function MembershipStrip() {
     <section aria-label="KOVENIK membership" className="bg-[#0A0A0A] text-white">
       <div className="mx-auto flex max-w-[1280px] flex-col items-start gap-4 px-4 py-8 md:flex-row md:items-center md:justify-between md:px-8">
         <div>
-          <p className="text-[12px] font-semibold uppercase tracking-[0.2em] text-[#E10600]">KOVENIK Membership</p>
+          <p className="text-[13px] font-semibold uppercase tracking-[0.2em] text-[#E10600]">KOVENIK Membership</p>
           <h2 className="mt-1 text-[22px] font-bold leading-tight md:text-[28px]">
             {plan.discountPercent > 0 ? `Flat ${plan.discountPercent}% off, every day.` : 'Join the club.'} {formatINR(plan.price)} a year.
           </h2>

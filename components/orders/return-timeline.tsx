@@ -130,7 +130,7 @@ export function ReturnTimeline({ tracking }: { tracking: Tracking }) {
     <div className="mt-6 overflow-hidden rounded-2xl border border-[#0A0A0A]/15 bg-white" aria-label="Return and refund tracking">
       {/* Summary */}
       <div className="bg-[#0A0A0A] px-6 py-4 text-white sm:px-6">
-        <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-[#E10600]">Return tracking</p>
+        <p className="text-[13px] font-semibold uppercase tracking-[0.22em] text-[#E10600]">Return tracking</p>
         <p className="mt-1 text-xl leading-snug sm:text-2xl">{headline}</p>
         {outcome === 'in_progress' && current && STAGE_HELP[current.key] && (
           <p className="mt-1 text-sm text-white/70">{STAGE_HELP[current.key]}</p>
@@ -140,23 +140,23 @@ export function ReturnTimeline({ tracking }: { tracking: Tracking }) {
       {showMoney && refund && (
         <div className="grid gap-4 border-b border-[#0A0A0A]/10 bg-[#F5F5F5] px-6 py-4 sm:grid-cols-3 sm:px-6">
           <div>
-            <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#0A0A0A]/55">
+            <p className="text-[13px] font-semibold uppercase tracking-[0.18em] text-[#0A0A0A]/55">
               {refund.isEstimate ? 'Expected refund' : 'Refund amount'}
             </p>
             <p className="mt-1 text-2xl font-bold tabular-nums text-[#0A0A0A]">{formatINR(refund.amount ?? 0)}</p>
-            {refund.isEstimate && <p className="mt-1 text-xs text-[#0A0A0A]/55">Final amount is confirmed after the check.</p>}
+            {refund.isEstimate && <p className="mt-1 text-[13px] text-[#0A0A0A]/55">Final amount is confirmed after the check.</p>}
           </div>
           <div>
-            <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#0A0A0A]/55">Refund to</p>
+            <p className="text-[13px] font-semibold uppercase tracking-[0.18em] text-[#0A0A0A]/55">Refund to</p>
             <p className="mt-1 break-words text-sm font-semibold text-[#0A0A0A]">{refund.method || 'To be confirmed'}</p>
             {refund.status && (
-              <span className={`mt-2 inline-flex rounded-full border px-2 py-1 text-xs font-semibold ${STATUS_TONE[refund.status]}`}>
+              <span className={`mt-2 inline-flex rounded-full border px-2 py-1 text-[13px] font-semibold ${STATUS_TONE[refund.status]}`}>
                 {refund.status}
               </span>
             )}
           </div>
           <div>
-            <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#0A0A0A]/55">
+            <p className="text-[13px] font-semibold uppercase tracking-[0.18em] text-[#0A0A0A]/55">
               {refund.status === 'Refunded' ? 'Refunded on' : 'Estimated refund date'}
             </p>
             {refund.status === 'Refunded' ? (
@@ -169,14 +169,14 @@ export function ReturnTimeline({ tracking }: { tracking: Tracking }) {
               <p className="mt-1 text-sm text-[#0A0A0A]/70">After your return is inspected</p>
             )}
             {refund.utr && (
-              <p className="mt-2 break-all text-xs text-[#0A0A0A]/70">
+              <p className="mt-2 break-all text-[13px] text-[#0A0A0A]/70">
                 UTR <span className="font-semibold text-[#0A0A0A]">{refund.utr}</span>
               </p>
             )}
           </div>
 
           {parts && (parts.shipping > 0 || parts.codFee > 0) && (
-            <p className="rounded-lg border border-[#E10600]/25 bg-white px-4 py-2 text-xs text-[#0A0A0A]/75 sm:col-span-3">
+            <p className="rounded-lg border border-[#E10600]/25 bg-white px-4 py-2 text-[13px] text-[#0A0A0A]/75 sm:col-span-3">
               <span className="font-semibold text-[#E10600]">Seller-fault return:</span> your refund also includes
               {parts.shipping > 0 ? ` shipping ${formatINR(parts.shipping)}` : ''}
               {parts.shipping > 0 && parts.codFee > 0 ? ' and' : ''}
@@ -187,7 +187,7 @@ export function ReturnTimeline({ tracking }: { tracking: Tracking }) {
       )}
 
       {estimate && outcome === 'in_progress' && (
-        <p className="border-b border-[#0A0A0A]/10 px-6 py-4 text-xs text-[#0A0A0A]/70 sm:px-6">
+        <p className="border-b border-[#0A0A0A]/10 px-6 py-4 text-[13px] text-[#0A0A0A]/70 sm:px-6">
           <span className="font-semibold text-[#0A0A0A]">Refund timeline:</span> {estimate.text}. Dates are an estimate and
           count working days (Monday to Friday).
         </p>
@@ -224,12 +224,12 @@ export function ReturnTimeline({ tracking }: { tracking: Tracking }) {
                     <span className="sr-only"> — {STATE_WORD[stage.state]}</span>
                   </p>
                   {stage.state === 'done' && stage.at && (
-                    <time dateTime={stage.at} className="text-xs tabular-nums text-[#0A0A0A]/55">
+                    <time dateTime={stage.at} className="text-[13px] tabular-nums text-[#0A0A0A]/55">
                       {stamp(stage.at)}
                     </time>
                   )}
                   {stage.state === 'current' && (
-                    <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#E10600]">Current stage</span>
+                    <span className="text-[13px] font-semibold uppercase tracking-[0.14em] text-[#E10600]">Current stage</span>
                   )}
                 </div>
                 {stage.note && (

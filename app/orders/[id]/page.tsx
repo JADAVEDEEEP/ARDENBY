@@ -35,6 +35,8 @@ type OrderDetail = {
   shipping_amount: number | string;
   discount_amount: number | string;
   tax_amount: number | string;
+  /** GST already inside the prices (inclusive mode); older orders had it added on top. */
+  tax_included?: boolean;
   cod_fee?: number | string;
   cod_fee_tax?: number | string;
   total_amount: number | string;
@@ -177,6 +179,10 @@ function OrderDetailPageView() {
                   </p>
                 )}
 
+                <Link href={`/orders/${order.id}/invoice`} className="kv-btn-ghost">
+                  View GST invoice
+                </Link>
+
                 {/* Cancel / return: buttons, forms and status all live here. */}
                 <CancelSection orderId={order.id} onChanged={() => load()} />
                 <ReturnSection orderId={order.id} isCod={isCod} onChanged={() => load()} />
@@ -229,7 +235,7 @@ function OrderDetailPageView() {
                       </dd>
                     </div>
                     <div className={row}>
-                      <dt className="text-[#2A2A2A]">GST</dt>
+                      <dt className="text-[#2A2A2A]">{order.tax_included ? 'GST (included in prices)' : 'GST'}</dt>
                       <dd className="tabular-nums">{formatINR(Number(order.tax_amount))}</dd>
                     </div>
                     {Number(order.cod_fee) > 0 && (

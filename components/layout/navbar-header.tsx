@@ -36,7 +36,7 @@ const desktopLinks = PRIMARY_LINKS.filter((l) => DESKTOP_NAV_KEYS.includes(l.key
 const ICON_BTN =
   'relative flex h-11 w-11 shrink-0 items-center justify-center text-kv-ink transition-colors hover:text-kv-gold-text focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-kv-ink';
 const BADGE =
-  'absolute right-0 top-0 flex h-5 min-w-[20px] items-center justify-center rounded-full bg-kv-gold px-1 text-[12px] font-bold leading-none text-white';
+  'absolute right-0 top-0 flex h-5 min-w-[20px] items-center justify-center rounded-full bg-kv-gold px-1 text-[13px] font-bold leading-none text-white';
 
 /* Reports ?category= / ?collection=. Isolated in a Suspense boundary so
  * useSearchParams never forces the rest of the app into client rendering. */
@@ -102,9 +102,9 @@ export function NavbarHeader({
         onChange={(e) => setSearchQuery(e.target.value)}
         placeholder="What are you looking for?"
         aria-label="Search KOVENIK"
-        className="min-w-0 flex-1 bg-transparent text-[16px] text-kv-ink outline-none focus-visible:!outline-none placeholder:text-kv-sub"
+        className="h-11 min-w-0 flex-1 bg-transparent text-[16px] text-kv-ink outline-none focus-visible:!outline-none placeholder:text-kv-sub"
       />
-      <button type="submit" aria-label="Search" className="flex h-9 w-9 items-center justify-center text-kv-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-kv-ink">
+      <button type="submit" aria-label="Search" className="flex h-11 w-11 items-center justify-center text-kv-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-kv-ink">
         <Search className="h-[18px] w-[18px]" strokeWidth={1.8} />
       </button>
     </form>

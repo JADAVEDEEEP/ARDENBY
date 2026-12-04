@@ -166,14 +166,14 @@ export function SizeGuideModal({ open, onClose }: { open: boolean; onClose: () =
             <figure key={fit.title} className="m-0 bg-[#F5F5F5] px-4 pb-4 pt-4 text-center">
               <figcaption>
                 <p className="text-[16px] font-bold">{fit.title}</p>
-                <p className="mx-auto mb-4 mt-1 max-w-[200px] text-[12.5px] leading-snug text-[#2A2A2A]">{fit.text}</p>
+                <p className="mx-auto mb-4 mt-1 max-w-[200px] text-[13px] leading-snug text-[#2A2A2A]">{fit.text}</p>
               </figcaption>
               <Tee oversized={fit.oversized} />
             </figure>
           ))}
         </div>
 
-        <p className="mt-4 text-center text-[11.5px] text-[#2A2A2A]">
+        <p className="mt-4 text-center text-[13px] text-[#2A2A2A]">
           Measurements are garment dimensions in cm and may vary by ±1 cm.
         </p>
       </div>

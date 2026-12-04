@@ -154,7 +154,7 @@ export function ContactForm() {
   const Label = ({ f, children, optional }: { f: Field; children: string; optional?: boolean }) => (
     <label htmlFor={id(f)} className="mb-2 flex items-baseline justify-between text-[14px] font-bold uppercase tracking-[0.14em] text-[#0A0A0A]">
       {children}
-      {optional && <span className="text-[12px] font-medium normal-case tracking-normal text-[#2A2A2A]">Optional</span>}
+      {optional && <span className="text-[13px] font-medium normal-case tracking-normal text-[#2A2A2A]">Optional</span>}
     </label>
   );
 

@@ -421,7 +421,7 @@ export function ShopClient() {
           <h1 className="sr-only">{categoryName || 'All Products'}</h1>
           <h2 className="sr-only">Product list</h2>
 
-          <div className="px-4 pt-4 lg:pl-8 lg:pr-12 lg:pt-[32px]">
+          <div className="px-4 pt-4 lg:px-4 lg:pt-4">
             <ListingToolbarRow
               current={categoryName}
               shown={visible.length}
@@ -446,12 +446,12 @@ export function ShopClient() {
           </div>
 
           {chips.length > 0 && (
-            <div className="hidden pt-4 lg:block lg:pl-8 lg:pr-12">
+            <div className="hidden pt-4 lg:block lg:px-4">
               <ActiveFilterRow chips={chips} onClear={clearAll} />
             </div>
           )}
 
-          <div className="px-4 pb-[64px] pt-4 lg:pl-8 lg:pr-12 lg:pt-6">
+          <div className="px-4 pb-[64px] pt-4 lg:px-4 lg:pt-6">
             {isLoading ? (
               <ProductGridSkeleton density={density} />
             ) : filtered.length === 0 ? (
@@ -463,7 +463,7 @@ export function ShopClient() {
                 <button
                   type="button"
                   onClick={clearAll}
-                  className="mt-6 h-12 bg-[var(--ink)] px-8 text-[12px] font-semibold uppercase tracking-[0.18em] text-[var(--ivory)]"
+                  className="mt-6 h-12 bg-[var(--ink)] px-8 text-[13px] font-semibold uppercase tracking-[0.18em] text-[var(--ivory)]"
                 >
                   Clear filters
                 </button>

@@ -42,7 +42,7 @@ function Row({
         >
           <span className="min-w-0">
             {showCategory && (
-              <span className="mb-1 block text-[12px] font-bold uppercase tracking-[0.18em] text-[#E10600]">
+              <span className="mb-1 block text-[13px] font-bold uppercase tracking-[0.18em] text-[#E10600]">
                 {item.category}
               </span>
             )}
