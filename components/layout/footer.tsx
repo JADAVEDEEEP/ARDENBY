@@ -19,7 +19,7 @@ import { HAS_SOCIAL_LINKS, SocialLinks } from "./social-links";
 
 const footerColumns = [
   {
-    title: "Need Help",
+    title: "Customer Support",
     links: [
       { label: "Contact Us", href: "/contact" },
       { label: "Track Order", href: "/orders" },
@@ -28,7 +28,7 @@ const footerColumns = [
     ],
   },
   {
-    title: "Company",
+    title: "Help Center",
     links: [
       { label: "About Us", href: "/about" },
       { label: "FAQs", href: "/faqs" },
@@ -55,7 +55,7 @@ const footerColumns = [
   },
 ];
 
-/** Link column: an accordion below md (Need Help starts open), always open from md up. */
+/** Link column: an accordion below md (Help starts open), always open from md up. */
 function FooterColumn({
   title,
   links,
@@ -69,28 +69,28 @@ function FooterColumn({
   const panelId = `footer-${title.replace(/\s+/g, "-").toLowerCase()}`;
 
   return (
-    <nav aria-label={title} className="min-w-0 border-t border-[#2A2A2A] md:border-0">
+    <nav aria-label={title} className="min-w-0">
       <h3>
         <button
           type="button"
           onClick={() => setOpen((v) => !v)}
           aria-expanded={open}
           aria-controls={panelId}
-          className="flex min-h-[48px] w-full items-center justify-between text-[16px] font-bold uppercase tracking-[0.1em] text-white md:text-[18px] md:pointer-events-none md:min-h-0 md:cursor-default"
+          className="pointer-events-none flex min-h-[28px] w-full cursor-default items-center justify-start whitespace-nowrap text-left text-[14px] font-extrabold uppercase tracking-[0.01em] text-white md:min-h-0 md:text-[18px] md:tracking-[0.1em] md:text-white"
         >
           {title}
           <ChevronDown
-            className={cn("h-5 w-5 transition-transform md:hidden", open && "rotate-180")}
+            className={cn("hidden h-4 w-4 transition-transform", open && "rotate-180")}
             aria-hidden="true"
           />
         </button>
       </h3>
-      <ul id={panelId} className={cn("pb-4 md:mt-4 md:block md:pb-0", open ? "block" : "hidden")}>
+      <ul id={panelId} className="block pb-1 md:mt-4 md:pb-0">
         {links.map((link) => (
           <li key={link.label}>
             <Link
               href={link.href}
-              className="inline-flex min-h-[44px] min-w-[44px] items-center text-[15px] text-[#B5B5B5] transition-colors hover:text-white md:min-h-[44px] md:text-[16px]"
+              className="inline-flex min-h-[28px] items-center text-[13px] font-semibold leading-tight text-[#AAA] md:font-normal md:text-[#AAA] transition-colors duration-150 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white md:min-h-[44px] md:text-[16px]"
             >
               {link.label}
             </Link>
@@ -191,30 +191,31 @@ export function Footer() {
         }
       `}</style>
 
-      <div className="mx-auto w-full max-w-[1280px] px-4 py-8 md:px-6 md:py-12">
-        <div className="grid grid-cols-1 md:grid-cols-4 md:gap-8">
+      <div className="mx-auto w-full max-w-[1280px] px-4 py-5 md:px-6 md:py-12">
+        <div className="grid grid-cols-2 items-start gap-x-4 gap-y-5 md:grid-cols-4 md:gap-8">
           {footerColumns.map((col, i) => (
             <FooterColumn key={col.title} title={col.title} links={col.links} defaultOpen={i === 0} />
           ))}
         </div>
 
-        <div className="mt-6 flex flex-col gap-6 border-t border-[#2A2A2A] pt-6 md:mt-8 md:flex-row md:items-center md:justify-between">
-          <div className="flex items-center gap-4">
+        <div className="mt-3 flex flex-col gap-3 border-t border-[#2A2A2A] pt-4 md:mt-8 md:gap-6 md:pt-6 md:flex-row md:items-center md:justify-between">
+          <div className="flex items-center gap-3 md:gap-4">
             <Link href="/" aria-label="Kovenik home" className="inline-block">
-              <KovenikWordmark size="md" />
+              <span className="block md:hidden"><KovenikWordmark size="sm" /></span>
+              <span className="hidden md:block"><KovenikWordmark size="md" /></span>
             </Link>
-            <span className="text-[14px] font-semibold uppercase tracking-[0.12em] text-[#B5B5B5]">Est. 2026 · India</span>
+            <span className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#B5B5B5] md:text-[14px]">Est. 2026 · India</span>
           </div>
 
           {HAS_SOCIAL_LINKS && (
             <div className="flex items-center gap-4">
-              <span className="text-[16px] font-bold text-white">Follow Us:</span>
+              <span className="text-[13px] font-bold text-white md:text-[16px]">Follow Us:</span>
               <SocialLinks />
             </div>
           )}
 
           {/* Payment methods, at the far end of the brand row. Same logos as the checkout page. */}
-          <div className="flex flex-wrap items-center gap-3 [&>span]:h-10" role="group" aria-label="Payment methods we accept">
+          <div className="flex flex-wrap items-center justify-between gap-1 md:justify-start md:gap-3 [&>span]:h-6 [&>span]:!px-1 md:[&>span]:h-10 md:[&>span]:!px-2 max-md:[&_img]:!h-[11px] max-md:[&_img]:!w-auto" role="group" aria-label="Payment methods we accept">
             {PAYMENT_LOGOS.map((name) => (
               <LogoChip key={name} name={name} tall />
             ))}
@@ -224,7 +225,7 @@ export function Footer() {
 
 
         {/* Decorative brand wordmark: scales with the container, stays on one line at every width. */}
-        <div aria-hidden="true" className="pointer-events-none mt-8 select-none md:mt-12">
+        <div aria-hidden="true" className="pointer-events-none mt-4 select-none md:mt-12">
           <svg
             viewBox="0 0 1000 170"
             preserveAspectRatio="xMidYMid meet"
@@ -237,7 +238,7 @@ export function Footer() {
               textLength="1000"
               lengthAdjust="spacingAndGlyphs"
               fill="#FFFFFF"
-              fillOpacity="0.10"
+              fillOpacity="0.04"
               style={{
                 fontFamily: "var(--font-inter), Inter, Arial, system-ui, sans-serif",
                 fontWeight: 900,
@@ -249,7 +250,7 @@ export function Footer() {
           </svg>
         </div>
 
-        <p className="mt-8 border-t border-[#2A2A2A] pt-6 text-center text-[14px] text-[#B5B5B5]">© 2026 KOVENIK. All rights reserved.</p>
+        <p className="mt-4 border-t border-[#2A2A2A] pt-4 text-center text-[12px] md:mt-8 md:pt-6 md:text-[14px] text-[#B5B5B5]">© 2026 KOVENIK. All rights reserved.</p>
       </div>
     </footer>
   );

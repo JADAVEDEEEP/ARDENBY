@@ -94,7 +94,7 @@ function Rail({ label, children }: { label: string; children: ReactNode }) {
   };
 
   const ARROW =
-    'absolute top-[38%] z-10 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-white text-kv-ink shadow-[0_4px_14px_rgba(0,0,0,0.18)] transition hover:bg-kv-ink hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-kv-ink';
+    'absolute top-[38%] z-10 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full bg-white text-kv-ink shadow-[0_1px_6px_rgba(0,0,0,0.18)] transition hover:bg-kv-ink hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-kv-ink';
 
   return (
     <div className="relative min-w-0 flex-1">
@@ -117,20 +117,13 @@ function Rail({ label, children }: { label: string; children: ReactNode }) {
       </ul>
       {!edge.start && (
         <button type="button" aria-label={`Previous ${label}`} onClick={() => step(-1)} className={cn(ARROW, '-left-3')}>
-          <ChevronLeft className="h-5 w-5" />
+          <ChevronLeft className="h-4 w-4" />
         </button>
       )}
       {!edge.end && (
         <button type="button" aria-label={`Next ${label}`} onClick={() => step(1)} className={cn(ARROW, '-right-3')}>
-          <ChevronRight className="h-5 w-5" />
+          <ChevronRight className="h-4 w-4" />
         </button>
-      )}
-      {/* soft fade so cut-off cards read as "more to come" */}
-      {!edge.end && (
-        <span
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-y-0 right-0 w-12 bg-gradient-to-l from-kv-bg to-transparent"
-        />
       )}
     </div>
   );
@@ -143,7 +136,7 @@ function ProductCard({ product, tag, onNavigate }: { product: Product; tag: stri
   return (
     <li className="w-[150px] shrink-0 snap-start xl:w-[168px]">
       <Link href={`/product/${product.slug}`} onClick={onNavigate} className="group block focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-kv-ink">
-        <span className="relative block aspect-[3/4] overflow-hidden rounded-2xl bg-kv-img shadow-[0_4px_14px_rgba(0,0,0,0.1)]">
+        <span className="relative block aspect-[3/4] overflow-hidden bg-kv-img">
           <SafeImage
             src={product.images[0]}
             fallback={PRODUCT_FALLBACK_IMAGE}
@@ -152,12 +145,12 @@ function ProductCard({ product, tag, onNavigate }: { product: Product; tag: stri
             sizes="170px"
             className="object-cover object-top transition duration-500 group-hover:scale-[1.06]"
           />
-          <span className="absolute left-2 top-2 rounded-full bg-kv-ink px-2 py-1 text-[13px] font-bold uppercase leading-none tracking-[0.12em] text-white">
+          <span className="absolute left-0 top-0 bg-kv-ink px-2 py-[5px] text-[10px] font-bold uppercase leading-none tracking-[0.14em] text-white">
             {tag}
           </span>
           <span
             aria-hidden="true"
-            className="absolute inset-x-2 bottom-2 translate-y-[140%] rounded-full bg-kv-ink/90 py-2 text-center text-[13px] font-bold uppercase tracking-[0.14em] text-white transition-transform duration-300 group-hover:translate-y-0"
+            className="absolute inset-x-0 bottom-0 translate-y-full bg-kv-ink py-2.5 text-center text-[12px] font-bold uppercase tracking-[0.16em] text-white transition-transform duration-300 group-hover:translate-y-0"
           >
             View
           </span>
@@ -182,32 +175,24 @@ function CollectionTile({ tile, onNavigate }: { tile: Tile; onNavigate: () => vo
       <Link
         href={tile.href}
         onClick={onNavigate}
-        className="group relative block aspect-[3/4] overflow-hidden rounded-2xl bg-kv-ink shadow-[0_6px_18px_rgba(0,0,0,0.12)] transition-shadow duration-300 hover:shadow-[0_12px_28px_rgba(0,0,0,0.22)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-kv-ink"
+        className="group block focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-kv-ink"
       >
-        <SafeImage
-          src={tile.image}
-          fallback={categoryImage(tile.slug)}
-          alt=""
-          fill
-          sizes="196px"
-          className="object-cover object-top transition duration-500 group-hover:scale-[1.06]"
-        />
-        {/* Soft bottom-to-top shade keeps the white caption readable on light and dark photos alike. */}
-        <span
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 bottom-0 h-[75%] bg-gradient-to-t from-black/90 via-black/70 to-transparent"
-        />
-        {/* A card that is only partly in the slider (data-clipped, set by Rail) fades its caption out until it slides fully in. */}
-        <span className="absolute inset-x-3 bottom-3 text-white transition-opacity duration-200 [li[data-clipped=true]_&]:opacity-0">
-          <span className="kv-h block text-[19px] font-semibold uppercase leading-tight tracking-[0.05em] text-white">
-            {tile.label}
-          </span>
-          <span className="mt-1 line-clamp-2 block text-[13px] leading-snug text-white/90">{tile.desc}</span>
-          <span className="mt-2 flex items-center gap-1 text-[13px] font-bold uppercase tracking-[0.14em] text-kv-gold-dark">
-            {tile.count > 0 ? `${tile.count} ${tile.count === 1 ? 'style' : 'styles'}` : 'Explore'}
-            <ArrowRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true" />
-          </span>
+        <span className="relative block aspect-[4/5] overflow-hidden bg-kv-img">
+          <SafeImage
+            src={tile.image}
+            fallback={categoryImage(tile.slug)}
+            alt=""
+            fill
+            sizes="196px"
+            className="object-cover object-top transition duration-500 group-hover:scale-[1.04]"
+          />
         </span>
+        {/* Minimal: clean photo, caption underneath, no overlay. */}
+        <span className="mt-3 flex items-baseline justify-between gap-2">
+          <span className="truncate text-[15px] font-semibold text-kv-ink">{tile.label}</span>
+          <span className="shrink-0 text-[13px] text-kv-sub">{tile.count > 0 ? tile.count : ''}</span>
+        </span>
+        <span aria-hidden="true" className="mt-1.5 block h-px w-0 bg-kv-ink transition-all duration-300 group-hover:w-full" />
       </Link>
     </li>
   );
@@ -218,7 +203,7 @@ function Skeletons() {
     <>
       {Array.from({ length: 6 }, (_, i) => (
         <li key={i} aria-hidden="true" className="w-[150px] shrink-0 xl:w-[168px]">
-          <div className="aspect-[3/4] animate-pulse rounded-2xl bg-kv-img" />
+          <div className="aspect-[3/4] animate-pulse bg-kv-img" />
           <div className="mt-2 h-3 w-4/5 animate-pulse bg-kv-img" />
           <div className="mt-2 h-3 w-1/3 animate-pulse bg-kv-img" />
         </li>
@@ -282,7 +267,7 @@ function Panel({ id, panel, onNavigate, products, loading }: { id: PanelKey; pan
         <Link
           href={panel.href}
           onClick={onNavigate}
-          className="group mt-6 inline-flex min-h-[46px] items-center justify-center gap-2 whitespace-nowrap rounded-full bg-kv-ink px-4 text-[13px] font-bold uppercase tracking-[0.08em] text-white transition-colors hover:bg-black focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-kv-ink xl:px-6 xl:text-[13px] xl:tracking-[0.12em]"
+          className="group mt-6 inline-flex min-h-[46px] items-center justify-center gap-2 whitespace-nowrap bg-kv-ink px-4 text-[13px] font-bold uppercase tracking-[0.08em] text-white transition-colors hover:bg-[#E10600] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-kv-ink xl:px-6 xl:text-[13px] xl:tracking-[0.12em]"
         >
           {panel.cta}
           <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true" />
@@ -449,7 +434,7 @@ export function NavbarMega({ links, isActive, collectionsActive }: NavbarMegaPro
             aria-hidden={!isOpen}
             onMouseEnter={cancelClose}
             className={cn(
-              'absolute inset-x-0 top-full z-50 rounded-b-md border-t-2 border-kv-gold bg-kv-bg shadow-[0_18px_40px_rgba(0,0,0,0.14)] transition duration-200 ease-out motion-reduce:transition-none',
+              'absolute inset-x-0 top-full z-50 border-t-2 border-kv-gold bg-kv-bg shadow-[0_18px_40px_rgba(0,0,0,0.14)] transition duration-200 ease-out motion-reduce:transition-none',
               isOpen ? 'visible translate-y-0 opacity-100' : 'invisible pointer-events-none -translate-y-2 opacity-0'
             )}
           >

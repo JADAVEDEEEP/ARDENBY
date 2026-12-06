@@ -8,7 +8,7 @@ import { Heart } from 'lucide-react';
 
 import { WishlistLoginModal } from '@/components/product/product-card';
 import { RatingLink } from '@/components/product/rating-link';
-import { MemberPriceTag } from '@/components/membership/member-price-tag';
+import { CardPrice } from '@/components/membership/member-price-tag';
 import { useWishlistToggle } from '@/hooks/use-wishlist-toggle';
 import { discountPercent, formatINR } from '@/lib/format';
 import { cn } from '@/lib/utils';
@@ -138,16 +138,7 @@ export const ProductCard = memo(function ProductCard({ product, variant = 'grid'
               <p className="mt-2 line-clamp-1 text-[13px] leading-5 text-kv-sub md:text-[14px]">{meta}</p>
             )}
             {/* Regular price always shown as-is; the member price is an extra offer, never a strike-through of what a shopper pays today. */}
-            <div className="mt-2 flex flex-wrap items-baseline gap-x-2">
-              <span className="whitespace-nowrap text-[16px] font-bold leading-6 text-kv-ink md:text-[17px]">{formatINR(price)}</span>
-              {onSale && (
-                <>
-                  <span className="whitespace-nowrap text-[13px] leading-6 text-kv-sub line-through">{formatINR(mrp)}</span>
-                  <span className="whitespace-nowrap text-[13px] font-bold uppercase leading-6 text-kv-gold-text">{discount}% off</span>
-                </>
-              )}
-            </div>
-            <MemberPriceTag productId={product.id} price={price} pill />
+            <CardPrice productId={product.id} price={price} mrp={mrp} discount={discount} pill className="mt-2" />
           </div>
         ) : arrival ? (
           <div className={cn('flex flex-1 flex-col pt-4', textClassName)}>
@@ -159,16 +150,7 @@ export const ProductCard = memo(function ProductCard({ product, variant = 'grid'
             {meta && (
               <p className="mt-2 line-clamp-1 text-[13px] leading-5 text-kv-sub md:text-[14px]">{meta}</p>
             )}
-            <div className="mt-2 flex flex-wrap items-baseline gap-x-2">
-              <span className="whitespace-nowrap text-[16px] font-bold leading-6 text-kv-ink md:text-[17px]">{formatINR(price)}</span>
-              {onSale && (
-                <>
-                  <span className="whitespace-nowrap text-[13px] leading-6 text-kv-sub line-through">{formatINR(mrp)}</span>
-                  <span className="whitespace-nowrap text-[13px] font-bold uppercase leading-6 text-kv-gold-text">{discount}% off</span>
-                </>
-              )}
-            </div>
-            <MemberPriceTag productId={product.id} price={price} />
+            <CardPrice productId={product.id} price={price} mrp={mrp} discount={discount} className="mt-2" />
           </div>
         ) : (
         <div className="flex flex-1 flex-col pt-4">
@@ -186,18 +168,7 @@ export const ProductCard = memo(function ProductCard({ product, variant = 'grid'
 
           {/* Pricing is pinned to the bottom so rows line up whatever the title length. */}
           <div className="mt-auto pt-2">
-            <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
-              <span className="whitespace-nowrap text-[16px] font-bold leading-6 text-kv-ink md:text-[18px]">{formatINR(price)}</span>
-              {onSale && (
-                <>
-                  <span className="whitespace-nowrap text-[13px] leading-6 text-kv-sub line-through md:text-[14px]">{formatINR(mrp)}</span>
-                  <span className="whitespace-nowrap text-[13px] font-bold uppercase leading-6 text-kv-gold-text md:text-[14px]">
-                    {discount}% off
-                  </span>
-                </>
-              )}
-            </div>
-            <MemberPriceTag productId={product.id} price={price} />
+            <CardPrice productId={product.id} price={price} mrp={mrp} discount={discount} priceClassName="text-[16px] md:text-[18px]" className="gap-y-1" />
           </div>
         </div>
         )}

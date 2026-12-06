@@ -1,16 +1,9 @@
 'use client';
 
-import { Banknote, CreditCard, Landmark, QrCode, Wallet } from 'lucide-react';
 import type { PaymentId } from './shared';
 import { COD_FEE, COD_MAX_ORDER_VALUE } from '@/lib/pricing';
 import { formatINR } from '@/lib/format';
-
-const CATEGORIES = [
-  { label: 'UPI', Icon: QrCode },
-  { label: 'Cards', Icon: CreditCard },
-  { label: 'Net banking', Icon: Landmark },
-  { label: 'Wallets', Icon: Wallet },
-] as const;
+import { LogoChip } from './payment-logos';
 
 export function PaymentSection({
   value,
@@ -32,9 +25,9 @@ export function PaymentSection({
 
   return (
     <>
-      <div role="radiogroup" aria-label="Payment method" style={{ display: 'grid', gap: 16 }}>
+      <div role="radiogroup" aria-label="Payment method" style={{ display: 'grid', gap: 12 }}>
         <div className="ck-opt" data-on={online} data-disabled={disabled || undefined}>
-          <label className="ck-opt-label" style={{ alignItems: 'center' }}>
+          <label className="ck-opt-label">
             <input
               type="radio"
               name="payment"
@@ -43,18 +36,24 @@ export function PaymentSection({
               disabled={disabled}
               onChange={() => onChange('online')}
             />
-            <span className="ck-icobox" aria-hidden>
-              <CreditCard />
-            </span>
             <span className="ck-opt-body">
               <span className="ck-opt-title" style={{ display: 'block' }}>Pay online</span>
-              <span className="ck-opt-text" style={{ display: 'block' }}>UPI, cards, net banking and wallets</span>
+              <span className="ck-opt-text" style={{ display: 'block' }}>Pay securely with Razorpay</span>
+              <span className="ck-logos" role="group" aria-label="Accepted: Razorpay, UPI, Google Pay, PhonePe, Visa, Mastercard, RuPay">
+                <LogoChip name="razorpay" small />
+                <LogoChip name="upi" small />
+                <LogoChip name="gpay" small />
+                <LogoChip name="phonepe" small />
+                <LogoChip name="visa" small />
+                <LogoChip name="mastercard" small />
+                <LogoChip name="rupay" small />
+              </span>
             </span>
           </label>
         </div>
 
         <div className="ck-opt" data-on={cod} data-disabled={disabled || !codAvailable || undefined}>
-          <label className="ck-opt-label" style={{ alignItems: 'center' }}>
+          <label className="ck-opt-label">
             <input
               type="radio"
               name="payment"
@@ -64,9 +63,6 @@ export function PaymentSection({
               onChange={() => onChange('cod')}
               aria-describedby="cod-note"
             />
-            <span className="ck-icobox" aria-hidden>
-              <Banknote />
-            </span>
             <span className="ck-opt-body">
               <span className="ck-opt-title" style={{ display: 'block' }}>Cash on delivery</span>
               <span id="cod-note" className="ck-opt-text" style={{ display: 'block' }}>
@@ -82,21 +78,8 @@ export function PaymentSection({
         </div>
       </div>
 
-      <ul className="ck-cats" aria-label="Payment methods you can use in Razorpay">
-        {CATEGORIES.map(({ label, Icon }) => (
-          <li key={label} className="ck-cat">
-            <span className="ck-cat-ico" aria-hidden>
-              <Icon />
-            </span>
-            {label}
-          </li>
-        ))}
-      </ul>
 
-      <p className="ck-note">
-        Razorpay opens in a secure window where you choose UPI, card, net banking or a wallet. Nothing is charged until you
-        confirm there.
-      </p>
+      <p className="ck-note">You&apos;ll choose UPI, card, net banking or wallet in the secure Razorpay window.</p>
     </>
   );
 }

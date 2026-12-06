@@ -66,7 +66,7 @@ export function MemberPriceTag({
         <strong className="whitespace-nowrap font-bold tabular-nums">{rupees(info.memberPrice)}</strong>
         {/* "Save ₹X" and "Join" always travel together: on a very narrow card they drop to the second line as a pair. */}
         <span className="inline-flex gap-x-2 whitespace-nowrap">
-          <span className="font-semibold text-[#E10600]">{info.isMember ? 'You save' : 'Save'} {rupees(info.saving)}</span>
+          <span className="font-medium text-[#E10600]/70">{info.isMember ? 'You save' : 'Save'} {rupees(info.saving)}</span>
           {!info.isMember && (
             <ChevronRight
               aria-hidden="true"
@@ -87,13 +87,13 @@ export function MemberPriceTag({
           <strong className="text-[14px] font-bold tabular-nums">{rupees(info.memberPrice)}</strong>
         </p>
         {info.isMember ? (
-          <p className="mt-1 truncate text-[13px] font-semibold leading-tight text-[#E10600] md:text-[13px]">
+          <p className="mt-1 truncate text-[13px] font-medium leading-tight text-[#E10600]/70 md:text-[13px]">
             You save {rupees(info.saving)}
           </p>
         ) : (
           <Link
             href="/membership"
-            className="mt-1 block truncate text-[13px] font-semibold leading-tight text-[#E10600] underline underline-offset-2 hover:text-[#0A0A0A] md:text-[13px]"
+            className="mt-1 block truncate text-[13px] font-medium leading-tight text-[#E10600]/70 underline underline-offset-2 hover:text-[#0A0A0A] md:text-[13px]"
           >
             Save {rupees(info.saving)} · Join
           </Link>
@@ -245,4 +245,55 @@ export function PdpPriceBlock({
       </p>
     </div>
   );
+}
+
+/**
+ * Card price line. With a membership price: the member price is the main bold price, the normal price sits beside it
+ * struck through at low opacity. Without one: the regular price (+ MRP and % off when on sale).
+ */
+export function CardPrice({
+  productId,
+  price,
+  mrp,
+  discount,
+  className,
+  priceClassName,
+  pill,
+}: {
+  productId: string;
+  price: number;
+  pill?: boolean;
+  mrp?: number;
+  discount?: number;
+  className?: string;
+  priceClassName?: string;
+}) {
+  const info = useProductMemberPrice(productId, price);
+  const priceCls = cn('whitespace-nowrap font-bold leading-6 text-kv-ink', priceClassName ?? 'text-[16px] md:text-[17px]');
+
+  const onSale = !!mrp && mrp > price;
+  const regularRow = (
+    <div className={cn('flex flex-wrap items-baseline gap-x-2', className)}>
+      <span className={priceCls}>{formatINR(price)}</span>
+      {onSale && (
+        <>
+          <span className="whitespace-nowrap text-[13px] leading-6 text-kv-sub line-through">{formatINR(mrp)}</span>
+          {!!discount && <span className="whitespace-nowrap text-[13px] font-bold uppercase leading-6 text-kv-gold-text">{discount}% off</span>}
+        </>
+      )}
+    </div>
+  );
+
+  // With a member price: the member price pill leads and the normal price is struck through beside it (all screen sizes).
+  if (info) {
+    return (
+      <div className={cn('flex flex-nowrap items-center gap-x-2', className)}>
+        <span className="inline-flex min-w-0 items-center gap-1 whitespace-nowrap rounded-[4px] bg-gradient-to-r from-[#FDE3E1] via-[#F6EEEC] to-[#F2F2F2] px-1.5 py-[3px] text-[11px] font-medium leading-4 text-kv-ink md:px-2 md:text-[13px]">
+          Member Price <strong className="font-bold tabular-nums">{rupees(info.memberPrice)}</strong>
+        </span>
+        <span className="whitespace-nowrap text-[11px] leading-4 text-kv-ink line-through opacity-40 md:text-[13px]">{rupees(price)}</span>
+      </div>
+    );
+  }
+  return regularRow;
 }

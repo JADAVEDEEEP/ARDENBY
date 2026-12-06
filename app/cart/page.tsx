@@ -39,11 +39,18 @@ import { formatINR } from '@/lib/format';
 import type { CartItem } from '@/types';
 
 const RED = 'text-[#E10600]';
+// CHANGE: muted green for savings (replaces red on savings text)
+const GREEN = 'text-[#1a7f4b]';
 
 const CARD = 'rounded-2xl bg-[#F5F5F5]';
+// CHANGE: banners - light neutral fill, 1px #eee border, 6px radius, thin 3px red left border
+const BANNER = 'rounded-md border border-[#EEE] border-l-[3px] border-l-[#E10600] bg-[#F7F7F7]';
 
 const focusRing =
-  'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0A0A0A]/70 focus-visible:ring-offset-2 focus-visible:ring-offset-white';
+  'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A0A0A]';
+// CHANGE: stepper buttons sit inside overflow-hidden, so the outline is drawn inward
+const stepFocus =
+  'focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#0A0A0A]';
 
 // Below this many units the row shows "Only N left".
 const LOW_STOCK = 5;
@@ -108,7 +115,7 @@ const stockKey = (item: CartItem) =>
 
 function Eyebrow({ children }: { children: React.ReactNode }) {
   return (
-    <p className="text-[13px] font-bold uppercase tracking-[0.24em] text-[#2A2A2A]">
+    <p className="text-xs font-medium uppercase tracking-[0.12em] text-[#666]">
       {children}
     </p>
   );
@@ -117,21 +124,21 @@ function Eyebrow({ children }: { children: React.ReactNode }) {
 /** Temporary shipping rule: flat fee for everyone, free for an active member (decided by the server). */
 function ShippingNote({ free }: { free: boolean }) {
   return (
-    <div className={`px-4 py-4 sm:px-6 ${CARD}`}>
+    <div className={`px-4 py-4 sm:px-6 ${BANNER}`}>
       <div className="flex items-center gap-4">
         <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white text-[#E10600]">
           {free ? <Check className="h-4 w-4" strokeWidth={2.5} /> : <Truck className="h-4 w-4" strokeWidth={1.75} />}
         </span>
-        <p className="min-w-0 text-sm text-[#2A2A2A]">
+        <p className="min-w-0 text-sm font-normal text-[#555]">
           {free ? (
             <>
-              <span className={`font-bold ${RED}`}>Free shipping on this order.</span>{' '}
-              <span className={RED}>KOVENIK MEMBER benefit.</span>
+              <span className="font-bold text-[#111]">Free shipping on this order.</span>{' '}
+              <span className="text-[#555]">KOVENIK MEMBER benefit.</span>
             </>
           ) : (
             <>
-              <span className={`font-bold ${RED}`}>Flat {formatINR(SHIPPING_FEE)} shipping</span> on this order.{' '}
-              <Link href="/membership" className={`rounded-sm font-bold underline underline-offset-2 transition-colors duration-200 hover:text-[#0A0A0A] ${RED} ${focusRing}`}>
+              <span className="font-bold text-[#111]">Flat {formatINR(SHIPPING_FEE)} shipping</span> on this order.{' '}
+              <Link href="/membership" className={`rounded-sm font-bold text-[#111] underline underline-offset-2 transition-colors duration-150 hover:text-[#E10600] ${focusRing}`}>
                 KOVENIK members ship free
               </Link>
               .
@@ -153,17 +160,17 @@ function MemberSavingsBanner({
   memberSavings: number;
   joinSavings: number;
 }) {
-  const shell = `flex items-center gap-4 px-4 py-4 sm:px-6 ${CARD}`;
+  const shell = `flex items-center gap-4 px-4 py-4 sm:px-6 ${BANNER}`;
 
   if (tier) {
     if (memberSavings <= 0) return null;
     return (
       <div className={shell}>
         <MemberBadge size={26} />
-        <p className="text-sm text-[#0A0A0A]">
-          <span className={`font-bold ${RED}`}>Member Savings</span> on this order are{' '}
-          <strong className={`tabular-nums ${RED}`}>{formatINR(memberSavings)}</strong>
-          <span className="text-[#2A2A2A]"> · {tier}</span>
+        <p className="text-sm font-normal text-[#555]">
+          <span className="font-bold text-[#111]">Member Savings</span> on this order are{' '}
+          <strong className="font-bold tabular-nums text-[#111]">{formatINR(memberSavings)}</strong>
+          <span className="text-[#555]"> · {tier}</span>
         </p>
       </div>
     );
@@ -173,10 +180,10 @@ function MemberSavingsBanner({
   return (
     <div className={shell}>
       <MemberBadge size={26} />
-      <p className="min-w-0 text-sm text-[#0A0A0A]">
+      <p className="min-w-0 text-sm font-normal text-[#555]">
         Join KOVENIK Membership and save{' '}
-        <strong className="tabular-nums text-[#E10600]">{formatINR(joinSavings)}</strong> on this order.{' '}
-        <Link href="/membership" className={`rounded-sm font-semibold underline underline-offset-2 transition-colors duration-200 hover:text-[#E10600] ${focusRing}`}>
+        <strong className="font-bold tabular-nums text-[#111]">{formatINR(joinSavings)}</strong> on this order.{' '}
+        <Link href="/membership" className={`rounded-sm font-semibold underline underline-offset-2 transition-colors duration-150 hover:text-[#E10600] ${focusRing}`}>
           View plans
         </Link>
       </p>
@@ -215,10 +222,10 @@ function CartLine({ item, busy, maxQuantity, onQuantity, onRemove }: LineProps) 
   );
 
   const stepBtn =
-    'flex h-11 w-11 items-center justify-center bg-white text-[#0A0A0A] transition-colors duration-200 hover:bg-[#F5F5F5] active:bg-[#E5E5E5] disabled:cursor-not-allowed disabled:opacity-35 disabled:hover:bg-white';
+    'flex h-11 w-11 items-center justify-center bg-white text-[#0A0A0A] transition-colors duration-150 hover:bg-[#F5F5F5] active:bg-[#E5E5E5] disabled:cursor-not-allowed disabled:opacity-35 disabled:hover:bg-white';
 
   // 44px tap area, 13px text, visible hover / pressed states.
-  const textBtn = `min-h-[44px] items-center gap-2 whitespace-nowrap rounded-lg px-3 text-[13px] font-medium text-[#2A2A2A] transition-colors duration-200 hover:bg-[#F5F5F5] hover:text-[#0A0A0A] active:bg-[#E5E5E5] disabled:cursor-not-allowed disabled:opacity-45 disabled:hover:bg-transparent disabled:hover:text-[#2A2A2A] ${focusRing}`;
+  const textBtn = `min-h-[44px] items-center gap-2 whitespace-nowrap rounded-lg px-3 text-[13px] font-medium text-[#2A2A2A] transition-colors duration-150 hover:bg-[#F5F5F5] hover:text-[#0A0A0A] active:bg-[#E5E5E5] disabled:cursor-not-allowed disabled:opacity-45 disabled:hover:bg-transparent disabled:hover:text-[#2A2A2A] ${focusRing}`;
 
   const saveBtn = (extra: string) => (
     <button
@@ -241,7 +248,7 @@ function CartLine({ item, busy, maxQuantity, onQuantity, onRemove }: LineProps) 
       exit={{ opacity: 0, height: 0, marginBottom: 0 }}
       transition={{ duration: 0.22 }}
       aria-busy={busy || undefined}
-      className="grid grid-cols-[88px_minmax(0,1fr)] gap-x-4 gap-y-4 border-b border-[#E5E5E5] py-6 sm:grid-cols-[112px_minmax(0,1fr)] lg:grid-cols-[minmax(0,1fr)_170px_120px] lg:items-start lg:gap-x-6 lg:py-6"
+      className="grid grid-cols-[88px_minmax(0,1fr)] gap-x-4 gap-y-4 border-b border-[#EEE] py-6 sm:grid-cols-[112px_minmax(0,1fr)] lg:grid-cols-[minmax(0,1fr)_170px_120px] lg:items-start lg:gap-x-6 lg:py-6"
     >
       {/* Product: image + details */}
       <div className="contents lg:flex lg:min-w-0 lg:gap-6">
@@ -259,29 +266,29 @@ function CartLine({ item, busy, maxQuantity, onQuantity, onRemove }: LineProps) 
           {href ? (
             <Link
               href={href}
-              className={`line-clamp-2 block rounded-sm text-base font-semibold uppercase leading-snug tracking-wide text-[#0A0A0A] transition-colors duration-200 hover:underline sm:text-lg ${focusRing}`}
+              className={`line-clamp-2 block rounded-sm text-[15px] font-semibold normal-case leading-snug text-[#0A0A0A] transition-colors duration-150 hover:underline sm:text-base ${focusRing}`}
             >
               {item.name}
             </Link>
           ) : (
-            <span className="line-clamp-2 block text-base font-semibold uppercase leading-snug tracking-wide text-[#0A0A0A] sm:text-lg">
+            <span className="line-clamp-2 block text-[15px] font-semibold normal-case leading-snug text-[#0A0A0A] sm:text-base">
               {item.name}
             </span>
           )}
 
           <div className="mt-2 flex flex-wrap gap-2 text-[13px] text-[#0A0A0A]">
-            <span className="rounded-lg border border-[#E5E5E5] bg-white px-2 py-1">Size: {tidySize(item.size)}</span>
-            <span className="rounded-lg border border-[#E5E5E5] bg-white px-2 py-1">Colour: {tidyColour(item.color)}</span>
+            <span className="rounded-lg border border-[#EEE] bg-white px-2 py-1">Size: {tidySize(item.size)}</span>
+            <span className="rounded-lg border border-[#EEE] bg-white px-2 py-1">Colour: {tidyColour(item.color)}</span>
           </div>
 
           <p className="mt-2 flex flex-wrap items-baseline gap-x-2 text-sm tabular-nums">
             <span className="font-bold text-[#0A0A0A]">{formatINR(item.price)}</span>
             {item.mrp > item.price && (
-              <span className="text-[13px] text-[#2A2A2A] line-through">{formatINR(item.mrp)}</span>
+              <span className="text-[13px] text-[#666] line-through">{formatINR(item.mrp)}</span>
             )}
           </p>
           {saving > 0 && (
-            <p className={`mt-1 text-[13px] font-semibold tabular-nums ${RED}`}>You save {formatINR(saving)}</p>
+            <p className={`mt-1 text-[13px] font-medium tabular-nums ${GREEN}`}>You save {formatINR(saving)}</p>
           )}
 
           {outOfStock ? (
@@ -291,7 +298,7 @@ function CartLine({ item, busy, maxQuantity, onQuantity, onRemove }: LineProps) 
             </p>
           ) : (
             lowStock && (
-              <p className={`mt-2 text-[13px] font-semibold ${RED}`}>Only {maxQuantity} left</p>
+              <p className={`mt-2 text-[13px] font-medium ${maxQuantity <= 2 ? 'text-[#B45309]' : 'text-[#666]'}`}>Only {maxQuantity} left</p>
             )
           )}
 
@@ -323,7 +330,7 @@ function CartLine({ item, busy, maxQuantity, onQuantity, onRemove }: LineProps) 
       <div className="col-span-2 flex items-center justify-between gap-4 lg:contents">
         <div className="flex flex-col items-start gap-2 lg:items-center lg:justify-self-center">
           <div
-            className="flex items-center overflow-hidden rounded-lg border border-[#0A0A0A]"
+            className="flex items-center overflow-hidden rounded-lg border border-[#DDD] transition-colors duration-150 hover:border-[#0A0A0A]"
             role="group"
             aria-label={`Quantity for ${item.name}`}
           >
@@ -332,7 +339,7 @@ function CartLine({ item, busy, maxQuantity, onQuantity, onRemove }: LineProps) 
               onClick={() => onQuantity(item, item.quantity - 1)}
               disabled={busy || outOfStock || item.quantity <= 1}
               aria-label={`Decrease quantity of ${item.name}`}
-              className={`${stepBtn} ${focusRing}`}
+              className={`${stepBtn} ${stepFocus}`}
             >
               <Minus className="h-4 w-4" />
             </button>
@@ -351,7 +358,7 @@ function CartLine({ item, busy, maxQuantity, onQuantity, onRemove }: LineProps) 
               onClick={() => onQuantity(item, item.quantity + 1)}
               disabled={busy || outOfStock || atLimit}
               aria-label={`Increase quantity of ${item.name}`}
-              className={`${stepBtn} ${focusRing}`}
+              className={`${stepBtn} ${stepFocus}`}
             >
               <Plus className="h-4 w-4" />
             </button>
@@ -370,7 +377,7 @@ function CartLine({ item, busy, maxQuantity, onQuantity, onRemove }: LineProps) 
             {formatINR(item.price * item.quantity)}
           </p>
           {item.quantity > 1 && (
-            <p className="text-[13px] tabular-nums text-[#2A2A2A]">
+            <p className="text-[13px] tabular-nums text-[#666]">
               {item.quantity} × {formatINR(item.price)}
             </p>
           )}
@@ -400,23 +407,23 @@ function CouponPanel({
   };
 
   return (
-    <div className="border-t border-[#E5E5E5] pt-6">
-      <p className="text-sm font-bold text-[#0A0A0A]">Promotion code</p>
+    <div className="border-t border-[#EEE] pt-6">
+      <p className="text-sm font-semibold text-[#0A0A0A]">Promotion code</p>
 
       {couponCode ? (
         // Applied: a removable chip replaces the input.
         <div className="mt-4">
           <div
             role="status"
-            className="flex items-center justify-between gap-2 rounded-full border border-[#E5E5E5] bg-white py-1 pl-4 pr-1"
+            className="flex items-center justify-between gap-2 rounded-full border border-[#DDD] bg-white py-1 pl-4 pr-1"
           >
             <div className="flex min-w-0 items-center gap-2">
-              <Check className={`h-4 w-4 shrink-0 ${RED}`} strokeWidth={3} aria-hidden="true" />
+              <Check className={`h-4 w-4 shrink-0 ${GREEN}`} strokeWidth={3} aria-hidden="true" />
               <span className="truncate text-sm font-bold uppercase tracking-[0.12em] text-[#0A0A0A]">
                 {couponCode}
               </span>
               {discount > 0 && (
-                <span className={`shrink-0 text-[13px] font-semibold tabular-nums ${RED}`}>
+                <span className={`shrink-0 text-[13px] font-medium tabular-nums ${GREEN}`}>
                   Saved {formatINR(discount)}
                 </span>
               )}
@@ -438,7 +445,7 @@ function CouponPanel({
         </div>
       ) : signedIn ? (
         <>
-          <p className="mb-4 mt-1 text-[13px] text-[#2A2A2A]">
+          <p className="mb-4 mt-1 text-[13px] text-[#666]">
             Spaces and dashes are removed automatically.
           </p>
           <form
@@ -461,15 +468,15 @@ function CouponPanel({
               autoCapitalize="characters"
               autoComplete="off"
               disabled={applying}
-              className={`h-12 min-w-0 flex-1 rounded-lg border bg-white px-4 text-sm uppercase tracking-wider text-[#0A0A0A] transition-colors duration-200 placeholder:text-[#2A2A2A]/60 focus:border-[#0A0A0A] focus:outline-none focus:ring-1 focus:ring-[#0A0A0A]/60 disabled:opacity-60 ${
-                error ? 'border-[#E10600]' : 'border-[#E5E5E5]'
+              className={`h-12 min-w-0 flex-1 rounded-lg border bg-white px-4 text-sm uppercase tracking-wider text-[#0A0A0A] transition-colors duration-150 placeholder:text-[#666]/70 hover:border-[#0A0A0A] focus:border-[#0A0A0A] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A0A0A] disabled:opacity-60 ${
+                error ? 'border-[#E10600]' : 'border-[#DDD]'
               }`}
             />
             <button
               type="submit"
               disabled={applying || !input.trim()}
               aria-busy={applying}
-              className={`flex h-12 min-w-[88px] shrink-0 items-center justify-center rounded-lg border border-[#0A0A0A] bg-white px-4 text-[13px] font-bold uppercase tracking-[0.14em] text-[#0A0A0A] transition-colors duration-200 hover:bg-[#0A0A0A] hover:text-white active:bg-[#2A2A2A] active:text-white disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:bg-white disabled:hover:text-[#0A0A0A] ${focusRing}`}
+              className={`flex h-12 min-w-[88px] shrink-0 items-center justify-center rounded-lg border border-[#DDD] bg-white px-4 text-[13px] font-bold uppercase tracking-[0.14em] text-[#0A0A0A] transition-colors duration-150 hover:border-[#0A0A0A] active:bg-[#F5F5F5] disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:border-[#DDD] ${focusRing}`}
             >
               {applying ? (
                 <>
@@ -482,7 +489,7 @@ function CouponPanel({
             </button>
           </form>
           <p id="coupon-message" aria-live="polite" className="min-h-0">
-            {applying && <span className="mt-2 block text-[13px] text-[#2A2A2A]">Checking your code…</span>}
+            {applying && <span className="mt-2 block text-[13px] text-[#666]">Checking your code…</span>}
             {error && !applying && (
               <span className={`mt-2 flex items-start gap-2 text-[13px] font-semibold leading-snug ${RED}`}>
                 <CircleAlert className="mt-0.5 h-4 w-4 shrink-0" strokeWidth={2} aria-hidden="true" />
@@ -495,7 +502,7 @@ function CouponPanel({
         <button
           type="button"
           onClick={() => window.dispatchEvent(new Event('ardenby-open-auth'))}
-          className={`mt-4 flex min-h-[48px] w-full items-center justify-center rounded-lg border border-[#E5E5E5] bg-white px-4 text-[13px] font-bold uppercase tracking-[0.16em] text-[#2A2A2A] transition-colors duration-200 hover:border-[#0A0A0A] hover:text-[#0A0A0A] active:bg-[#F5F5F5] ${focusRing}`}
+          className={`mt-4 flex min-h-[48px] w-full items-center justify-center rounded-lg border border-[#DDD] bg-white px-4 text-[13px] font-bold uppercase tracking-[0.16em] text-[#2A2A2A] transition-colors duration-150 hover:border-[#0A0A0A] hover:text-[#0A0A0A] active:bg-[#F5F5F5] ${focusRing}`}
         >
           Sign in to use a coupon
         </button>
@@ -524,7 +531,7 @@ function Recommendations({ exclude }: { exclude: Set<string> }) {
           <Eyebrow>Complete the look</Eyebrow>
           <h2
             id="also-like"
-            className="mt-2 text-2xl font-bold uppercase tracking-wide text-[#0A0A0A] sm:text-3xl"
+            className="mt-2 text-[22px] font-semibold normal-case leading-tight text-[#0A0A0A] sm:text-2xl"
           >
             You may also like
           </h2>
@@ -554,20 +561,20 @@ function Recommendations({ exclude }: { exclude: Set<string> }) {
                     src={p.images[0]}
                     alt={p.name}
                     loading="lazy"
-                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03] motion-reduce:transition-none"
+                    className="h-full w-full object-cover transition-transform duration-200 group-hover:scale-[1.03] motion-reduce:transition-none"
                   />
                   {off > 0 && (
-                    <span className="absolute left-2 top-2 bg-[#E10600] px-2 py-1 text-[13px] font-bold uppercase tracking-wider text-white">
+                    <span className="absolute left-2 top-2 bg-[#0A0A0A] px-2 py-1 text-xs font-semibold uppercase tracking-wider text-white">
                       {off}% OFF
                     </span>
                   )}
                 </div>
                 <div className="pt-4">
-                  <p className="line-clamp-1 text-sm font-semibold text-[#0A0A0A]">{p.name}</p>
+                  <p className="line-clamp-2 text-sm font-medium leading-snug text-[#0A0A0A]">{p.name}</p>
                   <p className="mt-1 flex items-center gap-2 text-sm tabular-nums">
-                    <span className="font-bold text-[#0A0A0A]">{formatINR(p.price)}</span>
+                    <span className="font-semibold text-[#0A0A0A]">{formatINR(p.price)}</span>
                     {p.mrp > p.price && (
-                      <span className="text-[13px] text-[#2A2A2A] line-through">
+                      <span className="text-[13px] text-[#666] line-through">
                         {formatINR(p.mrp)}
                       </span>
                     )}
@@ -586,19 +593,19 @@ function SummaryRow({
   label,
   children,
   strong,
-  red,
+  saving,
 }: {
   label: React.ReactNode;
   children: React.ReactNode;
   strong?: boolean;
-  red?: boolean;
+  saving?: boolean;
 }) {
   return (
     <div className="flex justify-between gap-4">
-      <dt className={strong ? 'font-bold text-[#0A0A0A]' : 'text-[#2A2A2A]'}>{label}</dt>
+      <dt className={strong ? 'font-semibold text-[#0A0A0A]' : 'font-normal text-[#555]'}>{label}</dt>
       <dd
         className={`tabular-nums ${
-          red ? `font-semibold ${RED}` : strong ? 'font-bold text-[#0A0A0A]' : 'text-[#0A0A0A]'
+          saving ? `font-medium ${GREEN}` : strong ? 'font-semibold text-[#0A0A0A]' : 'font-normal text-[#222]'
         }`}
       >
         {children}
@@ -750,7 +757,7 @@ export default function CartPage() {
           </div>
         ) : safeItems.length === 0 ? (
           <>
-            <h1 className="mb-8 border-b border-[#E5E5E5] pb-6 text-3xl font-bold uppercase tracking-wide text-[#0A0A0A] sm:text-4xl">
+            <h1 className="mb-8 border-b border-[#EEE] pb-6 text-[28px] font-semibold normal-case tracking-tight text-[#0A0A0A] sm:text-[32px]">
               Your shopping bag
             </h1>
             <motion.div
@@ -758,10 +765,10 @@ export default function CartPage() {
               animate={{ opacity: 1 }}
               className={`flex flex-col items-center px-6 py-24 text-center sm:py-24 ${CARD}`}
             >
-              <div className="mb-6 flex h-16 w-16 items-center justify-center rounded-full border border-[#E5E5E5] bg-white">
+              <div className="mb-6 flex h-16 w-16 items-center justify-center rounded-full border border-[#EEE] bg-white">
                 <ShoppingBag className="h-7 w-7 text-[#2A2A2A]" strokeWidth={1.5} />
               </div>
-              <h2 className="mb-2 text-2xl font-bold uppercase tracking-wide text-[#0A0A0A] sm:text-3xl">
+              <h2 className="mb-2 text-[22px] font-semibold normal-case text-[#0A0A0A] sm:text-2xl">
                 Your shopping bag is empty
               </h2>
               <p className="mb-8 max-w-sm text-sm text-[#2A2A2A]">
@@ -780,9 +787,9 @@ export default function CartPage() {
           <div className="grid items-start gap-8 lg:grid-cols-[minmax(0,1.7fr)_minmax(340px,1fr)] lg:gap-12">
             <div className="min-w-0">
               <div className="mb-6 flex items-end justify-between gap-x-4 gap-y-2">
-                <h1 className="text-3xl font-bold uppercase leading-none tracking-wide text-[#0A0A0A] sm:text-4xl lg:text-5xl">
+                <h1 className="text-[28px] font-semibold normal-case leading-tight tracking-tight text-[#0A0A0A] sm:text-[32px]">
                   Your shopping bag{' '}
-                  <span className="whitespace-nowrap text-base font-semibold text-[#2A2A2A] sm:text-xl">
+                  <span className="whitespace-nowrap text-sm font-normal text-[#666]">
                     ({itemCount} {itemsLabel})
                   </span>
                 </h1>
@@ -806,14 +813,14 @@ export default function CartPage() {
 
               <div
                 aria-hidden="true"
-                className="hidden grid-cols-[minmax(0,1fr)_170px_120px] gap-x-6 border-b border-[#E5E5E5] pb-4 text-[13px] font-bold uppercase tracking-[0.22em] text-[#2A2A2A] lg:grid"
+                className="hidden grid-cols-[minmax(0,1fr)_170px_120px] gap-x-6 border-b border-[#EEE] pb-4 text-xs font-medium uppercase tracking-[0.12em] text-[#666] lg:grid"
               >
                 <span>Product</span>
                 <span className="text-center">Quantity</span>
                 <span className="text-right">Total</span>
               </div>
 
-              <ul aria-label="Cart items" className="border-t border-[#E5E5E5] lg:border-t-0">
+              <ul aria-label="Cart items" className="border-t border-[#EEE] lg:border-t-0">
                 <AnimatePresence initial={false}>
                   {safeItems.map((item) => (
                     <CartLine
@@ -838,7 +845,7 @@ export default function CartPage() {
 
               <Recommendations exclude={inBag} />
 
-              <ul className="mt-12 grid grid-cols-3 divide-x divide-[#E5E5E5] border-y border-[#E5E5E5]">
+              <ul className="mt-12 grid grid-cols-3 divide-x divide-[#EEE] border-y border-[#EEE]">
                 {[
                   { Icon: ShieldCheck, label: 'Secure checkout' },
                   {
@@ -863,7 +870,7 @@ export default function CartPage() {
             <aside
               aria-label="Order summary"
               // 68px sticky header + 24px breathing room; scrolls inside itself on short screens.
-              className={`${CARD} transition-opacity duration-200 lg:sticky lg:top-[92px] lg:max-h-[calc(100vh-108px)] lg:overflow-y-auto ${
+              className={`${CARD} transition-opacity duration-200 lg:sticky lg:top-[92px] ${
                 busyLines.size > 0 ? 'opacity-70' : ''
               }`}
             >
@@ -875,7 +882,7 @@ export default function CartPage() {
                 aria-controls="order-summary-body"
                 className={`flex w-full items-center justify-between gap-4 rounded-2xl p-4 text-left sm:p-6 lg:hidden ${focusRing}`}
               >
-                <span className="text-lg font-bold uppercase tracking-wide text-[#0A0A0A]">
+                <span className="text-lg font-semibold normal-case text-[#0A0A0A]">
                   Order summary
                 </span>
                 <span className="flex items-center gap-2">
@@ -893,10 +900,10 @@ export default function CartPage() {
                 className={`${summaryOpen ? 'block' : 'hidden'} px-4 pb-6 sm:px-6 lg:block lg:p-6`}
               >
                 <div className="mb-6 hidden items-baseline justify-between lg:flex">
-                  <h2 className="text-2xl font-bold uppercase tracking-wide text-[#0A0A0A]">
+                  <h2 className="text-2xl font-semibold normal-case text-[#0A0A0A]">
                     Order summary
                   </h2>
-                  <span className="text-[13px] text-[#2A2A2A]">
+                  <span className="text-[13px] text-[#666]">
                     {itemCount} {itemsLabel}
                   </span>
                 </div>
@@ -905,16 +912,16 @@ export default function CartPage() {
                 <dl className="space-y-4 text-sm">
                   <SummaryRow label="Bag total (MRP)">{formatINR(bagTotalMrp)}</SummaryRow>
                   {saleSavings > 0 && (
-                    <SummaryRow label="Discount on MRP" red>
+                    <SummaryRow label="Discount on MRP" saving>
                       −{formatINR(saleSavings)}
                     </SummaryRow>
                   )}
                   {memberSavings > 0 && (
-                    <SummaryRow label="Member Savings" red>
+                    <SummaryRow label="Member Savings" saving>
                       −{formatINR(memberSavings)}
                     </SummaryRow>
                   )}
-                  <div className="border-t border-[#E5E5E5] pt-4">
+                  <div className="border-t border-[#EEE] pt-4">
                     <SummaryRow label="Subtotal" strong>
                       {formatINR(subtotal)}
                     </SummaryRow>
@@ -922,7 +929,7 @@ export default function CartPage() {
                   {discount > 0 && (
                     <SummaryRow
                       label={`Coupon${coupon.couponCode ? ` (${coupon.couponCode})` : ''}`}
-                      red
+                      saving
                     >
                       −{formatINR(discount)}
                     </SummaryRow>
@@ -932,7 +939,7 @@ export default function CartPage() {
                       {shipping === 0 ? 'FREE' : formatINR(shipping)}
                     </SummaryRow>
                     {eta && (
-                      <p className="mt-1 text-[13px] text-[#2A2A2A]">Estimated delivery: {eta}</p>
+                      <p className="mt-1 text-[13px] text-[#666]">Estimated delivery: {eta}</p>
                     )}
                   </div>
                   <SummaryRow label={taxIncluded ? 'GST (included in prices)' : 'GST'}>
@@ -953,7 +960,7 @@ export default function CartPage() {
                   <div className="flex items-end justify-between gap-4">
                     <div>
                       <span className="text-base font-bold text-[#0A0A0A]">Total payable</span>
-                      <p className="mt-1 text-[13px] text-[#2A2A2A]">
+                      <p className="mt-1 text-[13px] text-[#666]">
                         {taxIncluded ? 'Inclusive of all taxes' : 'GST and shipping added above'}
                       </p>
                     </div>
@@ -962,7 +969,7 @@ export default function CartPage() {
                     </strong>
                   </div>
                   {totalSavings > 0 && (
-                    <p className={`mt-4 flex items-center gap-2 text-sm font-semibold ${RED}`}>
+                    <p className={`mt-4 flex items-center gap-2 text-sm font-medium ${GREEN}`}>
                       <Tag className="h-4 w-4" strokeWidth={1.75} />
                       You&apos;re saving {formatINR(totalSavings)} on this order
                     </p>
@@ -979,7 +986,7 @@ export default function CartPage() {
                     Proceed to checkout
                     <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 motion-reduce:transition-none" />
                   </Link>
-                  <p className="text-center text-[13px] text-[#2A2A2A]">
+                  <p className="text-center text-[13px] text-[#666]">
                     {hasOutOfStock ? 'Remove out-of-stock items to continue' : 'Secure checkout · 7-day returns'}
                   </p>
                 </div>
@@ -990,10 +997,10 @@ export default function CartPage() {
       </div>
 
       {mounted && safeItems.length > 0 && (
-        <div className="fixed inset-x-0 bottom-0 z-40 border-t border-[#E5E5E5] bg-white lg:hidden">
+        <div className="fixed inset-x-0 bottom-0 z-40 border-t border-[#EEE] bg-white lg:hidden">
           <div className="mx-auto flex max-w-[640px] items-center justify-between gap-4 px-4 pb-[calc(0.75rem+env(safe-area-inset-bottom))] pt-4">
             <div className="min-w-0">
-              <p className="text-[13px] text-[#2A2A2A]">
+              <p className="text-[13px] text-[#666]">
                 Total · {itemCount} {itemsLabel}
               </p>
               <p className="truncate text-xl font-bold tabular-nums text-[#0A0A0A]">

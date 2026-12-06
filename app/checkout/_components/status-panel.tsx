@@ -103,7 +103,7 @@ export function ConfirmedCard({ orderNumber }: { orderNumber: string | null }) {
         <CheckCircle2 className="h-8 w-8" />
       </span>
       <p className="mt-6 text-[13px] font-medium tracking-[0.14em] text-[#6B6B6B]">ORDER CONFIRMATION</p>
-      <h1 className="ck-heading mt-2 text-3xl sm:text-4xl">Order placed</h1>
+      <h1 className="ck-h1 mt-2">Order placed</h1>
       {orderNumber && (
         <p className="mt-4 text-sm font-medium tracking-wider text-[#2A2A2A]">{orderNumber}</p>
       )}

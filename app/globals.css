@@ -1057,3 +1057,9 @@ textarea.kv-input { padding-top: var(--s-3); padding-bottom: var(--s-3); resize:
 /* Wishlist heart: a quick pop when it fills (200-300ms, skipped for reduced motion). */
 @keyframes kv-pop { 0% { transform: scale(0.7); } 55% { transform: scale(1.25); } 100% { transform: scale(1); } }
 .kv-heart-pop { animation: kv-pop 280ms var(--ease) both; }
+
+/* Announcement bar marquee: two identical rows, -50% loops seamlessly */
+.kv-bar-track { animation: kv-marquee 40s linear infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .kv-bar-track { animation: none; }
+}

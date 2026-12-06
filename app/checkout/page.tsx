@@ -17,15 +17,16 @@ import { AddressManager } from './_components/address-manager';
 import { PaymentSection } from './_components/payment-section';
 import { DeliveryOption } from './_components/delivery-option';
 import { SectionCard } from './_components/section-card';
-import { Hero } from './_components/hero';
+import { PageTitle } from './_components/page-title';
 import { Steps } from './_components/steps';
+import { OrderConfirmation, type OrderSnapshot } from './_components/order-confirmation';
 import {
   OrderSummary,
   PlaceOrderButton,
   StickyPayBar,
-  TrustRow,
+  Terms,
 } from './_components/order-summary';
-import { ChangeNotice, ConfirmedCard, StatusPanel, type ChangeNoticeData } from './_components/status-panel';
+import { ChangeNotice, StatusPanel, type ChangeNoticeData } from './_components/status-panel';
 import {
   ApiError,
   apiRequest,
@@ -53,12 +54,12 @@ function CheckoutSkeleton() {
     <Shell>
       <div className="ck-main" aria-busy="true" aria-label="Loading checkout">
         <div className="ck-left">
-          <div className="ck-skel" style={{ height: 300, borderRadius: 20 }} />
-          <div className="ck-skel" style={{ height: 130, borderRadius: 20 }} />
-          <div className="ck-skel" style={{ height: 360, borderRadius: 20 }} />
+          <div className="ck-skel" style={{ height: 300, borderRadius: 0 }} />
+          <div className="ck-skel" style={{ height: 130, borderRadius: 0 }} />
+          <div className="ck-skel" style={{ height: 240, borderRadius: 0 }} />
         </div>
         <div className="ck-aside">
-          <div className="ck-skel" style={{ height: 520, borderRadius: 20 }} />
+          <div className="ck-skel" style={{ height: 520, borderRadius: 0 }} />
         </div>
       </div>
     </Shell>
@@ -136,6 +137,10 @@ function CheckoutPageView() {
   const [selectedAddress, setSelectedAddress] = useState<Address | null>(null);
   const placedWindow = useDeliveryWindow(selectedAddress?.pincode);
   const [notice, setNotice] = useState<ChangeNoticeData | null>(null);
+  // Inline validation message under the address list (replaces a toast that was easy to miss).
+  const [addressError, setAddressError] = useState('');
+  // Frozen copy of what was ordered, shown on the confirmation screen after the bag is cleared.
+  const [snapshot, setSnapshot] = useState<OrderSnapshot | null>(null);
   const online = useOnline();
   // One Idempotency-Key per distinct attempt: a double click, refresh-and-retry or flaky-network resend of the
   // SAME order reuses it (the server then creates only one order); changing address, method or total starts a new one.
@@ -185,6 +190,7 @@ function CheckoutPageView() {
     if (result.status === 'paid') {
       track('order_placed', { method: 'online' });
       setOrderNumber(result.orderNumber);
+      setSnapshot(takeSnapshot(id, result.orderNumber ?? number, 'online'));
       setPendingOrder(null);
       clearCart();
       setPhase('confirmed');
@@ -199,6 +205,24 @@ function CheckoutPageView() {
       fail(`Payment for order ${number} was not completed. Your cart is safe, so you can try again.`);
     }
   };
+
+  const takeSnapshot = (id: string | null, number: string | null, method: 'online' | 'cod'): OrderSnapshot => ({
+    id,
+    number,
+    method,
+    items: [...items],
+    total,
+    address: selectedAddress
+      ? {
+          name: selectedAddress.name,
+          phone: selectedAddress.phone,
+          address: selectedAddress.address,
+          city: selectedAddress.city,
+          state: selectedAddress.state,
+          pincode: selectedAddress.pincode,
+        }
+      : null,
+  });
 
   const retryPayment = async () => {
     if (!pendingOrder || lock.current) return;
@@ -266,6 +290,7 @@ function CheckoutPageView() {
 
       if (!isOnline) {
         track('order_placed', { method: 'cod' });
+        setSnapshot(takeSnapshot(order?.id ?? null, order?.orderNumber ?? null, 'cod'));
         clearCart();
         setPhase('confirmed');
         setPlaced(true);
@@ -319,14 +344,12 @@ function CheckoutPageView() {
     const signedIn = Boolean(localStorage.getItem('ardenby_token'));
 
     if (!selectedAddress) {
-      toast.error(
-        signedIn
-          ? 'Please add or select a delivery address first.'
-          : 'Please sign in and choose a delivery address to place your order.'
-      );
+      setAddressError(signedIn ? 'Select a delivery address to continue.' : 'Sign in and select a delivery address to continue.');
+      document.getElementById('delivery-heading')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
       if (!signedIn) window.dispatchEvent(new Event('ardenby-open-auth'));
       return;
     }
+    setAddressError('');
 
     void placeOrder();
   };
@@ -375,24 +398,13 @@ function CheckoutPageView() {
   if (placed) {
     return (
       <Shell>
-        <CenterCard>
-          <div style={{ display: 'flex', justifyContent: 'center', marginBottom: 28 }}>
-            <Steps placed />
-          </div>
-          <ConfirmedCard orderNumber={orderNumber} />
-          <p style={{ margin: '24px 0 28px', fontSize: 15, lineHeight: 1.6, color: 'var(--ck-g600)' }}>
-            Thank you for shopping with KOVENIK. Your order is confirmed. You can track it anytime from My Orders.
-            {placedWindow.label && <> Estimated delivery: <strong>{placedWindow.label}</strong>.</>}
-          </p>
-          <div style={{ display: 'grid', gap: 12 }}>
-            <Link href="/shop" className="ck-cta">
-              Continue shopping <ArrowRight className="ck-ico-s" aria-hidden />
-            </Link>
-            <Link href="/orders" className="ck-ghost" style={{ minHeight: 52 }}>
-              View my orders
-            </Link>
-          </div>
-        </CenterCard>
+        <div className="ck-done-steps">
+          <Steps placed />
+        </div>
+        <OrderConfirmation
+          snapshot={snapshot ?? { id: null, number: orderNumber, items: [], total: 0, method: 'online', address: null }}
+          eta={placedWindow.label || undefined}
+        />
       </Shell>
     );
   }
@@ -404,7 +416,7 @@ function CheckoutPageView() {
           <span className="ck-icobox" style={{ margin: '0 auto 16px', width: 56, height: 56 }} aria-hidden>
             <ShoppingBag />
           </span>
-          <h1 className="ck-h" style={{ marginBottom: 8 }}>Your bag is empty</h1>
+          <h1 className="ck-h1" style={{ marginBottom: 8 }}>Your bag is empty</h1>
           <p style={{ margin: '0 0 24px', fontSize: 15, color: 'var(--ck-g600)' }}>
             Add something to your bag before heading to checkout.
           </p>
@@ -420,9 +432,11 @@ function CheckoutPageView() {
 
   return (
     <Shell>
-      <Hero itemCount={itemCount} memberShipping={memberCart.freeShipping} savings={totalSavings} />
-
       <form id="checkout-form" onSubmit={onSubmit} className="ck-main" noValidate>
+        <div className="ck-top">
+          <PageTitle itemCount={itemCount} memberShipping={memberCart.freeShipping} savings={totalSavings} />
+        </div>
+
         <div className="ck-left">
           {!online && (
             <p role="alert" className="ck-offline">
@@ -432,19 +446,20 @@ function CheckoutPageView() {
 
           <AddressManager
             selectedAddressId={selectedAddress?.id || null}
+            validationError={addressError}
             onSelect={(address) => {
+              if (address) setAddressError('');
               if (address && address.id !== selectedAddress?.id) track('address_selected', { addressType: address.address_type });
               setSelectedAddress(address);
             }}
           />
 
-          <SectionCard id="delivery-method-heading" number={2} title="Delivery method">
+          <SectionCard id="delivery-method-heading" title="Delivery method">
             <DeliveryOption shipping={shipping} address={selectedAddress} />
           </SectionCard>
 
           <SectionCard
             id="payment-heading"
-            number={3}
             title="Payment"
             aside={
               <span className="ck-card-note">
@@ -470,7 +485,7 @@ function CheckoutPageView() {
             />
           </div>
 
-          <TrustRow className="ck-lg-down" />
+          <Terms className="ck-lg-down" />
         </div>
 
         <aside className="ck-aside" aria-label="Order summary and payment">

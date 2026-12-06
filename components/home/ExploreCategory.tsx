@@ -2,6 +2,8 @@
 
 import { useMemo, useState } from 'react';
 
+import Link from 'next/link';
+
 import type { Product } from '@/types';
 
 import { FilterChips } from './FilterChips';
@@ -21,7 +23,7 @@ interface ExploreCategoryProps {
   onRetry: () => void;
 }
 
-// Only the loading skeleton uses a fixed count; the real grid is not limited.
+// The home grid shows a first taste (these products are already in New Arrivals above); "View all" opens the full list.
 const GRID_LIMIT = 8;
 
 const CHIPS: readonly ChipOption[] = [
@@ -59,15 +61,18 @@ export function ExploreCategory({ products, loading, error, onRetry }: ExploreCa
     return prioritizeNewCollection(products.filter((p) => matches(p, active)));
   }, [products, active]);
 
+  const shown = visible.slice(0, GRID_LIMIT);
+  const viewAllHref = active === 'all' ? '/shop' : active === 'best-seller' ? '/shop?collection=bestSeller' : `/shop?category=${active}`;
+
   return (
     <section aria-labelledby="home-explore" className="w-full bg-kv-bg py-8 md:py-8">
       <div className="mx-auto w-full">
-        <SectionHeader id="home-explore" title="Shop by category" href="/shop" className="kv-gutter" />
+        <SectionHeader id="home-explore" title="Shop by category" href="/shop" align="left" className="kv-gutter" />
         {/* Chip bar stays under the header while the grid scrolls (desktop). */}
         <div className="z-30 border-b border-kv-line bg-kv-bg lg:sticky lg:top-[68px]">
           <FilterChips options={chips}active={active} onChange={setActive} label="Filter products" />
         </div>
-        <div className="px-4 pt-6 md:px-0 md:pt-6">
+        <div className="px-2 pt-4 md:px-0 md:pt-6">
 
         {error && !loading ? (
           <div role="status" className="flex flex-col items-center gap-4 py-8 text-center">
@@ -81,18 +86,29 @@ export function ExploreCategory({ products, loading, error, onRetry }: ExploreCa
             </button>
           </div>
         ) : loading ? (
-          <div className="grid grid-cols-2 gap-x-4 gap-y-8 md:grid-cols-3 md:gap-x-4 md:gap-y-8 lg:grid-cols-4 min-[1600px]:grid-cols-5">
+          <div className="grid grid-cols-2 gap-x-2 gap-y-6 md:grid-cols-3 md:gap-x-4 md:gap-y-8 lg:grid-cols-4 min-[1600px]:grid-cols-5">
             {Array.from({ length: GRID_LIMIT }).map((_, i) => (
               <ProductSkeletonCard key={i} />
             ))}
           </div>
         ) : visible.length > 0 ? (
-          <div className="grid grid-cols-2 gap-x-4 gap-y-8 md:grid-cols-3 md:gap-x-4 md:gap-y-8 lg:grid-cols-4 min-[1600px]:grid-cols-5">
-            {visible.map((product) => (
+          <div className="grid grid-cols-2 gap-x-2 gap-y-6 md:grid-cols-3 md:gap-x-4 md:gap-y-8 lg:grid-cols-4 min-[1600px]:grid-cols-5">
+            {shown.map((product) => (
               <ProductCard key={product.id} product={product} variant="catalog" />
             ))}
           </div>
-        ) : (
+        ) : null}
+        {!error && !loading && visible.length > GRID_LIMIT ? (
+          <div className="mt-8 flex justify-center md:mt-10">
+            <Link
+              href={viewAllHref}
+              className="inline-flex min-h-[48px] items-center bg-kv-ink px-8 text-[14px] font-bold uppercase tracking-[0.12em] text-white transition-colors hover:bg-[#E10600] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-kv-ink"
+            >
+              View all {visible.length} pieces
+            </Link>
+          </div>
+        ) : null}
+        {!error && !loading && visible.length === 0 ? (
           <div role="status" className="flex min-h-[200px] flex-col items-center justify-center bg-kv-band px-4 text-center">
             <p className="kv-h text-[22px] font-semibold uppercase tracking-[0.06em] text-kv-ink">No products found</p>
             <p className="mt-1 text-[16px] text-kv-sub">Nothing in this category yet.</p>
@@ -104,7 +120,7 @@ export function ExploreCategory({ products, loading, error, onRetry }: ExploreCa
               View all pieces
             </button>
           </div>
-        )}
+        ) : null}
         </div>
       </div>
     </section>

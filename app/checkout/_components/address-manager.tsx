@@ -138,7 +138,7 @@ function AddressModal({
         role="dialog"
         aria-modal="true"
         aria-labelledby="address-modal-title"
-        className="flex w-full max-w-xl flex-col overflow-hidden rounded-2xl border-2 border-[#0A0A0A] bg-white md:max-w-5xl"
+        className="flex w-full max-w-xl flex-col overflow-hidden rounded-xl border border-[#E5E7EB] bg-white md:max-w-5xl"
         style={{ maxHeight: 'calc(100dvh - 1.5rem)' }}
       >
         <div className="flex shrink-0 items-center justify-between border-b border-[#E5E5E5] px-6 py-4 sm:px-6">
@@ -290,13 +290,20 @@ function AddressModal({
   return createPortal(modal, document.body);
 }
 
+// Rows shown before "Show more".
+const VISIBLE_ADDRESSES = 2;
+
 export function AddressManager({
   selectedAddressId,
   onSelect,
+  validationError,
 }: {
   selectedAddressId: string | null;
   onSelect: (address: Address | null) => void;
+  /** Inline message from the checkout form, e.g. "Select a delivery address". */
+  validationError?: string;
 }) {
+  const [showAll, setShowAll] = useState(false);
   const [addresses, setAddresses] = useState<Address[]>([]);
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
@@ -456,15 +463,23 @@ export function AddressManager({
 
   const needsSignIn = /sign in/i.test(error);
 
+  // Max two rows until "Show more"; the selected address is always visible.
+  const hidden = Math.max(0, addresses.length - VISIBLE_ADDRESSES);
+  let visible = addresses;
+  if (!showAll && hidden > 0) {
+    visible = addresses.slice(0, VISIBLE_ADDRESSES);
+    const selected = addresses.find((a) => a.id === selectedAddressId);
+    if (selected && !visible.includes(selected)) visible = [visible[0], selected];
+  }
+
   return (
     <>
       <SectionCard
         id="delivery-heading"
-        number={1}
         title="Delivery address"
         aside={
-          <button type="button" onClick={openAdd} className="ck-ghost ck-md-up">
-            <Plus className="ck-ico-s" aria-hidden /> Add new
+          <button type="button" onClick={openAdd} className="ck-textbtn">
+            <Plus className="ck-ico-s" aria-hidden /> Add new address
           </button>
         }
       >
@@ -472,7 +487,7 @@ export function AddressManager({
         {error && (
           <div
             role="alert"
-            className="mb-4 flex flex-wrap items-center justify-between gap-4 rounded-md border-2 border-[#E10600] bg-white px-4 py-4 text-[15px] font-semibold text-[#E10600]"
+            className="mb-4 flex flex-wrap items-center justify-between gap-4 rounded-lg border border-[#E10600] bg-white px-4 py-4 text-[14px] font-medium text-[#E10600]"
           >
             <span className="flex items-center gap-2">
               <AlertCircle className="h-4 w-4 shrink-0" />
@@ -500,18 +515,18 @@ export function AddressManager({
         )}
 
         {loading ? (
-          <div className="ck-grid-2" aria-busy="true" aria-label="Loading addresses">
-            <div className="ck-skel" style={{ height: 168, borderRadius: 14 }} />
-            <div className="ck-skel" style={{ height: 168, borderRadius: 14 }} />
+          <div className="ck-stack" aria-busy="true" aria-label="Loading addresses">
+            <div className="ck-skel" style={{ height: 96, borderRadius: 0 }} />
+            <div className="ck-skel" style={{ height: 96, borderRadius: 0 }} />
           </div>
         ) : (
           <>
-            <div role="radiogroup" aria-label="Delivery address" className="ck-grid-2">
-              {addresses.map((a) => {
+            <div role="radiogroup" aria-label="Delivery address" aria-describedby={validationError ? 'address-validation' : undefined} className="ck-stack">
+              {visible.map((a) => {
                 const on = selectedAddressId === a.id;
 
                 return (
-                  <div key={a.id} className="ck-opt" data-on={on}>
+                  <div key={a.id} className="ck-opt ck-opt-addr" data-on={on}>
                     <label className="ck-opt-label">
                       <input
                         type="radio"
@@ -524,7 +539,7 @@ export function AddressManager({
                         <span className="ck-opt-row" style={{ flexWrap: 'wrap', gap: 8 }}>
                           <span className="ck-opt-title">{a.name}</span>
                           <span className="ck-pill">{a.address_type || 'Address'}</span>
-                          {Boolean(a.is_default) && <span className="ck-pill-dark">Default</span>}
+                          {Boolean(a.is_default) && <span className="ck-pill ck-pill-default">Default</span>}
                         </span>
                         <span className="ck-opt-text" style={{ display: 'block' }}>
                           {a.address}
@@ -560,13 +575,21 @@ export function AddressManager({
               })}
             </div>
 
+            {hidden > 0 && (
+              <button type="button" className="ck-link ck-more" aria-expanded={showAll} onClick={() => setShowAll((v) => !v)}>
+                {showAll ? 'Show fewer addresses' : `Show ${hidden} more ${hidden === 1 ? 'address' : 'addresses'}`}
+              </button>
+            )}
+
             {addresses.length === 0 && !error && (
               <p className="ck-note" style={{ marginTop: 0 }}>You have no saved address yet. Add one to continue.</p>
             )}
 
-            <button type="button" onClick={openAdd} className="ck-add ck-add-wide ck-md-down">
-              <Plus className="ck-ico-s" aria-hidden /> Add new address
-            </button>
+            {validationError && (
+              <p id="address-validation" role="alert" className="ck-field-error">
+                <AlertCircle className="ck-ico-s" aria-hidden /> {validationError}
+              </p>
+            )}
           </>
         )}
       </SectionCard>

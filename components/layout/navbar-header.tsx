@@ -36,7 +36,7 @@ const desktopLinks = PRIMARY_LINKS.filter((l) => DESKTOP_NAV_KEYS.includes(l.key
 const ICON_BTN =
   'relative flex h-11 w-11 shrink-0 items-center justify-center text-kv-ink transition-colors hover:text-kv-gold-text focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-kv-ink';
 const BADGE =
-  'absolute right-0 top-0 flex h-5 min-w-[20px] items-center justify-center rounded-full bg-kv-gold px-1 text-[13px] font-bold leading-none text-white';
+  'absolute right-0.5 top-1 flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-kv-gold px-1 text-[11px] font-bold leading-none text-white';
 
 /* Reports ?category= / ?collection=. Isolated in a Suspense boundary so
  * useSearchParams never forces the rest of the app into client rendering. */
@@ -64,6 +64,7 @@ export function NavbarHeader({
   closeCart,
 }: NavbarHeaderProps) {
   const pathname = usePathname() ?? '';
+  const [searchOpen, setSearchOpen] = useState(false);
   const [category, setCategory] = useState<string | null>(null);
   const [collection, setCollection] = useState<string | null>(null);
   const [sort, setSort] = useState<string | null>(null);
@@ -194,34 +195,26 @@ export function NavbarHeader({
 
         {/* ===================== MOBILE / TABLET ===================== */}
         <div className="lg:hidden">
-          <div className="flex h-14 items-center justify-between pl-1 pr-2">
-            <div className="flex min-w-0 items-center">
+          <div className="grid h-16 grid-cols-[1fr_auto_1fr] items-center px-3">
+            <div className="flex items-center gap-1">
               {hamburger}
-              {logo('sm')}
+              <button
+                type="button"
+                onClick={() => setSearchOpen((o) => !o)}
+                aria-label="Search"
+                aria-expanded={searchOpen}
+                className={ICON_BTN}
+              >
+                <Search className="h-[22px] w-[22px]" strokeWidth={1.6} />
+              </button>
             </div>
-            <div className="flex items-center">
+            <div className="justify-self-center">{logo('sm')}</div>
+            <div className="flex items-center gap-1 justify-self-end">
               {iconButtons(false)}
             </div>
           </div>
 
-          <div className="px-4 pb-2">{searchForm('m')}</div>
-
-          <nav aria-label="Departments" className="kv-rail flex overflow-x-auto border-t border-kv-line px-2">
-            {PRIMARY_LINKS.filter((l) => l.key !== 'collections' && (l.key !== 'plus-size' || plusSize)).map((link) => {
-              const active = activeKey(link.key);
-              return (
-                <Link
-                  key={link.key}
-                  href={link.href}
-                  aria-current={active ? 'page' : undefined}
-                  className="relative flex h-12 shrink-0 items-center px-4 text-[16px] font-semibold uppercase tracking-[0.06em] text-kv-ink"
-                >
-                  {link.label}
-                  {active && <span aria-hidden="true" className="absolute inset-x-3 bottom-0 h-[3px] bg-kv-gold" />}
-                </Link>
-              );
-            })}
-          </nav>
+          {searchOpen && <div className="px-4 pb-3">{searchForm('m')}</div>}
         </div>
       </header>
     </>

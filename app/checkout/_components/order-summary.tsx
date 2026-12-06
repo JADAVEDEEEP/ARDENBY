@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { useState } from 'react';
-import { ChevronDown, Headset, Loader2, Lock, RotateCcw, ShieldCheck, ShoppingBag, Tag, X } from 'lucide-react';
+import { Check, ChevronDown, Headset, Loader2, Lock, RotateCcw, ShieldCheck, ShoppingBag, X } from 'lucide-react';
 import { formatINR } from '@/lib/format';
 import type { CartItem } from '@/types';
 
@@ -48,10 +48,10 @@ function PromoField({ promo }: { promo: PromoControls }) {
 
   if (promo.couponCode) {
     return (
-      <div className="ck-promo-applied">
+      <div className="ck-promo-applied" role="status">
         <span style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-          <Tag className="ck-ico-s" aria-hidden /> {promo.couponCode}
-          <span style={{ fontWeight: 500 }}>applied</span>
+          <Check className="ck-ico-s ck-green" aria-hidden /> {promo.couponCode}
+          <span style={{ fontWeight: 400 }}>applied</span>
         </span>
         <button type="button" onClick={promo.remove} aria-label="Remove coupon" className="ck-link" style={{ minWidth: 44, textDecoration: 'none' }}>
           <X className="ck-ico-s" aria-hidden />
@@ -64,7 +64,7 @@ function PromoField({ promo }: { promo: PromoControls }) {
     <div>
       <div className="ck-promo">
         <label>
-          <span className="sr-only">Promo code</span>
+          <span className="ck-field-label">Promo code</span>
           <input
             value={code}
             onChange={(e) => {
@@ -78,7 +78,8 @@ function PromoField({ promo }: { promo: PromoControls }) {
                 void submit();
               }
             }}
-            placeholder="Promo code"
+            placeholder="Enter code"
+            aria-label="Promo code"
             autoComplete="off"
             aria-invalid={Boolean(promo.error)}
             aria-describedby={promo.error ? 'promo-error' : undefined}
@@ -86,7 +87,7 @@ function PromoField({ promo }: { promo: PromoControls }) {
           />
         </label>
         <button type="button" onClick={() => void submit()} disabled={promo.applying || !code.trim()} className="ck-apply">
-          {promo.applying ? <Loader2 className="ck-ico-s animate-spin" aria-label="Applying" /> : 'APPLY'}
+          {promo.applying ? <Loader2 className="ck-ico-s animate-spin" aria-label="Applying" /> : 'Apply'}
         </button>
       </div>
       {promo.error && (
@@ -98,7 +99,7 @@ function PromoField({ promo }: { promo: PromoControls }) {
   );
 }
 
-function Line({ label, value, tone, strong }: { label: string; value: string; tone?: 'red'; strong?: boolean }) {
+function Line({ label, value, tone, strong }: { label: string; value: string; tone?: 'green'; strong?: boolean }) {
   return (
     <div className="ck-line" data-tone={tone} data-strong={strong || undefined}>
       <dt>{label}</dt>
@@ -109,15 +110,15 @@ function Line({ label, value, tone, strong }: { label: string; value: string; to
 
 function PriceLines({ pricing, couponCode }: { pricing: SummaryPricing; couponCode: string | null }) {
   return (
-    <dl className="ck-lines">
+    <dl className="ck-lines" aria-live="polite">
       <Line label="Bag total (MRP)" value={formatINR(pricing.mrpTotal)} />
       {pricing.memberSavings > 0 && (
-        <Line label={`KOVENIK member savings`} value={`−${formatINR(pricing.memberSavings)}`} tone="red" />
+        <Line label="KOVENIK member savings" value={`−${formatINR(pricing.memberSavings)}`} tone="green" />
       )}
-      {pricing.saleSavings > 0 && <Line label="Discount on MRP" value={`−${formatINR(pricing.saleSavings)}`} tone="red" />}
+      {pricing.saleSavings > 0 && <Line label="Discount on MRP" value={`−${formatINR(pricing.saleSavings)}`} tone="green" />}
       <Line label="Subtotal" value={formatINR(pricing.subtotal)} strong />
       {pricing.discount > 0 && (
-        <Line label={`Coupon${couponCode ? ` (${couponCode})` : ''}`} value={`−${formatINR(pricing.discount)}`} tone="red" />
+        <Line label={`Coupon${couponCode ? ` (${couponCode})` : ''}`} value={`−${formatINR(pricing.discount)}`} tone="green" />
       )}
       <Line label="Shipping" value={pricing.shipping === 0 ? 'FREE' : formatINR(pricing.shipping)} />
       <Line label={pricing.taxIncluded ? 'GST (included in prices)' : 'GST'} value={formatINR(pricing.gst)} />
@@ -166,6 +167,15 @@ export function TrustRow({ className = '' }: { className?: string }) {
   );
 }
 
+/** Terms line shown under Place order (also reused above the mobile pay bar). */
+export function Terms({ className = '' }: { className?: string }) {
+  return (
+    <p className={`ck-terms ${className}`}>
+      By placing your order you agree to our <Link href="/terms">Terms</Link> and <Link href="/privacy">Privacy Policy</Link>.
+    </p>
+  );
+}
+
 /**
  * One summary for every screen size. Desktop: always open, sticky in the right column.
  * Mobile: collapsible card shown first and open by default.
@@ -183,7 +193,7 @@ export function OrderSummary({
   promo: PromoControls;
   cta: React.ReactNode;
 }) {
-  const [open, setOpen] = useState(true);
+  const [open, setOpen] = useState(false);
 
   return (
     <section aria-labelledby="summary-heading" className="ck-panel">
@@ -200,8 +210,9 @@ export function OrderSummary({
           aria-controls="ck-summary-body"
           onClick={() => setOpen((v) => !v)}
         >
-          <span className="ck-h" style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'baseline', gap: '2px 8px' }}>
-            Order summary <span className="ck-sum-count">· {itemsLabel(pricing.itemCount)}</span>
+          <span className="ck-sum-toggle-label">
+            <ShoppingBag className="ck-ico-s" aria-hidden />
+            {open ? 'Hide' : 'Show'} order summary
           </span>
           <span style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
             <span className="ck-sum-total-sm">{formatINR(pricing.total)}</span>
@@ -212,7 +223,7 @@ export function OrderSummary({
 
       <div id="ck-summary-body" className="ck-collapse" data-open={open}>
         <div className="ck-sum-in">
-          <ul className="ck-items" style={{ marginTop: 20 }}>
+          <ul className="ck-items">
             {items.map((item) => {
               const lineMrp = (item.mrp || 0) * item.quantity;
               const linePrice = item.price * item.quantity;
@@ -265,17 +276,14 @@ export function OrderSummary({
 
           {pricing.totalSavings > 0 && (
             <p className="ck-save">
-              <Tag className="ck-ico-s" aria-hidden /> You save {formatINR(pricing.totalSavings)} on this order
+              You save {formatINR(pricing.totalSavings)} on this order
             </p>
           )}
 
           <div className="ck-pay-wrap ck-lg-up">{cta}</div>
-          <p className="ck-terms">
-            By placing your order you agree to our <Link href="/terms">Terms</Link> and{' '}
-            <Link href="/privacy">Privacy Policy</Link>.
-          </p>
+          <Terms className="ck-lg-up" />
 
-          <div className="ck-trust-in ck-lg-up">
+          <div className="ck-trust-in">
             <TrustRow />
           </div>
         </div>

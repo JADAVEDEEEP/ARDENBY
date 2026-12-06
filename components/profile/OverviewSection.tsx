@@ -11,7 +11,7 @@ type ProfileState = ReturnType<typeof useProfile>;
 function PanelHead({ title, sub, action }: { title: string; sub?: string; action?: React.ReactNode }) {
   return (
     <div className="flex flex-wrap items-start justify-between gap-4">
-      <div>
+      <div className="min-w-0">
         <h2 className="kv-display text-[24px] sm:text-[28px]">{title}</h2>
         {sub && <p className="mt-1 text-[15px] text-[#2A2A2A]">{sub}</p>}
       </div>
@@ -111,13 +111,13 @@ export function OverviewSection({ profile }: { profile: ProfileState }) {
       <h2 className="kv-display text-[30px] sm:text-[36px]">Overview</h2>
 
       {/* ---------- summary cards ---------- */}
-      <div className="grid grid-cols-2 gap-4 lg:grid-cols-4 lg:gap-6">
+      <div className="grid grid-cols-[repeat(2,minmax(0,1fr))] gap-3 lg:grid-cols-4 lg:gap-6">
         {stats.map((s) => (
           <button
             key={s.title}
             type="button"
             onClick={() => go(s.section)}
-            className="kv-inner group flex min-h-[44px] w-full flex-col p-4 text-left transition hover:border-[#0A0A0A] lg:p-6"
+            className="kv-inner group flex min-h-[44px] w-full min-w-0 flex-col p-4 text-left transition hover:border-[#0A0A0A] lg:p-6"
           >
             <span className="flex items-center justify-between">
               <IconDisc icon={s.icon} size={40} />
@@ -135,8 +135,8 @@ export function OverviewSection({ profile }: { profile: ProfileState }) {
       </div>
 
       {/* ---------- recent orders + wishlist ---------- */}
-      <div className="grid gap-6 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:gap-8">
-        <section className="kv-inner p-6 sm:p-6" aria-labelledby="recent-orders">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:gap-8">
+        <section className="kv-inner min-w-0 p-4 sm:p-6" aria-labelledby="recent-orders">
           <PanelHead
             title="Recent orders"
             sub="Track, return or reorder your pieces"
@@ -193,7 +193,7 @@ export function OverviewSection({ profile }: { profile: ProfileState }) {
           )}
         </section>
 
-        <section className="kv-inner p-6 sm:p-6" aria-labelledby="wishlist-preview">
+        <section className="kv-inner min-w-0 p-4 sm:p-6" aria-labelledby="wishlist-preview">
           <PanelHead
             title="Wishlist"
             sub={`${wishlist.length} saved ${wishlist.length === 1 ? 'piece' : 'pieces'}`}
@@ -243,7 +243,7 @@ export function OverviewSection({ profile }: { profile: ProfileState }) {
       </div>
 
       {/* ---------- offer + personal details ---------- */}
-      <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)] lg:gap-8">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)] lg:gap-8">
         <section aria-label="Your offer" className="kv-inner flex min-w-0 overflow-hidden">
           {coupon ? (
             <>

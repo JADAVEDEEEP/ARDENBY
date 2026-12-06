@@ -5,7 +5,6 @@ import { useMemo } from 'react';
 import { CollectionGrid } from '@/components/home/CollectionGrid';
 import { ExploreCategory } from '@/components/home/ExploreCategory';
 import { HeroCarousel } from '@/components/home/HeroCarousel';
-import { MobileCategoryIcons } from '@/components/home/MobileCategoryIcons';
 import { MembershipBanner } from '@/components/home/MembershipBanner';
 import { Newsletter } from '@/components/home/Newsletter';
 import { ProductRail } from '@/components/home/ProductRail';
@@ -26,7 +25,6 @@ export default function HomePage() {
   return (
     <>
       <div className="kv-flat w-full overflow-x-clip bg-kv-bg">
-        <MobileCategoryIcons />
         <HeroCarousel products={products} loading={loading} />
         <USPStrip />
         <ProductRail

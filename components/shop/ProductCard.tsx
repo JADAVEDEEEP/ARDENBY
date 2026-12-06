@@ -12,7 +12,7 @@ import { useWishlistStore } from '@/store/wishlist-store';
 import { useCartStore } from '@/store/cart-store';
 import { WishlistLoginModal } from '@/components/product/product-card';
 import { RatingLink } from '@/components/product/rating-link';
-import { MemberPriceTag } from '@/components/membership/member-price-tag';
+import { useProductMemberPrice } from '@/components/membership/member-price-tag';
 import type { ToastPush } from '@/app/shop/shop-ui';
 import {
   focusQty,
@@ -106,6 +106,7 @@ export function ProductCard({
   const [panelOpen, setPanelOpen] = useState(false);
 
   const price: number = product.price;
+  const memberInfo = useProductMemberPrice(product.id, price);
   const mrp: number | undefined = product.mrp && product.mrp > price ? product.mrp : undefined;
   const pct = discountPct(product);
   const href = `/product/${product.slug}`;
@@ -395,12 +396,20 @@ export function ProductCard({
           )}
           <ColourDots colors={colors} status={colorStatus} onRetry={() => onRetryColors(product)} />
         </div>
-        <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[16px] lg:text-[17px]">
-          <span className={cn('whitespace-nowrap font-bold', unavailable ? 'text-[var(--muted)]' : 'text-[var(--ink)]')}>{formatINR(price)}</span>
-          {mrp && <span className="whitespace-nowrap text-[13px] text-[var(--soft)] line-through lg:text-[14px]">{formatINR(mrp)}</span>}
-          {pct > 0 && <span className="whitespace-nowrap text-[13px] font-semibold text-[var(--gold)] lg:text-[14px]">{pct}% OFF</span>}
-        </div>
-        <MemberPriceTag productId={product.id} price={price} pill className="mt-0 gap-x-2 px-2 text-[13px]" />
+        {memberInfo ? (
+          <div className="flex flex-nowrap items-center gap-x-2">
+            <span className="inline-flex min-w-0 items-center gap-1 whitespace-nowrap rounded-[4px] bg-gradient-to-r from-[#FDE3E1] via-[#F6EEEC] to-[#F2F2F2] px-1.5 py-[3px] text-[11px] font-medium leading-4 text-[var(--ink)] md:px-2 md:text-[13px]">
+              Member Price <strong className="font-bold tabular-nums">{formatINR(Math.round(memberInfo.memberPrice))}</strong>
+            </span>
+            <span className="whitespace-nowrap text-[11px] leading-4 text-[var(--ink)] line-through opacity-40 md:text-[13px]">{formatINR(price)}</span>
+          </div>
+        ) : (
+          <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[16px] lg:text-[17px]">
+            <span className={cn('whitespace-nowrap font-bold', unavailable ? 'text-[var(--muted)]' : 'text-[var(--ink)]')}>{formatINR(price)}</span>
+            {mrp && <span className="whitespace-nowrap text-[13px] text-[var(--soft)] line-through lg:text-[14px]">{formatINR(mrp)}</span>}
+            {pct > 0 && <span className="whitespace-nowrap text-[13px] font-semibold text-[var(--gold)] lg:text-[14px]">{pct}% OFF</span>}
+          </div>
+        )}
         {/* Rating sits last (pinned to the bottom so rows line up); no extra padding, so no dead space below. */}
         <div className="mt-auto">
           <RatingLink slug={product.slug} rating={product.rating} reviewCount={product.reviewCount} />

@@ -164,7 +164,7 @@ function ProfilePageView() {
 
   return (
     <>
-      <main className="kv-page min-h-screen pb-16 pt-6 text-[#0A0A0A] lg:pt-8">
+      <main className="kv-page min-h-screen overflow-x-clip pb-16 pt-6 text-[#0A0A0A] lg:pt-8">
         <div className="mx-auto max-w-[1280px] px-4 lg:px-8">
           {isOverview ? (
             <>
@@ -273,7 +273,7 @@ function ProfilePageView() {
           </div>
 
           {/* ================= BODY ================= */}
-          <div className="mt-6 grid items-start gap-8 lg:mt-8 lg:grid-cols-[280px_minmax(0,1fr)]">
+          <div className="mt-6 grid grid-cols-1 items-start gap-8 lg:mt-8 lg:grid-cols-[280px_minmax(0,1fr)]">
             {/* SIDEBAR (desktop only) */}
             <aside className="hidden space-y-6 lg:sticky lg:top-24 lg:block">
               <div className="rounded-md border border-[#E5E5E5] bg-white p-4">

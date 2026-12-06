@@ -37,7 +37,7 @@ export function ProductSkeletonCard() {
 /* Gap is 16px (gap-4). Mobile: 44% cards peek the next one. Tablet: 3 across. 1024px+: 4. 1600px+: 5.
  * Widths subtract the gaps: n columns have (n - 1) gaps of 16px. */
 const ITEM =
-  'w-[44%] shrink-0 md:w-[calc((100%-32px)/3)] lg:w-[calc((100%-48px)/4)] min-[1600px]:w-[calc((100%-64px)/5)]';
+  'w-[46%] shrink-0 md:w-[calc((100%-32px)/3)] lg:w-[calc((100%-48px)/4)] min-[1600px]:w-[calc((100%-64px)/5)]';
 
 /** Full-width horizontal carousel: scroll-snap, swipe/drag on touch, round arrows from tablet up, dots below. */
 export function ProductRail({ id, title, products, loading, error, onRetry, href }: ProductRailProps) {
@@ -84,7 +84,7 @@ export function ProductRail({ id, title, products, loading, error, onRetry, href
 
   return (
     <section aria-labelledby={id} className="mx-auto w-full bg-kv-bg py-8 md:py-12">
-      <SectionHeader id={id} title={title} href={href} className="kv-gutter" />
+      <SectionHeader id={id} title={title} href={href} align="left-mobile" className="kv-gutter" />
 
       {error && !loading ? (
         <div role="status" className="flex flex-col items-center gap-4 py-12 text-center">
@@ -119,7 +119,7 @@ export function ProductRail({ id, title, products, loading, error, onRetry, href
           <ul
             ref={track}
             onScroll={update}
-            className="kv-rail kv-gutter flex gap-4 overflow-x-auto pb-1 !pl-0 [scroll-padding-inline-end:clamp(16px,3vw,48px)]"
+            className="kv-rail flex gap-2 overflow-x-auto px-2 pb-1 [scroll-padding-inline:8px] md:gap-4 md:px-[clamp(16px,3vw,48px)] md:!pl-0 md:[scroll-padding-inline-end:clamp(16px,3vw,48px)]"
           >
             {loading
               ? Array.from({ length: 4 }).map((_, i) => (

@@ -26,14 +26,16 @@ export type LogoName = keyof typeof LOGOS;
 
 const CHIP = 'inline-flex h-9 shrink-0 items-center justify-center rounded-md border border-[#E5E5E5] bg-white px-2';
 
+const SMALL_CHIP = 'inline-flex h-7 shrink-0 items-center justify-center rounded-md border border-[#E5E7EB] bg-white px-1.5';
+
 /** Full-colour brand logo, 20-24px tall, on a white chip with a 1px #E5E5E5 border. */
-export function LogoChip({ name, tall = false }: { name: LogoName; tall?: boolean }) {
+export function LogoChip({ name, tall = false, small = false }: { name: LogoName; tall?: boolean; small?: boolean }) {
   const { alt, ratio } = LOGOS[name];
-  const h = tall ? 24 : 20;
+  const h = small ? 14 : tall ? 24 : 20;
   const w = Math.min(64, Math.round(h * ratio));
   const height = Math.round(w / ratio);
   return (
-    <span className={CHIP}>
+    <span className={small ? SMALL_CHIP : CHIP}>
       <Image
         src={`/payment-icons/${name}.svg`}
         alt={alt}
