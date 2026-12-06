@@ -385,6 +385,9 @@ export default function ProductPage() {
         return;
       }
 
+      // Show the product now; related products stream in afterwards.
+      setLoading(false);
+
       // Related products: live category endpoint first, static source as fallback.
       try {
         const category =
@@ -1492,7 +1495,7 @@ export default function ProductPage() {
 
       {/* MOBILE STICKY BAR: price + Add to cart; hides at the footer */}
       {!footerInView && (
-        <div className="fixed inset-x-0 bottom-[calc(5.25rem+env(safe-area-inset-bottom))] z-40 border-t border-[#E5E5E5] bg-white px-4 py-3 md:bottom-0 md:pb-[calc(0.75rem+env(safe-area-inset-bottom))] lg:hidden">
+        <div className="fixed inset-x-0 bottom-0 z-40 border-t border-[#E5E5E5] bg-white px-4 pt-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] lg:hidden">
           <div className="mx-auto flex max-w-xl items-center gap-3">
             <div className="min-w-0 shrink-0">
               <p className="text-[18px] font-bold leading-none text-[var(--ink)]">{formatINR(price)}</p>

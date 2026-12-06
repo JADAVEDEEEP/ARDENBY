@@ -496,7 +496,7 @@ export const useCartStore = create<CartState>()((set, get) => ({
     if (!item.variantId) return false;
 
     try {
-      await cartApiRequest('/api/cart/items', {
+      const added = await cartApiRequest('/api/cart/items', {
         method: 'POST',
         body: JSON.stringify({
           product_id: item.productId,
@@ -505,7 +505,13 @@ export const useCartStore = create<CartState>()((set, get) => ({
         }),
       });
 
-      const { items: serverItems } = await fetchServerCart();
+      // The add response already carries the updated cart: one round trip, not two.
+      const fromResponse = Array.isArray(added?.items)
+        ? extractCartItems(added)
+            .map(normalizeServerCartItem)
+            .filter((i): i is CartItem => i !== null)
+        : null;
+      const serverItems = fromResponse ?? (await fetchServerCart()).items;
       if (getToken() !== token) return false;
 
       set({ items: serverItems });

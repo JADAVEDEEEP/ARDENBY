@@ -2,7 +2,6 @@
 
 import { useMemo, useState } from 'react';
 
-import Link from 'next/link';
 
 import type { Product } from '@/types';
 
@@ -61,8 +60,8 @@ export function ExploreCategory({ products, loading, error, onRetry }: ExploreCa
     return prioritizeNewCollection(products.filter((p) => matches(p, active)));
   }, [products, active]);
 
-  const shown = visible.slice(0, GRID_LIMIT);
-  const viewAllHref = active === 'all' ? '/shop' : active === 'best-seller' ? '/shop?collection=bestSeller' : `/shop?category=${active}`;
+  const shown = visible;
+  
 
   return (
     <section aria-labelledby="home-explore" className="w-full bg-kv-bg py-8 md:py-8">
@@ -96,16 +95,6 @@ export function ExploreCategory({ products, loading, error, onRetry }: ExploreCa
             {shown.map((product) => (
               <ProductCard key={product.id} product={product} variant="catalog" />
             ))}
-          </div>
-        ) : null}
-        {!error && !loading && visible.length > GRID_LIMIT ? (
-          <div className="mt-8 flex justify-center md:mt-10">
-            <Link
-              href={viewAllHref}
-              className="inline-flex min-h-[48px] items-center bg-kv-ink px-8 text-[14px] font-bold uppercase tracking-[0.12em] text-white transition-colors hover:bg-[#E10600] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-kv-ink"
-            >
-              View all {visible.length} pieces
-            </Link>
           </div>
         ) : null}
         {!error && !loading && visible.length === 0 ? (

@@ -16,6 +16,31 @@ import type { Product } from '@/types';
 const CACHE_MS = 60_000;
 let cached: { at: number; promise: Promise<Product[]> } | null = null;
 
+// Last good feed, kept on the device so a return visit paints products instantly while the
+// fresh list loads in the background (stale-while-revalidate). Always replaced by the live list.
+const SNAPSHOT_KEY = 'kv_home_products_v1';
+const SNAPSHOT_MAX_AGE_MS = 24 * 60 * 60 * 1000;
+
+function readSnapshot(): Product[] | null {
+  try {
+    const raw = localStorage.getItem(SNAPSHOT_KEY);
+    if (!raw) return null;
+    const { at, items } = JSON.parse(raw) as { at: number; items: Product[] };
+    if (!Array.isArray(items) || items.length === 0 || Date.now() - at > SNAPSHOT_MAX_AGE_MS) return null;
+    return items;
+  } catch {
+    return null;
+  }
+}
+
+function writeSnapshot(items: Product[]) {
+  try {
+    localStorage.setItem(SNAPSHOT_KEY, JSON.stringify({ at: Date.now(), items }));
+  } catch {
+    // Storage full or blocked: the site just loads live as before.
+  }
+}
+
 function fetchLiveProducts(): Promise<Product[]> {
   if (cached && Date.now() - cached.at < CACHE_MS) return cached.promise;
 
@@ -71,17 +96,26 @@ export function useHomeProducts() {
   useEffect(() => {
     let cancelled = false;
 
-    setLoading(true);
+    const snapshot = attempt === 0 ? readSnapshot() : null;
+    if (snapshot) {
+      setProducts(snapshot);
+      setLoading(false);
+    } else {
+      setLoading(true);
+    }
     setError('');
     if (attempt > 0) cached = null;
 
     fetchLiveProducts()
       .then((live) => {
-        if (!cancelled) setProducts(live);
+        if (!cancelled) {
+          setProducts(live);
+          if (live.length > 0) writeSnapshot(live);
+        }
       })
       .catch((err) => {
         console.error('Home products API error:', err);
-        if (!cancelled) {
+        if (!cancelled && !snapshot) {
           setProducts([]);
           setError('Products are temporarily unavailable. Please try again shortly.');
         }
