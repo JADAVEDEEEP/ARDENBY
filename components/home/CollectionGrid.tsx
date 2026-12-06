@@ -91,10 +91,10 @@ export function CollectionGrid({ products }: { products: Product[] }) {
                       className="object-cover object-[50%_12%] transition duration-500 ease-out motion-reduce:transition-none [@media(hover:hover)]:group-hover:scale-[1.04]"
                     />
                   )}
-                  <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/35 to-black/20" />
-                  <p className="absolute inset-0 flex flex-wrap content-center items-center justify-center gap-x-1 px-1 text-center text-[12px] font-extrabold uppercase leading-tight tracking-[0.12em] text-white [text-shadow:0_2px_8px_rgba(0,0,0,0.9)] sm:text-[14px]">
+                  <div aria-hidden="true" className="absolute inset-0 bg-black/45" />
+                  <p className="absolute inset-0 flex flex-wrap content-center items-center justify-center gap-x-1 px-1 text-center kv-condensed text-[16px] leading-tight tracking-[0.06em] text-white [text-shadow:2px_2px_0_#0A0A0A] sm:text-[18px]">
                     {c.label.split(' ').map((word, w, all) => (
-                      <span key={w} className={all.length > 1 && w === all.length - 1 ? 'text-[#FF3B30]' : undefined}>
+                      <span key={w} className={all.length > 1 && w === all.length - 1 ? 'underline decoration-[#D5001C] decoration-[3px] underline-offset-4' : undefined}>
                         {word}
                       </span>
                     ))}

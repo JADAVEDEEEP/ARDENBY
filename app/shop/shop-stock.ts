@@ -61,7 +61,7 @@ const KNOWN_COLORS: Record<string, string> = {
   'Royal Blue': '#1e40d4',
   'Sky Blue': '#87CEEB',
   Lilac: '#C8A2C8',
-  Red: '#E10600',
+  Red: '#D5001C',
   Green: '#16a34a',
   Cream: '#F1E6D0',
   'Off-White': '#F5F2EA',
@@ -74,7 +74,7 @@ const KNOWN_COLORS: Record<string, string> = {
   Brown: '#6f4e37',
   'Dark Brown': '#3E2A22',
   Teal: '#0F6B6B',
-  Grey: '#2A2A2A',
+  Grey: '#6B6B6B',
 };
 
 /** Capitalise every word, also after a hyphen ("off-white" -> "Off-White"). */
@@ -96,7 +96,7 @@ function hexFor(name: string): string {
   if (known) return KNOWN_COLORS[known];
   const css = name.toLowerCase().replace(/\s+/g, '');
   if (typeof CSS !== 'undefined' && CSS.supports?.('color', css)) return css;
-  return '#8a8a8a';
+  return '#6B6B6B';
 }
 
 /**

@@ -258,12 +258,12 @@ function WishlistPageView() {
                 {live.length > 0 &&
                   (confirmClear ? (
                     <div className="flex items-center gap-4 text-[13px] font-bold uppercase tracking-[0.16em]" role="alert">
-                      <span className="text-[#2A2A2A]">Clear all?</span>
+                      <span className="text-[#6B6B6B]">Clear all?</span>
                       <button
                         type="button"
                         onClick={clearAll}
                         disabled={clearing}
-                        className={`min-h-[44px] text-[#E10600] disabled:opacity-60 ${FOCUS}`}
+                        className={`min-h-[44px] text-[#D5001C] disabled:opacity-60 ${FOCUS}`}
                       >
                         {clearing ? 'Clearing…' : 'Yes, clear'}
                       </button>
@@ -280,7 +280,7 @@ function WishlistPageView() {
                     <button
                       type="button"
                       onClick={() => setConfirmClear(true)}
-                      className={`min-h-[44px] border-b border-[#E5E5E5] text-[13px] font-bold uppercase tracking-[0.16em] text-[#2A2A2A] hover:text-[#0A0A0A] ${FOCUS}`}
+                      className={`min-h-[44px] border-b border-[#E5E5E5] text-[13px] font-bold uppercase tracking-[0.16em] text-[#6B6B6B] hover:text-[#0A0A0A] ${FOCUS}`}
                     >
                       Clear all
                     </button>
@@ -289,7 +289,7 @@ function WishlistPageView() {
 
               {live.length > 0 && (
                 <label className="relative flex min-h-[44px] shrink-0 cursor-pointer items-center gap-2 text-[15px]">
-                  <span className="hidden text-[#2A2A2A] sm:inline">Sort by</span>
+                  <span className="hidden text-[#6B6B6B] sm:inline">Sort by</span>
                   <span className="font-semibold text-[#0A0A0A]">
                     {SORT_OPTIONS.find((o) => o.value === sort)?.label}
                   </span>

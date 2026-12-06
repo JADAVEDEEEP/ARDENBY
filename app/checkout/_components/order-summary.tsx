@@ -5,6 +5,7 @@ import { useState } from 'react';
 import { Check, ChevronDown, Headset, Loader2, Lock, RotateCcw, ShieldCheck, ShoppingBag, X } from 'lucide-react';
 import { formatINR } from '@/lib/format';
 import type { CartItem } from '@/types';
+import { cdnImage } from '@/lib/cdn-image';
 
 export type SummaryPricing = {
   /** Sum of MRP x qty. */
@@ -233,7 +234,7 @@ export function OrderSummary({
                   <span className="ck-thumb">
                     {item.image ? (
                       // eslint-disable-next-line @next/next/no-img-element
-                      <img loading="lazy" decoding="async" src={item.image} alt="" />
+                      <img loading="lazy" decoding="async" src={cdnImage(item.image, 160)} alt="" />
                     ) : (
                       <ShoppingBag className="ck-ico-s" aria-hidden />
                     )}

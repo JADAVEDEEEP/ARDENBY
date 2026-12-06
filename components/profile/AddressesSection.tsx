@@ -194,7 +194,7 @@ export function AddressesSection({ profile }: { profile: ProfileState }) {
                 }`}
               >
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="rounded-md border border-[#E5E5E5] bg-[#F5F5F5] px-2 py-1 text-[14px] font-semibold text-[#0A0A0A]">
+                  <span className="rounded-md border border-[#E5E5E5] bg-[#E5E5E5] px-2 py-1 text-[14px] font-semibold text-[#0A0A0A]">
                     {address.address_type || 'Address'}
                   </span>
                   {isDefault && (
@@ -206,12 +206,12 @@ export function AddressesSection({ profile }: { profile: ProfileState }) {
 
                 <div className="mt-4 flex-1">
                   <p className="kv-h text-[19px] font-bold text-[#0A0A0A]">{address.name}</p>
-                  <p className="mt-2 break-words text-[16px] leading-6 text-[#2A2A2A]">
+                  <p className="mt-2 break-words text-[16px] leading-6 text-[#6B6B6B]">
                     {address.address}
                     <br />
                     {address.city}, {address.state} {address.pincode}
                   </p>
-                  <p className="mt-2 text-[16px] text-[#2A2A2A]">Phone: {maskPhone(address.phone)}</p>
+                  <p className="mt-2 text-[16px] text-[#6B6B6B]">Phone: {maskPhone(address.phone)}</p>
                 </div>
 
                 <div className="mt-6 flex flex-wrap items-center gap-4 border-t border-[#E5E5E5] pt-4">
@@ -241,13 +241,13 @@ export function AddressesSection({ profile }: { profile: ProfileState }) {
         <div
           role="alertdialog"
           aria-label="Confirm delete address"
-          className="mt-6 flex flex-wrap items-center justify-between gap-4 rounded-md border border-[#E5E5E5] bg-[#F5F5F5] px-6 py-4"
+          className="mt-6 flex flex-wrap items-center justify-between gap-4 rounded-md border border-[#E5E5E5] bg-[#E5E5E5] px-6 py-4"
         >
           <div>
             <p className="kv-h text-[18px] font-bold text-[#0A0A0A]">
               Delete your {deleteTarget.address_type || 'saved'} address?
             </p>
-            <p className="text-[15px] text-[#2A2A2A]">You can add it again any time.</p>
+            <p className="text-[15px] text-[#6B6B6B]">You can add it again any time.</p>
           </div>
           <div className="flex gap-4">
             <button type="button" onClick={() => setDeleteId(null)} className="kv-btn-ghost kv-btn-sm">
@@ -260,7 +260,7 @@ export function AddressesSection({ profile }: { profile: ProfileState }) {
                 setDeleteId(null);
                 await profile.deleteAddress(id);
               }}
-              className="kv-btn-sm inline-flex items-center justify-center rounded-md bg-[#E10600] px-4 text-[15px] font-semibold text-white hover:bg-[#E10600]"
+              className="kv-btn-sm inline-flex items-center justify-center rounded-md bg-[#D5001C] px-4 text-[15px] font-semibold text-white hover:bg-[#D5001C]"
             >
               Delete address
             </button>
@@ -280,7 +280,7 @@ export function AddressesSection({ profile }: { profile: ProfileState }) {
               <h2 id="address-form-title" className="kv-display text-[28px] sm:text-[32px]">
                 {profile.editingAddressId ? 'Edit address' : 'Add a new address'}
               </h2>
-              <p className="mt-1 text-[16px] text-[#2A2A2A]">All fields are required unless marked optional.</p>
+              <p className="mt-1 text-[16px] text-[#6B6B6B]">All fields are required unless marked optional.</p>
             </div>
             <button type="button" onClick={closeForm} aria-label="Close address form" className="kv-disc h-11 w-11">
               <X className="h-4 w-4" />
@@ -311,7 +311,7 @@ export function AddressesSection({ profile }: { profile: ProfileState }) {
             <div>
               <label htmlFor="addr-phone" className="kv-field-label">Mobile number</label>
               <div className="flex">
-                <span className="flex min-h-[52px] items-center rounded-l-md border border-r-0 border-[#8A8A8A] bg-[#F5F5F5] px-4 text-[16px]">
+                <span className="flex min-h-[52px] items-center rounded-l-md border border-r-0 border-[#6B6B6B] bg-[#E5E5E5] px-4 text-[16px]">
                   +91
                 </span>
                 <input
@@ -366,7 +366,7 @@ export function AddressesSection({ profile }: { profile: ProfileState }) {
 
             <div className="sm:col-span-2">
               <label htmlFor="addr-building" className="kv-field-label">
-                Building, apartment, society <span className="font-normal text-[#2A2A2A]">(optional)</span>
+                Building, apartment, society <span className="font-normal text-[#6B6B6B]">(optional)</span>
               </label>
               <input
                 id="addr-building"
@@ -394,7 +394,7 @@ export function AddressesSection({ profile }: { profile: ProfileState }) {
 
             <div>
               <label htmlFor="addr-landmark" className="kv-field-label">
-                Landmark <span className="font-normal text-[#2A2A2A]">(optional)</span>
+                Landmark <span className="font-normal text-[#6B6B6B]">(optional)</span>
               </label>
               <input
                 id="addr-landmark"
@@ -459,7 +459,7 @@ export function AddressesSection({ profile }: { profile: ProfileState }) {
                     <label
                       key={t}
                       className={`flex min-h-[52px] cursor-pointer items-center gap-2 rounded-full border px-6 text-[16px] font-semibold ${
-                        on ? 'border-2 border-[#0A0A0A] text-[#0A0A0A]' : 'border-[#8A8A8A] text-[#2A2A2A]'
+                        on ? 'border-2 border-[#0A0A0A] text-[#0A0A0A]' : 'border-[#6B6B6B] text-[#6B6B6B]'
                       }`}
                     >
                       <input

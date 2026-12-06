@@ -111,7 +111,7 @@ export function HeaderMember({ className }: { className?: string }) {
           />
 
           <div className="relative flex items-center gap-4 p-4 pb-4">
-            <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#F5F5F5]">
+            <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#E5E5E5]">
               <Crown className="h-6 w-6" style={{ color: MEMBER_RED }} fill="currentColor" strokeWidth={1.6} aria-hidden />
             </span>
             <div className="min-w-0 flex-1">
@@ -127,7 +127,7 @@ export function HeaderMember({ className }: { className?: string }) {
               type="button"
               onClick={close}
               aria-label="Close"
-              className="flex h-8 w-8 shrink-0 items-center justify-center self-start rounded-full text-kv-sub hover:bg-[#F5F5F5] hover:text-kv-ink sm:hidden"
+              className="flex h-8 w-8 shrink-0 items-center justify-center self-start rounded-full text-kv-sub hover:bg-[#E5E5E5] hover:text-kv-ink sm:hidden"
             >
               <X className="h-4 w-4" />
             </button>
@@ -151,7 +151,7 @@ export function HeaderMember({ className }: { className?: string }) {
           </ul>
 
           {mine?.queued && (
-            <p className="mx-4 mt-4 rounded-xl bg-[#F5F5F5] px-4 py-2 text-[13px]">
+            <p className="mx-4 mt-4 rounded-xl bg-[#E5E5E5] px-4 py-2 text-[13px]">
               Renewal queued · {mine.queued.planName} starts {formatDate(mine.queued.startDate)}
             </p>
           )}
@@ -160,7 +160,7 @@ export function HeaderMember({ className }: { className?: string }) {
             <Link
               href="/profile"
               onClick={close}
-              className="flex h-12 items-center justify-center rounded-xl border border-kv-ink bg-white text-[14px] font-bold hover:bg-[#F5F5F5]"
+              className="flex h-12 items-center justify-center rounded-xl border border-kv-ink bg-white text-[14px] font-bold hover:bg-[#E5E5E5]"
             >
               My Membership
             </Link>
@@ -183,7 +183,7 @@ function BagSavings() {
   const storeItems = useCartStore((s) => s.items);
   const { memberSavings } = useMemberCartItems(storeItems);
   return (
-    <div className="flex items-center justify-between gap-4 rounded-xl bg-[#F5F5F5] px-4 py-4">
+    <div className="flex items-center justify-between gap-4 rounded-xl bg-[#E5E5E5] px-4 py-4">
       <span className="flex items-center gap-2 text-[15px] font-semibold">
         <Tag className="h-[18px] w-[18px]" style={{ color: MEMBER_RED }} strokeWidth={1.7} aria-hidden />
         Savings on your bag

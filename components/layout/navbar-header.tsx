@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { usePathname, useSearchParams } from 'next/navigation';
 import type { FormEvent } from 'react';
-import { Suspense, useEffect, useState } from 'react';
+import { Suspense, useEffect, useRef, useState } from 'react';
 
 import { Heart, Menu, Search, ShoppingCart, User } from 'lucide-react';
 
@@ -33,10 +33,11 @@ type NavbarHeaderProps = {
 const DESKTOP_NAV_KEYS = ['new', 'collections', 'best'];
 const desktopLinks = PRIMARY_LINKS.filter((l) => DESKTOP_NAV_KEYS.includes(l.key));
 
+/* White header: black icons, red on hover. */
 const ICON_BTN =
-  'relative flex h-11 w-11 shrink-0 items-center justify-center text-kv-ink transition-colors hover:text-kv-gold-text focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-kv-ink';
+  'relative flex h-11 w-11 shrink-0 items-center justify-center text-[#0A0A0A] transition-colors duration-200 hover:text-[#D5001C] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-[#0A0A0A]';
 const BADGE =
-  'absolute right-0.5 top-1 flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-kv-gold px-1 text-[11px] font-bold leading-none text-white';
+  'absolute right-0.5 top-1 flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-kv-gold px-1 text-[11px] font-bold leading-none text-white ring-2 ring-white';
 
 /* Reports ?category= / ?collection=. Isolated in a Suspense boundary so
  * useSearchParams never forces the rest of the app into client rendering. */
@@ -81,6 +82,15 @@ export function NavbarHeader({
   }, []);
   const plusSize = usePlusSizeAvailable();
 
+  // Cart icon bounces when the count goes up (not on first load). Remounting the icon restarts the animation.
+  const [cartBump, setCartBump] = useState(0);
+  const prevCart = useRef<number | null>(null);
+  useEffect(() => {
+    if (!mounted) return;
+    if (prevCart.current !== null && cartCount > prevCart.current) setCartBump((b) => b + 1);
+    prevCart.current = cartCount;
+  }, [cartCount, mounted]);
+
   const onShop = pathname === '/shop';
   const activeKey = (key: string) => {
     if (!onShop) return false;
@@ -94,7 +104,7 @@ export function NavbarHeader({
     <form
       onSubmit={handleSearchSubmit}
       role="search"
-      className="flex h-12 w-full items-center gap-2 rounded-md border border-[#E5E5E5] bg-white px-4 transition-colors hover:border-[#8A8A8A] focus-within:border-kv-ink focus-within:shadow-[0_0_0_1px_#0a0a0a]"
+      className="flex h-11 w-full items-center gap-2 border border-[#6B6B6B] bg-white px-4 transition-colors duration-200 hover:border-[#0A0A0A] focus-within:border-[#0A0A0A] focus-within:shadow-[0_0_0_1px_#0a0a0a]"
     >
       <input
         id={`site-search-${idSuffix}`}
@@ -103,9 +113,9 @@ export function NavbarHeader({
         onChange={(e) => setSearchQuery(e.target.value)}
         placeholder="What are you looking for?"
         aria-label="Search KOVENIK"
-        className="h-11 min-w-0 flex-1 bg-transparent text-[16px] text-kv-ink outline-none focus-visible:!outline-none placeholder:text-kv-sub"
+        className="h-10 min-w-0 flex-1 bg-transparent text-[16px] text-[#0A0A0A] outline-none focus-visible:!outline-none placeholder:text-[#6B6B6B]"
       />
-      <button type="submit" aria-label="Search" className="flex h-11 w-11 items-center justify-center text-kv-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-kv-ink">
+      <button type="submit" aria-label="Search" className="flex h-10 w-10 items-center justify-center text-[#0A0A0A] hover:text-[#D5001C] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#0A0A0A]">
         <Search className="h-[18px] w-[18px]" strokeWidth={1.8} />
       </button>
     </form>
@@ -136,7 +146,7 @@ export function NavbarHeader({
         aria-haspopup="dialog"
         className={ICON_BTN}
       >
-        <ShoppingCart className="h-[22px] w-[22px]" strokeWidth={1.6} />
+        <ShoppingCart key={cartBump} className={cartBump > 0 ? 'kv-cart-bounce h-[22px] w-[22px]' : 'h-[22px] w-[22px]'} strokeWidth={1.6} />
         {mounted && cartCount > 0 && <span aria-hidden="true" className={BADGE}>{cartCount > 99 ? '99+' : cartCount}</span>}
       </button>
     </>
@@ -148,9 +158,9 @@ export function NavbarHeader({
     </button>
   );
 
-  const logo = (size: 'sm' | 'md') => (
+  const logo = (height: number) => (
     <Link href="/" aria-label="Kovenik home" className="block shrink-0">
-      <KovenikWordmark size={size} />
+      <KovenikWordmark height={height} />
     </Link>
   );
 
@@ -166,10 +176,10 @@ export function NavbarHeader({
         />
       </Suspense>
 
-      <header data-scrolled={scrolled} className="kv-flat kv-header sticky top-0 z-[100] w-full max-w-[100vw] bg-white">
+      <header data-scrolled={scrolled} className="kv-flat kv-header sticky top-0 z-[100] w-full max-w-[100vw] bg-white text-[#0A0A0A]">
         {/* ===================== DESKTOP ===================== */}
         <div className="hidden lg:block">
-          <div className="kv-gutter grid h-[68px] w-full grid-cols-[1fr_auto_1fr] items-center">
+          <div className="kv-gutter grid h-[80px] w-full grid-cols-[1fr_auto_1fr] items-center">
             <div className="flex h-full items-center gap-1 min-[1100px]:gap-2 xl:gap-6">
               {hamburger}
               <NavbarMega
@@ -182,8 +192,8 @@ export function NavbarHeader({
             {/* Both side columns are equal (1fr), so the logo sits exactly at the viewport centre. The grid never
                 shrinks a side column below its content, so a crowded width pushes the logo aside instead of overlapping. */}
             <div className="justify-self-center">
-              <span className="block xl:hidden">{logo('sm')}</span>
-              <span className="hidden xl:block">{logo('md')}</span>
+              <span className="block xl:hidden">{logo(64)}</span>
+              <span className="hidden xl:block">{logo(76)}</span>
             </div>
 
             <div className="flex items-center gap-1 justify-self-end">
@@ -195,7 +205,7 @@ export function NavbarHeader({
 
         {/* ===================== MOBILE / TABLET ===================== */}
         <div className="lg:hidden">
-          <div className="grid h-16 grid-cols-[1fr_auto_1fr] items-center px-3">
+          <div className="grid h-[72px] grid-cols-[1fr_auto_1fr] items-center px-3">
             <div className="flex items-center gap-1">
               {hamburger}
               <button
@@ -208,7 +218,7 @@ export function NavbarHeader({
                 <Search className="h-[22px] w-[22px]" strokeWidth={1.6} />
               </button>
             </div>
-            <div className="justify-self-center">{logo('sm')}</div>
+            <div className="justify-self-center">{logo(56)}</div>
             <div className="flex items-center gap-1 justify-self-end">
               {iconButtons(false)}
             </div>

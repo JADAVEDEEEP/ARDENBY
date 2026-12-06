@@ -90,19 +90,19 @@ function CancelOrderModal({
         </button>
 
         <span className="kv-disc mb-4 h-12 w-12">
-          <ShieldAlert className="h-5 w-5 text-[#E10600]" strokeWidth={1.7} />
+          <ShieldAlert className="h-5 w-5 text-[#D5001C]" strokeWidth={1.7} />
         </span>
         <h2 id="kv-cancel-title" className="kv-display text-[30px]">
           Cancel this order?
         </h2>
-        <p className="mt-4 text-[16px] leading-6 text-[#2A2A2A]">
+        <p className="mt-4 text-[16px] leading-6 text-[#6B6B6B]">
           Order <span className="font-bold text-[#0A0A0A]">#{order.order_number}</span> will be cancelled and its items
           released. This cannot be undone.
         </p>
 
-        <div className="mt-6 flex items-start gap-4 rounded-md bg-[#F5F5F5] p-4">
+        <div className="mt-6 flex items-start gap-4 rounded-md bg-[#E5E5E5] p-4">
           <AlertCircle className="mt-1 h-4 w-4 shrink-0 text-[#0A0A0A]" strokeWidth={1.7} />
-          <p className="text-[15px] leading-6 text-[#2A2A2A]">{paymentNote}</p>
+          <p className="text-[15px] leading-6 text-[#6B6B6B]">{paymentNote}</p>
         </div>
 
         <div className="mt-6">
@@ -134,14 +134,14 @@ function CancelOrderModal({
             className="mt-4 w-full rounded-md border border-[#E5E5E5] bg-white px-4 py-2 text-[15px] text-[#0A0A0A] outline-none focus:border-[#0A0A0A]"
           />
           {touched && reasonProblem && (
-            <p role="alert" className="mt-2 text-[14px] text-[#E10600]">
+            <p role="alert" className="mt-2 text-[14px] text-[#D5001C]">
               {reasonProblem}
             </p>
           )}
         </div>
 
         {profile.error && (
-          <div role="alert" className="mt-6 flex items-start gap-4 rounded-md border border-[#E10600] px-4 py-4 text-[15px] text-[#E10600]">
+          <div role="alert" className="mt-6 flex items-start gap-4 rounded-md border border-[#D5001C] px-4 py-4 text-[15px] text-[#D5001C]">
             <AlertCircle className="mt-1 h-4 w-4 shrink-0" />
             <span className="leading-5">{profile.error}</span>
           </div>
@@ -252,12 +252,12 @@ export function OrdersSection({ profile }: { profile: ProfileState }) {
           <div
             role={profile.error ? 'alert' : 'status'}
             className={`pointer-events-auto flex items-start gap-4 rounded-md border bg-white px-4 py-4 ${
-              profile.error ? 'border-[#E10600]' : 'border-[#0A0A0A]'
+              profile.error ? 'border-[#D5001C]' : 'border-[#0A0A0A]'
             }`}
           >
             <span
               className={`mt-1 flex h-8 w-8 shrink-0 items-center justify-center rounded-full ${
-                profile.error ? 'text-[#E10600]' : 'text-[#0A0A0A]'
+                profile.error ? 'text-[#D5001C]' : 'text-[#0A0A0A]'
               }`}
             >
               {profile.error ? <X className="h-4 w-4" /> : <Check className="h-4 w-4" />}
@@ -267,7 +267,7 @@ export function OrdersSection({ profile }: { profile: ProfileState }) {
               type="button"
               aria-label="Dismiss notification"
               onClick={dismissToast}
-              className="flex h-8 w-8 shrink-0 items-center justify-center text-[#2A2A2A] hover:text-[#0A0A0A]"
+              className="flex h-8 w-8 shrink-0 items-center justify-center text-[#6B6B6B] hover:text-[#0A0A0A]"
             >
               <X className="h-4 w-4" />
             </button>
@@ -299,7 +299,7 @@ export function OrdersSection({ profile }: { profile: ProfileState }) {
           <div className="mb-6 grid gap-4 sm:grid-cols-[minmax(0,1fr)_200px_180px]">
             <label className="relative block">
               <span className="sr-only">Search by order ID or product</span>
-              <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-[#2A2A2A]" aria-hidden />
+              <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-[#6B6B6B]" aria-hidden />
               <input
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
@@ -361,25 +361,25 @@ export function OrdersSection({ profile }: { profile: ProfileState }) {
                 return (
                   <article key={order.id} className="overflow-hidden rounded-md border border-[#E5E5E5] bg-white">
                     {/* header row */}
-                    <header className="grid gap-x-6 gap-y-4 border-b border-[#E5E5E5] bg-[#F5F5F5] px-4 py-4 sm:grid-cols-[1.4fr_1fr_0.7fr_1fr_auto] sm:items-center sm:px-6">
+                    <header className="grid gap-x-6 gap-y-4 border-b border-[#E5E5E5] bg-[#E5E5E5] px-4 py-4 sm:grid-cols-[1.4fr_1fr_0.7fr_1fr_auto] sm:items-center sm:px-6">
                       <div className="min-w-0">
-                        <p className="text-[14px] text-[#2A2A2A]">Order ID</p>
-                        <Link href={href} className="block truncate text-[17px] font-bold text-[#0A0A0A] hover:text-[#E10600]">
+                        <p className="text-[14px] text-[#6B6B6B]">Order ID</p>
+                        <Link href={href} className="block truncate text-[17px] font-bold text-[#0A0A0A] hover:text-[#D5001C]">
                           #{order.order_number}
                         </Link>
                       </div>
                       <div>
-                        <p className="text-[14px] text-[#2A2A2A]">Placed on</p>
+                        <p className="text-[14px] text-[#6B6B6B]">Placed on</p>
                         <p className="text-[16px] font-semibold text-[#0A0A0A]">{fmtDate(order.created_at, true)}</p>
                       </div>
                       <div>
-                        <p className="text-[14px] text-[#2A2A2A]">Items</p>
+                        <p className="text-[14px] text-[#6B6B6B]">Items</p>
                         <p className="text-[16px] font-semibold text-[#0A0A0A]">
                           {detail ? items.reduce((n, it) => n + Number(it.quantity || 0), 0) : '—'}
                         </p>
                       </div>
                       <div>
-                        <p className="text-[14px] text-[#2A2A2A]">Total</p>
+                        <p className="text-[14px] text-[#6B6B6B]">Total</p>
                         <p className="text-[17px] font-bold tabular-nums text-[#0A0A0A]">{profile.money(order.total_amount)}</p>
                       </div>
                       <div className="sm:justify-self-end">
@@ -389,7 +389,7 @@ export function OrdersSection({ profile }: { profile: ProfileState }) {
 
                     {/* body */}
                     <div className="p-4 sm:p-6">
-                      <p className="text-[15px] text-[#2A2A2A]">
+                      <p className="text-[15px] text-[#6B6B6B]">
                         {isCod ? 'Cash on Delivery' : `Online payment · ${order.payment_status}`}
                         {arriving ? ` · ${arriving}` : ''}
                       </p>
@@ -402,7 +402,7 @@ export function OrdersSection({ profile }: { profile: ProfileState }) {
                               <Thumb src={it.product_image} alt={it.product_name} size={56} />
                               <span className="min-w-0">
                                 <span className="block text-[16px] font-bold leading-5 text-[#0A0A0A]">{it.product_name}</span>
-                                <span className="block text-[15px] text-[#2A2A2A]">
+                                <span className="block text-[15px] text-[#6B6B6B]">
                                   {[it.size && `Size ${it.size}`, it.color, `Qty ${it.quantity}`].filter(Boolean).join(' · ')}
                                 </span>
                               </span>
@@ -413,7 +413,7 @@ export function OrdersSection({ profile }: { profile: ProfileState }) {
                       )}
 
                       {pastProcessing(order) && String(order.status).toLowerCase() !== 'delivered' && (
-                        <p className="mt-4 text-[15px] leading-6 text-[#2A2A2A]">{CANCEL_BLOCKED_NOTE}</p>
+                        <p className="mt-4 text-[15px] leading-6 text-[#6B6B6B]">{CANCEL_BLOCKED_NOTE}</p>
                       )}
 
                       {/* actions */}

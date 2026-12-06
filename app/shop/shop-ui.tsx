@@ -5,6 +5,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { AlertTriangle, BellOff, Check, Heart, ShoppingBag, X } from 'lucide-react';
 
 import { cn } from '@/lib/utils';
+import { cdnImage } from '@/lib/cdn-image';
 
 export function useMediaQuery(query: string) {
   const [matches, setMatches] = useState(false);
@@ -40,11 +41,11 @@ const TOAST_STYLE: Record<
   ToastVariant,
   { bg: string; border: string; accent: string; bar: string }
 > = {
-  stock: { bg: '#F5F5F5', border: 'rgba(179,38,30,.4)', accent: '#E10600', bar: '#E10600' },
-  low: { bg: '#F5F5F5', border: 'rgba(229, 57, 53,.55)', accent: '#E10600', bar: '#E10600' },
-  bag: { bg: '#FFFFFF', border: '#E5E5E5', accent: '#0A0A0A', bar: '#E10600' },
-  filter: { bg: '#FFFFFF', border: '#E5E5E5', accent: '#0A0A0A', bar: '#E10600' },
-  wish: { bg: '#FFFFFF', border: '#E5E5E5', accent: '#0A0A0A', bar: '#E10600' },
+  stock: { bg: '#E5E5E5', border: 'rgba(179,38,30,.4)', accent: '#D5001C', bar: '#D5001C' },
+  low: { bg: '#E5E5E5', border: 'rgba(229, 57, 53,.55)', accent: '#D5001C', bar: '#D5001C' },
+  bag: { bg: '#FFFFFF', border: '#E5E5E5', accent: '#0A0A0A', bar: '#D5001C' },
+  filter: { bg: '#FFFFFF', border: '#E5E5E5', accent: '#0A0A0A', bar: '#D5001C' },
+  wish: { bg: '#FFFFFF', border: '#E5E5E5', accent: '#0A0A0A', bar: '#D5001C' },
 };
 
 export function useToasts() {
@@ -104,7 +105,7 @@ function ToastItem({ toast, onDismiss }: { toast: KvToast; onDismiss: (id: numbe
         {toast.thumb ? (
           // eslint-disable-next-line @next/next/no-img-element
           <img loading="lazy" decoding="async"
-            src={toast.thumb}
+            src={cdnImage(toast.thumb, 120)}
             alt=""
             className="h-11 w-11 shrink-0 rounded-md border border-[#0A0A0A]/20 object-cover"
           />
@@ -130,7 +131,7 @@ function ToastItem({ toast, onDismiss }: { toast: KvToast; onDismiss: (id: numbe
                 const cls = cn(
                   'inline-flex min-h-[32px] items-center rounded-full border px-4 text-[13px] font-extrabold uppercase tracking-[0.14em] transition hover:brightness-125',
                   a.primary
-                    ? 'border-transparent bg-[#2A2A2A] text-[#FFFFFF]'
+                    ? 'border-transparent bg-[#0A0A0A] text-[#FFFFFF]'
                     : 'border-[#0A0A0A]/25 bg-transparent text-[#0A0A0A]'
                 );
                 return a.href ? (

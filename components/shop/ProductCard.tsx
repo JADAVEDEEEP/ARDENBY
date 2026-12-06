@@ -119,7 +119,7 @@ export function ProductCard({
   const soldOutInFocus = !fullySoldOut && focusSizes.length > 0 && focusQty(product, focusSizes) <= 0;
   const unavailable = fullySoldOut || soldOutInFocus;
 
-  // No size is pre-selected (unless one is filtered): "Add to bag" stays disabled until the shopper picks one.
+  // No size is pre-selected (unless one is filtered): "Add to cart" stays disabled until the shopper picks one.
   const [size, setSize] = useState<string>(focusSizes[0] && sizes.includes(focusSizes[0]) ? focusSizes[0] : '');
   const focusKey = focusSizes.join(',');
   useEffect(() => {
@@ -244,7 +244,7 @@ export function ProductCard({
               sizes="(min-width: 1536px) 18vw, (min-width: 1024px) 24vw, (min-width: 768px) 33vw, 50vw"
               className={cn(
                 'object-cover transition duration-500',
-                !hasSecond && 'lg:group-hover:scale-[1.03]',
+                !hasSecond && 'lg:group-hover:scale-[1.05]',
                 hasSecond && 'lg:group-hover:opacity-0',
                 unavailable && 'opacity-50 grayscale'
               )}
@@ -267,7 +267,7 @@ export function ProductCard({
         {tag && (
           <span
             className={cn(
-              'pointer-events-none absolute left-0 top-3 px-2 py-1 text-[13px] font-semibold uppercase leading-none tracking-[0.12em] text-white',
+              'kv-tag pointer-events-none absolute left-0 top-3',
               tag === 'NEW' || tag === 'LIMITED DROP' ? 'bg-[var(--gold)]' : 'bg-[var(--ink)]'
             )}
           >
@@ -283,42 +283,51 @@ export function ProductCard({
           className="group/wish absolute right-0 top-0 z-10 flex h-12 w-12 items-center justify-center text-[var(--ink)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--ink)]"
         >
           {/* Same white circle as the homepage cards, so the heart reads over any photo. */}
-          <span className="flex h-9 w-9 items-center justify-center rounded-full bg-white/75 transition group-active/wish:scale-90 motion-reduce:transition-none">
+          <span className="flex h-9 w-9 items-center justify-center rounded-full bg-white transition group-active/wish:scale-90 motion-reduce:transition-none">
             <Heart className={cn('h-6 w-6', isWishlisted && 'fill-kv-gold text-kv-gold')} strokeWidth={1.8} />
           </span>
         </button>
 
         {unavailable && (
-          <span className="pointer-events-none absolute left-1/2 top-1/2 max-w-[90%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[var(--ivory)] px-4 py-2 text-center text-[13px] font-semibold uppercase tracking-[0.12em] text-[var(--ink)]">
+          <span className="kv-condensed pointer-events-none absolute left-1/2 top-1/2 max-w-[90%] -translate-x-1/2 -translate-y-1/2 bg-[var(--ink)] px-4 py-2 text-center text-[15px] tracking-[0.08em] text-white">
             {soldOutInFocus ? `Sold out in ${focusSizes.join(', ')}` : 'Sold out'}
           </span>
         )}
 
-        {/* Touch devices: a small "+" opens the panel (hover is not available) */}
-        <button
-          type="button"
-          onClick={() => setPanelOpen((o) => !o)}
-          aria-expanded={panelOpen}
-          aria-label={panelOpen ? 'Close quick add' : `Quick add ${product.name}`}
-          className="absolute bottom-2 right-2 z-20 flex h-9 w-9 items-center justify-center rounded-full bg-[var(--ivory)] text-[var(--ink)] [@media(hover:hover)]:hidden"
-        >
-          <Plus className={cn('h-[18px] w-[18px] transition-transform', panelOpen && 'rotate-45')} strokeWidth={1.8} />
-        </button>
+        {/* Touch screens: an always-visible "Add to cart" bar opens the size picker (there is no hover). */}
+        {!fullySoldOut && !panelOpen && (
+          <button
+            type="button"
+            onClick={() => setPanelOpen(true)}
+            aria-expanded={panelOpen}
+            aria-label={`Add ${product.name} to cart: choose a size`}
+            className="kv-quick-touch-only kv-condensed absolute inset-x-0 bottom-0 z-20 flex h-10 items-center justify-center gap-1.5 bg-[var(--ink)] text-[15px] tracking-[0.08em] text-white"
+          >
+            <Plus className="h-4 w-4" strokeWidth={2.4} aria-hidden="true" />
+            Add to cart
+          </button>
+        )}
 
-        {/* Quick add: slides up on hover / keyboard focus (hover devices) or via the "+" (touch) */}
+        {/* Quick add: slides up on hover / keyboard focus (hover devices), or opened by the bar above (touch). */}
         <div
-          className={cn(
-            'absolute inset-x-0 bottom-0 z-10 border-t border-[#E5E5E5] bg-[#F5F5F5]/[0.96] p-4 transition duration-200',
-            panelOpen
-              ? 'translate-y-0 opacity-100'
-              : 'pointer-events-none translate-y-full opacity-0 [@media(hover:hover)]:group-focus-within:pointer-events-auto [@media(hover:hover)]:group-focus-within:translate-y-0 [@media(hover:hover)]:group-focus-within:opacity-100 [@media(hover:hover)]:group-hover:pointer-events-auto [@media(hover:hover)]:group-hover:translate-y-0 [@media(hover:hover)]:group-hover:opacity-100'
-          )}
+          data-open={panelOpen ? 'true' : undefined}
+          className={cn('kv-quick absolute inset-x-0 bottom-0 z-10 border-t-2 border-[#0A0A0A] bg-white p-3', panelOpen && 'pt-11')}
         >
+          {panelOpen && (
+            <button
+              type="button"
+              onClick={() => setPanelOpen(false)}
+              aria-label="Close quick add"
+              className="kv-quick-touch-only absolute right-1 top-1 z-10 flex h-9 w-9 items-center justify-center text-[var(--ink)]"
+            >
+              <Plus className="h-[18px] w-[18px] rotate-45" strokeWidth={2} aria-hidden="true" />
+            </button>
+          )}
           {fullySoldOut ? (
             <button
               type="button"
               onClick={() => notify()}
-              className="h-12 w-full border border-[#0A0A0A] text-[13px] font-semibold uppercase tracking-[0.16em] text-[#0A0A0A]"
+              className="kv-fill h-12 w-full border-2 border-[#0A0A0A] text-[13px] font-bold uppercase tracking-[0.16em] text-[#0A0A0A]"
             >
               Notify me
             </button>
@@ -339,10 +348,10 @@ export function ProductCard({
                       className={cn(
                         'relative h-9 min-w-[44px] overflow-hidden border px-2 text-[13px] font-semibold',
                         out
-                          ? 'cursor-not-allowed border-[#8A8A8A] bg-[#F5F5F5] text-[#8A8A8A]'
+                          ? 'cursor-not-allowed border-[#6B6B6B] bg-[#E5E5E5] text-[#6B6B6B]'
                           : on
-                            ? 'border-[#0A0A0A] bg-[#0A0A0A] text-[#F5F5F5]'
-                            : 'border-[#8A8A8A] bg-white text-[#0A0A0A] hover:border-[#0A0A0A]'
+                            ? 'border-[#0A0A0A] bg-[#0A0A0A] text-white'
+                            : 'border-[#6B6B6B] bg-white text-[#0A0A0A] hover:border-[#0A0A0A]'
                       )}
                     >
                       {s}
@@ -352,7 +361,7 @@ export function ProductCard({
                           className="absolute inset-0"
                           style={{
                             background:
-                              'linear-gradient(to top right, transparent calc(50% - 0.5px), #8A8A8A calc(50% - 0.5px), #8A8A8A calc(50% + 0.5px), transparent calc(50% + 0.5px))',
+                              'linear-gradient(to top right, transparent calc(50% - 0.5px), #6B6B6B calc(50% - 0.5px), #6B6B6B calc(50% + 0.5px), transparent calc(50% + 0.5px))',
                           }}
                         />
                       )}
@@ -364,9 +373,10 @@ export function ProductCard({
                 type="button"
                 onClick={handleAdd}
                 disabled={adding || !size}
-                className="h-12 w-full bg-[#0A0A0A] text-[13px] font-semibold uppercase tracking-[0.16em] text-[#F5F5F5] disabled:cursor-not-allowed disabled:bg-[#8A8A8A]"
+                className="kv-fill h-12 w-full bg-[#D5001C] text-[14px] font-bold uppercase tracking-[0.14em] text-white disabled:cursor-not-allowed disabled:bg-[#6B6B6B]"
+                data-sweep="black"
               >
-                {adding ? 'Checking stock…' : 'Add to bag'}
+                {adding ? 'Checking stock…' : size ? 'Add to cart' : 'Choose a size'}
               </button>
             </>
           )}
@@ -398,7 +408,7 @@ export function ProductCard({
         </div>
         {memberInfo ? (
           <div className="flex flex-nowrap items-center gap-x-2">
-            <span className="inline-flex min-w-0 items-center gap-1 whitespace-nowrap rounded-[4px] bg-gradient-to-r from-[#FDE3E1] via-[#F6EEEC] to-[#F2F2F2] px-1.5 py-[3px] text-[11px] font-medium leading-4 text-[var(--ink)] md:px-2 md:text-[13px]">
+            <span className="inline-flex min-w-0 items-center gap-1 whitespace-nowrap rounded-[4px] bg-[#E5E5E5] px-1.5 py-[3px] text-[11px] font-medium leading-4 text-[var(--ink)] md:px-2 md:text-[13px]">
               Member Price <strong className="font-bold tabular-nums">{formatINR(Math.round(memberInfo.memberPrice))}</strong>
             </span>
             <span className="whitespace-nowrap text-[11px] leading-4 text-[var(--ink)] line-through opacity-40 md:text-[13px]">{formatINR(price)}</span>

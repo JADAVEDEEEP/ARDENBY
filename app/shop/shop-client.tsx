@@ -155,7 +155,6 @@ export function ShopClient() {
     async function loadCategories() {
       try {
         const response = await fetch(apiUrl('/api/categories'), {
-          cache: 'no-store',
           signal: controller.signal,
         });
         if (!response.ok) {
@@ -194,9 +193,7 @@ export function ShopClient() {
       setIsLoading(true);
       try {
         const params = new URLSearchParams({ page: '1', limit: '1000' });
-        const response = await fetch(apiUrl(`/api/products?${params.toString()}`), {
-          cache: 'no-store',
-        });
+        const response = await fetch(apiUrl(`/api/products?${params.toString()}`));
         if (!response.ok) throw new Error('Failed to load products');
 
         const data = await response.json();

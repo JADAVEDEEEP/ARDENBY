@@ -1,7 +1,7 @@
 /* ---------------------------------------------------------------------------
  *  KOVENIK logo: a bold black wordmark with a small Rebel Bunny peeking out from
  *  behind the last letters (ears and eyes above the letters, paws gripping the top edge).
- *  Palette: black #0A0A0A, white #FFFFFF, red #E10600. Static inline SVG, no animation.
+ *  Palette: black #0A0A0A, white #FFFFFF, red #D5001C. Static inline SVG, no animation.
  *  Size it with `className`, e.g. "h-[46px] w-[131px]" (viewBox is 182 x 64).
  *  The svg is overflow:visible so the ear tips can rise a few px above the box
  *  without changing layout.
@@ -19,7 +19,7 @@ type KovenikLogoProps = {
 
 const BLACK = '#0A0A0A';
 const WHITE = '#FFFFFF';
-const RED = '#E10600';
+const RED = '#D5001C';
 
 export function KovenikLogo({ className, bunny = false }: KovenikLogoProps) {
   return (

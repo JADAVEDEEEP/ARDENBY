@@ -13,14 +13,19 @@
        DESIGN TOKENS. Everything on the site is built from these.
        ---------------------------------------------------------------- */
 
-    /* Colour: black, white, ONE red accent, four greys. */
-    --black: #0A0A0A;
-    --white: #FFFFFF;
-    --red: #E10600;        /* primary buttons, sale/price highlights, active states, small accents only */
-    --grey-50: #F5F5F5;    /* soft surfaces */
-    --grey-200: #E5E5E5;   /* borders, dividers */
-    --grey-400: #8A8A8A;   /* icons, disabled, text on black (5.6:1). Not for text on white (3.5:1). */
-    --grey-800: #2A2A2A;   /* secondary text on white (13:1) */
+    /* Colour: the streetwear palette. Only these five values appear on the storefront.
+       Mix: ~60% white, ~25% black, ~10% grey, ~5% red. */
+    --black: #0A0A0A;      /* header, footer, hero, main text */
+    --white: #FFFFFF;      /* page and card backgrounds, text on dark areas */
+    --grey: #6B6B6B;       /* secondary text: 5.3:1 on white. Never as text on black (3.9:1): use white there. */
+    --line: #E5E5E5;       /* borders, section fills, skeletons */
+    --red: #D5001C;        /* main buttons, sale tags, active states, small accents */
+
+    /* Older token names, mapped onto the palette above. */
+    --grey-50: var(--line);
+    --grey-200: var(--line);
+    --grey-400: var(--grey);
+    --grey-800: var(--grey);
 
     /* Radius scale: 8 inputs / tags / buttons, 16 cards / images, 24 hero / large containers, pill. */
     --r-sm: 0px;
@@ -51,10 +56,10 @@
     --control-h: 48px;
     --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
     --dur: 200ms;
-    --focus-ring: 0 0 0 3px rgba(225, 6, 0, 0.35);
+    --focus-ring: 0 0 0 3px rgba(213, 0, 28, 0.35);
 
     /* Legacy font-variable names now alias Inter, so leftover references resolve to the one family. */
-    --font-oswald: var(--font-inter);
+    --font-oswald: var(--font-display);
     --font-bodoni: var(--font-inter);
     --font-lora: var(--font-inter);
     --font-serif: var(--font-inter);
@@ -75,29 +80,29 @@
     --primary: 0 0% 4%;
     --primary-foreground: 0 0% 100%;
 
-    --secondary: 0 0% 96%;          /* #F5F5F5 */
+    --secondary: 0 0% 90%;          /* #E5E5E5 */
     --secondary-foreground: 0 0% 4%;
 
-    --muted: 0 0% 96%;
-    --muted-foreground: 0 0% 16%;   /* #2A2A2A: secondary text that still passes 4.5:1 */
+    --muted: 0 0% 90%;
+    --muted-foreground: 0 0% 42%;   /* #6B6B6B */
 
-    --accent: 0 0% 96%;
+    --accent: 0 0% 90%;
     --accent-foreground: 0 0% 4%;
 
-    --destructive: 2 100% 44%;      /* #E10600 */
+    --destructive: 353 100% 42%;    /* #D5001C */
     --destructive-foreground: 0 0% 100%;
 
     --border: 0 0% 90%;             /* #E5E5E5 */
     --input: 0 0% 90%;
-    --ring: 2 100% 44%;
+    --ring: 353 100% 42%;
 
-    --radius: 8px;
+    --radius: 0px;
 
-    --chart-1: 2 100% 44%;
-    --chart-2: 0 0% 54%;
+    --chart-1: 353 100% 42%;
+    --chart-2: 0 0% 42%;
     --chart-3: 0 0% 4%;
     --chart-4: 0 0% 90%;
-    --chart-5: 0 0% 16%;
+    --chart-5: 0 0% 42%;
   }
 
   .dark {
@@ -372,13 +377,13 @@
   --kv-body: #b8bdc4;
   --kv-head: #eef0f2;
   --kv-muted: #b0b5bc;
-  --kv-gold-1: #E10600;
-  --kv-gold-2: #E10600;
-  --kv-gold-3: #E10600;
+  --kv-gold-1: #D5001C;
+  --kv-gold-2: #D5001C;
+  --kv-gold-3: #D5001C;
   --kv-chrome: linear-gradient(180deg, #ffffff 0%, #dfe3e8 40%, #8a9098 55%, #f1f3f5 72%, #b4b9c0 100%);
   --kv-chrome-ring: conic-gradient(from 210deg, #fff, #5a5f67, #eff1f4, #34373c, #c7ccd2, #fff);
   --kv-glass: linear-gradient(160deg, rgba(255, 255, 255, 0.10), rgba(255, 255, 255, 0.02));
-  --kv-gold: linear-gradient(135deg, #E10600 0%, #E10600 55%, #E10600 100%);
+  --kv-gold: linear-gradient(135deg, #D5001C 0%, #D5001C 55%, #D5001C 100%);
 }
 
 /* Chrome gradient text */
@@ -540,7 +545,7 @@
 
 /* /shop: no gold in the footer or newsletter (navbar gold badges/search icon stay). */
 .kv-shop-shell footer .gold-fill { background-image: var(--kv-chrome-metal) !important; color: #0A0A0A !important; }
-.kv-shop-shell footer [class*='text-[#E10600]'] { color: #d2d2d7 !important; }
+.kv-shop-shell footer [class*='text-[#D5001C]'] { color: #d2d2d7 !important; }
 @keyframes kv-float {
   0%, 100% { transform: translateY(0); }
   50%      { transform: translateY(-2.5px); }
@@ -576,7 +581,7 @@
   /* Flat storefront names (kv-* utilities). All values come from the design tokens at the top of this file. */
   --c-white: var(--white);
   --c-band: var(--grey-50);
-  --c-footer: var(--black);
+  --c-footer: var(--red);
   --c-img: var(--grey-50);
   --c-line: var(--grey-200);
   --c-ink: var(--black);
@@ -587,8 +592,8 @@
   --c-mist: var(--grey-200);
 }
 
-:root { --kv-top: 108px; --kv-radius: 8px; }
-html[data-bar='off'] { --kv-top: 68px; }
+:root { --kv-top: 116px; --kv-radius: 8px; }
+html[data-bar='off'] { --kv-top: 80px; }
 
 /* ---- Homepage hero --------------------------------------------------------------------------------------------
    --kv-top is the announcement bar + header height (HeroCarousel re-measures it live; these values are the fallback).
@@ -723,7 +728,7 @@ html[data-bar='off'] { --kv-top: 68px; }
 /* =========================================================
    KOVENIK account + wishlist system (kv-*)
    Flat and light: white page, #F5F5F5 panels, #E5E5E5 borders,
-   #111 buttons, red (#E10600 / #E10600 for small text) only for meaning.
+   #111 buttons, red (#D5001C / #D5001C for small text) only for meaning.
    ========================================================= */
 .kv-page { background-color: #ffffff; background-image: none; }
 .kv-display {
@@ -756,7 +761,7 @@ html[data-bar='off'] { --kv-top: 68px; }
 .kv-btn-primary:focus-visible, .kv-btn-ghost:focus-visible, .kv-btn-danger:focus-visible { outline: none; box-shadow: var(--focus-ring); }
 .kv-btn-primary:disabled, .kv-btn-ghost:disabled, .kv-btn-danger:disabled { opacity: .5; cursor: not-allowed; }
 .kv-btn-sm { min-height: var(--control-h); padding: 0 var(--s-3); font-size: 15px; }
-.kv-link-danger { color: #E10600; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.kv-link-danger { color: #D5001C; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
 .kv-label { font-size: 14px; font-weight: 600; color: #2A2A2A; }
 .kv-pill {
   display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 14px; border-radius: var(--r-pill);
@@ -781,7 +786,7 @@ textarea.kv-input { padding-top: var(--s-3); padding-bottom: var(--s-3); resize:
 .kv-input::placeholder { color: var(--grey-400); }
 .kv-input:hover:not(:disabled):not([readonly]) { border-color: var(--grey-800); }
 .kv-input:focus { border-color: var(--red); box-shadow: var(--focus-ring); }
-.kv-input[aria-invalid='true'] { border-color: var(--red); box-shadow: 0 0 0 3px rgba(225, 6, 0, 0.18); }
+.kv-input[aria-invalid='true'] { border-color: var(--red); box-shadow: 0 0 0 3px rgba(213, 0, 28, 0.18); }
 .kv-input[aria-invalid='true']:focus { box-shadow: var(--focus-ring); }
 .kv-input:disabled, .kv-input[readonly] { background: var(--grey-50); color: var(--grey-800); cursor: not-allowed; }
 .kv-error { display: flex; align-items: center; gap: 6px; margin-top: var(--s-1); font-size: 14px; font-weight: 600; color: var(--red); }
@@ -792,7 +797,7 @@ textarea.kv-input { padding-top: var(--s-3); padding-bottom: var(--s-3); resize:
 }
 .kv-status[data-tone='dark'] { background: #0A0A0A; color: #ffffff; }
 .kv-status[data-tone='dashed'] { border-style: dashed; }
-.kv-status[data-tone='danger'] { border-color: #E10600; color: #E10600; }
+.kv-status[data-tone='danger'] { border-color: #D5001C; color: #D5001C; }
 .kv-status[data-tone='muted'] { border-color: #8A8A8A; color: #2A2A2A; }
 .kv-page :focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
 @media (prefers-reduced-motion: reduce) { .kv-page * { transition: none !important; } }
@@ -806,12 +811,12 @@ textarea.kv-input { padding-top: var(--s-3); padding-bottom: var(--s-3); resize:
   --ivory: #FFFFFF;
   --ivory-2: #E5E5E5;
   --ink: #0A0A0A;
-  --charcoal: #2A2A2A;
-  --gold: #E10600;
+  --charcoal: #0A0A0A;
+  --gold: #D5001C;
   --line: #E5E5E5;
   --line-2: #E5E5E5;
-  --muted: #2A2A2A;
-  --soft: #2A2A2A;
+  --muted: #6B6B6B;
+  --soft: #6B6B6B;
   font-family: var(--font-inter), system-ui, -apple-system, "Segoe UI", sans-serif;
   color: var(--charcoal);
   line-height: 1.4;
@@ -1015,22 +1020,23 @@ textarea.kv-input { padding-top: var(--s-3); padding-bottom: var(--s-3); resize:
 .kv-footer a[target="_blank"][aria-label]:hover { background: var(--red); color: var(--white); }
 
 /* =========================================================
-   HEADING TYPE (2026-12-03, v2): plain Inter, sentence case, moderate sizes. Storefront only (.kv-site).
+   HEADING TYPE (2026-12-08, streetwear): heavy condensed uppercase (Oswald 700). Storefront only (.kv-site).
+   Body, prices and UI stay Inter for readability.
    ========================================================= */
 .kv-site h1, .kv-site h2, .kv-site h3, .kv-site h4,
 .kv-site .kv-h, .kv-site .kv-display {
-  font-family: var(--font-inter), system-ui, -apple-system, "Segoe UI", sans-serif !important;
-  font-weight: 600 !important;
-  text-transform: none !important;
-  letter-spacing: -0.01em !important;
-  line-height: 1.2 !important;
+  font-family: var(--font-display), Impact, "Arial Narrow", sans-serif !important;
+  font-weight: 700 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.01em !important;
+  line-height: 1.05 !important;
+  color: inherit;
 }
-.kv-site h1 { font-size: clamp(1.75rem, 1.4rem + 1.4vw, 2.5rem) !important; }
-.kv-site h2 { font-size: clamp(1.375rem, 1.15rem + 0.9vw, 1.875rem) !important; }
-.kv-site h3 { font-size: clamp(1.125rem, 1rem + 0.4vw, 1.375rem) !important; }
-.kv-site h4 { font-size: 1rem !important; }
+.kv-site h1 { font-size: clamp(2.25rem, 1.6rem + 2.8vw, 4rem) !important; }
+.kv-site h2 { font-size: clamp(1.75rem, 1.35rem + 1.8vw, 2.75rem) !important; }
+.kv-site h3 { font-size: clamp(1.25rem, 1.1rem + 0.6vw, 1.625rem) !important; }
+.kv-site h4 { font-size: 1.125rem !important; }
 .kv-site .sr-only { font-size: 0 !important; }
-.kv-site .kv-display:not(h1):not(h2):not(h3):not(h4) { font-weight: 700 !important; }
 /* Footer column titles stay small caps labels. */
 .kv-footer h4 { text-transform: uppercase !important; letter-spacing: .08em !important; font-size: .8125rem !important; }
 
@@ -1040,17 +1046,15 @@ textarea.kv-input { padding-top: var(--s-3); padding-bottom: var(--s-3); resize:
 .rounded-full, .rounded-full::before, .rounded-full::after { border-radius: 6px !important; }
 .rounded-full[class*="h-1"][class*="w-1"], .rounded-full[class*="h-2"][class*="w-2"] { border-radius: 4px !important; }
 
-/* Home section titles ("New arrivals", "Collections"...): centred, bold, uppercase. */
+/* Home section titles ("New arrivals", "Collections"...): big condensed caps. */
 .kv-site h2.kv-section-title {
-  font-weight: 700 !important;
-  text-transform: uppercase !important;
-  letter-spacing: 0.02em !important;
-  font-size: clamp(1.125rem, 1rem + 0.6vw, 1.5rem) !important;
-  line-height: 1.15 !important;
+  font-size: clamp(2rem, 1.4rem + 2.4vw, 3.25rem) !important;
+  line-height: 1 !important;
+  letter-spacing: 0.01em !important;
 }
 
 /* Product card names: medium size (beats the generic h3 size above). */
-.kv-site h3.kv-card-title { font-size: 15px !important; font-weight: 600 !important; line-height: 1.35 !important; letter-spacing: 0 !important; }
+.kv-site h3.kv-card-title { font-family: var(--font-inter), system-ui, sans-serif !important; text-transform: none !important; font-size: 15px !important; font-weight: 600 !important; line-height: 1.35 !important; letter-spacing: 0 !important; }
 @media (min-width: 768px) { .kv-site h3.kv-card-title { font-size: 16px !important; } }
 
 
@@ -1062,4 +1066,264 @@ textarea.kv-input { padding-top: var(--s-3); padding-bottom: var(--s-3); resize:
 .kv-bar-track { animation: kv-marquee 40s linear infinite; }
 @media (prefers-reduced-motion: reduce) {
   .kv-bar-track { animation: none; }
+}
+
+
+/* =========================================================================================================
+   STREETWEAR LAYER (2026-12-08)
+   Bold, minimal, flat. Palette: --black / --white / --grey / --line / --red only. No gradients.
+   Motion: transform + opacity only; 200-400ms for interactions, up to 800ms for the hero entrance.
+   Everything here sits last in the cascade so it wins over the older layers above.
+   ========================================================================================================= */
+
+:root {
+  --dur: 260ms;
+  --dur-slow: 400ms;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --shadow-soft: 0 6px 18px rgba(10, 10, 10, 0.08);
+  --shadow-lift: 0 14px 30px rgba(10, 10, 10, 0.14);
+  --shadow-header: 0 6px 20px rgba(10, 10, 10, 0.35);
+}
+
+/* ---------- Base text ---------- */
+.kv-site { color: var(--black); background: var(--white); }
+.kv-site ::selection { background: var(--red); color: var(--white); }
+
+/* Grey secondary text is 4.2:1 on a #E5E5E5 fill (below AA), so on grey fills it falls back to black. */
+.kv-site [class*="bg-[#E5E5E5]"] [class*="text-[#6B6B6B]"],
+.kv-site [class*="bg-kv-band"] [class*="text-kv-sub"],
+.kv-site [class*="bg-brand-grey-50"] [class*="text-kv-sub"],
+.kv-site [class*="bg-[#E5E5E5]"] .text-kv-sub { color: var(--black) !important; }
+
+/* Display utility for one-off condensed text (labels, numbers, the hero). */
+.kv-condensed {
+  font-family: var(--font-display), Impact, "Arial Narrow", sans-serif;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+  line-height: 0.95;
+}
+
+/* ---------- Header: white, black icons, hairline; soft shadow once the page scrolls ---------- */
+.kv-site .kv-header {
+  background-color: var(--white) !important;
+  color: var(--black);
+  border-bottom: 1px solid var(--line);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  box-shadow: none;
+  transition: box-shadow var(--dur-slow) var(--ease), border-color var(--dur-slow) var(--ease);
+}
+.kv-site .kv-header[data-scrolled="true"] {
+  background-color: var(--white) !important;
+  box-shadow: 0 6px 18px rgba(10, 10, 10, 0.10);
+  border-bottom-color: var(--line);
+}
+.kv-site .kv-header :focus-visible { outline-color: var(--black); }
+
+/* Nav links: underline grows from the left (red), on hover, focus and the current page. */
+.kv-nav-link { position: relative; }
+.kv-nav-link::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: -4px; height: 2px;
+  background: var(--red); transform: scaleX(0); transform-origin: right;
+  transition: transform var(--dur) var(--ease);
+}
+.kv-nav-link:hover::after, .kv-nav-link:focus-visible::after,
+.kv-nav-link[aria-current="page"]::after, .kv-nav-link[data-active="true"]::after,
+a:hover > .kv-nav-link::after, a:focus-visible > .kv-nav-link::after {
+  transform: scaleX(1); transform-origin: left;
+}
+
+/* Cart icon: a short bounce when an item is added (class toggled by the header). */
+@keyframes kv-cart-bounce {
+  0%, 100% { transform: scale(1); }
+  30% { transform: scale(1.22) translateY(-3px); }
+  60% { transform: scale(0.94); }
+}
+.kv-cart-bounce { animation: kv-cart-bounce 400ms var(--ease) both; }
+
+/* ---------- Buttons: flat fill, colour sweeps across on hover, slight press on click ---------- */
+.kv-btn-primary, .kv-btn-ghost, .kv-btn-danger, .kv-fill {
+  position: relative; isolation: isolate; overflow: hidden;
+  font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;
+  filter: none !important;
+}
+.kv-btn-primary::before, .kv-btn-ghost::before, .kv-btn-danger::before, .kv-fill::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  transform: scaleX(0); transform-origin: right;
+  transition: transform var(--dur-slow) var(--ease);
+}
+.kv-btn-primary { background: var(--red); border-color: var(--red); color: var(--white); }
+.kv-btn-primary::before { background: var(--black); }
+.kv-btn-ghost { background: var(--white); border-color: var(--black); color: var(--black); }
+.kv-btn-ghost::before, .kv-btn-danger::before, .kv-fill::before { background: var(--red); }
+.kv-btn-primary:hover:not(:disabled), .kv-btn-ghost:hover:not(:disabled),
+.kv-btn-danger:hover:not(:disabled), .kv-fill:hover:not(:disabled) { filter: none; }
+.kv-btn-ghost:hover:not(:disabled), .kv-btn-danger:hover:not(:disabled) {
+  background: var(--white); border-color: var(--red); color: var(--white);
+}
+.kv-btn-primary:hover:not(:disabled) { background: var(--red); border-color: var(--black); }
+/* Red-filled .kv-fill buttons sweep to black instead of red-on-red; on black sections they sweep to white. */
+.kv-fill[data-sweep="black"]::before { background: var(--black); }
+.kv-fill[data-sweep="white"]::before { background: var(--white); }
+.kv-fill:hover:not(:disabled) { color: var(--white) !important; }
+.kv-fill[data-sweep="white"]:hover:not(:disabled) { color: var(--black) !important; }
+.kv-btn-primary:hover:not(:disabled)::before, .kv-btn-ghost:hover:not(:disabled)::before,
+.kv-btn-danger:hover:not(:disabled)::before, .kv-fill:hover:not(:disabled)::before,
+.kv-fill:focus-visible::before {
+  transform: scaleX(1); transform-origin: left;
+}
+
+/* Press: a small scale-down (individual `scale` property, so it composes with any translate utility). */
+.kv-site button:not(:disabled):active,
+.kv-site a[class*="justify-center"]:active,
+.kv-btn-primary:active:not(:disabled), .kv-btn-ghost:active:not(:disabled),
+.kv-btn-danger:active:not(:disabled), .kv-fill:active:not(:disabled) {
+  scale: 0.97;
+}
+.kv-site button, .kv-site a[class*="justify-center"] { transition-property: color, background-color, border-color, box-shadow, opacity, transform, scale; }
+
+/* Every solid red / black button on the storefront gets the sweep, without touching each component:
+   red fills sweep to black, black fills sweep to red. Skipped for positioned elements (would break their placement),
+   disabled controls and checkout (kept quiet there). */
+.kv-site :is(a, button)[class*="bg-[#D5001C]"]:not([class*="absolute"]):not([class*="fixed"]):not(.kv-fill):not(:disabled):not(.ck-root *),
+.kv-site :is(a, button)[class*="bg-kv-gold"]:not([class*="absolute"]):not([class*="fixed"]):not(.kv-fill):not(:disabled):not(.ck-root *),
+.kv-site :is(a, button)[class*="bg-[#0A0A0A]"]:not([class*="absolute"]):not([class*="fixed"]):not(.kv-fill):not(:disabled):not(.ck-root *),
+.kv-site :is(a, button)[class*="bg-kv-ink"]:not([class*="absolute"]):not([class*="fixed"]):not(.kv-fill):not(:disabled):not(.ck-root *) {
+  position: relative; isolation: isolate; overflow: hidden;
+}
+.kv-site :is(a, button):is([class*="bg-[#D5001C]"], [class*="bg-kv-gold"], [class*="bg-[#0A0A0A]"], [class*="bg-kv-ink"]):not([class*="absolute"]):not([class*="fixed"]):not(.kv-fill):not(:disabled):not(.ck-root *)::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: var(--red);
+  transform: scaleX(0); transform-origin: right;
+  transition: transform var(--dur-slow) var(--ease);
+}
+.kv-site :is(a, button):is([class*="bg-[#D5001C]"], [class*="bg-kv-gold"]):not([class*="absolute"]):not([class*="fixed"]):not(.kv-fill):not(:disabled):not(.ck-root *)::before {
+  background: var(--black);
+}
+.kv-site :is(a, button):is([class*="bg-[#D5001C]"], [class*="bg-kv-gold"], [class*="bg-[#0A0A0A]"], [class*="bg-kv-ink"]):not([class*="absolute"]):not([class*="fixed"]):not(.kv-fill):not(:disabled):not(.ck-root *):hover::before {
+  transform: scaleX(1); transform-origin: left;
+}
+/* Let the sweep do the work: hold the base fill instead of snapping to the hover fill. */
+.kv-site :is(a, button)[class*="bg-[#0A0A0A]"][class*="hover:bg-[#D5001C]"]:not([class*="absolute"]):not(:disabled):hover { background-color: var(--black) !important; }
+.kv-site :is(a, button)[class*="bg-[#D5001C]"][class*="hover:bg-[#0A0A0A]"]:not([class*="absolute"]):not(:disabled):hover { background-color: var(--red) !important; }
+
+/* ---------- Product cards ---------- */
+.kv-site article.group { transition: transform var(--dur) var(--ease); }
+.kv-site article.group img { transition: transform 600ms var(--ease), opacity var(--dur-slow) var(--ease) !important; }
+@media (hover: hover) {
+  /* gentle zoom on the photo (only when there is no second image to swap to) */
+  .kv-site article.group:hover [data-zoom] { transform: scale(1.05); }
+}
+
+/* "Add to cart" bar: slides up on hover / keyboard focus (hover devices). [data-open] forces it open on any device.
+   [data-touch="show"] keeps a bar permanently visible on touch screens (no hover there). */
+.kv-quick {
+  transform: translateY(101%); opacity: 0; pointer-events: none;
+  transition: transform var(--dur) var(--ease), opacity var(--dur) var(--ease);
+}
+.kv-quick[data-open="true"] { transform: translateY(0); opacity: 1; pointer-events: auto; }
+@media (hover: hover) {
+  .group:hover .kv-quick, .group:focus-within .kv-quick { transform: translateY(0); opacity: 1; pointer-events: auto; }
+  .kv-quick-touch-only { display: none !important; }
+}
+@media (hover: none) {
+  .kv-quick[data-touch="show"] { transform: translateY(0); opacity: 1; pointer-events: auto; }
+}
+
+/* Sale / new tags: flat, square, condensed. */
+.kv-tag {
+  display: inline-flex; align-items: center; min-height: 24px; padding: 0 8px;
+  font-family: var(--font-display), Impact, "Arial Narrow", sans-serif;
+  font-size: 13px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; line-height: 1;
+  color: var(--white); background: var(--black);
+}
+.kv-tag[data-tone="red"] { background: var(--red); }
+
+/* ---------- Carousels ---------- */
+.kv-arrow {
+  border-radius: 0 !important; border: 2px solid var(--black); background: var(--white); color: var(--black); box-shadow: none;
+}
+.kv-arrow:hover:not(:disabled) { background: var(--red); border-color: var(--red); color: var(--white); }
+.kv-dot { background: var(--line); }
+.kv-dot[aria-current="true"] { background: var(--red); }
+
+/* ---------- Skeletons: flat grey with a soft moving highlight (transform only) ---------- */
+.kv-skeleton, .kvl-skeleton {
+  position: relative; overflow: hidden; background: var(--line) !important; animation: none;
+}
+.kv-skeleton::after, .kvl-skeleton::after {
+  content: ""; position: absolute; inset: 0;
+  background: rgba(255, 255, 255, 0.55);
+  width: 40%;
+  transform: translateX(-120%) skewX(-12deg);
+  animation: kv-skeleton-sweep 1.3s ease-in-out infinite;
+}
+@keyframes kv-skeleton-sweep { to { transform: translateX(320%) skewX(-12deg); } }
+
+/* ---------- Footer (2026-12-08, requested): brand red, white text, black borders / hard shadows / giant black wordmark.
+   Logo image is left out on purpose: the red artwork disappears on red. ---------- */
+.kv-footer { background: var(--red); color: var(--white); }
+.kv-footer h2, .kv-footer h3, .kv-footer h4 { color: var(--white); }
+.kv-footer a { color: var(--white); }
+.kv-footer :focus-visible { outline-color: var(--white); }
+.kv-footer-rule { border-top: 1px solid rgba(255, 255, 255, 0.4); }
+/* Column links: white, turn black with an underline on hover. */
+.kv-footer .kv-footer-link { color: var(--white); }
+.kv-footer .kv-footer-link:hover { color: var(--black); }
+/* "Spot us on" cells: white on red, fill black on hover. */
+.kv-footer .kv-footer-cell { color: var(--white); transition: background-color var(--dur) var(--ease), color var(--dur) var(--ease); }
+.kv-footer .kv-footer-cell:hover { background: var(--black); color: var(--white); }
+/* Hover underline is red site-wide: make it black here, where red would vanish. */
+.kv-footer .kv-nav-link::after { background: var(--black); }
+/* Bottom marquee: endless slide (track = 2 copies, moves -50%), hollow white words, pause on hover. */
+.kv-footer-marquee-track { animation: kv-marquee 32s linear infinite; will-change: transform; }
+.kv-footer-marquee:hover .kv-footer-marquee-track { animation-play-state: paused; }
+.kv-footer-outline { color: transparent; -webkit-text-stroke: 1.5px var(--white); }
+@media (prefers-reduced-motion: reduce) { .kv-footer-marquee-track { animation: none; } }
+/* White "Shop the drop" button: black text, sweeps to black with white text on hover. */
+.kv-footer .kv-footer-cta { color: var(--black); }
+.kv-footer .kv-footer-cta:hover { color: var(--white); }
+
+/* ---------- Forms ---------- */
+.kv-input { border-color: var(--grey); }
+.kv-input:hover:not(:disabled):not([readonly]) { border-color: var(--black); }
+.kv-input:disabled, .kv-input[readonly] { background: var(--line); color: var(--black); }
+
+/* ---------- Scroll reveal: handled in components/layout/scroll-reveal.tsx with the Web Animations API
+   (fade up once, slight stagger). No CSS hidden state, so content is always visible without JS. ---------- */
+
+/* ---------- Hero entrance (runs every time a slide becomes active) ----------
+   1. banner fades in with a slow zoom  2. grey KOVENIK slides up behind the model  3. heading  4. button */
+@keyframes kv-hero-zoom { from { opacity: 0; scale: 1.08; } to { opacity: 1; scale: 1; } }
+@keyframes kv-hero-word { from { opacity: 0; translate: 0 60px; } to { opacity: 1; translate: 0 0; } }
+@keyframes kv-hero-rise { from { opacity: 0; translate: 0 24px; } to { opacity: 1; translate: 0 0; } }
+[data-hero-active="true"] .kv-hero-bg { animation: kv-hero-zoom 800ms var(--ease) both; }
+[data-hero-active="true"] .kv-hero-word { animation: kv-hero-word 700ms var(--ease) 150ms both; }
+.kv-hero-head { animation: kv-hero-rise 450ms var(--ease) 350ms both; }
+.kv-hero-sub { animation: kv-hero-rise 450ms var(--ease) 450ms both; }
+.kv-hero-cta { animation: kv-hero-rise 400ms var(--ease) 550ms both; }
+
+/* The giant word: flat grey with a hard drop shadow, condensed, no fade mask. */
+.kv-hero-word {
+  font-family: var(--font-display), Impact, "Arial Narrow", sans-serif !important;
+  font-weight: 700;
+  color: var(--grey) !important;
+  opacity: 1 !important;
+  text-shadow: 6px 6px 0 var(--black);
+  -webkit-mask-image: none !important;
+  mask-image: none !important;
+  letter-spacing: 0.01em;
+}
+
+/* ---------- Reduced motion: everything visible, nothing moves ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .kv-skeleton::after, .kvl-skeleton::after { animation: none !important; display: none; }
+  .kv-hero-bg, .kv-hero-word, .kv-hero-head, .kv-hero-sub, .kv-hero-cta, .kv-cart-bounce { animation: none !important; }
+  .kv-quick { transition: none !important; }
+  .kv-btn-primary::before, .kv-btn-ghost::before, .kv-btn-danger::before, .kv-fill::before,
+  .kv-nav-link::after { transition: none !important; }
+  .kv-site article.group:hover [data-zoom] { transform: none; }
+  .kv-site button:active, .kv-site a:active { scale: 1 !important; }
+  .kv-site :is(a, button)::before { transition: none !important; }
 }

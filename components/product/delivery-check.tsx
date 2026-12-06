@@ -35,7 +35,7 @@ export function DeliveryAndTrust({ fit, productName }: { fit?: string; productNa
         <label htmlFor="pdp-pincode" className="mb-2 block text-[14px] font-semibold text-[var(--ink)]">
           Check delivery
         </label>
-        <div className="flex h-12 items-center rounded-[8px] border border-[#8A8A8A] bg-white pr-1 transition-colors duration-200 focus-within:border-[var(--ink)]">
+        <div className="flex h-12 items-center rounded-[8px] border border-[#6B6B6B] bg-white pr-1 transition-colors duration-200 focus-within:border-[var(--ink)]">
           <input
             id="pdp-pincode"
             inputMode="numeric"
@@ -48,17 +48,17 @@ export function DeliveryAndTrust({ fit, productName }: { fit?: string; productNa
             }}
             placeholder="Enter pincode"
             aria-describedby={result ? 'pdp-pincode-result' : undefined}
-            className="h-full min-w-0 flex-1 rounded-[8px] bg-transparent px-4 text-[16px] text-[var(--ink)] outline-none placeholder:text-[#8A8A8A]"
+            className="h-full min-w-0 flex-1 rounded-[8px] bg-transparent px-4 text-[16px] text-[var(--ink)] outline-none placeholder:text-[#6B6B6B]"
           />
           <button
             type="submit"
-            className="h-11 shrink-0 rounded-[8px] px-4 text-[13px] font-bold uppercase tracking-[0.12em] text-[#E10600] transition-colors duration-200 hover:bg-[#F5F5F5] active:bg-[#E5E5E5] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#0A0A0A]"
+            className="h-11 shrink-0 rounded-[8px] px-4 text-[13px] font-bold uppercase tracking-[0.12em] text-[#D5001C] transition-colors duration-200 hover:bg-[#E5E5E5] active:bg-[#E5E5E5] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#0A0A0A]"
           >
             Check
           </button>
         </div>
         {result && (
-          <p id="pdp-pincode-result" role="status" className={`mt-2 ${result.ok ? 'text-[var(--charcoal)]' : 'text-[#E10600]'}`}>
+          <p id="pdp-pincode-result" role="status" className={`mt-2 ${result.ok ? 'text-[var(--charcoal)]' : 'text-[#D5001C]'}`}>
             {result.text}
           </p>
         )}

@@ -13,10 +13,10 @@ export const CONTAINER = 'mx-auto w-full max-w-[1440px] px-4 sm:px-8 lg:px-24';
 function Stat({ label, value, gold = false }: { label: string; value: string; gold?: boolean }) {
   return (
     <div className="min-w-0">
-      <dt className="text-[13px] font-bold uppercase tracking-[0.16em] text-[#2A2A2A]">{label}</dt>
+      <dt className="text-[13px] font-bold uppercase tracking-[0.16em] text-[#6B6B6B]">{label}</dt>
       <dd
         className={`mt-2 whitespace-nowrap text-[26px] font-bold leading-none lg:text-[34px] ${
-          gold ? 'text-[#E10600]' : 'text-[#0A0A0A]'
+          gold ? 'text-[#D5001C]' : 'text-[#0A0A0A]'
         }`}
         style={DISPLAY}
       >
@@ -44,7 +44,7 @@ export function AddAllButton({
       onClick={onClick}
       disabled={busy}
       aria-busy={busy}
-      className={`flex items-center justify-center gap-2 rounded-md bg-[#E10600] text-white transition-opacity disabled:opacity-70 ${BTN_TEXT} ${FOCUS} ${className}`}
+      className={`flex items-center justify-center gap-2 rounded-md bg-[#D5001C] text-white transition-opacity disabled:opacity-70 ${BTN_TEXT} ${FOCUS} ${className}`}
     >
       {busy ? (
         <>
@@ -79,10 +79,10 @@ export function WishlistHero({
   const hasItems = count > 0;
 
   return (
-    <section aria-labelledby="wishlist-title" className="bg-[#F5F5F5]">
+    <section aria-labelledby="wishlist-title" className="bg-[#E5E5E5]">
       <div className={`${CONTAINER} py-[24px] lg:flex lg:items-end lg:justify-between lg:pb-12 lg:pt-16`}>
         <div className="min-w-0">
-          <nav aria-label="Breadcrumb" className="text-[14px] text-[#2A2A2A]">
+          <nav aria-label="Breadcrumb" className="text-[14px] text-[#6B6B6B]">
             <Link href="/" className={`hover:text-[#0A0A0A] ${FOCUS}`}>
               Home
             </Link>
@@ -94,7 +94,7 @@ export function WishlistHero({
             </span>
           </nav>
 
-          <p className="mt-4 text-[13px] font-bold uppercase tracking-[0.22em] text-[#E10600] lg:mt-8">
+          <p className="mt-4 text-[13px] font-bold uppercase tracking-[0.22em] text-[#D5001C] lg:mt-8">
             KOVENIK — SAVED PIECES
           </p>
 
@@ -106,7 +106,7 @@ export function WishlistHero({
             My Wishlist
           </h1>
 
-          <p className="mt-4 text-[16px] font-medium text-[#2A2A2A] lg:text-[18px]">
+          <p className="mt-4 text-[16px] font-medium text-[#6B6B6B] lg:text-[18px]">
             Your favourite pieces, saved for later.
           </p>
 
@@ -155,19 +155,19 @@ export function WishlistHero({
 export function ExploreTile() {
   return (
     <li className="col-span-2 flex min-w-0 flex-col justify-center border border-[#E5E5E5] bg-white p-6 sm:col-span-1 lg:p-9">
-      <p className="text-[13px] font-bold uppercase tracking-[0.22em] text-[#E10600]">KEEP EXPLORING</p>
+      <p className="text-[13px] font-bold uppercase tracking-[0.22em] text-[#D5001C]">KEEP EXPLORING</p>
       <h2
         className="mt-4 text-[28px] font-bold uppercase leading-[0.95] text-[#0A0A0A] lg:text-[40px]"
         style={DISPLAY}
       >
         Find your next piece.
       </h2>
-      <p className="mt-4 hidden text-[16px] font-medium leading-6 text-[#2A2A2A] lg:block">
+      <p className="mt-4 hidden text-[16px] font-medium leading-6 text-[#6B6B6B] lg:block">
         New drops from Apex Edition and The Print Club.
       </p>
       <Link
         href="/shop"
-        className={`mt-6 flex h-12 items-center justify-center self-start rounded-md bg-[#0A0A0A] px-8 text-[#F5F5F5] ${BTN_TEXT} ${FOCUS}`}
+        className={`mt-6 flex h-12 items-center justify-center self-start rounded-md bg-[#0A0A0A] px-8 text-white ${BTN_TEXT} ${FOCUS}`}
       >
         SHOP ALL
       </Link>
@@ -197,7 +197,7 @@ export function StickyCartBar({
       style={{ paddingBottom: 'calc(12px + env(safe-area-inset-bottom))' }}
     >
       <div className="shrink-0">
-        <p className="text-[13px] font-bold uppercase tracking-[0.16em] text-[#2A2A2A]">TOTAL</p>
+        <p className="text-[13px] font-bold uppercase tracking-[0.16em] text-[#6B6B6B]">TOTAL</p>
         <p className="mt-1 whitespace-nowrap text-[22px] font-bold leading-none text-[#0A0A0A]" style={DISPLAY}>
           {formatINR(total)}
         </p>
@@ -216,10 +216,10 @@ export function EmptyWishlist() {
       <h2 className="mt-6 text-[32px] font-bold uppercase leading-none text-[#0A0A0A]" style={DISPLAY}>
         Your wishlist is empty
       </h2>
-      <p className="mt-4 max-w-sm text-[16px] text-[#2A2A2A]">Save pieces you love and find them here anytime.</p>
+      <p className="mt-4 max-w-sm text-[16px] text-[#6B6B6B]">Save pieces you love and find them here anytime.</p>
       <Link
         href="/shop"
-        className={`mt-8 flex h-[52px] items-center justify-center rounded-md bg-[#E10600] px-8 text-white ${BTN_TEXT} ${FOCUS}`}
+        className={`mt-8 flex h-[52px] items-center justify-center rounded-md bg-[#D5001C] px-8 text-white ${BTN_TEXT} ${FOCUS}`}
       >
         START SHOPPING
       </Link>
@@ -234,7 +234,7 @@ export function WishlistError({ onRetry }: { onRetry: () => void }) {
       <button
         type="button"
         onClick={onRetry}
-        className={`mt-6 h-12 rounded-md bg-[#0A0A0A] px-8 text-[#F5F5F5] ${BTN_TEXT} ${FOCUS}`}
+        className={`mt-6 h-12 rounded-md bg-[#0A0A0A] px-8 text-white ${BTN_TEXT} ${FOCUS}`}
       >
         TRY AGAIN
       </button>
@@ -250,10 +250,10 @@ export function WishlistSkeleton() {
           key={i}
           className={i >= 3 ? 'hidden lg:block' : i >= 2 ? 'hidden sm:block' : undefined}
         >
-          <div className="aspect-[4/4.8] animate-pulse rounded-md bg-[#E5E5E5] sm:aspect-[4/4.6]" />
-          <div className="mt-4 h-3 w-1/3 animate-pulse bg-[#E5E5E5]" />
-          <div className="mt-4 h-4 w-3/4 animate-pulse bg-[#E5E5E5]" />
-          <div className="mt-4 h-11 animate-pulse rounded-md bg-[#E5E5E5] sm:h-[46px]" />
+          <div className="aspect-[4/4.8] kv-skeleton rounded-md bg-[#E5E5E5] sm:aspect-[4/4.6]" />
+          <div className="mt-4 h-3 w-1/3 kv-skeleton bg-[#E5E5E5]" />
+          <div className="mt-4 h-4 w-3/4 kv-skeleton bg-[#E5E5E5]" />
+          <div className="mt-4 h-11 kv-skeleton rounded-md bg-[#E5E5E5] sm:h-[46px]" />
         </li>
       ))}
     </ul>

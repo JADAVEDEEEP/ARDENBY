@@ -10,12 +10,12 @@ const config: Config = {
   ],
   theme: {
     extend: {
-      // One family everywhere (Inter). The legacy keys stay so existing class names resolve to it.
+      // Inter for body and UI; Oswald (--font-display) for heavy condensed headings. Legacy keys stay so old class names resolve.
       fontFamily: {
         sans: ['var(--font-inter)', 'system-ui', '-apple-system', 'Segoe UI', 'sans-serif'],
-        display: ['var(--font-inter)', 'system-ui', 'sans-serif'],
+        display: ['var(--font-display)', 'Impact', 'Arial Narrow', 'sans-serif'],
         lora: ['var(--font-inter)', 'system-ui', 'sans-serif'],
-        oswald: ['var(--font-inter)', 'system-ui', 'sans-serif'],
+        oswald: ['var(--font-display)', 'Impact', 'Arial Narrow', 'sans-serif'],
         bodoni: ['var(--font-inter)', 'system-ui', 'sans-serif'],
         archivo: ['var(--font-inter)', 'system-ui', 'sans-serif'],
         serif: ['var(--font-inter)', 'system-ui', 'sans-serif'],
@@ -87,6 +87,14 @@ const config: Config = {
           'gold-text': 'var(--c-gold-text)',
           'gold-dark': 'var(--c-gold-on-dark)',
           mist: 'var(--c-mist)',
+        },
+        // Streetwear palette (values live in globals.css :root): black, white, two greys, one red.
+        street: {
+          black: 'var(--black)',
+          white: 'var(--white)',
+          grey: 'var(--grey)',
+          line: 'var(--line)',
+          red: 'var(--red)',
         },
         // Design tokens (values live in globals.css :root). Palette: black, white, one red, four greys.
         brand: {
@@ -167,6 +175,19 @@ const config: Config = {
         'fade-up': {
           from: { opacity: '0', transform: 'translateY(24px)' },
           to: { opacity: '1', transform: 'translateY(0)' },
+        },
+        'kv-fade-zoom': {
+          from: { opacity: '0', transform: 'scale(1.08)' },
+          to: { opacity: '1', transform: 'scale(1)' },
+        },
+        'kv-slide-up': {
+          from: { opacity: '0', transform: 'translateY(40px)' },
+          to: { opacity: '1', transform: 'translateY(0)' },
+        },
+        'kv-bounce': {
+          '0%, 100%': { transform: 'scale(1)' },
+          '30%': { transform: 'scale(1.25) translateY(-3px)' },
+          '60%': { transform: 'scale(0.92)' },
         },
         'shimmer': {
           '0%': { backgroundPosition: '-1000px 0' },

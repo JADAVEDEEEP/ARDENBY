@@ -6,7 +6,7 @@ import Link from 'next/link';
 import { NEWSLETTER_CONSENT_TEXT, useNewsletterSubscribe } from '@/hooks/use-newsletter-subscribe';
 
 /**
- * Newsletter: a full-width row on light grey (#F5F5F5), so it stays distinct from the black membership block above and
+ * Newsletter: a full-width row on light grey (#E5E5E5), so it stays distinct from the black membership block above and
  * the black footer below. Sign-up is double opt-in: joining only sends a confirmation email, and the
  * address becomes a subscriber when the visitor clicks the link in it. The success message never claims more.
  */
@@ -27,7 +27,7 @@ export function Newsletter() {
               role="heading"
               aria-level={2}
               id="home-newsletter"
-              className="mt-5 text-[40px] font-extrabold uppercase leading-[1] tracking-[0.01em] text-kv-ink md:text-[72px]"
+              className="kv-condensed mt-5 text-[52px] leading-[0.95] text-kv-ink md:text-[96px]"
             >
               Get first
               <br />
@@ -55,7 +55,7 @@ export function Newsletter() {
                 maxLength={254}
                 aria-invalid={hasError}
                 aria-describedby="newsletter-feedback newsletter-consent"
-                className="h-[56px] min-w-0 flex-none border border-white/25 bg-white/[0.06] focus:shadow-[0_0_0_3px_rgba(225,6,0,0.35)] px-5 text-[16px] md:h-[64px] md:text-[18px] text-white outline-none transition-colors placeholder:text-[#8A8A8A] focus:border-white disabled:cursor-not-allowed disabled:opacity-60 aria-[invalid=true]:border-[#E10600] sm:flex-1"
+                className="h-[56px] min-w-0 flex-none border border-[#6B6B6B] bg-transparent focus:shadow-[0_0_0_3px_rgba(213,0,28,0.35)] px-5 text-[16px] md:h-[64px] md:text-[18px] text-white outline-none transition-colors placeholder:text-[#E5E5E5] focus:border-white disabled:cursor-not-allowed disabled:opacity-60 aria-[invalid=true]:border-[#D5001C] sm:flex-1"
               />
               {/* Honeypot: invisible to people and screen readers; bots fill it in. */}
               <div aria-hidden="true" className="absolute left-[-9999px] h-0 w-0 overflow-hidden">
@@ -73,7 +73,8 @@ export function Newsletter() {
               <button
                 type="submit"
                 disabled={loading}
-                className="inline-flex h-[56px] shrink-0 items-center justify-center gap-2 bg-kv-gold px-10 text-[14px] md:h-[64px] md:px-12 font-bold uppercase tracking-[0.1em] text-white transition duration-200 hover:brightness-90 active:translate-y-px disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:brightness-100 md:text-[15px]"
+                data-sweep="white"
+                className="kv-fill inline-flex h-[56px] shrink-0 items-center justify-center gap-2 bg-kv-gold px-10 text-[14px] md:h-[64px] md:px-12 font-bold uppercase tracking-[0.1em] text-white disabled:cursor-not-allowed disabled:opacity-60 md:text-[15px]"
               >
                 {loading && <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />}
                 {loading ? 'Joining' : 'Join'}
@@ -91,7 +92,7 @@ export function Newsletter() {
                 </p>
               )}
             </div>
-            <p id="newsletter-consent" className="mt-5 text-[13px] leading-5 text-[#B5B5B5] md:text-[14px]">
+            <p id="newsletter-consent" className="mt-5 text-[13px] leading-5 text-[#E5E5E5] md:text-[14px]">
               {NEWSLETTER_CONSENT_TEXT}{' '}
               <Link href="/privacy" className="underline underline-offset-2 hover:text-white">
                 Privacy Policy

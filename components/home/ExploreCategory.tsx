@@ -2,13 +2,13 @@
 
 import { useMemo, useState } from 'react';
 
-import Link from 'next/link';
 
 import type { Product } from '@/types';
 
 import { FilterChips } from './FilterChips';
 import type { ChipOption } from './FilterChips';
 import { inCategory } from '@/components/shop/shop-filters';
+import { useHeaderHeight } from '@/components/shop/use-header-height';
 import { usePlusSizeAvailable } from '@/hooks/use-plus-size';
 import { prioritizeNewCollection } from '@/lib/new-collection';
 
@@ -53,6 +53,7 @@ function matches(product: Product, filter: string): boolean {
 
 export function ExploreCategory({ products, loading, error, onRetry }: ExploreCategoryProps) {
   const [active, setActive] = useState('all');
+  useHeaderHeight();
   const plusSize = usePlusSizeAvailable();
   const chips = useMemo(() => CHIPS.filter((c) => c.id !== 'plus-size' || plusSize), [plusSize]);
 
@@ -61,15 +62,16 @@ export function ExploreCategory({ products, loading, error, onRetry }: ExploreCa
     return prioritizeNewCollection(products.filter((p) => matches(p, active)));
   }, [products, active]);
 
-  const shown = visible.slice(0, GRID_LIMIT);
-  const viewAllHref = active === 'all' ? '/shop' : active === 'best-seller' ? '/shop?collection=bestSeller' : `/shop?category=${active}`;
+  const shown = visible;
+  
 
   return (
     <section aria-labelledby="home-explore" className="w-full bg-kv-bg py-8 md:py-8">
       <div className="mx-auto w-full">
         <SectionHeader id="home-explore" title="Shop by category" href="/shop" align="left" className="kv-gutter" />
-        {/* Chip bar stays under the header while the grid scrolls (desktop). */}
-        <div className="z-30 border-b border-kv-line bg-kv-bg lg:sticky lg:top-[68px]">
+        {/* Chip bar stays right under the header while the grid scrolls (desktop). Its offset is the header's
+            measured height (--header-h), so it never tucks underneath when the header grows. */}
+        <div className="z-30 border-b border-kv-line bg-kv-bg lg:sticky lg:top-[var(--header-h,80px)]">
           <FilterChips options={chips}active={active} onChange={setActive} label="Filter products" />
         </div>
         <div className="px-2 pt-4 md:px-0 md:pt-6">
@@ -96,16 +98,6 @@ export function ExploreCategory({ products, loading, error, onRetry }: ExploreCa
             {shown.map((product) => (
               <ProductCard key={product.id} product={product} variant="catalog" />
             ))}
-          </div>
-        ) : null}
-        {!error && !loading && visible.length > GRID_LIMIT ? (
-          <div className="mt-8 flex justify-center md:mt-10">
-            <Link
-              href={viewAllHref}
-              className="inline-flex min-h-[48px] items-center bg-kv-ink px-8 text-[14px] font-bold uppercase tracking-[0.12em] text-white transition-colors hover:bg-[#E10600] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-kv-ink"
-            >
-              View all {visible.length} pieces
-            </Link>
           </div>
         ) : null}
         {!error && !loading && visible.length === 0 ? (

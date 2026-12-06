@@ -52,7 +52,7 @@ type OrderDetail = {
 };
 
 const PANEL = 'border border-[#E5E5E5] bg-white p-5 sm:p-6';
-const LABEL = 'text-[13px] font-semibold uppercase tracking-[0.12em] text-[#2A2A2A]';
+const LABEL = 'text-[13px] font-semibold uppercase tracking-[0.12em] text-[#6B6B6B]';
 
 function OrderDetailPageView() {
   const { id } = useParams<{ id: string }>();
@@ -125,7 +125,7 @@ function OrderDetailPageView() {
       <div className="mx-auto max-w-6xl">
         <Link
           href="/profile?section=orders"
-          className="inline-flex min-h-[44px] items-center gap-2 text-[14px] font-semibold uppercase tracking-[0.12em] text-[#2A2A2A] transition-colors hover:text-[#E10600]"
+          className="inline-flex min-h-[44px] items-center gap-2 text-[14px] font-semibold uppercase tracking-[0.12em] text-[#6B6B6B] transition-colors hover:text-[#D5001C]"
         >
           <ArrowLeft className="h-4 w-4" aria-hidden />
           Back to my orders
@@ -133,14 +133,14 @@ function OrderDetailPageView() {
 
         {loading && (
           <div className="flex justify-center py-24">
-            <Loader2 className="h-6 w-6 animate-spin text-[#E10600]" />
+            <Loader2 className="h-6 w-6 animate-spin text-[#D5001C]" />
           </div>
         )}
 
         {!loading && error && (
           <div className={`${PANEL} mt-8 text-center`}>
-            <Package className="mx-auto h-8 w-8 text-[#E10600]" strokeWidth={1.4} />
-            <p className="mt-4 text-[16px] text-[#2A2A2A]">{error}</p>
+            <Package className="mx-auto h-8 w-8 text-[#D5001C]" strokeWidth={1.4} />
+            <p className="mt-4 text-[16px] text-[#6B6B6B]">{error}</p>
             <Link href="/profile?section=orders" className="kv-btn-ghost mt-6">
               View my orders
             </Link>
@@ -153,7 +153,7 @@ function OrderDetailPageView() {
               <div>
                 <p className={LABEL}>Order</p>
                 <h1 className="mt-1 break-all">#{order.order_number}</h1>
-                <p className="mt-2 text-[15px] text-[#2A2A2A]">
+                <p className="mt-2 text-[15px] text-[#6B6B6B]">
                   Placed on{' '}
                   {new Date(order.created_at).toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' })}
                   {' · '}
@@ -174,7 +174,7 @@ function OrderDetailPageView() {
                 )}
 
                 {['packed', 'shipped', 'delivered'].includes(String(order.status).toLowerCase()) && (
-                  <p role="status" className={`${PANEL} text-[15px] leading-6 text-[#2A2A2A]`}>
+                  <p role="status" className={`${PANEL} text-[15px] leading-6 text-[#6B6B6B]`}>
                     This order has moved beyond the processing stage, so it can no longer be cancelled.
                   </p>
                 )}
@@ -195,12 +195,12 @@ function OrderDetailPageView() {
                         <Thumb src={item.product_image} alt={item.product_name} size={80} />
                         <div className="min-w-0 flex-1">
                           <p className="text-[16px] font-bold leading-5">{item.product_name}</p>
-                          <p className="mt-1 text-[15px] text-[#2A2A2A]">
+                          <p className="mt-1 text-[15px] text-[#6B6B6B]">
                             {[item.size && `Size ${item.size}`, item.color, `Qty ${item.quantity}`].filter(Boolean).join(' · ')}
                           </p>
-                          <p className="mt-1 text-[15px] tabular-nums text-[#2A2A2A]">{formatINR(Number(item.unit_price))} each</p>
+                          <p className="mt-1 text-[15px] tabular-nums text-[#6B6B6B]">{formatINR(Number(item.unit_price))} each</p>
                           {(item.cancelled_quantity ?? 0) > 0 && (
-                            <p className="mt-1 text-[14px] font-semibold text-[#E10600]">{item.cancelled_quantity} cancelled</p>
+                            <p className="mt-1 text-[14px] font-semibold text-[#D5001C]">{item.cancelled_quantity} cancelled</p>
                           )}
                           {(item.returned_quantity ?? 0) > 0 && (
                             <p className="mt-1 text-[14px] font-semibold text-[#8A540C]">{item.returned_quantity} in a return</p>
@@ -219,28 +219,28 @@ function OrderDetailPageView() {
                   <p className={LABEL}>Order summary</p>
                   <dl className="mt-4 space-y-3">
                     <div className={row}>
-                      <dt className="text-[#2A2A2A]">Subtotal</dt>
+                      <dt className="text-[#6B6B6B]">Subtotal</dt>
                       <dd className="tabular-nums">{formatINR(Number(order.subtotal))}</dd>
                     </div>
                     {Number(order.discount_amount) > 0 && (
                       <div className={row}>
-                        <dt className="text-[#2A2A2A]">Discount{order.coupon_code ? ` (${order.coupon_code})` : ''}</dt>
-                        <dd className="tabular-nums text-[#E10600]">−{formatINR(Number(order.discount_amount))}</dd>
+                        <dt className="text-[#6B6B6B]">Discount{order.coupon_code ? ` (${order.coupon_code})` : ''}</dt>
+                        <dd className="tabular-nums text-[#D5001C]">−{formatINR(Number(order.discount_amount))}</dd>
                       </div>
                     )}
                     <div className={row}>
-                      <dt className="text-[#2A2A2A]">Shipping</dt>
+                      <dt className="text-[#6B6B6B]">Shipping</dt>
                       <dd className="tabular-nums">
                         {Number(order.shipping_amount) === 0 ? 'FREE' : formatINR(Number(order.shipping_amount))}
                       </dd>
                     </div>
                     <div className={row}>
-                      <dt className="text-[#2A2A2A]">{order.tax_included ? 'GST (included in prices)' : 'GST'}</dt>
+                      <dt className="text-[#6B6B6B]">{order.tax_included ? 'GST (included in prices)' : 'GST'}</dt>
                       <dd className="tabular-nums">{formatINR(Number(order.tax_amount))}</dd>
                     </div>
                     {Number(order.cod_fee) > 0 && (
                       <div className={row}>
-                        <dt className="text-[#2A2A2A]">COD handling fee (incl. GST)</dt>
+                        <dt className="text-[#6B6B6B]">COD handling fee (incl. GST)</dt>
                         <dd className="tabular-nums">{formatINR(Number(order.cod_fee) + Number(order.cod_fee_tax || 0))}</dd>
                       </div>
                     )}
@@ -255,7 +255,7 @@ function OrderDetailPageView() {
                   <p className={`${LABEL} flex items-center gap-2`}>
                     <MapPin className="h-4 w-4" aria-hidden /> Delivery address
                   </p>
-                  <p className="mt-4 text-[16px] leading-6 text-[#2A2A2A]">
+                  <p className="mt-4 text-[16px] leading-6 text-[#6B6B6B]">
                     <span className="font-bold text-[#0A0A0A]">{order.shipping_name}</span>
                     <br />
                     {order.shipping_address}
@@ -263,7 +263,7 @@ function OrderDetailPageView() {
                     {[order.shipping_city, order.shipping_state].filter(Boolean).join(', ')} {order.shipping_pincode}
                   </p>
                   {order.shipping_phone && (
-                    <p className="mt-2 flex items-center gap-2 text-[16px] text-[#2A2A2A]">
+                    <p className="mt-2 flex items-center gap-2 text-[16px] text-[#6B6B6B]">
                       <Phone className="h-4 w-4" aria-hidden /> {order.shipping_phone}
                     </p>
                   )}
@@ -275,11 +275,11 @@ function OrderDetailPageView() {
                   </p>
                   <dl className="mt-4 space-y-3">
                     <div className={row}>
-                      <dt className="text-[#2A2A2A]">Method</dt>
+                      <dt className="text-[#6B6B6B]">Method</dt>
                       <dd className="font-semibold">{isCod ? 'Cash on Delivery' : 'Online (Razorpay)'}</dd>
                     </div>
                     <div className={row}>
-                      <dt className="text-[#2A2A2A]">Status</dt>
+                      <dt className="text-[#6B6B6B]">Status</dt>
                       <dd className="font-semibold">{cancelled ? 'Cancelled' : order.payment_status}</dd>
                     </div>
                   </dl>

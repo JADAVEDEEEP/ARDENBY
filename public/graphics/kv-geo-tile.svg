@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="80" height="80" viewBox="0 0 80 80">
+<title>KOVENIK seamless geometric pattern tile</title>
+<line x1="-20" y1="-140" x2="100" y2="-20" stroke="#6B6B6B" stroke-width="10"/>
+<line x1="-20" y1="-60" x2="100" y2="60" stroke="#6B6B6B" stroke-width="10"/>
+<line x1="-20" y1="20" x2="100" y2="140" stroke="#6B6B6B" stroke-width="10"/>
+<line x1="-20" y1="100" x2="100" y2="220" stroke="#6B6B6B" stroke-width="10"/>
+<polygon points="0,-11 11,0 0,11 -11,0" fill="#D5001C" stroke="#0A0A0A" stroke-width="3"/>
+<polygon points="80,-11 91,0 80,11 69,0" fill="#D5001C" stroke="#0A0A0A" stroke-width="3"/>
+<polygon points="0,69 11,80 0,91 -11,80" fill="#D5001C" stroke="#0A0A0A" stroke-width="3"/>
+<polygon points="80,69 91,80 80,91 69,80" fill="#D5001C" stroke="#0A0A0A" stroke-width="3"/>
+<polygon points="40,29 51,40 40,51 29,40" fill="#D5001C" stroke="#0A0A0A" stroke-width="3"/>
+<rect x="14" y="54" width="12" height="12" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="3" transform="rotate(45 20 60)"/>
+<rect x="54" y="14" width="12" height="12" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="3" transform="rotate(45 60 20)"/>
+</svg>

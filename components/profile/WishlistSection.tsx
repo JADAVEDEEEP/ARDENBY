@@ -93,10 +93,10 @@ export function WishlistSection({ profile }: { profile: ProfileState }) {
       />
 
       {confirmClear && (
-        <div role="alert" className="mb-6 flex flex-wrap items-center justify-between gap-4 rounded-md border border-[#E5E5E5] bg-[#F5F5F5] px-4 py-4">
+        <div role="alert" className="mb-6 flex flex-wrap items-center justify-between gap-4 rounded-md border border-[#E5E5E5] bg-[#E5E5E5] px-4 py-4">
           <div>
             <p className="text-[17px] font-bold text-[#0A0A0A]">Remove all pieces?</p>
-            <p className="text-[15px] text-[#2A2A2A]">This can&apos;t be undone.</p>
+            <p className="text-[15px] text-[#6B6B6B]">This can&apos;t be undone.</p>
           </div>
           <div className="flex gap-4">
             <button type="button" onClick={() => setConfirmClear(false)} disabled={clearing} className="kv-btn-ghost kv-btn-sm">

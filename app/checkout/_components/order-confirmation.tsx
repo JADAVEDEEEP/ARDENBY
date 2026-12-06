@@ -7,6 +7,7 @@ import { formatINR } from '@/lib/format';
 import { TrackingTimeline } from '@/components/profile/order-ui';
 import { apiRequest, unwrap } from './shared';
 import type { CartItem } from '@/types';
+import { cdnImage } from '@/lib/cdn-image';
 
 /** What the customer just ordered, captured before the bag is cleared. */
 export type OrderSnapshot = {
@@ -154,7 +155,7 @@ export function OrderConfirmation({ snapshot, eta }: { snapshot: OrderSnapshot; 
                 <span className="ck-thumb" style={{ width: 48, height: 60 }}>
                   {item.image ? (
                     // eslint-disable-next-line @next/next/no-img-element
-                    <img loading="lazy" decoding="async" src={item.image} alt="" />
+                    <img loading="lazy" decoding="async" src={cdnImage(item.image, 160)} alt="" />
                   ) : (
                     <ShoppingBag className="ck-ico-s" aria-hidden />
                   )}

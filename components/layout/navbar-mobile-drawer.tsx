@@ -254,7 +254,7 @@ export function NavbarMobileDrawer({
             className="kv-flat kv-thin-scroll absolute inset-y-0 left-0 flex w-[88vw] max-w-[420px] flex-col overflow-y-auto bg-kv-bg md:w-[440px] md:max-w-none"
           >
             {/* a) header row */}
-            <div className="relative flex flex-wrap items-center justify-between gap-4 p-6 pr-[64px]">
+            <div className="relative flex flex-wrap items-center justify-between gap-4 border-b border-[#E5E5E5] bg-white p-6 pr-[64px] text-[#0A0A0A]">
               <Link href="/" onClick={close} aria-label="Kovenik home" className="shrink-0">
                 <KovenikWordmark size="sm" />
               </Link>
@@ -263,7 +263,7 @@ export function NavbarMobileDrawer({
                 <button
                   type="button"
                   onClick={openProfile}
-                  className="flex min-h-[48px] items-center gap-2 text-[16px] font-bold text-kv-ink"
+                  className="flex min-h-[48px] items-center gap-2 text-[16px] font-bold text-[#0A0A0A] hover:text-[#D5001C]"
                 >
                   Hi, {firstName}
                   <User className="h-6 w-6" aria-hidden="true" />
@@ -272,7 +272,7 @@ export function NavbarMobileDrawer({
                 <button
                   type="button"
                   onClick={openProfile}
-                  className="min-h-[48px] border-[1.5px] border-kv-ink px-6 text-[16px] font-semibold text-kv-ink transition-colors hover:bg-kv-ink hover:text-white"
+                  className="kv-fill min-h-[48px] border-[1.5px] border-[#0A0A0A] px-6 text-[15px] font-bold text-[#0A0A0A] hover:border-[#D5001C]"
                 >
                   LOG IN / REGISTER
                 </button>
@@ -283,14 +283,14 @@ export function NavbarMobileDrawer({
                 data-autofocus
                 onClick={close}
                 aria-label="Close menu"
-                className="absolute right-3 top-3 flex h-11 w-11 items-center justify-center text-kv-ink"
+                className="absolute right-3 top-3 flex h-11 w-11 items-center justify-center text-[#0A0A0A] hover:text-[#D5001C]"
               >
                 <X className="h-7 w-7" strokeWidth={1.8} />
               </button>
             </div>
 
             {/* b) offer strip */}
-            <p className="rounded-b-md bg-kv-gold px-4 py-4 text-center text-[15px] font-bold leading-5 text-white">
+            <p className="kv-condensed bg-kv-gold px-4 py-3 text-center text-[17px] leading-5 tracking-[0.04em] text-white">
               Get 10% off your first order — join the inner circle
             </p>
 
@@ -306,8 +306,8 @@ export function NavbarMobileDrawer({
                     aria-selected={active}
                     onClick={() => setTab(t.key)}
                     className={cn(
-                      'relative min-h-[56px] whitespace-nowrap px-1 text-[18px] font-semibold uppercase tracking-[0.03em]',
-                      active ? 'text-kv-ink' : 'text-[#2A2A2A]'
+                      'kv-condensed relative min-h-[56px] whitespace-nowrap px-1 text-[20px] tracking-[0.04em]',
+                      active ? 'text-kv-ink' : 'text-[#6B6B6B]'
                     )}
                   >
                     {t.label}

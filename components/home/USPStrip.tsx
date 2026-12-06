@@ -12,8 +12,8 @@ export function USPStrip() {
       <ul className="kv-gutter grid w-full grid-cols-3 gap-4 py-6 md:py-6">
         {ITEMS.map(({ Icon, text }) => (
           <li key={text} className="flex flex-col items-center gap-2 text-center md:flex-row md:justify-center md:gap-4">
-            <Icon className="h-7 w-7 shrink-0 text-kv-gold" strokeWidth={1.4} aria-hidden="true" />
-            <span className="text-[13px] font-bold uppercase leading-4 tracking-[0.04em] text-kv-ink md:text-[15px] md:leading-5 md:tracking-[0.06em]">
+            <Icon className="h-7 w-7 shrink-0 text-kv-gold" strokeWidth={1.8} aria-hidden="true" />
+            <span className="kv-condensed text-[15px] leading-4 tracking-[0.04em] text-kv-ink md:text-[19px] md:leading-5 md:tracking-[0.06em]">
               {text}
             </span>
           </li>

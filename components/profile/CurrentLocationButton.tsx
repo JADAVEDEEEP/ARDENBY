@@ -416,7 +416,7 @@ export function CurrentLocationButton({ onPick, inputClassName = 'kv-input' }: P
       </div>
 
       <div className="relative mt-4">
-        <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#2A2A2A]" aria-hidden />
+        <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#6B6B6B]" aria-hidden />
         <input
           type="text"
           role="combobox"
@@ -430,12 +430,12 @@ export function CurrentLocationButton({ onPick, inputClassName = 'kv-input' }: P
           className={inputClassName}
           style={{ paddingLeft: 40, paddingRight: 40 }}
         />
-        {searching && <Loader2 className="absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 animate-spin text-[#2A2A2A]" aria-hidden />}
+        {searching && <Loader2 className="absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 animate-spin text-[#6B6B6B]" aria-hidden />}
         {showList && (
           <ul
             id="loc-suggestions"
             role="listbox"
-            className="absolute left-0 right-0 z-20 mt-1 max-h-72 overflow-auto border border-[#8A8A8A] bg-white shadow-lg"
+            className="absolute left-0 right-0 z-20 mt-1 max-h-72 overflow-auto border border-[#6B6B6B] bg-white shadow-lg"
           >
             {suggestions.map((s) => (
               <li key={s.id} role="option" aria-selected={false}>
@@ -443,12 +443,12 @@ export function CurrentLocationButton({ onPick, inputClassName = 'kv-input' }: P
                   type="button"
                   disabled={picking !== ''}
                   onClick={() => void choosePlace(s, 'search')}
-                  className="flex w-full items-start gap-4 px-4 py-4 text-left hover:bg-[#F5F5F5] disabled:opacity-60"
+                  className="flex w-full items-start gap-4 px-4 py-4 text-left hover:bg-[#E5E5E5] disabled:opacity-60"
                 >
-                  <MapPin className="mt-1 h-4 w-4 shrink-0 text-[#2A2A2A]" aria-hidden />
+                  <MapPin className="mt-1 h-4 w-4 shrink-0 text-[#6B6B6B]" aria-hidden />
                   <span className="min-w-0">
                     <span className="block text-[15px] font-medium">{s.name}</span>
-                    <span className="block truncate text-[13px] text-[#2A2A2A]">{s.subtitle}</span>
+                    <span className="block truncate text-[13px] text-[#6B6B6B]">{s.subtitle}</span>
                   </span>
                 </button>
               </li>
@@ -456,39 +456,39 @@ export function CurrentLocationButton({ onPick, inputClassName = 'kv-input' }: P
           </ul>
         )}
       </div>
-      {searchNote && !showList && <p className="mt-2 text-[14px] text-[#2A2A2A]">{searchNote}</p>}
+      {searchNote && !showList && <p className="mt-2 text-[14px] text-[#6B6B6B]">{searchNote}</p>}
 
       {position && (
         <div className="mt-4">
           {mapFailed ? (
-            <p className="text-[14px] text-[#2A2A2A]">The map could not load, but you can still pick a building below.</p>
+            <p className="text-[14px] text-[#6B6B6B]">The map could not load, but you can still pick a building below.</p>
           ) : (
             <>
               <div
                 ref={mapEl}
                 role="application"
                 aria-label="Map showing your detected location. Drag the pin to adjust it."
-                className="h-[220px] w-full border border-[#8A8A8A]"
+                className="h-[220px] w-full border border-[#6B6B6B]"
                 style={{ zIndex: 0, isolation: 'isolate' }}
               />
-              <p className="mt-1 text-[13px] text-[#2A2A2A]">Drag the pin or tap the map to adjust your location.</p>
+              <p className="mt-1 text-[13px] text-[#6B6B6B]">Drag the pin or tap the map to adjust your location.</p>
             </>
           )}
 
           <div className="mt-4">
             <p className="text-[15px] font-medium">Select your building</p>
             {nearbyLoading && (
-              <p className="mt-2 flex items-center gap-2 text-[14px] text-[#2A2A2A]">
+              <p className="mt-2 flex items-center gap-2 text-[14px] text-[#6B6B6B]">
                 <Loader2 className="h-4 w-4 animate-spin" aria-hidden /> Looking for buildings nearby…
               </p>
             )}
             {!nearbyLoading && nearby && nearby.length === 0 && (
-              <p className="mt-2 text-[14px] text-[#2A2A2A]">
+              <p className="mt-2 text-[14px] text-[#6B6B6B]">
                 We could not find named buildings here. Search above, or enter your building name below.
               </p>
             )}
             {nearby && nearby.length > 0 && (
-              <ul className="mt-2 max-h-64 divide-y divide-[#E5E5E5] overflow-auto border border-[#8A8A8A]">
+              <ul className="mt-2 max-h-64 divide-y divide-[#E5E5E5] overflow-auto border border-[#6B6B6B]">
                 {nearby.map((p) => {
                   const active = selectedId === p.id;
                   return (
@@ -498,22 +498,22 @@ export function CurrentLocationButton({ onPick, inputClassName = 'kv-input' }: P
                         disabled={picking !== ''}
                         aria-pressed={active}
                         onClick={() => void choosePlace(p, 'nearby')}
-                        className={`flex w-full items-start gap-4 px-4 py-4 text-left hover:bg-[#F5F5F5] disabled:opacity-60 ${active ? 'bg-[#F0F7F2]' : ''}`}
+                        className={`flex w-full items-start gap-4 px-4 py-4 text-left hover:bg-[#E5E5E5] disabled:opacity-60 ${active ? 'bg-[#F0F7F2]' : ''}`}
                       >
                         {picking === p.id ? (
                           <Loader2 className="mt-1 h-4 w-4 shrink-0 animate-spin" aria-hidden />
                         ) : active ? (
                           <Check className="mt-1 h-4 w-4 shrink-0 text-[#1B7F3B]" aria-hidden />
                         ) : (
-                          <MapPin className="mt-1 h-4 w-4 shrink-0 text-[#2A2A2A]" aria-hidden />
+                          <MapPin className="mt-1 h-4 w-4 shrink-0 text-[#6B6B6B]" aria-hidden />
                         )}
                         <span className="min-w-0 flex-1">
                           <span className="block text-[15px] font-medium">{p.name}</span>
-                          <span className="block truncate text-[13px] text-[#2A2A2A]">
+                          <span className="block truncate text-[13px] text-[#6B6B6B]">
                             {[p.kind, p.subtitle].filter(Boolean).join(' · ')}
                           </span>
                         </span>
-                        <span className="shrink-0 text-[13px] text-[#2A2A2A]">{formatDistance(p.distance)}</span>
+                        <span className="shrink-0 text-[13px] text-[#6B6B6B]">{formatDistance(p.distance)}</span>
                       </button>
                     </li>
                   );
@@ -550,7 +550,7 @@ export function SavedPinNotice({
 }) {
   if (latitude == null || longitude == null) return null;
   return (
-    <p className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1 text-[13px] text-[#2A2A2A]">
+    <p className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1 text-[13px] text-[#6B6B6B]">
       <MapPin className="h-4 w-4 shrink-0 text-[#1B7F3B]" aria-hidden />
       <span>
         Map pin saved ({latitude.toFixed(5)}, {longitude.toFixed(5)})

@@ -320,13 +320,13 @@ export default function PrivacyPage() {
             <div>
               <Eyebrow>Legal · Privacy</Eyebrow>
               <PageTitle className="mt-6">
-                Privacy <span className="text-[#E10600]">Policy</span>
+                Privacy <span className="text-[#D5001C]">Policy</span>
               </PageTitle>
-              <p className="mt-8 max-w-[60ch] text-[19px] leading-[1.65] text-[#2A2A2A] md:text-[22px]">
+              <p className="mt-8 max-w-[60ch] text-[19px] leading-[1.65] text-[#6B6B6B] md:text-[22px]">
                 What we collect, why we collect it, who helps us handle it, and the choices you have. Written in plain
                 language, because your information is yours.
               </p>
-              <p className="mt-6 text-[14px] font-semibold uppercase tracking-[0.16em] text-[#2A2A2A]">
+              <p className="mt-6 text-[14px] font-semibold uppercase tracking-[0.16em] text-[#6B6B6B]">
                 Last updated: <time dateTime="2026-11-16">{PRIVACY_UPDATED}</time>
               </p>
             </div>

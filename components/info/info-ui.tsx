@@ -4,10 +4,10 @@ import type { ReactNode } from 'react';
 import { cn } from '@/lib/utils';
 
 /* Shared building blocks for the policy / information pages (server components).
-   Palette: black #111, white, light grey #F5F5F5, dark grey #555, deep red #E10600
-   (red text on white passes WCAG AA at #E10600; the storefront's #E10600 does not). */
+   Palette: black #111, white, light grey #E5E5E5, dark grey #555, deep red #D5001C
+   (red text on white passes WCAG AA at #D5001C; the storefront's #D5001C does not). */
 
-export const SITE_RED = '#E10600';
+export const SITE_RED = '#D5001C';
 
 export function Container({ children, className }: { children: ReactNode; className?: string }) {
   return <div className={cn('mx-auto w-full max-w-[1280px] px-4 sm:px-6 lg:px-8', className)}>{children}</div>;
@@ -19,10 +19,10 @@ export function Eyebrow({ children, tone = 'light' }: { children: ReactNode; ton
       className={cn(
         'flex items-center gap-4 text-[13px] font-bold uppercase tracking-[0.22em]',
         // Small red text is 3.99:1 on black (needs 4.5:1), so on dark bands the label is white and the red lives in the rule.
-        tone === 'dark' ? 'text-white' : 'text-[#E10600]'
+        tone === 'dark' ? 'text-white' : 'text-[#D5001C]'
       )}
     >
-      <span aria-hidden="true" className="h-[2px] w-8 bg-[#E10600]" />
+      <span aria-hidden="true" className="h-[2px] w-8 bg-[#D5001C]" />
       {children}
     </p>
   );
@@ -46,11 +46,11 @@ const BUTTON =
   'inline-flex min-h-[52px] items-center justify-center gap-2 px-8 text-[14px] font-bold uppercase tracking-[0.14em] transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2';
 
 const BUTTON_STYLES = {
-  solid: 'bg-[#E10600] text-white hover:brightness-90 focus-visible:outline-[#E10600]',
-  dark: 'bg-[#0A0A0A] text-white hover:bg-[#E10600] focus-visible:outline-[#0A0A0A]',
+  solid: 'bg-[#D5001C] text-white hover:brightness-90 focus-visible:outline-[#D5001C]',
+  dark: 'bg-[#0A0A0A] text-white hover:bg-[#D5001C] focus-visible:outline-[#0A0A0A]',
   outline:
     'border-2 border-[#0A0A0A] text-[#0A0A0A] hover:bg-[#0A0A0A] hover:text-white focus-visible:outline-[#0A0A0A]',
-  light: 'bg-white text-[#0A0A0A] hover:bg-[#F5F5F5] focus-visible:outline-white',
+  light: 'bg-white text-[#0A0A0A] hover:bg-[#E5E5E5] focus-visible:outline-white',
 } as const;
 
 export function CtaLink({
@@ -73,14 +73,14 @@ export function CtaLink({
 
 /** Reading styles for long-form text: comfortable measure, 17px/1.8, red dash bullets. */
 export const PROSE = cn(
-  'max-w-[68ch] text-[17px] leading-[1.8] text-[#2A2A2A] md:text-[18px]',
+  'max-w-[68ch] text-[17px] leading-[1.8] text-[#6B6B6B] md:text-[18px]',
   '[&_p+p]:mt-6 [&_p+ul]:mt-6 [&_p+ol]:mt-6 [&_ul+p]:mt-6 [&_ol+p]:mt-6',
   '[&_strong]:font-semibold [&_strong]:text-[#0A0A0A]',
-  '[&_a]:font-semibold [&_a]:text-[#E10600] [&_a]:underline [&_a]:underline-offset-4 [&_a:hover]:text-[#E10600]',
+  '[&_a]:font-semibold [&_a]:text-[#D5001C] [&_a]:underline [&_a]:underline-offset-4 [&_a:hover]:text-[#D5001C]',
   '[&_h3]:mb-4 [&_h3]:mt-9 [&_h3]:font-oswald [&_h3]:text-[22px] [&_h3]:font-semibold [&_h3]:uppercase [&_h3]:tracking-[0.04em] [&_h3]:text-[#0A0A0A] [&_h3]:first:mt-0',
   '[&_ul]:space-y-4 [&_ul>li]:relative [&_ul>li]:pl-8',
-  "[&_ul>li]:before:absolute [&_ul>li]:before:left-0 [&_ul>li]:before:top-[0.8em] [&_ul>li]:before:h-[2px] [&_ul>li]:before:w-4 [&_ul>li]:before:bg-[#E10600] [&_ul>li]:before:content-['']",
-  '[&_ol]:list-decimal [&_ol]:space-y-4 [&_ol]:pl-6 [&_ol>li]:pl-1 [&_ol>li]:marker:font-bold [&_ol>li]:marker:text-[#E10600]'
+  "[&_ul>li]:before:absolute [&_ul>li]:before:left-0 [&_ul>li]:before:top-[0.8em] [&_ul>li]:before:h-[2px] [&_ul>li]:before:w-4 [&_ul>li]:before:bg-[#D5001C] [&_ul>li]:before:content-['']",
+  '[&_ol]:list-decimal [&_ol]:space-y-4 [&_ol]:pl-6 [&_ol>li]:pl-1 [&_ol>li]:marker:font-bold [&_ol>li]:marker:text-[#D5001C]'
 );
 
 /** Highlighted important information. */
@@ -94,11 +94,11 @@ export function Callout({
   className?: string;
 }) {
   return (
-    <aside className={cn('my-8 max-w-[68ch] border-l-[4px] border-[#E10600] bg-[#F5F5F5] px-6 py-6 md:px-8', className)}>
+    <aside className={cn('my-8 max-w-[68ch] border-l-[4px] border-[#D5001C] bg-[#E5E5E5] px-6 py-6 md:px-8', className)}>
       {title && (
         <p className="kv-h mb-2 text-[18px] font-semibold uppercase tracking-[0.1em] text-[#0A0A0A]">{title}</p>
       )}
-      <div className="text-[16px] leading-[1.75] text-[#2A2A2A] md:text-[17px] [&_a]:font-semibold [&_a]:text-[#E10600] [&_a]:underline [&_a]:underline-offset-4 [&_strong]:text-[#0A0A0A]">
+      <div className="text-[16px] leading-[1.75] text-[#6B6B6B] md:text-[17px] [&_a]:font-semibold [&_a]:text-[#D5001C] [&_a]:underline [&_a]:underline-offset-4 [&_strong]:text-[#0A0A0A]">
         {children}
       </div>
     </aside>
@@ -117,7 +117,7 @@ export function LegalDocument({ sections }: { sections: LegalSectionDef[] }) {
     <div className="lg:grid lg:grid-cols-[260px_minmax(0,1fr)] lg:gap-16 xl:grid-cols-[300px_minmax(0,1fr)]">
       <aside className="lg:self-start lg:sticky lg:top-[150px]">
         {/* Mobile: collapsed, in normal flow (never sticky, so it cannot cover the header). */}
-        <details className="group mb-8 border border-[#E5E5E5] bg-[#F5F5F5] lg:hidden">
+        <details className="group mb-8 border border-[#E5E5E5] bg-[#E5E5E5] lg:hidden">
           <summary className="flex min-h-[52px] cursor-pointer list-none items-center justify-between px-4 text-[15px] font-bold uppercase tracking-[0.14em] text-[#0A0A0A] [&::-webkit-details-marker]:hidden">
             Contents
             <span aria-hidden="true" className="text-xl transition-transform group-open:rotate-45">+</span>
@@ -125,8 +125,8 @@ export function LegalDocument({ sections }: { sections: LegalSectionDef[] }) {
           <ol className="border-t border-[#E5E5E5] py-2">
             {sections.map((s, i) => (
               <li key={s.id}>
-                <a href={`#${s.id}`} className="flex min-h-[44px] items-center gap-4 px-4 text-[15px] text-[#2A2A2A] hover:text-[#E10600]">
-                  <span className="w-6 text-[#E10600]">{String(i + 1).padStart(2, '0')}</span>
+                <a href={`#${s.id}`} className="flex min-h-[44px] items-center gap-4 px-4 text-[15px] text-[#6B6B6B] hover:text-[#D5001C]">
+                  <span className="w-6 text-[#D5001C]">{String(i + 1).padStart(2, '0')}</span>
                   {s.title}
                 </a>
               </li>
@@ -135,15 +135,15 @@ export function LegalDocument({ sections }: { sections: LegalSectionDef[] }) {
         </details>
 
         <nav aria-label="Contents" className="hidden lg:block">
-          <p className="mb-4 text-[13px] font-bold uppercase tracking-[0.22em] text-[#2A2A2A]">On this page</p>
+          <p className="mb-4 text-[13px] font-bold uppercase tracking-[0.22em] text-[#6B6B6B]">On this page</p>
           <ol className="max-h-[calc(100vh-220px)] space-y-1 overflow-y-auto border-l-2 border-[#E5E5E5] pr-2">
             {sections.map((s, i) => (
               <li key={s.id}>
                 <a
                   href={`#${s.id}`}
-                  className="-ml-[4px] flex min-h-[40px] items-center gap-4 border-l-2 border-transparent py-2 pl-4 text-[15px] leading-snug text-[#2A2A2A] transition-colors hover:border-[#E10600] hover:text-[#E10600] focus-visible:border-[#E10600] focus-visible:outline-none focus-visible:text-[#E10600]"
+                  className="-ml-[4px] flex min-h-[40px] items-center gap-4 border-l-2 border-transparent py-2 pl-4 text-[15px] leading-snug text-[#6B6B6B] transition-colors hover:border-[#D5001C] hover:text-[#D5001C] focus-visible:border-[#D5001C] focus-visible:outline-none focus-visible:text-[#D5001C]"
                 >
-                  <span className="w-6 shrink-0 text-[14px] text-[#E10600]">{String(i + 1).padStart(2, '0')}</span>
+                  <span className="w-6 shrink-0 text-[14px] text-[#D5001C]">{String(i + 1).padStart(2, '0')}</span>
                   {s.title}
                 </a>
               </li>
@@ -160,7 +160,7 @@ export function LegalDocument({ sections }: { sections: LegalSectionDef[] }) {
             aria-labelledby={`${s.id}-title`}
             className="scroll-mt-[150px] border-t-2 border-[#0A0A0A] py-8 first:border-t-0 first:pt-0 md:py-16 md:first:pt-0"
           >
-            <p aria-hidden="true" className="text-[15px] font-semibold tracking-[0.2em] text-[#2A2A2A]">
+            <p aria-hidden="true" className="text-[15px] font-semibold tracking-[0.2em] text-[#6B6B6B]">
               {String(i + 1).padStart(2, '0')}
             </p>
             <h2

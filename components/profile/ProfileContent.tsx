@@ -17,7 +17,7 @@ export function ProfileContent({ profile }: { profile: ProfileState }) {
   return (
     <section className="min-w-0">
       {profile.sectionLoading && (
-        <div className="mb-4 flex items-center gap-2 text-[14px] text-[#2A2A2A]">
+        <div className="mb-4 flex items-center gap-2 text-[14px] text-[#6B6B6B]">
           <Loader2 className="h-3.5 w-3.5 animate-spin" />
           Updating…
         </div>

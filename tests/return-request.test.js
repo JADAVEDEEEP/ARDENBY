@@ -87,7 +87,12 @@ test("the website's cancel reasons are exactly the server's (a drift would make 
 test('the order page includes the cancel and return sections and reloads after a change', () => {
   const page = fs.readFileSync(path.join(__dirname, '..', 'app', 'orders', '[id]', 'page.tsx'), 'utf8');
   assert.match(page, /<CancelSection orderId=\{order\.id\} onChanged=\{\(\) => load\(\)\} \/>/);
-  assert.match(page, /<ReturnSection orderId=\{order\.id\} isCod=\{[^}]*'cod'\} onChanged=\{\(\) => load\(\)\} \/>/);
+  // isCod may be passed inline or via a variable derived from the order's payment method.
+  const inline = /<ReturnSection orderId=\{order\.id\} isCod=\{[^}]*'cod'\} onChanged=\{\(\) => load\(\)\} \/>/.test(page);
+  const viaVar =
+    /<ReturnSection orderId=\{order\.id\} isCod=\{isCod\} onChanged=\{\(\) => load\(\)\} \/>/.test(page) &&
+    /const isCod = [^;]*payment_method[^;]*=== 'cod'/.test(page);
+  assert.ok(inline || viaVar, 'ReturnSection must get isCod from the order payment method');
 });
 
 test('admin orders no longer sends a bare "Cancelled" status: it opens the reason dialog', () => {

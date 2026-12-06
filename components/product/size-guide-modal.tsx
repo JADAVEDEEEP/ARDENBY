@@ -27,7 +27,7 @@ const CSS = `
 @keyframes kvSgIn{from{opacity:0;transform:translateY(14px) scale(.97)}to{opacity:1;transform:none}}
 @keyframes kvSgOut{from{opacity:1;transform:none}to{opacity:0;transform:translateY(10px) scale(.97)}}
 .kv-sg-table{width:100%;border-collapse:separate;border-spacing:0;border:1px solid #E5E5E5;border-radius:12px;overflow:hidden;font-size:14px}
-.kv-sg-table th{background:#F5F5F5;font-weight:700;padding:11px 6px;border-bottom:1px solid #E5E5E5}
+.kv-sg-table th{background:#E5E5E5;font-weight:700;padding:11px 6px;border-bottom:1px solid #E5E5E5}
 .kv-sg-table td{text-align:center;padding:10px 6px;border-bottom:1px solid #EEE}
 .kv-sg-table th:not(:last-child),.kv-sg-table td:not(:last-child){border-right:1px solid #EEE}
 .kv-sg-table tbody tr:last-child td{border-bottom:0}
@@ -55,11 +55,11 @@ function Tee({ oversized }: { oversized: boolean }) {
   return (
     <svg viewBox="0 0 200 190" className="mx-auto block h-auto w-full max-w-[180px]" role="img"
       aria-label={oversized ? 'Oversized fit illustration' : 'Regular fit illustration'}>
-      <path d={body} fill="#2A2A2A" stroke="#111" strokeWidth="2" strokeLinejoin="round" />
+      <path d={body} fill="#E5E5E5" stroke="#0A0A0A" strokeWidth="2" strokeLinejoin="round" />
       <path d="M78 36 Q100 56 122 36" fill="none" stroke="#111" strokeWidth="5" strokeLinecap="round" />
       <text x="100" y="108" textAnchor="middle" fontSize="11" fontWeight="800" fill="#fff" letterSpacing="1.5">KOVENIK</text>
       {/* chest span marker */}
-      <line x1={oversized ? 52 : 62} y1="148" x2={oversized ? 148 : 138} y2="148" stroke="#E10600" strokeWidth="1.5" strokeDasharray="4 3" />
+      <line x1={oversized ? 52 : 62} y1="148" x2={oversized ? 148 : 138} y2="148" stroke="#D5001C" strokeWidth="1.5" strokeDasharray="4 3" />
     </svg>
   );
 }
@@ -133,7 +133,7 @@ export function SizeGuideModal({ open, onClose }: { open: boolean; onClose: () =
         </button>
 
         <h2 id="kv-sg-title" className="pr-8 text-[26px] font-bold leading-tight">Size Guide</h2>
-        <p className="mb-4 mt-1 text-[14px] text-[#2A2A2A]">Find your perfect fit for KOVENIK T-Shirts.</p>
+        <p className="mb-4 mt-1 text-[14px] text-[#6B6B6B]">Find your perfect fit for KOVENIK T-Shirts.</p>
 
         <table className="kv-sg-table">
           <thead>
@@ -163,17 +163,17 @@ export function SizeGuideModal({ open, onClose }: { open: boolean; onClose: () =
             { title: 'Regular Fit', text: 'Classic fit, closer to the body.', oversized: false },
             { title: 'Oversized Fit', text: 'Relaxed fit with a loose and baggy look.', oversized: true },
           ].map((fit) => (
-            <figure key={fit.title} className="m-0 bg-[#F5F5F5] px-4 pb-4 pt-4 text-center">
+            <figure key={fit.title} className="m-0 bg-[#E5E5E5] px-4 pb-4 pt-4 text-center">
               <figcaption>
                 <p className="text-[16px] font-bold">{fit.title}</p>
-                <p className="mx-auto mb-4 mt-1 max-w-[200px] text-[13px] leading-snug text-[#2A2A2A]">{fit.text}</p>
+                <p className="mx-auto mb-4 mt-1 max-w-[200px] text-[13px] leading-snug text-[#6B6B6B]">{fit.text}</p>
               </figcaption>
               <Tee oversized={fit.oversized} />
             </figure>
           ))}
         </div>
 
-        <p className="mt-4 text-center text-[13px] text-[#2A2A2A]">
+        <p className="mt-4 text-center text-[13px] text-[#6B6B6B]">
           Measurements are garment dimensions in cm and may vary by ±1 cm.
         </p>
       </div>

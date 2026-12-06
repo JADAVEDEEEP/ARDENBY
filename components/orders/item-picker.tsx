@@ -4,6 +4,7 @@ import { Minus, PackageX, Plus } from 'lucide-react';
 
 import { formatINR } from '@/lib/format';
 import type { Selection } from '@/lib/return-request';
+import { cdnImage } from '@/lib/cdn-image';
 
 export type PickableItem = {
   orderItemId: string;
@@ -65,7 +66,7 @@ export function ItemPicker({
             type="button"
             onClick={toggleAll}
             disabled={disabled}
-            className="text-[13px] font-semibold text-[#E10600] underline disabled:opacity-50"
+            className="text-[13px] font-semibold text-[#D5001C] underline disabled:opacity-50"
           >
             {allChecked ? 'Clear all' : 'Select all'}
           </button>
@@ -80,7 +81,7 @@ export function ItemPicker({
             <li
               key={item.orderItemId}
               className={`rounded-xl border p-4 transition-colors ${
-                checked ? 'border-[#E10600]/60 bg-[#E10600]/5' : 'border-[#0A0A0A]/15'
+                checked ? 'border-[#D5001C]/60 bg-[#D5001C]/5' : 'border-[#0A0A0A]/15'
               }`}
             >
               <div className="flex items-start gap-4">
@@ -91,12 +92,12 @@ export function ItemPicker({
                   checked={checked}
                   onChange={() => toggle(item)}
                   disabled={disabled}
-                  className="mt-1 h-5 w-5 shrink-0 accent-[#E10600]"
+                  className="mt-1 h-5 w-5 shrink-0 accent-[#D5001C]"
                 />
                 <label htmlFor={id} className="flex min-w-0 flex-1 cursor-pointer items-start gap-4">
                   {item.image ? (
                     // eslint-disable-next-line @next/next/no-img-element
-                    <img src={item.image} alt="" className="h-14 w-14 shrink-0 rounded-lg object-cover" />
+                    <img src={cdnImage(item.image, 160)} alt="" className="h-14 w-14 shrink-0 rounded-lg object-cover" />
                   ) : (
                     <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-lg bg-[#0A0A0A]/5">
                       <PackageX className="h-5 w-5 text-[#0A0A0A]/35" aria-hidden />
@@ -165,8 +166,8 @@ export function RefundBreakdown({ breakdown, title, note }: { breakdown: Breakdo
   const tax = breakdown.lines.reduce((s, l) => s + l.tax, 0);
   const row = 'flex justify-between gap-4 text-sm';
   return (
-    <div className="rounded-xl border border-[#0A0A0A]/15 bg-[#F5F5F5] p-4" aria-live="polite">
-      <p className="text-[13px] font-semibold uppercase tracking-[0.15em] text-[#E10600]">{title}</p>
+    <div className="rounded-xl border border-[#0A0A0A]/15 bg-[#E5E5E5] p-4" aria-live="polite">
+      <p className="text-[13px] font-semibold uppercase tracking-[0.15em] text-[#D5001C]">{title}</p>
       <div className="mt-4 space-y-2">
         <p className={row}>
           <span className="text-[#0A0A0A]/70">Items</span>
@@ -198,7 +199,7 @@ export function RefundBreakdown({ breakdown, title, note }: { breakdown: Breakdo
         )}
         <p className={`${row} border-t border-[#0A0A0A]/15 pt-2 text-base font-bold`}>
           <span>Total refund</span>
-          <span className="text-[#E10600]">{formatINR(breakdown.final)}</span>
+          <span className="text-[#D5001C]">{formatINR(breakdown.final)}</span>
         </p>
       </div>
       <p className="mt-2 text-[13px] text-[#0A0A0A]/55">{note}</p>

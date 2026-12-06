@@ -38,11 +38,11 @@ type Options = {
 };
 
 const PANEL = 'border border-[#E5E5E5] bg-white p-5 sm:p-6';
-const LABEL = 'text-[13px] font-semibold uppercase tracking-[0.12em] text-[#2A2A2A]';
+const LABEL = 'text-[13px] font-semibold uppercase tracking-[0.12em] text-[#6B6B6B]';
 const GHOST =
-  'inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full border border-[#E10600] px-6 text-sm font-semibold tracking-wide text-[#E10600] transition-colors hover:bg-[#E10600] hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E10600] disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto';
+  'inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full border border-[#D5001C] px-6 text-sm font-semibold tracking-wide text-[#D5001C] transition-colors hover:bg-[#D5001C] hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D5001C] disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto';
 const SOLID =
-  'inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full bg-[#E10600] px-6 text-sm font-semibold tracking-wide text-white transition-colors hover:bg-[#E10600] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E10600] disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto';
+  'inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full bg-[#D5001C] px-6 text-sm font-semibold tracking-wide text-white transition-colors hover:bg-[#D5001C] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D5001C] disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto';
 const OUTLINE =
   'inline-flex min-h-[48px] w-full items-center justify-center rounded-full border border-[#0A0A0A]/25 px-6 text-sm font-semibold transition-colors hover:border-[#0A0A0A] disabled:opacity-50 sm:w-auto';
 
@@ -77,7 +77,7 @@ export function CancelSection({ orderId, onChanged }: { orderId: string; onChang
         <p className="text-sm text-[#0A0A0A]/70" role="alert">
           {loadError}
         </p>
-        <button type="button" onClick={() => void load()} className="mt-4 text-sm font-semibold text-[#E10600] underline">
+        <button type="button" onClick={() => void load()} className="mt-4 text-sm font-semibold text-[#D5001C] underline">
           Try again
         </button>
       </section>
@@ -302,7 +302,7 @@ function CancelDialog({
                   value={reasonCode}
                   onChange={(e) => setReasonCode(e.target.value)}
                   disabled={busy}
-                  className="min-h-[48px] w-full rounded-xl border border-[#0A0A0A]/20 bg-white px-4 text-sm outline-none transition focus:border-[#E10600] focus:ring-2 focus:ring-[#E10600]/20"
+                  className="min-h-[48px] w-full rounded-xl border border-[#0A0A0A]/20 bg-white px-4 text-sm outline-none transition focus:border-[#D5001C] focus:ring-2 focus:ring-[#D5001C]/20"
                 >
                   <option value="">Choose a reason…</option>
                   {options.reasons.map((r) => (
@@ -324,7 +324,7 @@ function CancelDialog({
                   disabled={busy}
                   rows={3}
                   maxLength={NOTE_MAX}
-                  className="w-full rounded-xl border border-[#0A0A0A]/20 bg-white px-4 py-4 text-sm outline-none transition focus:border-[#E10600] focus:ring-2 focus:ring-[#E10600]/20 disabled:bg-[#0A0A0A]/5"
+                  className="w-full rounded-xl border border-[#0A0A0A]/20 bg-white px-4 py-4 text-sm outline-none transition focus:border-[#D5001C] focus:ring-2 focus:ring-[#D5001C]/20 disabled:bg-[#0A0A0A]/5"
                 />
               </div>
 
@@ -347,14 +347,14 @@ function CancelDialog({
               )}
 
               {touched && problem && (
-                <p role="alert" className="rounded-lg border border-[#E10600]/30 bg-[#E10600]/8 px-4 py-2 text-sm text-[#E10600]">
+                <p role="alert" className="rounded-lg border border-[#D5001C]/30 bg-[#D5001C]/8 px-4 py-2 text-sm text-[#D5001C]">
                   {problem}
                 </p>
               )}
             </>
           ) : (
             <div className="space-y-4">
-              <p className="flex items-start gap-4 rounded-xl bg-[#E10600]/8 p-4 text-sm text-[#E10600]">
+              <p className="flex items-start gap-4 rounded-xl bg-[#D5001C]/8 p-4 text-sm text-[#D5001C]">
                 <AlertTriangle className="mt-1 h-5 w-5 shrink-0" aria-hidden />
                 <span>
                   You are about to cancel <strong>{wholeOrder ? 'the whole order' : 'part of this order'}</strong>: {summary}.
@@ -369,7 +369,7 @@ function CancelDialog({
           )}
 
           {error && (
-            <p role="alert" className="rounded-lg border border-[#E10600]/30 bg-[#E10600]/8 px-4 py-2 text-sm text-[#E10600]">
+            <p role="alert" className="rounded-lg border border-[#D5001C]/30 bg-[#D5001C]/8 px-4 py-2 text-sm text-[#D5001C]">
               {error}
             </p>
           )}

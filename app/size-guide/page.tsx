@@ -58,7 +58,7 @@ function SizeTable({ title, head, rows }: { title: string; head: string[]; rows:
                 {r[0]}
               </th>
               {r.slice(1).map((c, i) => (
-                <td key={i} className="py-4 pr-4 tabular-nums text-[#2A2A2A]">
+                <td key={i} className="py-4 pr-4 tabular-nums text-[#6B6B6B]">
                   {c}
                 </td>
               ))}
@@ -73,11 +73,11 @@ function SizeTable({ title, head, rows }: { title: string; head: string[]; rows:
 export default function SizeGuidePage() {
   return (
     <div className="bg-white text-[#0A0A0A]">
-      <header className="bg-[#F5F5F5]">
+      <header className="bg-[#E5E5E5]">
         <Container className="py-12 md:py-16">
           <Eyebrow>Help · Fit</Eyebrow>
           <PageTitle className="mt-6">Size guide</PageTitle>
-          <p className="mt-6 max-w-[58ch] text-[18px] leading-[1.65] text-[#2A2A2A] md:text-[20px]">
+          <p className="mt-6 max-w-[58ch] text-[18px] leading-[1.65] text-[#6B6B6B] md:text-[20px]">
             All figures are garment measurements in inches, laid flat. If you are between sizes, go down for a closer
             fit and up for a roomier one.
           </p>
@@ -100,8 +100,8 @@ export default function SizeGuidePage() {
               ['Relaxed', 'Roomier than regular but less exaggerated than oversized. Easy movement and clean drape.'],
             ].map(([t, d]) => (
               <div key={t}>
-                <dt className="text-[13px] font-bold uppercase tracking-[0.14em] text-[#E10600]">{t}</dt>
-                <dd className="mt-2 text-[16px] leading-[1.6] text-[#2A2A2A]">{d}</dd>
+                <dt className="text-[13px] font-bold uppercase tracking-[0.14em] text-[#D5001C]">{t}</dt>
+                <dd className="mt-2 text-[16px] leading-[1.6] text-[#6B6B6B]">{d}</dd>
               </div>
             ))}
           </dl>

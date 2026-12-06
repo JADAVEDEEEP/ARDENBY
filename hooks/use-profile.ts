@@ -81,41 +81,35 @@ const [coupons, setCoupons] = useState<any[]>([]);
     setSectionLoading(true);
     setError('');
     try {
-  if (section === 'coupons' || section === 'overview') {
-  const data = await profileRequest('/api/coupons/available');
-  setCoupons(unwrap(data, ['coupons', 'data']) || []);
-}
+      // Each section's request is independent, so they run in parallel
+      // (the overview needs four; sequentially that was four round trips).
+      const all = section === 'overview';
+      const [couponsData, ordersData, wishlistData, addressesData] =
+        await Promise.all([
+          all || section === 'coupons'
+            ? profileRequest('/api/coupons/available')
+            : null,
+          all || section === 'orders'
+            ? profileRequest('/api/orders/my')
+            : null,
+          all || section === 'wishlist'
+            ? profileRequest('/api/wishlist/')
+            : null,
+          all || section === 'addresses'
+            ? profileRequest('/api/addresses')
+            : null,
+        ]);
 
-     if (section === 'orders' || section === 'overview') {
-  const data = await profileRequest('/api/orders/my');
-
-  setOrders(
-    unwrap(data, ['orders', 'data']) || []
-  );
-}
-
-if (section === 'wishlist' || section === 'overview') {
-  const data = await profileRequest('/api/wishlist/');
-
-  setWishlist(
-    unwrap(data, [
-      'wishlist',
-      'items',
-      'data',
-    ]) || []
-  );
-}
-
-if (section === 'addresses' || section === 'overview') {
-  const data = await profileRequest('/api/addresses');
-
-  setAddresses(
-    unwrap(data, [
-      'addresses',
-      'data',
-    ]) || []
-  );
-}
+      if (couponsData)
+        setCoupons(unwrap(couponsData, ['coupons', 'data']) || []);
+      if (ordersData)
+        setOrders(unwrap(ordersData, ['orders', 'data']) || []);
+      if (wishlistData)
+        setWishlist(
+          unwrap(wishlistData, ['wishlist', 'items', 'data']) || []
+        );
+      if (addressesData)
+        setAddresses(unwrap(addressesData, ['addresses', 'data']) || []);
       // Coupons are currently customer-facing data
       // from the existing coupon API.
     } catch (err: any) {
@@ -619,7 +613,7 @@ if (section === 'addresses' || section === 'overview') {
       return 'bg-red-50 text-red-700';
     if (status === 'Returned')
       return 'bg-orange-50 text-orange-700';
-    return 'bg-[#F7F7F7] text-[#555555]';
+    return 'bg-[#E5E5E5] text-[#555555]';
   };
   const displayName =
     user?.full_name || 'KOVENIK Member';

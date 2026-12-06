@@ -44,8 +44,8 @@ export default async function SearchPage({ searchParams }: { searchParams: { q?:
     >
       <div className="mx-auto max-w-[1360px]">
         <div className="mb-4 flex items-center gap-2">
-          <span className="h-1.5 w-1.5 rotate-45 bg-[#E10600]" />
-          <p className="text-[13px] font-semibold uppercase tracking-[0.25em] text-[#E10600]">
+          <span className="h-1.5 w-1.5 rotate-45 bg-[#D5001C]" />
+          <p className="text-[13px] font-semibold uppercase tracking-[0.25em] text-[#D5001C]">
             Search
           </p>
         </div>
@@ -67,7 +67,7 @@ export default async function SearchPage({ searchParams }: { searchParams: { q?:
             ))}
           </div>
         ) : (
-          <div className="mt-12 rounded-2xl border border-dashed border-[#E10600]/30 bg-[#FFFFFF] px-6 py-16 text-center">
+          <div className="mt-12 rounded-2xl border border-dashed border-[#D5001C]/30 bg-[#FFFFFF] px-6 py-16 text-center">
             <p className="text-[15px] text-[#0A0A0A]/70">
               {failed
                 ? 'Search is temporarily unavailable. Please try again shortly.'
@@ -75,7 +75,7 @@ export default async function SearchPage({ searchParams }: { searchParams: { q?:
             </p>
             <Link
               href="/shop"
-              className="mt-6 inline-flex min-h-[48px] items-center rounded-md bg-[#2A2A2A] px-8 text-[13px] font-bold uppercase tracking-[0.16em] text-[#FFFFFF] transition hover:brightness-110"
+              className="mt-6 inline-flex min-h-[48px] items-center rounded-md bg-[#0A0A0A] px-8 text-[13px] font-bold uppercase tracking-[0.16em] text-[#FFFFFF] transition hover:brightness-110"
             >
               Browse all products
             </Link>

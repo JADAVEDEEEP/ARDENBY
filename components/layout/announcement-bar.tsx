@@ -18,7 +18,7 @@ const split = (text: string) => {
 
 const FALLBACK: Item[] = [{ key: 'default', text: "Premium men's clothing crafted for the bold", ...split("Premium men's clothing crafted for the bold"), href: '/shop' }];
 
-/** Black strip above the header. Every live banner's heading scrolls past as a marquee. Scrolls away; the header sticks below. */
+/** Red strip above the (black) header. Every live banner's heading scrolls past as a marquee. Scrolls away; the header sticks below. */
 export function AnnouncementBar() {
   const [open, setOpen] = useState(true);
   const { banners } = useBanners();
@@ -54,19 +54,19 @@ export function AnnouncementBar() {
           <Link
             href={i.href}
             tabIndex={hidden ? -1 : undefined}
-            className="whitespace-nowrap px-6 text-[12px] font-bold uppercase tracking-[0.14em] text-white hover:text-white/80 sm:text-[13px]"
+            className="kv-condensed whitespace-nowrap px-6 text-[14px] tracking-[0.12em] text-white underline-offset-4 hover:underline sm:text-[15px]"
           >
-            <span className="text-[var(--red)]">{i.first}</span>
+            <span>{i.first}</span>
             {i.rest && ` ${i.rest}`}
           </Link>
-          <span aria-hidden="true" className="h-1.5 w-1.5 rotate-45 bg-[var(--red)]" />
+          <span aria-hidden="true" className="h-1.5 w-1.5 rotate-45 bg-[var(--white)]" />
         </li>
       ))}
     </ul>
   );
 
   return (
-    <div role="note" data-kv-bar className="group relative flex w-full overflow-hidden bg-[var(--black)] py-2.5 pr-11">
+    <div role="note" data-kv-bar className="group relative flex w-full overflow-hidden bg-[var(--red)] py-2 pr-11">
       <div className="kv-bar-track flex w-max group-hover:[animation-play-state:paused]">
         {row('a', false)}
         {row('b', true)}
@@ -75,7 +75,7 @@ export function AnnouncementBar() {
         type="button"
         aria-label="Close announcement"
         onClick={() => setOpen(false)}
-        className="absolute right-0 top-0 z-10 flex h-full w-11 items-center justify-center bg-[var(--black)] text-white/80 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-white"
+        className="absolute right-0 top-0 z-10 flex h-full w-11 items-center justify-center bg-[var(--red)] text-white hover:bg-[var(--black)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-white"
       >
         <X className="h-5 w-5" aria-hidden="true" />
       </button>

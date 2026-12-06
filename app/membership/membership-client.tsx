@@ -160,7 +160,7 @@ export function MembershipClient() {
                 type="button"
                 disabled={action.disabled || busy}
                 onClick={join}
-                className="flex min-h-[48px] w-full items-center justify-center gap-2 rounded-md bg-[#E10600] px-6 text-[13px] font-bold uppercase tracking-[0.16em] text-white transition hover:brightness-90 disabled:cursor-not-allowed disabled:opacity-50"
+                className="flex min-h-[48px] w-full items-center justify-center gap-2 rounded-md bg-[#D5001C] px-6 text-[13px] font-bold uppercase tracking-[0.16em] text-white transition hover:brightness-90 disabled:cursor-not-allowed disabled:opacity-50"
               >
                 {busy && <Loader2 className="h-4 w-4 animate-spin" aria-hidden />}
                 {busy ? (phase === 'verifying' ? 'Confirming payment…' : 'Opening payment…') : action.label}
@@ -188,7 +188,7 @@ export function MembershipClient() {
               'mx-auto mb-8 max-w-xl rounded border px-4 py-4 text-center text-[14px]',
               message.tone === 'ok'
                 ? 'border-[#1B7A43]/40 bg-[#1B7A43]/10 text-[#14602F]'
-                : 'border-[#E10600]/40 bg-[#E10600]/10 text-[#E10600]'
+                : 'border-[#D5001C]/40 bg-[#D5001C]/10 text-[#D5001C]'
             )}
           >
             {message.text}
@@ -198,31 +198,31 @@ export function MembershipClient() {
         {plans === null && !loadError && (
           <div className="grid gap-6 md:grid-cols-3" aria-busy="true">
             {[0, 1, 2].map((i) => (
-              <div key={i} className="h-40 animate-pulse rounded bg-[#F5F5F5]" />
+              <div key={i} className="h-40 kv-skeleton rounded bg-[#E5E5E5]" />
             ))}
           </div>
         )}
 
         {loadError && (
-          <p className="text-center text-[15px] text-[#E10600]">
+          <p className="text-center text-[15px] text-[#D5001C]">
             We could not load the membership right now. Please try again in a moment.
           </p>
         )}
 
         {plans && !plan && !loadError && (
-          <p className="text-center text-[15px] text-[#2A2A2A]">Membership is not available at the moment.</p>
+          <p className="text-center text-[15px] text-[#6B6B6B]">Membership is not available at the moment.</p>
         )}
 
         {plan && (
           <>
             {/* What you get */}
-            <h2 className="text-center text-[13px] font-semibold uppercase tracking-[0.24em] text-[#2A2A2A]">What you get</h2>
+            <h2 className="text-center text-[13px] font-semibold uppercase tracking-[0.24em] text-[#6B6B6B]">What you get</h2>
             <ul className="mx-auto mt-8 flex max-w-[1100px] flex-wrap justify-center gap-4">
               {benefits.map((b) => {
                 const Icon = BENEFIT_ICON[b.type.toUpperCase()] ?? Check;
                 return (
                   <li key={b.id} className="flex w-full flex-col items-start gap-4 rounded border border-[#E5E5E5] bg-white p-6 md:w-[calc(33.333%-0.75rem)] md:min-w-[280px] md:p-8">
-                    <Icon className="h-6 w-6 text-[#E10600]" strokeWidth={1.8} aria-hidden />
+                    <Icon className="h-6 w-6 text-[#D5001C]" strokeWidth={1.8} aria-hidden />
                     <p className="text-[16px] font-semibold leading-snug">{b.description}</p>
                   </li>
                 );
@@ -230,14 +230,14 @@ export function MembershipClient() {
             </ul>
 
             {breakEven && (
-              <p className="mx-auto mt-8 max-w-xl text-center text-[15px] leading-7 text-[#2A2A2A]">
+              <p className="mx-auto mt-8 max-w-xl text-center text-[15px] leading-7 text-[#6B6B6B]">
                 It pays for itself once you have shopped about <strong>{formatINR(breakEven)}</strong> at selling prices (less if you count the shipping you save), and
                 everything after that is savings.
               </p>
             )}
 
             {/* How it works */}
-            <h2 className="mt-16 text-center text-[13px] font-semibold uppercase tracking-[0.24em] text-[#2A2A2A]">How it works</h2>
+            <h2 className="mt-16 text-center text-[13px] font-semibold uppercase tracking-[0.24em] text-[#6B6B6B]">How it works</h2>
             <ol className="mt-8 grid gap-8 md:grid-cols-3">
               {[
                 ['Join', `Pay ${formatINR(plan.price)} once. Your membership is active straight away.`],
@@ -249,14 +249,14 @@ export function MembershipClient() {
                     {i + 1}
                   </span>
                   <h3 className="mt-4 text-[18px] font-bold">{title}</h3>
-                  <p className="mx-auto mt-1 max-w-[30ch] text-[14.5px] leading-6 text-[#2A2A2A]">{text}</p>
+                  <p className="mx-auto mt-1 max-w-[30ch] text-[14.5px] leading-6 text-[#6B6B6B]">{text}</p>
                 </li>
               ))}
             </ol>
           </>
         )}
 
-        <p className="mx-auto mt-16 max-w-2xl text-center text-[13px] leading-6 text-[#2A2A2A]">
+        <p className="mx-auto mt-16 max-w-2xl text-center text-[13px] leading-6 text-[#6B6B6B]">
           The member discount is taken off the current selling price of eligible products, sale items included, and is
           confirmed at checkout. Sale price, member discount and coupons together are limited so the total never exceeds
           our maximum combined discount off the list price (MRP). Renewing extends your membership from its end date.

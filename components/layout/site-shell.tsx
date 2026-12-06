@@ -5,6 +5,7 @@ import { usePathname } from 'next/navigation';
 import { Navbar } from '@/components/layout/navbar';
 import { Footer } from '@/components/layout/footer';
 import { AnnouncementBar } from '@/components/layout/announcement-bar';
+import { ScrollReveal } from '@/components/layout/scroll-reveal';
 
 
 export function SiteShell({
@@ -29,6 +30,7 @@ export function SiteShell({
       <div className="kv-site relative bg-kv-bg">
         <AnnouncementBar />
         <Navbar />
+        <ScrollReveal />
 
         <main className="min-h-screen">
           {children}

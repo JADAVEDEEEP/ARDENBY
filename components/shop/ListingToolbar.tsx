@@ -12,7 +12,7 @@ export type FilterChip = { key: string; label: string; remove: () => void };
 
 export function Breadcrumb({ current }: { current: string }) {
   return (
-    <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-[13px] text-[#B5B5B5]">
+    <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-[13px] text-[#E5E5E5]">
       <Link href="/" className="hover:text-[var(--ink)]">
         Home
       </Link>
@@ -23,7 +23,7 @@ export function Breadcrumb({ current }: { current: string }) {
       {current.trim() && (
         <>
           <span aria-hidden>/</span>
-          <span aria-current="page" className="text-[#B5B5B5]">
+          <span aria-current="page" className="text-[#E5E5E5]">
             {current}
           </span>
         </>
@@ -118,7 +118,7 @@ export function ListingToolbarRow({
           <p aria-hidden className="truncate text-[16px] font-medium leading-tight text-[var(--ink)]">
             {current}
           </p>
-          <p className="shrink-0 text-[13px] text-[#8A8A8A]" aria-live="polite">
+          <p className="shrink-0 text-[13px] text-[#6B6B6B]" aria-live="polite">
             Showing <b className="font-medium">{shown}</b> of{' '}
             <b className="font-medium">{total}</b> products
           </p>

@@ -13,7 +13,7 @@ function PanelHead({ title, sub, action }: { title: string; sub?: string; action
     <div className="flex flex-wrap items-start justify-between gap-4">
       <div className="min-w-0">
         <h2 className="kv-display text-[24px] sm:text-[28px]">{title}</h2>
-        {sub && <p className="mt-1 text-[15px] text-[#2A2A2A]">{sub}</p>}
+        {sub && <p className="mt-1 text-[15px] text-[#6B6B6B]">{sub}</p>}
       </div>
       {action}
     </div>
@@ -121,15 +121,15 @@ export function OverviewSection({ profile }: { profile: ProfileState }) {
           >
             <span className="flex items-center justify-between">
               <IconDisc icon={s.icon} size={40} />
-              <ArrowRight className="h-4 w-4 text-[#2A2A2A] transition group-hover:translate-x-0.5" aria-hidden />
+              <ArrowRight className="h-4 w-4 text-[#6B6B6B] transition group-hover:translate-x-0.5" aria-hidden />
             </span>
             <span
-              className={`kv-display mt-4 text-[40px] tabular-nums lg:text-[48px] ${s.accent ? '!text-[#E10600]' : ''}`}
+              className={`kv-display mt-4 text-[40px] tabular-nums lg:text-[48px] ${s.accent ? '!text-[#D5001C]' : ''}`}
             >
               {s.value}
             </span>
             <span className="mt-2 text-[16px] font-bold text-[#0A0A0A]">{s.title}</span>
-            <span className="mt-1 text-[14px] leading-5 text-[#2A2A2A]">{s.sub}</span>
+            <span className="mt-1 text-[14px] leading-5 text-[#6B6B6B]">{s.sub}</span>
           </button>
         ))}
       </div>
@@ -150,10 +150,10 @@ export function OverviewSection({ profile }: { profile: ProfileState }) {
           />
 
           {orders.length === 0 ? (
-            <div className="mt-6 flex flex-col items-center rounded-md bg-[#F5F5F5] px-6 py-8 text-center">
+            <div className="mt-6 flex flex-col items-center rounded-md bg-[#E5E5E5] px-6 py-8 text-center">
               <IconDisc icon={Package} size={56} />
               <p className="kv-h mt-4 text-[20px] font-bold text-[#0A0A0A]">No orders yet</p>
-              <p className="mt-1 text-[16px] text-[#2A2A2A]">Your wardrobe journey starts here.</p>
+              <p className="mt-1 text-[16px] text-[#6B6B6B]">Your wardrobe journey starts here.</p>
               <button type="button" onClick={() => profile.router.push('/shop')} className="kv-btn-primary mt-6">
                 Continue shopping <ArrowRight className="h-4 w-4" />
               </button>
@@ -174,7 +174,7 @@ export function OverviewSection({ profile }: { profile: ProfileState }) {
                       <Thumb src={first?.product_image} alt={first?.product_name} size={56} />
                       <span className="min-w-0 flex-1">
                         <span className="block truncate text-[16px] font-bold text-[#0A0A0A]">#{order.order_number}</span>
-                        <span className="block truncate text-[15px] text-[#2A2A2A]">
+                        <span className="block truncate text-[15px] text-[#6B6B6B]">
                           {first ? `${first.product_name}${more > 0 ? ` + ${more} more` : ''}` : fmtDate(order.created_at, true)}
                         </span>
                       </span>
@@ -184,7 +184,7 @@ export function OverviewSection({ profile }: { profile: ProfileState }) {
                         </span>
                         <OrderStatusChip status={order.status} />
                       </span>
-                      <ChevronRight className="hidden h-4 w-4 shrink-0 text-[#2A2A2A] sm:block" aria-hidden />
+                      <ChevronRight className="hidden h-4 w-4 shrink-0 text-[#6B6B6B] sm:block" aria-hidden />
                     </button>
                   </li>
                 );
@@ -206,10 +206,10 @@ export function OverviewSection({ profile }: { profile: ProfileState }) {
             }
           />
           {wishlist.length === 0 ? (
-            <div className="mt-6 flex flex-col items-center rounded-md bg-[#F5F5F5] px-6 py-8 text-center">
+            <div className="mt-6 flex flex-col items-center rounded-md bg-[#E5E5E5] px-6 py-8 text-center">
               <IconDisc icon={Heart} size={56} />
               <p className="kv-h mt-4 text-[20px] font-bold text-[#0A0A0A]">Nothing saved yet</p>
-              <p className="mt-1 text-[16px] text-[#2A2A2A]">Save pieces you love and they will appear here.</p>
+              <p className="mt-1 text-[16px] text-[#6B6B6B]">Save pieces you love and they will appear here.</p>
             </div>
           ) : (
             <ul className="mt-6 grid grid-cols-3 gap-4">
@@ -219,19 +219,19 @@ export function OverviewSection({ profile }: { profile: ProfileState }) {
                 return (
                   <li key={item.product_id} className="min-w-0">
                     <button type="button" onClick={() => openProduct(item)} className="group block w-full text-left">
-                      <span className="flex aspect-[4/5] items-center justify-center overflow-hidden rounded-md border border-[#E5E5E5] bg-[#F5F5F5]">
+                      <span className="flex aspect-[4/5] items-center justify-center overflow-hidden rounded-md border border-[#E5E5E5] bg-[#E5E5E5]">
                         {image ? (
                           // eslint-disable-next-line @next/next/no-img-element
                           <img src={image} alt={name} referrerPolicy="no-referrer" className="h-full w-full object-cover" />
                         ) : (
-                          <ShoppingBag className="h-6 w-6 text-[#2A2A2A]" strokeWidth={1.5} />
+                          <ShoppingBag className="h-6 w-6 text-[#6B6B6B]" strokeWidth={1.5} />
                         )}
                       </span>
                       <span title={name} className="mt-2 line-clamp-2 break-words text-[15px] font-semibold leading-5 text-[#0A0A0A]">
                         {name}
                       </span>
                       {item.price !== undefined && item.price !== null && (
-                        <span className="mt-1 block text-[15px] tabular-nums text-[#2A2A2A]">{profile.money(item.price)}</span>
+                        <span className="mt-1 block text-[15px] tabular-nums text-[#6B6B6B]">{profile.money(item.price)}</span>
                       )}
                     </button>
                   </li>
@@ -248,15 +248,15 @@ export function OverviewSection({ profile }: { profile: ProfileState }) {
           {coupon ? (
             <>
               <div className="min-w-0 flex-1 p-6 sm:p-6">
-                <p className="text-[16px] font-bold text-[#E10600]">Your offer</p>
+                <p className="text-[16px] font-bold text-[#D5001C]">Your offer</p>
                 <p className="kv-display mt-1 text-[44px] leading-none sm:text-[52px]">{discountText} off</p>
-                <p className="mt-4 text-[15px] leading-6 text-[#2A2A2A]">
+                <p className="mt-4 text-[15px] leading-6 text-[#6B6B6B]">
                   {Number(coupon.min_order) > 0 && <>On orders above ₹{Number(coupon.min_order).toLocaleString('en-IN')}</>}
                   {Number(coupon.min_order) > 0 && coupon.expiry && ' · '}
                   {coupon.expiry && fmtDate(coupon.expiry, true) && <>Valid till {fmtDate(coupon.expiry, true)}</>}
                 </p>
               </div>
-              <div className="flex w-[132px] shrink-0 flex-col items-center justify-center gap-4 border-l-2 border-dashed border-[#8A8A8A] p-4 sm:w-[160px]">
+              <div className="flex w-[132px] shrink-0 flex-col items-center justify-center gap-4 border-l-2 border-dashed border-[#6B6B6B] p-4 sm:w-[160px]">
                 <span className="break-all text-center text-[15px] font-bold tracking-[0.06em] text-[#0A0A0A]">{coupon.code}</span>
                 <button type="button" onClick={copyCode} className="kv-btn-primary kv-btn-sm !px-3">
                   {copied ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />}
@@ -268,7 +268,7 @@ export function OverviewSection({ profile }: { profile: ProfileState }) {
             <div className="flex flex-1 flex-col items-center px-6 py-8 text-center">
               <IconDisc icon={Ticket} size={48} />
               <p className="kv-h mt-4 text-[18px] font-bold text-[#0A0A0A]">No offers right now</p>
-              <p className="mt-1 text-[15px] text-[#2A2A2A]">Active coupon codes will show here.</p>
+              <p className="mt-1 text-[15px] text-[#6B6B6B]">Active coupon codes will show here.</p>
             </div>
           )}
         </section>
@@ -284,15 +284,15 @@ export function OverviewSection({ profile }: { profile: ProfileState }) {
           />
           <dl className="mt-4 grid gap-x-6 gap-y-4 sm:grid-cols-2">
             <div>
-              <dt className="text-[14px] text-[#2A2A2A]">Full name</dt>
+              <dt className="text-[14px] text-[#6B6B6B]">Full name</dt>
               <dd className="mt-1 text-[16px] font-bold text-[#0A0A0A]">{profile.user?.full_name || profile.displayName}</dd>
             </div>
             <div className="min-w-0">
-              <dt className="text-[14px] text-[#2A2A2A]">Email{verified ? ' · Verified' : ''}</dt>
+              <dt className="text-[14px] text-[#6B6B6B]">Email{verified ? ' · Verified' : ''}</dt>
               <dd className="mt-1 break-all text-[16px] font-bold text-[#0A0A0A]">{profile.user?.email || 'Not available'}</dd>
             </div>
             <div>
-              <dt className="text-[14px] text-[#2A2A2A]">Phone</dt>
+              <dt className="text-[14px] text-[#6B6B6B]">Phone</dt>
               <dd className="mt-1 text-[16px] text-[#0A0A0A]">
                 {phone ? (
                   <span className="font-bold">{phone}</span>
@@ -307,7 +307,7 @@ export function OverviewSection({ profile }: { profile: ProfileState }) {
               </dd>
             </div>
             <div className="min-w-0">
-              <dt className="text-[14px] text-[#2A2A2A]">Default address</dt>
+              <dt className="text-[14px] text-[#6B6B6B]">Default address</dt>
               <dd className="mt-1 text-[16px] text-[#0A0A0A]">
                 {addressText ? (
                   <span className="font-bold">{addressText}</span>

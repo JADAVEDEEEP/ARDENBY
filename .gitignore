@@ -38,11 +38,13 @@ next-env.d.ts
 
 # QA build output (NEXT_DIST_DIR=.next-qa)
 /.next-qa/
+/.next-perf/
 
 # keep the documented variable list (contains no secrets)
 !.env.example
 
 # audit build output and local logs
 /.next-audit/
+/.next-audit-build/
 dev*.log
 _backup-*/

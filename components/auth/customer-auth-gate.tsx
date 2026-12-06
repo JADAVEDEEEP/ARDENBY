@@ -73,8 +73,8 @@ export function CustomerAuthGate({
   return (
     <main className="kv-page flex min-h-[60vh] items-center justify-center px-4 py-16">
       {state === 'out' && (
-        <div className="w-full max-w-md rounded-2xl border border-[#E10600]/25 bg-[#F5F5F5] p-8 text-center text-[#0A0A0A]">
-          <Lock className="mx-auto h-8 w-8 text-[#E10600]" strokeWidth={1.4} />
+        <div className="w-full max-w-md rounded-2xl border border-[#D5001C]/25 bg-[#E5E5E5] p-8 text-center text-[#0A0A0A]">
+          <Lock className="mx-auto h-8 w-8 text-[#D5001C]" strokeWidth={1.4} />
           <h1 className="mt-4 text-2xl">{title}</h1>
           <p className="mt-4 text-sm leading-6 text-[#0A0A0A]/70">
             Please sign in to your account to view this page. You will come straight back here.
@@ -82,7 +82,7 @@ export function CustomerAuthGate({
           <button
             type="button"
             onClick={() => window.dispatchEvent(new Event('ardenby-open-auth'))}
-            className="mt-6 rounded-xl bg-[#E10600] px-6 py-4 text-[13px] font-semibold uppercase tracking-[0.22em] text-[#FFFFFF] transition hover:brightness-110"
+            className="mt-6 rounded-xl bg-[#D5001C] px-6 py-4 text-[13px] font-semibold uppercase tracking-[0.22em] text-[#FFFFFF] transition hover:brightness-110"
           >
             Sign in
           </button>

@@ -25,11 +25,11 @@ export function MembershipBanner() {
   return (
     <section
       aria-labelledby="home-join"
-      className="on-dark relative w-full overflow-hidden bg-kv-ink text-white [background-image:radial-gradient(60%_80%_at_0%_0%,rgba(225,6,0,0.22),transparent_70%)]"
+      className="on-dark relative w-full overflow-hidden bg-kv-ink text-white"
     >
       <div className="mx-auto grid w-full max-w-[1360px] items-center gap-10 px-4 py-16 md:grid-cols-[1.15fr_1fr] md:gap-20 md:px-10 md:py-32">
         <div>
-          <p className="flex items-center gap-3 text-[13px] font-bold uppercase tracking-[0.24em] text-[#D4D4D4] md:text-[14px]">
+          <p className="flex items-center gap-3 text-[13px] font-bold uppercase tracking-[0.24em] text-[#E5E5E5] md:text-[14px]">
             <span aria-hidden="true" className="h-[2px] w-10 bg-kv-gold" />
             KOVENIK Membership
           </p>
@@ -37,7 +37,7 @@ export function MembershipBanner() {
             role="heading"
             aria-level={2}
             id="home-join"
-            className="mt-5 text-[40px] font-extrabold uppercase leading-[1.02] tracking-[0.02em] text-white md:text-[68px]"
+            className="kv-condensed mt-5 text-[52px] leading-[0.95] text-white md:text-[96px]"
           >
             Join the
             <br />
@@ -49,14 +49,15 @@ export function MembershipBanner() {
 
           {plan && plan.discountPercent > 0 && (
             <p className="mt-8 flex items-baseline gap-3">
-              <span className="text-[48px] font-extrabold leading-none tabular-nums text-white md:text-[64px]">{formatINR(plan.price)}</span>
-              <span className="text-[16px] font-semibold uppercase tracking-[0.12em] text-[#B5B5B5] md:text-[18px]">a year</span>
+              <span className="kv-condensed text-[56px] leading-none tabular-nums text-white md:text-[80px]">{formatINR(plan.price)}</span>
+              <span className="text-[16px] font-semibold uppercase tracking-[0.12em] text-[#E5E5E5] md:text-[18px]">a year</span>
             </p>
           )}
 
           <Link
             href="/membership"
-            className="mt-8 inline-flex h-14 min-w-[200px] items-center justify-center gap-3 bg-kv-gold px-10 text-[15px] font-bold uppercase tracking-[0.12em] text-white transition duration-200 hover:brightness-90 active:translate-y-px md:h-16 md:text-[16px]"
+            data-sweep="white"
+            className="kv-fill mt-8 inline-flex h-14 min-w-[200px] items-center justify-center gap-3 bg-kv-gold px-10 text-[15px] font-bold uppercase tracking-[0.12em] text-white md:h-16 md:text-[16px]"
           >
             Join now
             <ArrowRight className="h-5 w-5" aria-hidden="true" />
@@ -72,7 +73,7 @@ export function MembershipBanner() {
             ].map((t) => (
               <li
                 key={t}
-                className="flex items-center gap-5 border border-white/15 bg-white/[0.04] px-5 py-5 text-[16px] font-semibold leading-[1.4] text-white md:px-7 md:py-7 md:text-[19px]"
+                className="flex items-center gap-5 border border-[#6B6B6B] bg-transparent px-5 py-5 text-[16px] font-semibold leading-[1.4] text-white md:px-7 md:py-7 md:text-[19px]"
               >
                 <span aria-hidden="true" className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-kv-gold md:h-12 md:w-12">
                   <Check className="h-5 w-5 text-white md:h-6 md:w-6" strokeWidth={2.6} />

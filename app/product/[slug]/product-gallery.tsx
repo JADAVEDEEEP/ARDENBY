@@ -2,6 +2,7 @@
 
 import { useRef, useState } from 'react';
 import { ChevronLeft, ChevronRight, Maximize2 } from 'lucide-react';
+import { cdnImage } from '@/lib/cdn-image';
 
 type ProductGalleryProps = {
   images: string[];
@@ -42,7 +43,7 @@ export function ProductGallery({ images, name, labels = [], onOpenFullscreen }: 
 
   if (count === 0) {
     return (
-      <div className={`flex aspect-[4/5] items-center justify-center bg-[#F5F5F5] text-[14px] text-[#2A2A2A] ${ROUND}`}>
+      <div className={`flex aspect-[4/5] items-center justify-center bg-[#E5E5E5] text-[14px] text-[#6B6B6B] ${ROUND}`}>
         No image available
       </div>
     );
@@ -61,10 +62,10 @@ export function ProductGallery({ images, name, labels = [], onOpenFullscreen }: 
               type="button"
               onClick={() => onOpenFullscreen(index)}
               aria-label={`Open photo ${index + 1} of ${count} full screen`}
-              className={`group relative block aspect-[4/5] w-full cursor-zoom-in overflow-hidden bg-[#F5F5F5] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A0A0A] ${ROUND}`}
+              className={`group relative block aspect-[4/5] w-full cursor-zoom-in overflow-hidden bg-[#E5E5E5] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A0A0A] ${ROUND}`}
             >
               <img
-                src={image}
+                src={cdnImage(image, 1200)}
                 alt={`${name}, photo ${index + 1}`}
                 width={800}
                 height={1000}
@@ -88,7 +89,7 @@ export function ProductGallery({ images, name, labels = [], onOpenFullscreen }: 
             role="group"
             aria-roledescription="carousel"
             aria-label={`${name} photos`}
-            className="kv-swiper flex snap-x snap-mandatory overflow-x-auto overscroll-x-contain bg-[#F5F5F5]"
+            className="kv-swiper flex snap-x snap-mandatory overflow-x-auto overscroll-x-contain bg-[#E5E5E5]"
           >
             {images.map((image, index) => (
               <button
@@ -99,7 +100,7 @@ export function ProductGallery({ images, name, labels = [], onOpenFullscreen }: 
                 className="relative block aspect-[4/5] w-full shrink-0 snap-center touch-manipulation"
               >
                 <img
-                  src={image}
+                  src={cdnImage(image, 1000)}
                   alt={`${name}, photo ${index + 1}`}
                   width={800}
                   height={1000}

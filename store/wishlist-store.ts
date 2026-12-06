@@ -243,73 +243,52 @@ export const useWishlistStore =
           const exists =
             get().has(productId);
 
-          try {
-            // =====================================================
-            // REMOVE
-            // =====================================================
+          // Optimistic: flip the heart immediately, undo if the server rejects it.
+          const previous = get().items;
 
+          if (exists) {
+            set((state) => ({
+              items: state.items.filter(
+                (wishlistItem) =>
+                  wishlistItem.productId !== productId,
+              ),
+            }));
+          } else if (
+            !previous.some(
+              (wishlistItem) =>
+                wishlistItem.productId === productId,
+            )
+          ) {
+            set((state) => ({
+              items: [
+                ...state.items,
+                {
+                  ...item,
+                  productId,
+                  image: normalizeImageUrl(item.image),
+                },
+              ],
+            }));
+          }
+
+          try {
             if (exists) {
               await wishlistRequest(
                 `/api/wishlist/${encodeURIComponent(
                   productId,
                 )}`,
-                {
-                  method: 'DELETE',
-                },
+                { method: 'DELETE' },
               );
-
-              set((state) => ({
-                items: state.items.filter(
-                  (wishlistItem) =>
-                    wishlistItem.productId !==
-                    productId,
-                ),
-              }));
-
               return;
             }
 
-            // =====================================================
-            // ADD
-            // =====================================================
-
-            await wishlistRequest(
-              '/api/wishlist',
-              {
-                method: 'POST',
-                body: JSON.stringify({
-                  productId,
-                }),
-              },
-            );
-
-            set((state) => {
-              const alreadyExists =
-                state.items.some(
-                  (wishlistItem) =>
-                    wishlistItem.productId ===
-                    productId,
-                );
-
-              if (alreadyExists) {
-                return state;
-              }
-
-              return {
-                items: [
-                  ...state.items,
-                  {
-                    ...item,
-                    productId,
-                    image:
-                      normalizeImageUrl(
-                        item.image,
-                      ),
-                  },
-                ],
-              };
+            await wishlistRequest('/api/wishlist', {
+              method: 'POST',
+              body: JSON.stringify({ productId }),
             });
           } catch (error) {
+            set({ items: previous });
+
             console.error(
               'Wishlist toggle failed:',
               error,

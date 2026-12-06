@@ -52,7 +52,7 @@ const STATUS_TONE: Record<string, string> = {
   Pending: 'border-[#0A0A0A]/25 bg-white text-[#0A0A0A]',
   Processing: 'border-[#0A0A0A] bg-[#0A0A0A] text-white',
   Refunded: 'border-[#0A0A0A] bg-[#0A0A0A] text-white',
-  Failed: 'border-[#E10600] bg-[#E10600] text-white',
+  Failed: 'border-[#D5001C] bg-[#D5001C] text-white',
 };
 
 const stamp = (iso: string | null) =>
@@ -74,21 +74,21 @@ function Dot({ state }: { state: TrackingStage['state'] }) {
   }
   if (state === 'failed' || state === 'rejected') {
     return (
-      <span className={`${base} border-[#E10600] bg-[#E10600] text-white`} aria-hidden>
+      <span className={`${base} border-[#D5001C] bg-[#D5001C] text-white`} aria-hidden>
         <X className="h-4 w-4" strokeWidth={3} />
       </span>
     );
   }
   if (state === 'current') {
     return (
-      <span className={`${base} border-[#E10600] bg-white`} aria-hidden>
-        <span className="h-2.5 w-2.5 rounded-full bg-[#E10600] motion-safe:animate-pulse" />
+      <span className={`${base} border-[#D5001C] bg-white`} aria-hidden>
+        <span className="h-2.5 w-2.5 rounded-full bg-[#D5001C] motion-safe:animate-pulse" />
       </span>
     );
   }
   if (state === 'skipped') {
     return (
-      <span className={`${base} border-[#0A0A0A]/20 bg-[#F5F5F5] text-[#0A0A0A]/40`} aria-hidden>
+      <span className={`${base} border-[#0A0A0A]/20 bg-[#E5E5E5] text-[#0A0A0A]/40`} aria-hidden>
         <Check className="h-3.5 w-3.5" />
       </span>
     );
@@ -130,7 +130,7 @@ export function ReturnTimeline({ tracking }: { tracking: Tracking }) {
     <div className="mt-6 overflow-hidden rounded-2xl border border-[#0A0A0A]/15 bg-white" aria-label="Return and refund tracking">
       {/* Summary */}
       <div className="bg-[#0A0A0A] px-6 py-4 text-white sm:px-6">
-        <p className="text-[13px] font-semibold uppercase tracking-[0.22em] text-[#E10600]">Return tracking</p>
+        <p className="text-[13px] font-semibold uppercase tracking-[0.22em] text-[#D5001C]">Return tracking</p>
         <p className="mt-1 text-xl leading-snug sm:text-2xl">{headline}</p>
         {outcome === 'in_progress' && current && STAGE_HELP[current.key] && (
           <p className="mt-1 text-sm text-white/70">{STAGE_HELP[current.key]}</p>
@@ -138,7 +138,7 @@ export function ReturnTimeline({ tracking }: { tracking: Tracking }) {
       </div>
 
       {showMoney && refund && (
-        <div className="grid gap-4 border-b border-[#0A0A0A]/10 bg-[#F5F5F5] px-6 py-4 sm:grid-cols-3 sm:px-6">
+        <div className="grid gap-4 border-b border-[#0A0A0A]/10 bg-[#E5E5E5] px-6 py-4 sm:grid-cols-3 sm:px-6">
           <div>
             <p className="text-[13px] font-semibold uppercase tracking-[0.18em] text-[#0A0A0A]/55">
               {refund.isEstimate ? 'Expected refund' : 'Refund amount'}
@@ -176,8 +176,8 @@ export function ReturnTimeline({ tracking }: { tracking: Tracking }) {
           </div>
 
           {parts && (parts.shipping > 0 || parts.codFee > 0) && (
-            <p className="rounded-lg border border-[#E10600]/25 bg-white px-4 py-2 text-[13px] text-[#0A0A0A]/75 sm:col-span-3">
-              <span className="font-semibold text-[#E10600]">Seller-fault return:</span> your refund also includes
+            <p className="rounded-lg border border-[#D5001C]/25 bg-white px-4 py-2 text-[13px] text-[#0A0A0A]/75 sm:col-span-3">
+              <span className="font-semibold text-[#D5001C]">Seller-fault return:</span> your refund also includes
               {parts.shipping > 0 ? ` shipping ${formatINR(parts.shipping)}` : ''}
               {parts.shipping > 0 && parts.codFee > 0 ? ' and' : ''}
               {parts.codFee > 0 ? ` the COD handling fee ${formatINR(parts.codFee)}` : ''}.
@@ -216,7 +216,7 @@ export function ReturnTimeline({ tracking }: { tracking: Tracking }) {
                       stage.state === 'upcoming' || stage.state === 'skipped'
                         ? 'text-[#0A0A0A]/45'
                         : stage.state === 'failed' || stage.state === 'rejected'
-                          ? 'text-[#E10600]'
+                          ? 'text-[#D5001C]'
                           : 'text-[#0A0A0A]'
                     }`}
                   >
@@ -229,7 +229,7 @@ export function ReturnTimeline({ tracking }: { tracking: Tracking }) {
                     </time>
                   )}
                   {stage.state === 'current' && (
-                    <span className="text-[13px] font-semibold uppercase tracking-[0.14em] text-[#E10600]">Current stage</span>
+                    <span className="text-[13px] font-semibold uppercase tracking-[0.14em] text-[#D5001C]">Current stage</span>
                   )}
                 </div>
                 {stage.note && (

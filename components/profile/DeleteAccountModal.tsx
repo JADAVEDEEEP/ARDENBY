@@ -36,9 +36,9 @@ export function DeleteAccountModal({ profile }: { profile: ProfileState }) {
           </button>
 
           <span className="kv-disc mb-6 h-12 w-12">
-            <ShieldAlert className="h-5 w-5 text-[#E10600]" strokeWidth={1.7} />
+            <ShieldAlert className="h-5 w-5 text-[#D5001C]" strokeWidth={1.7} />
           </span>
-          <p className="text-[13px] font-semibold uppercase tracking-[0.24em] text-[#E10600]">KOVENIK — Danger zone</p>
+          <p className="text-[13px] font-semibold uppercase tracking-[0.24em] text-[#D5001C]">KOVENIK — Danger zone</p>
           <h2
             id="kv-delete-title"
             className="mt-4 text-[28px] font-normal leading-tight text-[#0A0A0A]"
@@ -46,7 +46,7 @@ export function DeleteAccountModal({ profile }: { profile: ProfileState }) {
           >
             Delete your account?
           </h2>
-          <p className="mt-4 text-[13px] leading-6 text-[#2A2A2A]">
+          <p className="mt-4 text-[13px] leading-6 text-[#6B6B6B]">
             This will permanently remove your KOVENIK account access and cannot be reversed.
           </p>
 
@@ -54,10 +54,10 @@ export function DeleteAccountModal({ profile }: { profile: ProfileState }) {
 
           {profile.isGoogleAccount ? (
             <div className="kv-inner flex items-start gap-4 p-4">
-              <ShieldAlert className="mt-1 h-4 w-4 shrink-0 text-[#E10600]" strokeWidth={1.7} />
+              <ShieldAlert className="mt-1 h-4 w-4 shrink-0 text-[#D5001C]" strokeWidth={1.7} />
               <div>
                 <p className="kv-label">Google account</p>
-                <p className="mt-2 text-[13px] leading-5 text-[#2A2A2A]">
+                <p className="mt-2 text-[13px] leading-5 text-[#6B6B6B]">
                   You signed in with Google. No password is required to delete this account.
                 </p>
               </div>
@@ -86,7 +86,7 @@ export function DeleteAccountModal({ profile }: { profile: ProfileState }) {
                   onClick={() => profile.setShowDeletePassword((prev) => !prev)}
                   disabled={profile.deleteLoading}
                   aria-label={profile.showDeletePassword ? 'Hide password' : 'Show password'}
-                  className="absolute right-1 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center text-[#2A2A2A] hover:text-[#0A0A0A]"
+                  className="absolute right-1 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center text-[#6B6B6B] hover:text-[#0A0A0A]"
                 >
                   {profile.showDeletePassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
                 </button>
@@ -95,7 +95,7 @@ export function DeleteAccountModal({ profile }: { profile: ProfileState }) {
           )}
 
           {profile.error && (
-            <div role="alert" className="mt-6 flex items-start gap-4 rounded-xl border border-[#E10600] bg-[#F5F5F5] px-4 py-4 text-[13px] text-[#E10600]">
+            <div role="alert" className="mt-6 flex items-start gap-4 rounded-xl border border-[#D5001C] bg-[#E5E5E5] px-4 py-4 text-[13px] text-[#D5001C]">
               <AlertCircle className="mt-1 h-4 w-4 shrink-0" />
               <span className="leading-5">{profile.error}</span>
             </div>
@@ -116,7 +116,7 @@ export function DeleteAccountModal({ profile }: { profile: ProfileState }) {
             </button>
           </div>
 
-          <p className="mt-6 text-center text-[13px] font-medium uppercase tracking-[0.2em] text-[#2A2A2A]">
+          <p className="mt-6 text-center text-[13px] font-medium uppercase tracking-[0.2em] text-[#6B6B6B]">
             This action cannot be undone
           </p>
         </div>

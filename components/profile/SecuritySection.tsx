@@ -47,7 +47,7 @@ function PasswordField({
           onClick={() => setShow((v) => !v)}
           aria-label={show ? `Hide ${label.toLowerCase()}` : `Show ${label.toLowerCase()}`}
           aria-pressed={show}
-          className="absolute right-0 top-0 flex h-[52px] w-12 items-center justify-center text-[#2A2A2A]"
+          className="absolute right-0 top-0 flex h-[52px] w-12 items-center justify-center text-[#6B6B6B]"
         >
           {show ? <EyeOff className="h-5 w-5" /> : <Eye className="h-5 w-5" />}
         </button>
@@ -62,7 +62,7 @@ function Rule({ ok, children }: { ok: boolean; children: React.ReactNode }) {
       <span
         aria-hidden
         className={`flex h-5 w-5 items-center justify-center rounded-full border ${
-          ok ? 'border-[#0A0A0A] bg-[#0A0A0A] text-white' : 'border-[#8A8A8A]'
+          ok ? 'border-[#0A0A0A] bg-[#0A0A0A] text-white' : 'border-[#6B6B6B]'
         }`}
       >
         {ok && <Check className="h-3 w-3" strokeWidth={3} />}
@@ -135,7 +135,7 @@ export function SecuritySection({ profile }: { profile: ProfileState }) {
           <IconDisc icon={ShieldCheck} size={44} />
           <div>
             <p className="kv-h text-[18px] font-bold text-[#0A0A0A]">Signed in with Google</p>
-            <p className="mt-1 text-[16px] leading-6 text-[#2A2A2A]">
+            <p className="mt-1 text-[16px] leading-6 text-[#6B6B6B]">
               Your password is managed by Google, so there is nothing to change here.
             </p>
           </div>
@@ -149,10 +149,10 @@ export function SecuritySection({ profile }: { profile: ProfileState }) {
           className="kv-inner p-6 sm:p-8"
         >
           <div className="flex items-start gap-4">
-            <IconDisc icon={LockKeyhole} size={44} className="!bg-[#F5F5F5]" />
+            <IconDisc icon={LockKeyhole} size={44} className="!bg-[#E5E5E5]" />
             <div>
               <h2 className="kv-display text-[26px]">Change password</h2>
-              <p className="mt-1 text-[16px] text-[#2A2A2A]">Use a password you don&apos;t use anywhere else.</p>
+              <p className="mt-1 text-[16px] text-[#6B6B6B]">Use a password you don&apos;t use anywhere else.</p>
             </div>
           </div>
 
@@ -188,20 +188,20 @@ export function SecuritySection({ profile }: { profile: ProfileState }) {
               autoComplete="new-password"
             />
 
-            <ul className="flex flex-wrap gap-x-6 gap-y-2 rounded-md bg-[#F5F5F5] px-4 py-4 md:col-span-2" aria-label="Password requirements">
+            <ul className="flex flex-wrap gap-x-6 gap-y-2 rounded-md bg-[#E5E5E5] px-4 py-4 md:col-span-2" aria-label="Password requirements">
               <Rule ok={newPassword.length >= 8}>At least 8 characters</Rule>
               <Rule ok={newPassword.length > 0 && newPassword === confirmPassword}>New passwords match</Rule>
             </ul>
 
             <div className="md:col-span-2">
               {passwordError && (
-                <div role="alert" className="flex items-start gap-2 rounded-md border border-[#E10600] px-4 py-4">
-                  <AlertCircle className="mt-1 h-4 w-4 shrink-0 text-[#E10600]" />
-                  <p className="text-[15px] leading-5 text-[#E10600]">{passwordError}</p>
+                <div role="alert" className="flex items-start gap-2 rounded-md border border-[#D5001C] px-4 py-4">
+                  <AlertCircle className="mt-1 h-4 w-4 shrink-0 text-[#D5001C]" />
+                  <p className="text-[15px] leading-5 text-[#D5001C]">{passwordError}</p>
                 </div>
               )}
               {passwordMessage && (
-                <div role="status" className="flex items-start gap-2 rounded-md border border-[#0A0A0A] bg-[#F5F5F5] px-4 py-4">
+                <div role="status" className="flex items-start gap-2 rounded-md border border-[#0A0A0A] bg-[#E5E5E5] px-4 py-4">
                   <CheckCircle2 className="mt-1 h-4 w-4 shrink-0 text-[#0A0A0A]" />
                   <p className="text-[15px] leading-5 text-[#0A0A0A]">{passwordMessage}</p>
                 </div>
@@ -218,12 +218,12 @@ export function SecuritySection({ profile }: { profile: ProfileState }) {
         </form>
       )}
 
-      <div className="rounded-md border border-[#E10600] bg-white p-6 sm:p-8">
-        <h2 className="text-[22px] font-bold text-[#E10600]">Danger zone</h2>
+      <div className="rounded-md border border-[#D5001C] bg-white p-6 sm:p-8">
+        <h2 className="text-[22px] font-bold text-[#D5001C]">Danger zone</h2>
         <div className="mt-4 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <p className="kv-h text-[18px] font-bold text-[#0A0A0A]">Delete account</p>
-            <p className="mt-1 max-w-xl text-[16px] leading-6 text-[#2A2A2A]">
+            <p className="mt-1 max-w-xl text-[16px] leading-6 text-[#6B6B6B]">
               Permanently removes your KOVENIK account, order history, wishlist and saved addresses. This can&apos;t be undone.
             </p>
           </div>

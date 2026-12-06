@@ -1,6 +1,6 @@
 import { cn } from '@/lib/utils';
 
-export const MEMBER_RED = '#E10600';
+export const MEMBER_RED = '#D5001C';
 
 /**
  * The one KOVENIK membership mark: an all-red shield with a K, and "MEMBER" underneath.

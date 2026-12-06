@@ -28,6 +28,7 @@ import { useCartStore, getCartCount } from '@/store/cart-store';
 import { useWishlistStore } from '@/store/wishlist-store';
 import { products } from '@/lib/data';
 import { apiUrl } from '@/lib/api-url';
+import { cdnImage } from '@/lib/cdn-image';
 
 export interface UserProfile {
   id?: string;
@@ -872,7 +873,7 @@ export function Navbar() {
                         >
                           <div className="w-10 h-12 rounded overflow-hidden bg-neutral-100 flex-shrink-0">
                             <img
-                              src={p.images[0]}
+                              src={cdnImage(p.images[0], 320)}
                               alt={p.name}
                               className="w-full h-full object-cover"
                             />

@@ -44,7 +44,7 @@ export function StatusPanel({
       <div className="flex flex-wrap items-center gap-4">
         <span
           className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-full ${
-            failed ? 'border border-[#2A2A2A] text-[#0A0A0A]' : 'border border-[#E5E5E5] text-[#2A2A2A]'
+            failed ? 'border border-[#0A0A0A] text-[#0A0A0A]' : 'border border-[#E5E5E5] text-[#6B6B6B]'
           }`}
         >
           {failed ? (
@@ -63,7 +63,7 @@ export function StatusPanel({
               <span className="ml-2 text-[13px] font-semibold text-[#6B6B6B]">{orderNumber}</span>
             )}
           </p>
-          <p className="mt-1 text-[13px] leading-relaxed text-[#2A2A2A] sm:text-sm">
+          <p className="mt-1 text-[13px] leading-relaxed text-[#6B6B6B] sm:text-sm">
             {failed ? message : copy[phase]?.body}
           </p>
           {!failed && (
@@ -105,7 +105,7 @@ export function ConfirmedCard({ orderNumber }: { orderNumber: string | null }) {
       <p className="mt-6 text-[13px] font-medium tracking-[0.14em] text-[#6B6B6B]">ORDER CONFIRMATION</p>
       <h1 className="ck-h1 mt-2">Order placed</h1>
       {orderNumber && (
-        <p className="mt-4 text-sm font-medium tracking-wider text-[#2A2A2A]">{orderNumber}</p>
+        <p className="mt-4 text-sm font-medium tracking-wider text-[#6B6B6B]">{orderNumber}</p>
       )}
     </div>
   );
@@ -131,12 +131,12 @@ export function ChangeNotice({ notice, onDismiss }: { notice: ChangeNoticeData; 
           <p className="text-[16px] font-bold text-[#0A0A0A]">
             {priceChanged ? 'Your total changed' : 'Some items need your attention'}
           </p>
-          <p className="mt-1 text-[14px] leading-6 text-[#2A2A2A]">{notice.message}</p>
+          <p className="mt-1 text-[14px] leading-6 text-[#6B6B6B]">{notice.message}</p>
           {priceChanged && notice.currentTotal != null && (
             <p className="mt-2 text-[15px] font-bold text-[#0A0A0A]">New total: {formatINR(notice.currentTotal)}</p>
           )}
           {notice.items && notice.items.length > 0 && (
-            <ul className="mt-2 list-disc pl-5 text-[14px] text-[#2A2A2A]">
+            <ul className="mt-2 list-disc pl-5 text-[14px] text-[#6B6B6B]">
               {notice.items.map((item) => (
                 <li key={`${item.name}-${item.size}-${item.color}`}>
                   {item.name} ({[item.size, item.color].filter(Boolean).join(' / ')}): you asked for {item.requested}, {item.available ?? 0} left

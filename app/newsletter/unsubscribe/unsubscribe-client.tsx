@@ -33,7 +33,7 @@ export function UnsubscribeClient() {
 
       {(state === 'ready' || state === 'loading') && (
         <>
-          <p className="mt-4 max-w-[52ch] text-[17px] leading-[1.7] text-[#2A2A2A]">
+          <p className="mt-4 max-w-[52ch] text-[17px] leading-[1.7] text-[#6B6B6B]">
             Click the button to stop receiving KOVENIK newsletter emails. It takes effect immediately. Order and account
             emails are not affected.
           </p>
@@ -41,7 +41,7 @@ export function UnsubscribeClient() {
             type="button"
             onClick={unsubscribe}
             disabled={state === 'loading'}
-            className="mt-8 inline-flex min-h-[48px] items-center justify-center bg-[#0A0A0A] px-8 text-[14px] font-bold uppercase tracking-[0.14em] text-white transition-colors hover:bg-[#E10600] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A0A0A] disabled:cursor-not-allowed disabled:opacity-60"
+            className="mt-8 inline-flex min-h-[48px] items-center justify-center bg-[#0A0A0A] px-8 text-[14px] font-bold uppercase tracking-[0.14em] text-white transition-colors hover:bg-[#D5001C] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A0A0A] disabled:cursor-not-allowed disabled:opacity-60"
           >
             {state === 'loading' ? 'Unsubscribing…' : 'Unsubscribe me'}
           </button>
@@ -49,7 +49,7 @@ export function UnsubscribeClient() {
       )}
 
       {state === 'done' && (
-        <p role="status" className="mt-4 max-w-[52ch] text-[17px] leading-[1.7] text-[#2A2A2A]">
+        <p role="status" className="mt-4 max-w-[52ch] text-[17px] leading-[1.7] text-[#6B6B6B]">
           {message}
         </p>
       )}
@@ -57,7 +57,7 @@ export function UnsubscribeClient() {
       {state === 'error' && (
         <p
           role="alert"
-          className="mt-4 max-w-[52ch] border-l-[4px] border-[#E10600] bg-[#F5F5F5] px-6 py-4 text-[16px] leading-[1.6] text-[#2A2A2A]"
+          className="mt-4 max-w-[52ch] border-l-[4px] border-[#D5001C] bg-[#E5E5E5] px-6 py-4 text-[16px] leading-[1.6] text-[#6B6B6B]"
         >
           {message}
         </p>

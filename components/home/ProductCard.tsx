@@ -72,10 +72,11 @@ export const ProductCard = memo(function ProductCard({ product, variant = 'grid'
               sizes="(min-width: 1600px) 20vw, (min-width: 768px) 25vw, 160px"
               priority={priority}
               draggable={false}
+              data-zoom={hoverImage ? undefined : ''}
               className={cn(
                 arrival ? 'object-cover object-[50%_12%]' : 'object-cover object-top',
                 'transition duration-500 ease-out motion-reduce:transition-none',
-                hoverImage ? 'md:group-hover:opacity-0' : 'md:group-hover:scale-[1.04]'
+                hoverImage && 'md:group-hover:opacity-0'
               )}
             />
             {hoverImage && (
@@ -101,7 +102,7 @@ export const ProductCard = memo(function ProductCard({ product, variant = 'grid'
             aria-pressed={isWishlisted}
             className="group/wish absolute right-0 top-0 z-10 flex h-12 w-12 items-center justify-center focus-visible:outline focus-visible:outline-2 focus-visible:outline-kv-ink"
           >
-            <span className={cn('flex items-center justify-center', arrival && 'h-9 w-9 rounded-full bg-white/75')}>
+            <span className={cn('flex items-center justify-center', arrival && 'h-9 w-9 rounded-full bg-white')}>
               <Heart
                 className={cn('h-6 w-6 transition duration-200 group-hover/wish:scale-110 group-active/wish:scale-90 motion-reduce:transition-none', isWishlisted ? 'kv-heart-pop fill-kv-gold text-kv-gold' : 'text-kv-ink')}
                 strokeWidth={1.8}
@@ -112,18 +113,23 @@ export const ProductCard = memo(function ProductCard({ product, variant = 'grid'
           {badges.length > 0 && (
             <ul className="pointer-events-none absolute left-2 top-2 z-[5] flex max-w-[calc(100%-64px)] flex-wrap gap-1">
               {badges.map((b) => (
-                <li
-                  key={b.label}
-                  className={cn(
-                    'rounded-full px-2 py-1 text-[13px] font-semibold leading-none text-white',
-                    b.sale ? 'bg-[#E10600]' : 'bg-[#0A0A0A]'
-                  )}
-                >
+                <li key={b.label} className="kv-tag" data-tone={b.sale ? 'red' : undefined}>
                   {b.label}
                 </li>
               ))}
             </ul>
           )}
+
+          {/* Slides up on hover (always shown on touch). Size has to be picked first, so it opens the product page. */}
+          <Link
+            href={`/product/${product.slug}`}
+            tabIndex={-1}
+            aria-hidden="true"
+            data-touch="show"
+            className="kv-quick kv-condensed absolute inset-x-0 bottom-0 z-[6] flex h-10 items-center justify-center bg-[#0A0A0A] text-[15px] tracking-[0.08em] text-white transition-colors hover:bg-[#D5001C] md:h-11 md:text-[16px]"
+          >
+            Choose size
+          </Link>
         </div>
 
         {catalog ? (

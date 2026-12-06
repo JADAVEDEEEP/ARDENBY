@@ -5,6 +5,7 @@ import { BadgeCheck, ImagePlus, Star, X } from 'lucide-react';
 
 import { apiUrl } from '@/lib/api-url';
 import { rememberReturnTo } from '@/lib/auth-redirect';
+import { cdnImage } from '@/lib/cdn-image';
 
 const TOKEN_KEY = 'ardenby_token';
 const TITLE_MAX = 100;
@@ -74,7 +75,7 @@ function Stars({ value, size = 16 }: { value: number; size?: number }) {
               <Star
                 width={size}
                 height={size}
-                className="fill-[#E10600] text-[#E10600]"
+                className="fill-[#D5001C] text-[#D5001C]"
                 strokeWidth={1.5}
                 style={{ maxWidth: 'none' }}
               />
@@ -250,26 +251,26 @@ export function ProductReviews({
           {productImage && (
             // eslint-disable-next-line @next/next/no-img-element
             <img
-              src={productImage}
+              src={cdnImage(productImage, 160)}
               alt={productName}
-              className="h-16 w-14 shrink-0 bg-[#F5F5F5] object-cover object-center sm:h-20 sm:w-16"
+              className="h-16 w-14 shrink-0 bg-[#E5E5E5] object-cover object-center sm:h-20 sm:w-16"
             />
           )}
           <div className="min-w-0">
-            <p className="text-[13px] font-semibold uppercase tracking-[0.2em] text-[#E10600]">Reviews</p>
+            <p className="text-[13px] font-semibold uppercase tracking-[0.2em] text-[#D5001C]">Reviews</p>
             <h2 id="reviews-heading" className="mt-1 text-[26px] font-semibold uppercase tracking-[0.04em] text-[#0A0A0A] lg:text-[34px]">
               Customer Reviews
             </h2>
-            <p className="mt-1 truncate text-[13px] text-[#2A2A2A]">
+            <p className="mt-1 truncate text-[13px] text-[#6B6B6B]">
               {productName}
-              {variantLabel ? <span className="text-[#2A2A2A]"> · Selected: {variantLabel}</span> : null}
+              {variantLabel ? <span className="text-[#6B6B6B]"> · Selected: {variantLabel}</span> : null}
             </p>
           </div>
         </div>
         <button
           type="button"
           onClick={openReviewForm}
-          className="inline-flex min-h-[48px] items-center justify-center bg-[#0A0A0A] px-8 text-[13px] font-semibold uppercase tracking-[0.18em] text-[#FFFFFF] transition hover:bg-[#E10600]"
+          className="inline-flex min-h-[48px] items-center justify-center bg-[#0A0A0A] px-8 text-[13px] font-semibold uppercase tracking-[0.18em] text-[#FFFFFF] transition hover:bg-[#D5001C]"
         >
           {buttonLabel}
         </button>
@@ -278,8 +279,8 @@ export function ProductReviews({
       {notice && (
         <p
           role={notice.tone === 'error' ? 'alert' : 'status'}
-          className={`mt-6 border-l-4 bg-[#F5F5F5] px-4 py-4 text-[14px] ${
-            notice.tone === 'error' ? 'border-[#E10600] text-[#E10600]' : 'border-[#E10600] text-[#0A0A0A]'
+          className={`mt-6 border-l-4 bg-[#E5E5E5] px-4 py-4 text-[14px] ${
+            notice.tone === 'error' ? 'border-[#D5001C] text-[#D5001C]' : 'border-[#D5001C] text-[#0A0A0A]'
           }`}
         >
           {notice.text}
@@ -287,13 +288,13 @@ export function ProductReviews({
       )}
 
       {loading ? (
-        <div className="mt-8 animate-pulse space-y-4" aria-busy="true">
-          <div className="h-24 bg-[#F5F5F5]" />
-          <div className="h-28 bg-[#F5F5F5]" />
+        <div className="mt-8 space-y-4" aria-busy="true">
+          <div className="h-24 kv-skeleton" />
+          <div className="h-28 kv-skeleton" />
         </div>
       ) : loadError && !summary ? (
-        <div className="mt-8 bg-[#F5F5F5] px-6 py-8 text-center">
-          <p className="text-[14px] text-[#2A2A2A]">{loadError}</p>
+        <div className="mt-8 bg-[#E5E5E5] px-6 py-8 text-center">
+          <p className="text-[14px] text-[#6B6B6B]">{loadError}</p>
           <button
             type="button"
             onClick={() => {
@@ -306,23 +307,23 @@ export function ProductReviews({
           </button>
         </div>
       ) : count === 0 ? (
-        <div className="mt-8 bg-[#F5F5F5] px-6 py-16 text-center">
-          <Star className="mx-auto h-8 w-8 text-[#E10600]" strokeWidth={1.4} />
+        <div className="mt-8 bg-[#E5E5E5] px-6 py-16 text-center">
+          <Star className="mx-auto h-8 w-8 text-[#D5001C]" strokeWidth={1.4} />
           <h3 className="mt-4 text-[18px] font-semibold uppercase tracking-[0.06em] text-[#0A0A0A]">No reviews yet</h3>
-          <p className="mx-auto mt-2 max-w-md text-[14px] leading-6 text-[#2A2A2A]">
+          <p className="mx-auto mt-2 max-w-md text-[14px] leading-6 text-[#6B6B6B]">
             Customers who have received the {productName} can be the first to share how it fits and feels.
           </p>
         </div>
       ) : (
         <div className="mt-8 grid gap-8 lg:grid-cols-[320px_minmax(0,1fr)] lg:gap-16">
-          <div className="bg-[#F5F5F5] p-6 lg:self-start">
+          <div className="bg-[#E5E5E5] p-6 lg:self-start">
             <div className="flex items-end gap-4">
               <span className="text-[56px] font-semibold leading-none text-[#0A0A0A]">{average.toFixed(1)}</span>
-              <span className="pb-1 text-[14px] text-[#2A2A2A]">out of 5</span>
+              <span className="pb-1 text-[14px] text-[#6B6B6B]">out of 5</span>
             </div>
             <div className="mt-4 flex items-center gap-2">
               <Stars value={average} size={18} />
-              <span className="text-[13px] text-[#2A2A2A]">
+              <span className="text-[13px] text-[#6B6B6B]">
                 {count} {count === 1 ? 'review' : 'reviews'}
               </span>
             </div>
@@ -334,9 +335,9 @@ export function ProductReviews({
                   <li key={stars} className="flex items-center gap-4 text-[13px] text-[#0A0A0A]">
                     <span className="w-9 shrink-0">{stars} star</span>
                     <span className="h-2 flex-1 overflow-hidden bg-[#FFFFFF]">
-                      <span className="block h-full bg-[#E10600]" style={{ width: `${pct}%` }} />
+                      <span className="block h-full bg-[#D5001C]" style={{ width: `${pct}%` }} />
                     </span>
-                    <span className="w-8 shrink-0 text-right tabular-nums text-[#2A2A2A]">{n}</span>
+                    <span className="w-8 shrink-0 text-right tabular-nums text-[#6B6B6B]">{n}</span>
                   </li>
                 );
               })}
@@ -367,7 +368,7 @@ export function ProductReviews({
                       <h3 className="mt-4 break-words text-[16px] font-semibold text-[#0A0A0A]">{review.title}</h3>
                     )}
                     {review.comment && (
-                      <p className="mt-2 whitespace-pre-line break-words text-[14px] leading-[1.7] text-[#2A2A2A]">
+                      <p className="mt-2 whitespace-pre-line break-words text-[14px] leading-[1.7] text-[#6B6B6B]">
                         {review.comment}
                       </p>
                     )}
@@ -379,16 +380,16 @@ export function ProductReviews({
                               type="button"
                               onClick={() => setLightbox(photo.url)}
                               aria-label={`View customer photo ${index + 1}`}
-                              className="block h-20 w-20 overflow-hidden bg-[#F5F5F5]"
+                              className="block h-20 w-20 overflow-hidden bg-[#E5E5E5]"
                             >
                               {/* eslint-disable-next-line @next/next/no-img-element */}
-                              <img src={photo.url} alt="Customer photo" loading="lazy" className="h-full w-full object-cover" />
+                              <img src={cdnImage(photo.url, 320)} alt="Customer photo" loading="lazy" className="h-full w-full object-cover" />
                             </button>
                           </li>
                         ))}
                       </ul>
                     )}
-                    <p className="mt-4 text-[13px] uppercase tracking-[0.1em] text-[#2A2A2A]">
+                    <p className="mt-4 text-[13px] uppercase tracking-[0.1em] text-[#6B6B6B]">
                       <span className="font-semibold text-[#0A0A0A]">{review.authorName || 'KOVENIK Customer'}</span>
                       {formatDate(review.date) && <> · {formatDate(review.date)}</>}
                       {review.variant && <> · {review.variant}</>}
@@ -402,7 +403,7 @@ export function ProductReviews({
                               type="button"
                               disabled={deleting}
                               onClick={deleteMine}
-                              className="bg-[#E10600] px-4 py-2 text-[#FFFFFF] disabled:opacity-60"
+                              className="bg-[#D5001C] px-4 py-2 text-[#FFFFFF] disabled:opacity-60"
                             >
                               {deleting ? 'Deleting…' : 'Yes, delete'}
                             </button>
@@ -417,10 +418,10 @@ export function ProductReviews({
                           </>
                         ) : (
                           <>
-                            <button type="button" onClick={() => setFormMode('edit')} className="text-[#0A0A0A] underline underline-offset-4 hover:text-[#E10600]">
+                            <button type="button" onClick={() => setFormMode('edit')} className="text-[#0A0A0A] underline underline-offset-4 hover:text-[#D5001C]">
                               Edit
                             </button>
-                            <button type="button" onClick={() => setConfirmDelete(true)} className="text-[#E10600] underline underline-offset-4">
+                            <button type="button" onClick={() => setConfirmDelete(true)} className="text-[#D5001C] underline underline-offset-4">
                               Delete
                             </button>
                           </>
@@ -432,7 +433,7 @@ export function ProductReviews({
               })}
             </ul>
 
-            {loadError && <p className="mt-4 text-[13px] text-[#E10600]">{loadError}</p>}
+            {loadError && <p className="mt-4 text-[13px] text-[#D5001C]">{loadError}</p>}
 
             {hasMore && (
               <div className="mt-6 text-center">
@@ -481,7 +482,7 @@ export function ProductReviews({
             <X className="h-7 w-7" />
           </button>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={lightbox} alt="Customer photo" className="max-h-[88vh] max-w-full object-contain" />
+          <img src={cdnImage(lightbox, 1600)} alt="Customer photo" className="max-h-[88vh] max-w-full object-contain" />
         </div>
       )}
     </section>
@@ -631,13 +632,13 @@ function ReviewForm({
           <div className="flex min-w-0 items-center gap-4">
             {productImage && (
               // eslint-disable-next-line @next/next/no-img-element
-              <img src={productImage} alt={productName} className="h-16 w-12 shrink-0 bg-[#F5F5F5] object-cover" />
+              <img src={cdnImage(productImage, 160)} alt={productName} className="h-16 w-12 shrink-0 bg-[#E5E5E5] object-cover" />
             )}
             <div className="min-w-0">
               <h3 id="review-form-title" className="text-[20px] font-semibold uppercase tracking-[0.04em] text-[#0A0A0A]">
                 {mode === 'edit' ? 'Edit your review' : 'Write a Review'}
               </h3>
-              <p className="mt-1 truncate text-[13px] text-[#2A2A2A]">
+              <p className="mt-1 truncate text-[13px] text-[#6B6B6B]">
                 {productName}
                 {variantLabel ? ` · ${variantLabel}` : ''}
               </p>
@@ -648,7 +649,7 @@ function ReviewForm({
             onClick={onClose}
             disabled={submitting}
             aria-label="Close review form"
-            className="p-1 text-[#0A0A0A] hover:text-[#E10600]"
+            className="p-1 text-[#0A0A0A] hover:text-[#D5001C]"
           >
             <X className="h-6 w-6" />
           </button>
@@ -670,12 +671,12 @@ function ReviewForm({
                   className="p-1"
                 >
                   <Star
-                    className={`h-8 w-8 transition ${n <= shown ? 'fill-[#E10600] text-[#E10600]' : 'text-[#E5E5E5]'}`}
+                    className={`h-8 w-8 transition ${n <= shown ? 'fill-[#D5001C] text-[#D5001C]' : 'text-[#E5E5E5]'}`}
                     strokeWidth={1.5}
                   />
                 </button>
               ))}
-              <span className="ml-2 text-[13px] text-[#2A2A2A]">{labels[shown]}</span>
+              <span className="ml-2 text-[13px] text-[#6B6B6B]">{labels[shown]}</span>
             </div>
           </fieldset>
 
@@ -706,7 +707,7 @@ function ReviewForm({
               placeholder="How is the fit, fabric and quality?"
               className={`${inputClass} mt-2 resize-y`}
             />
-            <p className="mt-1 text-right text-[13px] text-[#2A2A2A]">
+            <p className="mt-1 text-right text-[13px] text-[#6B6B6B]">
               {comment.length}/{COMMENT_MAX}
             </p>
           </div>
@@ -714,11 +715,11 @@ function ReviewForm({
           {photosEnabled && (
             <div>
               <p className="text-[13px] font-semibold uppercase tracking-[0.14em] text-[#0A0A0A]">
-                Photos <span className="font-normal normal-case tracking-normal text-[#2A2A2A]">(optional, up to {MAX_PHOTOS})</span>
+                Photos <span className="font-normal normal-case tracking-normal text-[#6B6B6B]">(optional, up to {MAX_PHOTOS})</span>
               </p>
               <ul className="mt-2 flex flex-wrap gap-2">
                 {existing.map((photo) => (
-                  <li key={photo.id} className="relative h-20 w-20 bg-[#F5F5F5]">
+                  <li key={photo.id} className="relative h-20 w-20 bg-[#E5E5E5]">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img src={photo.url} alt="Your photo" className="h-full w-full object-cover" />
                     <button
@@ -735,7 +736,7 @@ function ReviewForm({
                   </li>
                 ))}
                 {newFiles.map(({ preview }, index) => (
-                  <li key={preview} className="relative h-20 w-20 bg-[#F5F5F5]">
+                  <li key={preview} className="relative h-20 w-20 bg-[#E5E5E5]">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img src={preview} alt="Selected photo" className="h-full w-full object-cover" />
                     <button
@@ -753,7 +754,7 @@ function ReviewForm({
                 ))}
                 {photoCount < MAX_PHOTOS && (
                   <li>
-                    <label className="flex h-20 w-20 cursor-pointer flex-col items-center justify-center gap-1 border border-dashed border-[#2A2A2A] text-[13px] text-[#2A2A2A] hover:border-[#0A0A0A]">
+                    <label className="flex h-20 w-20 cursor-pointer flex-col items-center justify-center gap-1 border border-dashed border-[#0A0A0A] text-[13px] text-[#6B6B6B] hover:border-[#0A0A0A]">
                       <ImagePlus className="h-5 w-5" aria-hidden="true" />
                       Add
                       <input
@@ -770,19 +771,19 @@ function ReviewForm({
                   </li>
                 )}
               </ul>
-              <p className="mt-1 text-[13px] text-[#2A2A2A]">JPG, PNG, WEBP or AVIF, up to 5 MB each.</p>
+              <p className="mt-1 text-[13px] text-[#6B6B6B]">JPG, PNG, WEBP or AVIF, up to 5 MB each.</p>
             </div>
           )}
 
           {verifiedPurchase && (
-            <p className="flex items-center gap-2 bg-[#F5F5F5] px-4 py-2 text-[13px] text-[#0A0A0A]">
-              <BadgeCheck className="h-4 w-4 text-[#E10600]" aria-hidden="true" />
+            <p className="flex items-center gap-2 bg-[#E5E5E5] px-4 py-2 text-[13px] text-[#0A0A0A]">
+              <BadgeCheck className="h-4 w-4 text-[#D5001C]" aria-hidden="true" />
               Your delivered order was found. Your review shows a Verified Purchase badge.
             </p>
           )}
 
           {error && (
-            <p role="alert" className="border-l-4 border-[#E10600] bg-[#F5F5F5] px-4 py-2 text-[13px] text-[#E10600]">
+            <p role="alert" className="border-l-4 border-[#D5001C] bg-[#E5E5E5] px-4 py-2 text-[13px] text-[#D5001C]">
               {error}
             </p>
           )}
@@ -790,7 +791,7 @@ function ReviewForm({
           <button
             type="submit"
             disabled={submitting}
-            className="min-h-[50px] w-full bg-[#0A0A0A] text-[13px] font-semibold uppercase tracking-[0.18em] text-[#FFFFFF] transition hover:bg-[#E10600] disabled:opacity-60"
+            className="min-h-[50px] w-full bg-[#0A0A0A] text-[13px] font-semibold uppercase tracking-[0.18em] text-[#FFFFFF] transition hover:bg-[#D5001C] disabled:opacity-60"
           >
             {submitting ? 'Saving…' : mode === 'edit' ? 'Save changes' : 'Submit review'}
           </button>

@@ -80,7 +80,7 @@ export function MembershipCard({
           <span className="text-[20px] font-bold tracking-[0.04em] text-white" style={SERIF_STYLE}>
             KOVENIK
           </span>
-          {isMember && <span className="text-[13px] font-bold tracking-[0.1em] text-[#E10600]">INNER CIRCLE</span>}
+          {isMember && <span className="text-[13px] font-bold tracking-[0.1em] text-[#D5001C]">INNER CIRCLE</span>}
         </div>
         <div className="kv-chip h-8 w-11" />
         <div className="flex items-end justify-between gap-4">
@@ -117,7 +117,7 @@ export function SectionTitle({
     <div className="mb-6 flex flex-wrap items-end justify-between gap-x-4 gap-y-4">
       <div className="min-w-0">
         <h2 className="kv-display text-[30px] sm:text-[40px]">{title}</h2>
-        {sub && <p className="mt-2 text-[16px] text-[#2A2A2A]">{sub}</p>}
+        {sub && <p className="mt-2 text-[16px] text-[#6B6B6B]">{sub}</p>}
       </div>
       {action}
     </div>
@@ -139,7 +139,7 @@ export function EmptyPanel({
     <div className="kv-metal flex flex-col items-center px-6 py-16 text-center">
       <IconDisc icon={icon} size={56} />
       <h3 className="kv-display mt-6 text-[24px]">{title}</h3>
-      <p className="mt-2 max-w-xs text-[16px] leading-6 text-[#2A2A2A]">{text}</p>
+      <p className="mt-2 max-w-xs text-[16px] leading-6 text-[#6B6B6B]">{text}</p>
       {action && <div className="mt-6">{action}</div>}
     </div>
   );

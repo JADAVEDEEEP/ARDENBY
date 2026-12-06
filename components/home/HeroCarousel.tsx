@@ -13,10 +13,13 @@ import type { Product } from '@/types';
 
 import { withHeroArt } from './hero-banner-assets';
 import { SafeImage } from './ui/SafeImage';
+import { cdnImage } from '@/lib/cdn-image';
 
 /**
  * Full-width hero. Layers, back to front:
- *   banner background -> edge gradients -> giant KOVENIK word -> transparent model cut-out -> content.
+ *   banner background -> flat dark wash -> giant KOVENIK word -> transparent model cut-out -> content.
+ * Entrance (globals.css "Hero entrance"): banner fades in with a slow zoom, the grey word slides up behind the
+ * model, then heading, subtitle and button rise one after another. Replays whenever a slide becomes active.
  * The word and the text overlay only appear for banners that have a model cut-out (`modelImageUrl`).
  * Banners without one are shown exactly as uploaded (their art already carries its own text), as a clickable image.
  *
@@ -28,8 +31,8 @@ import { SafeImage } from './ui/SafeImage';
 const LAYERED_HERO = true;
 const SLIDE_MS = 6000;
 const SWIPE_PX = 50;
-const RED = '#E10600';
-const BUTTON_RED = '#E10600';
+const RED = '#D5001C';
+const BUTTON_RED = '#D5001C';
 /** One corner style for the button, the collection cards and the header search bar (`--kv-radius`, globals.css). */
 const RADIUS = 'rounded-md';
 
@@ -127,7 +130,7 @@ function HeroButton({ banner, modern, className }: { banner: PublicBanner | null
   const href = banner && isSafeBannerLink(banner.linkUrl) ? banner.linkUrl : '/shop';
   const label = modern && banner?.buttonText ? banner.buttonText : 'Shop now';
   const cls = cn(
-    'inline-flex min-h-[56px] max-w-full items-center justify-center px-8 text-center text-[15px] font-bold uppercase leading-tight tracking-[0.1em] text-white transition duration-200 hover:brightness-90 active:translate-y-px focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:text-[16px] sm:tracking-[0.12em]',
+    'kv-fill inline-flex min-h-[56px] max-w-full items-center justify-center px-8 text-center text-[15px] font-bold uppercase leading-tight tracking-[0.1em] text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:text-[16px] sm:tracking-[0.12em]',
     RADIUS,
     className
   );
@@ -139,13 +142,13 @@ function HeroButton({ banner, modern, className }: { banner: PublicBanner | null
   );
   if (href.startsWith('/')) {
     return (
-      <Link href={href} className={cls} style={style}>
+      <Link href={href} className={cls} style={style} data-sweep="black">
         {text}
       </Link>
     );
   }
   return (
-    <a href={href} target="_blank" rel="noopener noreferrer" className={cls} style={style}>
+    <a href={href} target="_blank" rel="noopener noreferrer" className={cls} style={style} data-sweep="black">
       {text}
     </a>
   );
@@ -290,7 +293,7 @@ export function HeroCarousel({ products, loading = false }: HeroCarouselProps) {
             <span
               className={cn(
                 'block h-3 rounded-full transition-all duration-300 group-hover:bg-white',
-                i === current ? 'w-8 bg-[#E10600]' : 'w-3 bg-white/70 hover:bg-white'
+                i === current ? 'w-8 bg-[#D5001C]' : 'w-3 bg-white/70 hover:bg-white'
               )}
             />
           </button>
@@ -307,6 +310,7 @@ export function HeroCarousel({ products, loading = false }: HeroCarouselProps) {
       {/* ============ STAGE: banner, word, model and overlay content ============ */}
       <div
         className="kv-hero-stage relative w-full overflow-hidden bg-[#0a0a0a]"
+        data-hero-active={!bannersLoading && count === 0 ? 'true' : undefined}
         onMouseEnter={() => setPaused(true)}
         onMouseLeave={() => setPaused(false)}
         onFocus={() => setPaused(true)}
@@ -343,7 +347,7 @@ export function HeroCarousel({ products, loading = false }: HeroCarouselProps) {
           <>
             {/* Empty list or API down: a static campaign photo and a way into the shop, never a blank box. */}
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={FALLBACK.image} alt={FALLBACK.alt} className={cn('absolute inset-0 h-full w-full', IMG_POS)} />
+            <img src={FALLBACK.image} alt={FALLBACK.alt} className={cn('kv-hero-bg absolute inset-0 h-full w-full', IMG_POS)} />
             <div className="absolute inset-x-4 bottom-6 z-20 flex flex-wrap items-center gap-4 lg:inset-x-12">
               <HeroButton banner={null} modern={false} />
               {error && (
@@ -375,6 +379,7 @@ export function HeroCarousel({ products, loading = false }: HeroCarouselProps) {
                 aria-roledescription="slide"
                 aria-label={`${i + 1} of ${count}`}
                 aria-hidden={!isActive}
+                data-hero-active={isActive ? 'true' : 'false'}
                 className={cn(
                   'absolute inset-0 transition-opacity duration-700 ease-out motion-reduce:transition-none',
                   isActive ? 'z-[1] opacity-100' : 'pointer-events-none z-0 opacity-0'
@@ -383,7 +388,7 @@ export function HeroCarousel({ products, loading = false }: HeroCarouselProps) {
                 {/* 1. background. A plain banner is shown whole (never cropped, its text is baked in) over a blurred copy of itself. */}
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
-                  src={banner.imageUrl}
+                  src={cdnImage(banner.imageUrl, 1920)}
                   alt=""
                   aria-hidden="true"
                   loading={first ? 'eager' : 'lazy'}
@@ -395,7 +400,7 @@ export function HeroCarousel({ products, loading = false }: HeroCarouselProps) {
                   {banner.mobileImageUrl && <source media={STACKED_QUERY} srcSet={banner.mobileImageUrl} />}
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
-                    src={banner.imageUrl}
+                    src={cdnImage(banner.imageUrl, 1920)}
                     alt={modern ? '' : banner.name}
                     loading={first ? 'eager' : 'lazy'}
                     fetchPriority={first && !modern ? 'high' : 'auto'}
@@ -404,27 +409,20 @@ export function HeroCarousel({ products, loading = false }: HeroCarouselProps) {
                     onError={() => setFailed((prev) => new Set(prev).add(banner.id))}
                     className={
                       modern
-                        ? cn(LAYER, '[mask-image:linear-gradient(90deg,transparent,#000_12%,#000_88%,transparent),linear-gradient(180deg,transparent,#000_14%)] [-webkit-mask-composite:source-in] [mask-composite:intersect]')
-                        : cn('absolute inset-0 h-full w-full', IMG_POS)
+                        ? cn('kv-hero-bg', LAYER, '[mask-image:linear-gradient(90deg,transparent,#000_12%,#000_88%,transparent),linear-gradient(180deg,transparent,#000_14%)] [-webkit-mask-composite:source-in] [mask-composite:intersect]')
+                        : cn('kv-hero-bg absolute inset-0 h-full w-full', IMG_POS)
                     }
                   />
                 </picture>
 
                 {modern ? (
                   <>
-                    {/* 2. dark gradients on the left and right edges (desktop) and at the bottom */}
-                    <div
-                      aria-hidden="true"
-                      className="pointer-events-none absolute inset-0 bg-[linear-gradient(90deg,rgba(0,0,0,0.78)_0%,rgba(0,0,0,0)_38%,rgba(0,0,0,0)_62%,rgba(0,0,0,0.78)_100%)]"
-                    />
-                    <div
-                      aria-hidden="true"
-                      className="pointer-events-none absolute inset-x-0 bottom-0 h-[34%] bg-gradient-to-t from-black/55 to-transparent"
-                    />
+                    {/* 2. one flat dark wash over the banner so the white text always reads (no gradients) */}
+                    <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[#0A0A0A]/35" />
                     {/* 3. giant word, behind the model: faint, and fading out towards the bottom */}
                     <span
                       aria-hidden="true"
-                      className="kv-hero-word pointer-events-none absolute left-1/2 top-[5%] -translate-x-1/2 select-none whitespace-nowrap font-bold uppercase leading-none lg:top-[7%]"
+                      className="kv-hero-word pointer-events-none absolute left-1/2 top-[4%] -translate-x-1/2 select-none whitespace-nowrap uppercase leading-none lg:top-[5%]"
                     >
                       Kovenik
                     </span>
@@ -435,7 +433,7 @@ export function HeroCarousel({ products, loading = false }: HeroCarouselProps) {
                       )}
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img
-                        src={banner.modelImageUrl ?? ''}
+                        src={cdnImage(banner.modelImageUrl, 1200)}
                         alt={isActive ? modelAlt : ''}
                         loading={first ? 'eager' : 'lazy'}
                         fetchPriority={first ? 'high' : 'low'}
@@ -474,25 +472,25 @@ export function HeroCarousel({ products, loading = false }: HeroCarouselProps) {
                 key={active.id}
                 className="pointer-events-auto absolute left-8 top-1/2 hidden w-[min(42%,560px)] -translate-y-1/2 lg:left-12 lg:block"
               >
-                <p className="font-bold uppercase leading-[0.95] tracking-[0.01em] text-[clamp(44px,5vw,92px)] [overflow-wrap:anywhere]">
+                <p className="kv-condensed kv-hero-head text-[clamp(56px,6.2vw,120px)] leading-[0.92] [overflow-wrap:anywhere]">
                   <span className="block line-clamp-2" style={{ color: RED }}>
                     {title.first}
                   </span>
                   {title.rest && <span className="block line-clamp-3 text-white">{title.rest}</span>}
                 </p>
                 {active.subtitle && (
-                  <p className="mt-4 line-clamp-3 max-w-[34ch] text-[clamp(17px,1.5vw,22px)] leading-snug text-white">
+                  <p className="kv-hero-sub mt-4 line-clamp-3 max-w-[34ch] text-[clamp(17px,1.5vw,22px)] leading-snug text-white">
                     {active.subtitle}
                   </p>
                 )}
-                <HeroButton banner={active} modern className="mt-8" />
+                <HeroButton banner={active} modern className="kv-hero-cta mt-8" />
               </div>
             )}
 
             {/* Heading + 3 collections: bottom right (from 1024px). Below that they sit under the stage. */}
             {showCardsHeading && (
               <div className="pointer-events-auto absolute bottom-6 right-8 hidden w-[min(32vw,400px)] lg:right-12 lg:block">
-                <p className="mb-2 text-[clamp(16px,1.4vw,20px)] font-bold uppercase leading-none tracking-[0.08em] text-white">
+                <p className="kv-condensed mb-3 text-[clamp(20px,1.7vw,26px)] tracking-[0.06em] text-white">
                   Art you can wear
                 </p>
                 <CollectionCards cards={cards} loading={cardsLoading} />
@@ -516,22 +514,27 @@ export function HeroCarousel({ products, loading = false }: HeroCarouselProps) {
       <div className="px-4 pb-8 pt-6 md:px-8 lg:hidden">
         <div className="mx-auto max-w-[560px] md:mx-0">
           {active && activeModern && (
-            <>
-              <p className="text-[clamp(36px,10vw,56px)] font-bold uppercase leading-[1.02] [overflow-wrap:anywhere]">
+            <div key={`text-${active.id}`}>
+              <p className="kv-condensed kv-hero-head text-[clamp(44px,13vw,72px)] leading-[0.95] [overflow-wrap:anywhere]">
                 <span className="line-clamp-2" style={{ color: RED }}>
                   {title.first}
                 </span>
                 {title.rest && <span className="line-clamp-3 text-white">{title.rest}</span>}
               </p>
               {active.subtitle && (
-                <p className="mt-3 line-clamp-3 text-[17px] leading-snug text-white">{active.subtitle}</p>
+                <p className="kv-hero-sub mt-3 line-clamp-3 text-[17px] leading-snug text-white">{active.subtitle}</p>
               )}
-            </>
+            </div>
           )}
-          <HeroButton banner={activeModern ? active : null} modern={activeModern} className="mt-6 w-full sm:w-auto" />
+          <HeroButton
+            key={`cta-${active?.id ?? 'none'}`}
+            banner={activeModern ? active : null}
+            modern={activeModern}
+            className="kv-hero-cta mt-6 w-full sm:w-auto"
+          />
           <div className="mt-8">
             {showCardsHeading && (
-              <p className="mb-4 text-[18px] font-bold uppercase leading-none tracking-[0.08em] text-white">
+              <p className="kv-condensed mb-4 text-[24px] tracking-[0.06em] text-white">
                 Art you can wear
               </p>
             )}

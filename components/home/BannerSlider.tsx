@@ -9,6 +9,7 @@ import Link from 'next/link';
 import { useBanners } from '@/hooks/use-banners';
 import { isSafeBannerLink, type PublicBanner } from '@/lib/banner-api';
 import { cn } from '@/lib/utils';
+import { cdnImage } from '@/lib/cdn-image';
 
 const SLIDE_MS = 6000;
 const SWIPE_PX = 50;
@@ -183,7 +184,7 @@ export function BannerSlider() {
                   {banner.mobileImageUrl && <source media="(max-width: 1079px)" srcSet={banner.mobileImageUrl} />}
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
-                    src={banner.imageUrl}
+                    src={cdnImage(banner.imageUrl, 1920)}
                     alt={banner.name}
                     loading={i === 0 ? 'eager' : 'lazy'}
                     fetchPriority={i === 0 ? 'high' : 'auto'}
@@ -193,10 +194,10 @@ export function BannerSlider() {
                     className="h-full w-full object-cover object-[50%_40%]"
                   />
                 </picture>
-                {/* Soft dark gradient so the caption stays readable on any photo */}
+                {/* Flat dark plate so the caption stays readable on any photo */}
                 <span
                   aria-hidden="true"
-                  className="pointer-events-none absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-black/70 via-black/25 to-transparent"
+                  className="pointer-events-none absolute inset-x-0 bottom-0 h-1/3 bg-black/55"
                 />
               </SlideLink>
             </div>
@@ -219,7 +220,7 @@ export function BannerSlider() {
                 <span
                   className={cn(
                     'block h-2 rounded-full transition-all duration-300',
-                    i === current ? 'w-6 bg-[#E10600]' : 'w-2 bg-white/70'
+                    i === current ? 'w-6 bg-[#D5001C]' : 'w-2 bg-white/70'
                   )}
                 />
               </button>

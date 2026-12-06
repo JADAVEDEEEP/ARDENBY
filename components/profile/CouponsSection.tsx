@@ -71,7 +71,7 @@ export function CouponsSection({ profile }: { profile: ProfileState }) {
               aria-selected={active}
               onClick={() => setTab(t.id)}
               className={`-mb-px min-h-[48px] border-b-[3px] px-4 text-[16px] ${
-                active ? 'border-[#E10600] font-bold text-[#0A0A0A]' : 'border-transparent font-medium text-[#2A2A2A]'
+                active ? 'border-[#D5001C] font-bold text-[#0A0A0A]' : 'border-transparent font-medium text-[#6B6B6B]'
               }`}
             >
               {t.label}
@@ -113,21 +113,21 @@ export function CouponsSection({ profile }: { profile: ProfileState }) {
               <article
                 key={coupon.id}
                 className={`grid overflow-hidden rounded-md border md:grid-cols-[minmax(0,1fr)_260px] ${
-                  off ? 'border-[#E5E5E5] bg-[#F5F5F5]' : 'border-[#0A0A0A] bg-white'
+                  off ? 'border-[#E5E5E5] bg-[#E5E5E5]' : 'border-[#0A0A0A] bg-white'
                 }`}
               >
                 <div className="min-w-0 p-6 sm:p-6">
                   <span
                     className={`inline-block rounded-md px-2 py-1 text-[14px] font-semibold ${
-                      off ? 'border border-[#8A8A8A] text-[#2A2A2A]' : 'bg-[#0A0A0A] text-white'
+                      off ? 'border border-[#6B6B6B] text-[#6B6B6B]' : 'bg-[#0A0A0A] text-white'
                     }`}
                   >
                     {off ? 'Expired' : 'Available'}
                   </span>
-                  <p className={`kv-display mt-4 text-[44px] leading-none sm:text-[56px] ${off ? '!text-[#2A2A2A]' : '!text-[#E10600]'}`}>
+                  <p className={`kv-display mt-4 text-[44px] leading-none sm:text-[56px] ${off ? '!text-[#6B6B6B]' : '!text-[#D5001C]'}`}>
                     {discount} off
                   </p>
-                  <p className={`mt-2 break-words text-[17px] font-semibold ${off ? 'text-[#2A2A2A]' : 'text-[#0A0A0A]'}`}>
+                  <p className={`mt-2 break-words text-[17px] font-semibold ${off ? 'text-[#6B6B6B]' : 'text-[#0A0A0A]'}`}>
                     {coupon.description ||
                       (Number(coupon.min_order) > 0
                         ? `${discount} off on orders above ${rupees(coupon.min_order)}`
@@ -137,8 +137,8 @@ export function CouponsSection({ profile }: { profile: ProfileState }) {
                   {tiles.length > 0 && (
                     <dl className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-3">
                       {tiles.map((t) => (
-                        <div key={t.label} className="rounded-md border border-[#E5E5E5] bg-[#F5F5F5] px-4 py-2">
-                          <dt className="text-[14px] text-[#2A2A2A]">{t.label}</dt>
+                        <div key={t.label} className="rounded-md border border-[#E5E5E5] bg-[#E5E5E5] px-4 py-2">
+                          <dt className="text-[14px] text-[#6B6B6B]">{t.label}</dt>
                           <dd className="text-[17px] font-bold text-[#0A0A0A]">{t.value}</dd>
                         </div>
                       ))}
@@ -148,11 +148,11 @@ export function CouponsSection({ profile }: { profile: ProfileState }) {
 
                 <div
                   className={`flex flex-col justify-center gap-4 border-t-2 border-dashed p-6 md:border-l-2 md:border-t-0 ${
-                    off ? 'border-[#8A8A8A]' : 'border-[#0A0A0A]'
+                    off ? 'border-[#6B6B6B]' : 'border-[#0A0A0A]'
                   }`}
                 >
                   {off ? (
-                    <span className="break-all text-center text-[20px] font-bold tracking-[0.08em] text-[#2A2A2A] line-through">
+                    <span className="break-all text-center text-[20px] font-bold tracking-[0.08em] text-[#6B6B6B] line-through">
                       {coupon.code}
                     </span>
                   ) : (
@@ -166,7 +166,7 @@ export function CouponsSection({ profile }: { profile: ProfileState }) {
                           {copied ? 'Copied' : 'Copy code'}
                         </button>
                       </div>
-                      <p aria-live="polite" className="text-[15px] leading-5 text-[#2A2A2A]">
+                      <p aria-live="polite" className="text-[15px] leading-5 text-[#6B6B6B]">
                         {copied
                           ? '✓ Copied — apply it at checkout'
                           : 'Copying doesn’t apply the code — paste it in the promo field at checkout.'}

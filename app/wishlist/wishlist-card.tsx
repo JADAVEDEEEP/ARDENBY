@@ -11,6 +11,7 @@ import { RatingLink } from '@/components/product/rating-link';
 import { MemberPriceTag } from '@/components/membership/member-price-tag';
 import { useCartStore } from '@/store/cart-store';
 import { formatINR } from '@/lib/format';
+import { cdnImage } from '@/lib/cdn-image';
 
 export const DISPLAY = { fontFamily: 'var(--font-inter), system-ui, sans-serif' } as const;
 
@@ -141,7 +142,7 @@ export function WishlistCard({
         <Check className="h-4 w-4" aria-hidden /> Added to bag
       </>
     ) : (
-      'Add to bag'
+      'Add to cart'
     );
 
   return (
@@ -152,13 +153,13 @@ export function WishlistCard({
     >
       <div className="relative">
         <Link href={href} aria-label={item.name} className={`block ${FOCUS}`}>
-          <div className="relative aspect-[4/5] overflow-hidden rounded-md bg-[#F5F5F5]">
+          <div className="relative aspect-[4/5] overflow-hidden rounded-md bg-[#E5E5E5]">
             {item.image ? (
               // eslint-disable-next-line @next/next/no-img-element
-              <img loading="lazy" decoding="async" src={item.image} alt={item.name} className="h-full w-full object-cover object-center" />
+              <img loading="lazy" decoding="async" src={cdnImage(item.image, 600)} alt={item.name} className="h-full w-full object-cover object-center" />
             ) : null}
             {off > 0 && (
-              <span className="absolute left-0 top-3 bg-[#E10600] px-2 py-2 text-[14px] font-bold leading-none text-white">
+              <span className="absolute left-0 top-3 bg-[#D5001C] px-2 py-2 text-[14px] font-bold leading-none text-white">
                 {off}% OFF
               </span>
             )}
@@ -173,7 +174,7 @@ export function WishlistCard({
           className={`absolute right-1 top-1 flex h-11 w-11 items-center justify-center ${FOCUS}`}
         >
           <span className="flex h-10 w-10 items-center justify-center rounded-full bg-white">
-            <Heart className="h-5 w-5 fill-[#E10600] text-[#E10600]" strokeWidth={1.8} />
+            <Heart className="h-5 w-5 fill-[#D5001C] text-[#D5001C]" strokeWidth={1.8} />
           </span>
         </button>
       </div>
@@ -197,7 +198,7 @@ export function WishlistCard({
             {formatINR(item.price)}
           </span>
           {hasDiscount && (
-            <span className="whitespace-nowrap text-[15px] tabular-nums text-[#2A2A2A] line-through">
+            <span className="whitespace-nowrap text-[15px] tabular-nums text-[#6B6B6B] line-through">
               {formatINR(item.mrp)}
             </span>
           )}
@@ -205,7 +206,7 @@ export function WishlistCard({
         <MemberPriceTag productId={item.productId} price={item.price} />
 
         {product !== undefined && (
-          <p className={`flex items-center gap-2 text-[15px] ${soldOut ? 'font-semibold text-[#E10600]' : 'text-[#2A2A2A]'}`}>
+          <p className={`flex items-center gap-2 text-[15px] ${soldOut ? 'font-semibold text-[#D5001C]' : 'text-[#6B6B6B]'}`}>
             {soldOut ? 'Out of stock' : (
               <>
                 <span aria-hidden className="h-2 w-2 rounded-full bg-[#0A0A0A]" /> In stock
@@ -216,12 +217,12 @@ export function WishlistCard({
 
         <div className="mt-auto flex flex-col gap-2 pt-2">
           {product === undefined ? (
-            <span aria-hidden className="h-[44px] animate-pulse rounded-md bg-[#E5E5E5]" />
+            <span aria-hidden className="h-[44px] kv-skeleton rounded-md bg-[#E5E5E5]" />
           ) : soldOut ? (
             <button
               type="button"
               disabled
-              className={`h-12 cursor-not-allowed rounded-md bg-[#E5E5E5] text-[#2A2A2A] ${BTN_TEXT}`}
+              className={`h-12 cursor-not-allowed rounded-md bg-[#E5E5E5] text-[#6B6B6B] ${BTN_TEXT}`}
             >
               Out of stock
             </button>
@@ -240,7 +241,7 @@ export function WishlistCard({
                 <select
                   value={size ?? ''}
                   onChange={(e) => onSize(e.target.value)}
-                  className={`h-12 w-full appearance-none rounded-md border border-[#8A8A8A] bg-white px-4 pr-8 text-[16px] text-[#0A0A0A] ${FOCUS}`}
+                  className={`h-12 w-full appearance-none rounded-md border border-[#6B6B6B] bg-white px-4 pr-8 text-[16px] text-[#0A0A0A] ${FOCUS}`}
                 >
                   {!size && <option value="">Select size</option>}
                   {sizes.map((s) => (

@@ -5,13 +5,32 @@ import type { LogoName } from '@/app/checkout/_components/payment-logos';
 import { useState } from "react";
 
 import Link from "next/link";
-import { ChevronDown } from "lucide-react";
+import { ChevronDown, Headphones, Mail, MessageCircle, Package } from "lucide-react";
+import type { ReactNode } from "react";
 
 import { BUSINESS } from "@/lib/policy-facts";
 import { cn } from "@/lib/utils";
 
-import { KovenikWordmark } from "./kovenik-wordmark";
-import { HAS_SOCIAL_LINKS, SocialLinks } from "./social-links";
+import { SOCIAL_LINKS } from "./social-links";
+
+/* "Spot us on" strip: always exactly 4 cells. Real social profiles first (only the ones configured in env),
+   then the ways to reach us, so the row never has empty or dead cells. */
+type SpotItem = { label: string; href: string; icon: ReactNode; external?: boolean };
+const phoneDigits = (BUSINESS.supportPhone || "").replace(/\D/g, "");
+const whatsapp = phoneDigits.length === 10 ? `91${phoneDigits}` : phoneDigits.length >= 11 ? phoneDigits : "";
+const ICON = "h-5 w-5 shrink-0";
+const SPOT_US: SpotItem[] = [
+  ...SOCIAL_LINKS.map((s) => ({ label: s.label, href: s.href, icon: s.icon, external: true })),
+  ...(whatsapp
+    ? [{ label: "WhatsApp", href: `https://wa.me/${whatsapp}`, icon: <MessageCircle className={ICON} strokeWidth={1.8} />, external: true }]
+    : []),
+  { label: "Email us", href: `mailto:${BUSINESS.supportEmail}`, icon: <Mail className={ICON} strokeWidth={1.8} /> },
+  { label: "Contact", href: "/contact", icon: <Headphones className={ICON} strokeWidth={1.8} /> },
+  { label: "Track order", href: "/orders", icon: <Package className={ICON} strokeWidth={1.8} /> },
+].slice(0, 4);
+
+// Only the brand line and real collection names: no claims (shipping speed, origin) that are not confirmed.
+const MARQUEE_WORDS = ["KOVENIK", "Wear beyond ordinary", "Apex Edition", "Epic Thread", "Kovenik Premium", "The Print Club"];
 
 /* ================================================================
     FOOTER CONTENT
@@ -76,7 +95,7 @@ function FooterColumn({
           onClick={() => setOpen((v) => !v)}
           aria-expanded={open}
           aria-controls={panelId}
-          className="pointer-events-none flex min-h-[28px] w-full cursor-default items-center justify-start whitespace-nowrap text-left text-[14px] font-extrabold uppercase tracking-[0.01em] text-white md:min-h-0 md:text-[18px] md:tracking-[0.1em] md:text-white"
+          className="kv-condensed pointer-events-none flex min-h-[28px] w-full cursor-default items-center justify-start whitespace-nowrap text-left text-[16px] tracking-[0.08em] text-white md:min-h-0 md:text-[18px]"
         >
           {title}
           <ChevronDown
@@ -85,14 +104,14 @@ function FooterColumn({
           />
         </button>
       </h3>
-      <ul id={panelId} className="block pb-1 md:mt-4 md:pb-0">
+      <ul id={panelId} className="mt-2 block pb-1 md:mt-4 md:pb-0">
         {links.map((link) => (
           <li key={link.label}>
             <Link
               href={link.href}
-              className="inline-flex min-h-[28px] items-center text-[13px] font-semibold leading-tight text-[#AAA] md:font-normal md:text-[#AAA] transition-colors duration-150 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white md:min-h-[44px] md:text-[16px]"
+              className="kv-footer-link group/fl inline-flex min-h-[32px] items-center text-[13px] font-semibold uppercase leading-tight tracking-[0.06em] transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white md:min-h-[36px] md:text-[14px]"
             >
-              {link.label}
+              <span className="kv-nav-link">{link.label}</span>
             </Link>
           </li>
         ))}
@@ -109,7 +128,7 @@ const PAYMENT_LOGOS: LogoName[] = ["razorpay", "gpay", "phonepe", "upi", "paytm"
 
 export function Footer() {
   return (
-    <footer className="kv-flat kv-footer relative w-full overflow-x-hidden bg-kv-footer text-[#B5B5B5]">
+    <footer className="kv-flat kv-footer relative w-full overflow-hidden bg-kv-footer text-white">
       <style jsx global>{`
         [data-sonner-toaster] {
           --width: min(356px, calc(100vw - 32px));
@@ -117,50 +136,51 @@ export function Footer() {
         [data-sonner-toast] {
           box-sizing: border-box !important;
           background: #FFFFFF !important;
-          color: #2A2A2A !important;
-          border: 1px solid rgba(255, 255, 255, 0.22) !important;
-          border-radius: 16px !important;
+          color: #0A0A0A !important;
+          border: 1px solid #E5E5E5 !important;
+          border-radius: 0 !important;
           padding: 16px !important;
           font-family: var(--font-inter), Inter, Arial, system-ui, sans-serif !important;
-          font-size: 13px !important;
-          box-shadow: none !important;
+          font-size: 14px !important;
+          border-left: 4px solid #D5001C !important;
+          box-shadow: 0 10px 24px rgba(10, 10, 10, 0.14) !important;
           max-width: calc(100vw - 32px) !important;
         }
         [data-sonner-toast] [data-title] {
-          color: #2A2A2A !important;
+          color: #0A0A0A !important;
           font-weight: 500 !important;
         }
         [data-sonner-toast] [data-description] {
-          color: #2A2A2A !important;
+          color: #0A0A0A !important;
         }
         [data-sonner-toast] [data-icon] {
-          color: #2A2A2A !important;
+          color: #0A0A0A !important;
         }
         [data-sonner-toast] [data-button],
         [data-sonner-toast] [data-close-button] {
-          background: #2A2A2A !important;
+          background: #D5001C !important;
           color: #FFFFFF !important;
-          border: 1px solid rgba(255, 255, 255, 0.22) !important;
+          border: 1px solid #E5E5E5 !important;
         }
         /* Theme variables sonner reads for its default / success / info toasts. */
         [data-sonner-toaster],
         [data-sonner-toaster][data-sonner-theme] {
           --normal-bg: #FFFFFF;
-          --normal-text: #2A2A2A;
-          --normal-border: rgba(255, 255, 255, 0.22);
+          --normal-text: #0A0A0A;
+          --normal-border: #E5E5E5;
           --success-bg: #FFFFFF;
-          --success-text: #2A2A2A;
-          --success-border: rgba(255, 255, 255, 0.22);
+          --success-text: #0A0A0A;
+          --success-border: #E5E5E5;
           --info-bg: #FFFFFF;
-          --info-text: #2A2A2A;
-          --info-border: rgba(255, 255, 255, 0.22);
+          --info-text: #0A0A0A;
+          --info-border: #E5E5E5;
         }
         /* Same look with higher specificity, so a Toaster theme can't win. */
         [data-sonner-toaster] [data-sonner-toast][data-styled="true"] {
           background: #FFFFFF !important;
-          color: #2A2A2A !important;
-          border: 1px solid rgba(255, 255, 255, 0.22) !important;
-          border-radius: 16px !important;
+          color: #0A0A0A !important;
+          border: 1px solid #E5E5E5 !important;
+          border-radius: 0 !important;
           box-shadow: none !important;
         }
         /* Keep top toasts below the sticky header (~165px mobile with the
@@ -177,9 +197,9 @@ export function Footer() {
         /* Fallback if the wishlist toast comes from react-toastify. */
         .Toastify__toast {
           background: #FFFFFF !important;
-          color: #2A2A2A !important;
-          border: 1px solid rgba(255, 255, 255, 0.22) !important;
-          border-radius: 16px !important;
+          color: #0A0A0A !important;
+          border: 1px solid #E5E5E5 !important;
+          border-radius: 0 !important;
           box-shadow: none !important;
           max-width: calc(100vw - 32px);
         }
@@ -191,67 +211,85 @@ export function Footer() {
         }
       `}</style>
 
-      <div className="mx-auto w-full max-w-[1280px] px-4 py-5 md:px-6 md:py-12">
-        <div className="grid grid-cols-2 items-start gap-x-4 gap-y-5 md:grid-cols-4 md:gap-8">
+      <div className="mx-auto w-full max-w-[1280px] px-4 pt-10 md:px-6 md:pt-16">
+        {/* 1. Brand line: big white condensed tagline, black "Shop now" with a hard black shadow. */}
+        <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+          <p className="kv-condensed text-[38px] uppercase leading-[0.95] tracking-[0.02em] text-white md:text-[64px]">
+            Wear beyond
+            <br />
+            ordinary
+          </p>
+          <Link
+            href="/shop"
+            className="kv-fill kv-footer-cta inline-flex min-h-[52px] w-fit items-center justify-center border-2 border-[#0A0A0A] bg-white px-8 text-[14px] text-[#0A0A0A] shadow-[4px_4px_0_#0A0A0A] md:min-h-[56px] md:text-[15px]"
+            data-sweep="black"
+          >
+            Shop the drop
+          </Link>
+        </div>
+
+        {/* 2. "Spot us on": boxed cells with black borders, like a sticker strip. */}
+        <p className="mt-10 text-[12px] font-bold uppercase tracking-[0.16em] text-white md:mt-14 md:text-[13px]">Spot us on</p>
+        <div className="mt-3 grid grid-cols-2 border-2 border-[#0A0A0A] bg-[#D5001C] shadow-[4px_4px_0_#0A0A0A] md:grid-cols-4">
+          {SPOT_US.map((item, i) => (
+            <a
+              key={item.label}
+              href={item.href}
+              {...(item.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+              className={cn(
+                "kv-footer-cell flex min-h-[56px] items-center gap-3 px-4 text-[13px] font-bold uppercase tracking-[0.1em] md:min-h-[64px] md:px-6 md:text-[14px]",
+                i % 2 === 1 && "border-l-2 border-[#0A0A0A]",
+                i >= 2 && "border-t-2 border-[#0A0A0A] md:border-t-0",
+                i % 4 !== 0 && "md:border-l-2 md:border-[#0A0A0A]",
+              )}
+            >
+              {item.icon}
+              {item.label}
+            </a>
+          ))}
+        </div>
+
+        {/* 3. Link columns. */}
+        <div className="mt-10 grid grid-cols-2 items-start gap-x-4 gap-y-8 md:mt-14 md:grid-cols-4 md:gap-8">
           {footerColumns.map((col, i) => (
             <FooterColumn key={col.title} title={col.title} links={col.links} defaultOpen={i === 0} />
           ))}
         </div>
 
-        <div className="mt-3 flex flex-col gap-3 border-t border-[#2A2A2A] pt-4 md:mt-8 md:gap-6 md:pt-6 md:flex-row md:items-center md:justify-between">
-          <div className="flex items-center gap-3 md:gap-4">
-            <Link href="/" aria-label="Kovenik home" className="inline-block">
-              <span className="block md:hidden"><KovenikWordmark size="sm" /></span>
-              <span className="hidden md:block"><KovenikWordmark size="md" /></span>
-            </Link>
-            <span className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#B5B5B5] md:text-[14px]">Est. 2026 · India</span>
-          </div>
-
-          {HAS_SOCIAL_LINKS && (
-            <div className="flex items-center gap-4">
-              <span className="text-[13px] font-bold text-white md:text-[16px]">Follow Us:</span>
-              <SocialLinks />
-            </div>
-          )}
-
-          {/* Payment methods, at the far end of the brand row. Same logos as the checkout page. */}
-          <div className="flex flex-wrap items-center justify-between gap-1 md:justify-start md:gap-3 [&>span]:h-6 [&>span]:!px-1 md:[&>span]:h-10 md:[&>span]:!px-2 max-md:[&_img]:!h-[11px] max-md:[&_img]:!w-auto" role="group" aria-label="Payment methods we accept">
+        {/* 4. Est. line + payment methods (same logos as checkout), on a white rule. */}
+        <div className="mt-10 flex flex-col gap-4 border-t-2 border-white/40 pt-6 md:mt-14 md:flex-row md:items-center md:justify-between">
+          <span className="text-[12px] font-bold uppercase tracking-[0.16em] text-white md:text-[13px]">Est. 2026 · India · © 2026 KOVENIK</span>
+          <div className="flex flex-wrap items-center gap-1.5 md:gap-3 [&>span]:border [&>span]:border-[#0A0A0A] [&>span]:h-7 [&>span]:!px-1 md:[&>span]:h-10 md:[&>span]:!px-2 max-md:[&_img]:!h-[12px] max-md:[&_img]:!w-auto" role="group" aria-label="Payment methods we accept">
             {PAYMENT_LOGOS.map((name) => (
               <LogoChip key={name} name={name} tall />
             ))}
           </div>
         </div>
-
-
-
-        {/* Decorative brand wordmark: scales with the container, stays on one line at every width. */}
-        <div aria-hidden="true" className="pointer-events-none mt-4 select-none md:mt-12">
-          <svg
-            viewBox="0 0 1000 170"
-            preserveAspectRatio="xMidYMid meet"
-            className="block h-auto w-full"
-            focusable="false"
-          >
-            <text
-              x="0"
-              y="150"
-              textLength="1000"
-              lengthAdjust="spacingAndGlyphs"
-              fill="#FFFFFF"
-              fillOpacity="0.04"
-              style={{
-                fontFamily: "var(--font-inter), Inter, Arial, system-ui, sans-serif",
-                fontWeight: 900,
-                fontSize: 190,
-              }}
-            >
-              KOVENIK
-            </text>
-          </svg>
-        </div>
-
-        <p className="mt-4 border-t border-[#2A2A2A] pt-4 text-center text-[12px] md:mt-8 md:pt-6 md:text-[14px] text-[#B5B5B5]">© 2026 KOVENIK. All rights reserved.</p>
       </div>
-    </footer>
+
+      {/* 5. Endless marquee on a black band: solid white words alternate with outlined ones, red stars between.
+          The track holds the phrase list twice and slides by exactly half its width, so the loop has no seam.
+          Pauses on hover; stands still for people who ask for reduced motion. */}
+      <div aria-hidden="true" className="kv-footer-marquee mt-10 select-none overflow-hidden border-y-2 border-[#0A0A0A] bg-[#0A0A0A] py-4 md:mt-14 md:py-6">
+        <div className="kv-footer-marquee-track flex w-max">
+          {[0, 1].map((copy) => (
+            <div key={copy} className="flex shrink-0 items-center">
+              {MARQUEE_WORDS.map((word, i) => (
+                <span key={word} className="flex items-center">
+                  <span
+                    className={cn(
+                      "kv-condensed whitespace-nowrap px-5 text-[44px] uppercase leading-none tracking-[0.02em] md:px-8 md:text-[88px]",
+                      i % 2 === 0 ? "text-white" : "kv-footer-outline",
+                    )}
+                  >
+                    {word}
+                  </span>
+                  <span className="text-[28px] leading-none text-[#D5001C] md:text-[52px]">✦</span>
+                </span>
+              ))}
+            </div>
+          ))}
+        </div>
+      </div>    </footer>
   );
 }

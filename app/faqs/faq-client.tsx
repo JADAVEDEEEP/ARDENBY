@@ -38,18 +38,18 @@ function Row({
           onClick={onToggle}
           aria-expanded={open}
           aria-controls={panelId}
-          className="group flex min-h-[64px] w-full items-start justify-between gap-6 py-6 text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E10600]"
+          className="group flex min-h-[64px] w-full items-start justify-between gap-6 py-6 text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D5001C]"
         >
           <span className="min-w-0">
             {showCategory && (
-              <span className="mb-1 block text-[13px] font-bold uppercase tracking-[0.18em] text-[#E10600]">
+              <span className="mb-1 block text-[13px] font-bold uppercase tracking-[0.18em] text-[#D5001C]">
                 {item.category}
               </span>
             )}
             <span
               className={cn(
                 'block text-[19px] font-semibold leading-snug transition-colors md:text-[22px]',
-                open ? 'text-[#E10600]' : 'text-[#0A0A0A] group-hover:text-[#E10600]'
+                open ? 'text-[#D5001C]' : 'text-[#0A0A0A] group-hover:text-[#D5001C]'
               )}
             >
               {item.q}
@@ -59,7 +59,7 @@ function Row({
             aria-hidden="true"
             className={cn(
               'mt-1 flex h-9 w-9 shrink-0 items-center justify-center border-2 text-[22px] leading-none transition-all duration-300',
-              open ? 'rotate-45 border-[#E10600] bg-[#E10600] text-white' : 'border-[#0A0A0A] text-[#0A0A0A] group-hover:border-[#E10600] group-hover:text-[#E10600]'
+              open ? 'rotate-45 border-[#D5001C] bg-[#D5001C] text-white' : 'border-[#0A0A0A] text-[#0A0A0A] group-hover:border-[#D5001C] group-hover:text-[#D5001C]'
             )}
           >
             +
@@ -77,7 +77,7 @@ function Row({
         )}
       >
         <div className="overflow-hidden">
-          <div className="max-w-[68ch] pb-8 pr-12 text-[17px] leading-[1.75] text-[#2A2A2A] md:text-[18px]">
+          <div className="max-w-[68ch] pb-8 pr-12 text-[17px] leading-[1.75] text-[#6B6B6B] md:text-[18px]">
             {item.a.split('\n\n').map((p) => (
               <p key={p} className="[&+p]:mt-4">
                 {p}
@@ -87,7 +87,7 @@ function Row({
               <Link
                 href={item.link.href}
                 tabIndex={open ? 0 : -1}
-                className="mt-4 inline-block text-[15px] font-bold uppercase tracking-[0.12em] text-[#E10600] underline underline-offset-4 hover:text-[#E10600]"
+                className="mt-4 inline-block text-[15px] font-bold uppercase tracking-[0.12em] text-[#D5001C] underline underline-offset-4 hover:text-[#D5001C]"
               >
                 {item.link.label} →
               </Link>
@@ -141,7 +141,7 @@ export function FaqClient() {
               <svg
                 aria-hidden="true"
                 viewBox="0 0 24 24"
-                className="pointer-events-none absolute left-4 top-1/2 h-6 w-6 -translate-y-1/2 text-[#2A2A2A]"
+                className="pointer-events-none absolute left-4 top-1/2 h-6 w-6 -translate-y-1/2 text-[#6B6B6B]"
                 fill="none"
                 stroke="currentColor"
                 strokeWidth="2"
@@ -160,7 +160,7 @@ export function FaqClient() {
                 }}
                 placeholder="Search orders, shipping, returns, sizing…"
                 autoComplete="off"
-                className="h-[60px] w-full border-2 border-[#0A0A0A] bg-white pl-16 pr-4 text-[17px] text-[#0A0A0A] outline-none placeholder:text-[#2A2A2A] focus:border-[#E10600] md:h-[68px] md:text-[19px]"
+                className="h-[60px] w-full border-2 border-[#0A0A0A] bg-white pl-16 pr-4 text-[17px] text-[#0A0A0A] outline-none placeholder:text-[#6B6B6B] focus:border-[#D5001C] md:h-[68px] md:text-[19px]"
               />
             </div>
           </form>
@@ -179,13 +179,13 @@ export function FaqClient() {
                     setOpenId(null);
                   }}
                   className={cn(
-                    'min-h-[44px] border-2 px-4 text-[14px] font-bold uppercase tracking-[0.1em] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E10600]',
+                    'min-h-[44px] border-2 px-4 text-[14px] font-bold uppercase tracking-[0.1em] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D5001C]',
                     active
-                      ? 'border-[#E10600] bg-[#E10600] text-white'
+                      ? 'border-[#D5001C] bg-[#D5001C] text-white'
                       : 'border-[#E5E5E5] bg-white text-[#0A0A0A] hover:border-[#0A0A0A]'
                   )}
                 >
-                  {c} <span className={cn('font-medium', active ? 'text-white/85' : 'text-[#2A2A2A]')}>({count})</span>
+                  {c} <span className={cn('font-medium', active ? 'text-white/85' : 'text-[#6B6B6B]')}>({count})</span>
                 </button>
               );
             })}
@@ -195,7 +195,7 @@ export function FaqClient() {
 
       {/* Results */}
       <div className="mx-auto w-full max-w-[1280px] px-4 py-8 sm:px-6 md:py-16 lg:px-8">
-        <p role="status" aria-live="polite" className="mb-2 text-[14px] font-semibold uppercase tracking-[0.16em] text-[#2A2A2A]">
+        <p role="status" aria-live="polite" className="mb-2 text-[14px] font-semibold uppercase tracking-[0.16em] text-[#6B6B6B]">
           {visible.length === 0
             ? 'No matching questions'
             : `${visible.length} ${visible.length === 1 ? 'question' : 'questions'}${filter !== 'All' ? ` in ${filter}` : ''}`}
@@ -214,11 +214,11 @@ export function FaqClient() {
             ))}
           </ul>
         ) : (
-          <div className="border-2 border-dashed border-[#8A8A8A] bg-[#F5F5F5] px-6 py-16 text-center md:py-24">
+          <div className="border-2 border-dashed border-[#6B6B6B] bg-[#E5E5E5] px-6 py-16 text-center md:py-24">
             <p className="text-[clamp(28px,5vw,44px)] font-bold uppercase leading-[1]">
               Nothing found{query.trim() ? <> for “{query.trim()}”</> : null}
             </p>
-            <p className="mx-auto mt-4 max-w-[46ch] text-[17px] leading-[1.7] text-[#2A2A2A]">
+            <p className="mx-auto mt-4 max-w-[46ch] text-[17px] leading-[1.7] text-[#6B6B6B]">
               Try a shorter or different word, switch category, or ask us directly and we will help.
             </p>
             <div className="mt-8 flex flex-col items-center justify-center gap-4 sm:flex-row">
@@ -231,7 +231,7 @@ export function FaqClient() {
               </button>
               <Link
                 href="/contact"
-                className="inline-flex min-h-[48px] items-center justify-center bg-[#E10600] px-8 text-[14px] font-bold uppercase tracking-[0.14em] text-white transition-colors hover:brightness-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E10600]"
+                className="inline-flex min-h-[48px] items-center justify-center bg-[#D5001C] px-8 text-[14px] font-bold uppercase tracking-[0.14em] text-white transition-colors hover:brightness-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D5001C]"
               >
                 Contact support
               </Link>
@@ -251,7 +251,7 @@ export function FaqClient() {
           </div>
           <Link
             href="/contact"
-            className="inline-flex min-h-[48px] shrink-0 items-center justify-center bg-white px-8 text-[14px] font-bold uppercase tracking-[0.14em] text-[#0A0A0A] transition-colors hover:bg-[#F5F5F5] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+            className="inline-flex min-h-[48px] shrink-0 items-center justify-center bg-white px-8 text-[14px] font-bold uppercase tracking-[0.14em] text-[#0A0A0A] transition-colors hover:bg-[#E5E5E5] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
           >
             Contact support
           </Link>

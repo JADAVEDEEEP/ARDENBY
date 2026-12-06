@@ -39,7 +39,7 @@ export default function AboutPage() {
                 <br />
                 beyond
                 <br />
-                <span className="text-[#E10600]">ordinary.</span>
+                <span className="text-[#D5001C]">ordinary.</span>
               </h1>
             </div>
             <div className="md:col-span-5">
@@ -62,12 +62,12 @@ export default function AboutPage() {
       <section aria-labelledby="intro-title" className="py-16 md:py-28">
         <Container>
           <div className="grid gap-8 md:grid-cols-12">
-            <p className="text-[15px] font-semibold uppercase tracking-[0.22em] text-[#E10600] md:col-span-3">Who we are</p>
+            <p className="text-[15px] font-semibold uppercase tracking-[0.22em] text-[#D5001C] md:col-span-3">Who we are</p>
             <div className="md:col-span-8 md:col-start-5">
               <h2 id="intro-title" className="text-[clamp(32px,6vw,68px)] font-bold uppercase leading-[1]">
                 Premium men’s clothing crafted for the bold.
               </h2>
-              <p className="mt-8 max-w-[56ch] text-[19px] leading-[1.75] text-[#2A2A2A] md:text-[21px]">
+              <p className="mt-8 max-w-[56ch] text-[19px] leading-[1.75] text-[#6B6B6B] md:text-[21px]">
                 KOVENIK makes everyday clothing with the confidence of a fashion label: high-density fabrics, relaxed
                 cuts and a minimal, luxurious finish. Our pieces are made for people who would rather choose their own
                 direction than follow one.
@@ -84,7 +84,7 @@ export default function AboutPage() {
             <div className="md:col-span-5">
               <Eyebrow tone="dark">Philosophy</Eyebrow>
               <h2 id="philosophy-title" className="mt-6 text-[clamp(36px,7vw,84px)] font-bold uppercase leading-[0.95]">
-                Quiet <span className="text-[#E10600]">confidence</span>
+                Quiet <span className="text-[#D5001C]">confidence</span>
               </h2>
               <p className="mt-8 max-w-[44ch] text-[18px] leading-[1.75] text-[#E5E5E5] md:text-[20px]">
                 Minimalist luxury is not about more. It is about the right silhouette, a heavyweight hand-feel and one
@@ -92,7 +92,7 @@ export default function AboutPage() {
               </p>
             </div>
             <div className="md:col-span-6 md:col-start-7">
-              <div className="relative aspect-[4/5] w-full overflow-hidden rounded-lg bg-[#2A2A2A] md:aspect-[5/6]">
+              <div className="relative aspect-[4/5] w-full overflow-hidden rounded-lg bg-[#0A0A0A] md:aspect-[5/6]">
                 <Image
                   src="/images/hero-olive-graphic.jpg"
                   alt="A model in an olive pocket tee against a sunlit stone wall"
@@ -128,7 +128,7 @@ export default function AboutPage() {
               <h2 id="design-title" className="mt-6 text-[clamp(34px,6.5vw,76px)] font-bold uppercase leading-[0.98]">
                 Silhouette first. Artwork with intent.
               </h2>
-              <div className="mt-8 max-w-[52ch] space-y-6 text-[18px] leading-[1.75] text-[#2A2A2A] md:text-[20px]">
+              <div className="mt-8 max-w-[52ch] space-y-6 text-[18px] leading-[1.75] text-[#6B6B6B] md:text-[20px]">
                 <p>
                   We start with the shape: a drop-shoulder silhouette with dropped armholes, cut for a relaxed drape that
                   holds its line through the day.
@@ -140,12 +140,12 @@ export default function AboutPage() {
               </div>
               <ul className="mt-8 grid grid-cols-2 gap-px bg-[#E5E5E5]">
                 <li className="bg-white py-6 pr-4">
-                  <p className="kv-h text-[34px] font-bold leading-none text-[#E10600]">Drop</p>
-                  <p className="mt-2 text-[15px] text-[#2A2A2A]">shoulder silhouette</p>
+                  <p className="kv-h text-[34px] font-bold leading-none text-[#D5001C]">Drop</p>
+                  <p className="mt-2 text-[15px] text-[#6B6B6B]">shoulder silhouette</p>
                 </li>
                 <li className="bg-white py-6 pl-6">
-                  <p className="kv-h text-[34px] font-bold leading-none text-[#E10600]">Limited</p>
-                  <p className="mt-2 text-[15px] text-[#2A2A2A]">edition artwork drops</p>
+                  <p className="kv-h text-[34px] font-bold leading-none text-[#D5001C]">Limited</p>
+                  <p className="mt-2 text-[15px] text-[#6B6B6B]">edition artwork drops</p>
                 </li>
               </ul>
             </div>
@@ -154,7 +154,7 @@ export default function AboutPage() {
       </section>
 
       {/* 5. Quality & craftsmanship */}
-      <section aria-labelledby="quality-title" className="bg-[#F5F5F5] py-16 md:py-28">
+      <section aria-labelledby="quality-title" className="bg-[#E5E5E5] py-16 md:py-28">
         <Container>
           <div className="grid items-center gap-12 md:grid-cols-12 md:gap-8">
             <div className="md:col-span-8">
@@ -162,7 +162,7 @@ export default function AboutPage() {
               <h2 id="quality-title" className="mt-6 text-[clamp(34px,6vw,68px)] font-bold uppercase leading-[0.98]">
                 Made for everyday wear
               </h2>
-              <p className="mt-8 max-w-[46ch] text-[18px] leading-[1.75] text-[#2A2A2A] md:text-[20px]">
+              <p className="mt-8 max-w-[46ch] text-[18px] leading-[1.75] text-[#6B6B6B] md:text-[20px]">
                 Relaxed, oversized shapes with a drop-shoulder cut and bold graphics. Fabric and care details for each
                 piece are listed on its product page.
               </p>
@@ -181,9 +181,9 @@ export default function AboutPage() {
           <ol className="mt-12 grid border-t-2 border-[#0A0A0A] sm:grid-cols-2 lg:grid-cols-4">
             {values.map((v) => (
               <li key={v.n} className="border-b border-[#E5E5E5] py-8 sm:pr-8 lg:border-b-0 lg:border-r lg:px-8 lg:first:pl-0 lg:last:border-r-0 lg:last:pr-0">
-                <span className="text-[15px] font-semibold tracking-[0.2em] text-[#E10600]">{v.n}</span>
+                <span className="text-[15px] font-semibold tracking-[0.2em] text-[#D5001C]">{v.n}</span>
                 <h3 className="mt-4 text-[28px] font-bold uppercase tracking-[0.03em]">{v.title}</h3>
-                <p className="mt-4 text-[17px] leading-[1.7] text-[#2A2A2A]">{v.text}</p>
+                <p className="mt-4 text-[17px] leading-[1.7] text-[#6B6B6B]">{v.text}</p>
               </li>
             ))}
           </ol>
@@ -191,7 +191,7 @@ export default function AboutPage() {
       </section>
 
       {/* 7. Closing statement */}
-      <section aria-labelledby="closing-title" className="bg-[#E10600] text-white">
+      <section aria-labelledby="closing-title" className="bg-[#D5001C] text-white">
         <Container className="py-24 md:py-32">
           <h2 id="closing-title" className="max-w-[12ch] text-[clamp(48px,12vw,168px)] font-bold uppercase leading-[0.88] tracking-[-0.01em]">
             Choose your own direction.

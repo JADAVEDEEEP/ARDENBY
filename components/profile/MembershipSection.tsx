@@ -43,10 +43,10 @@ export function MembershipSection() {
     void load();
   }, [load]);
 
-  if (error) return <p className="text-[15px] text-[#E10600]">{error}</p>;
+  if (error) return <p className="text-[15px] text-[#D5001C]">{error}</p>;
   if (!data) {
     return (
-      <div className="flex items-center gap-2 text-[14px] text-[#2A2A2A]">
+      <div className="flex items-center gap-2 text-[14px] text-[#6B6B6B]">
         <Loader2 className="h-4 w-4 animate-spin" /> Loading your membership…
       </div>
     );
@@ -68,7 +68,7 @@ export function MembershipSection() {
           action={
             <Link
               href="/membership"
-              className="inline-flex min-h-[44px] items-center rounded-md bg-[#E10600] px-6 text-[13px] font-bold uppercase tracking-[0.14em] text-white hover:brightness-90"
+              className="inline-flex min-h-[44px] items-center rounded-md bg-[#D5001C] px-6 text-[13px] font-bold uppercase tracking-[0.14em] text-white hover:brightness-90"
             >
               Join now
             </Link>
@@ -80,7 +80,7 @@ export function MembershipSection() {
             <div className="flex items-center gap-4">
               <MemberBadge size={44} />
               <div>
-                <p className="text-[13px] font-semibold uppercase tracking-[0.16em] text-[#2A2A2A]">Current membership</p>
+                <p className="text-[13px] font-semibold uppercase tracking-[0.16em] text-[#6B6B6B]">Current membership</p>
                 <h3 className="mt-1 text-[26px] font-bold leading-none">{current.planName}</h3>
               </div>
             </div>
@@ -89,15 +89,15 @@ export function MembershipSection() {
 
           <dl className="mt-6 grid gap-4 text-[14px] sm:grid-cols-3">
             <div>
-              <dt className="text-[#2A2A2A]">Activated</dt>
+              <dt className="text-[#6B6B6B]">Activated</dt>
               <dd className="font-semibold">{formatDate(current.startDate)}</dd>
             </div>
             <div>
-              <dt className="text-[#2A2A2A]">Expires</dt>
+              <dt className="text-[#6B6B6B]">Expires</dt>
               <dd className="font-semibold">{formatDate(current.endDate)}</dd>
             </div>
             <div>
-              <dt className="text-[#2A2A2A]">Member discount</dt>
+              <dt className="text-[#6B6B6B]">Member discount</dt>
               <dd className="font-semibold">{current.discountPercent}% on eligible products</dd>
             </div>
           </dl>
@@ -112,7 +112,7 @@ export function MembershipSection() {
           </ul>
 
           {queued && (
-            <p className="mt-6 rounded bg-[#F5F5F5] px-4 py-4 text-[14px]">
+            <p className="mt-6 rounded bg-[#E5E5E5] px-4 py-4 text-[14px]">
               Renewal paid: your next term starts on <strong>{formatDate(queued.startDate)}</strong> and runs until{' '}
               <strong>{formatDate(queued.endDate)}</strong>.
             </p>
@@ -122,7 +122,7 @@ export function MembershipSection() {
             {!queued && (
               <Link
                 href="/membership"
-                className="inline-flex min-h-[44px] items-center rounded-md bg-[#0A0A0A] px-6 text-[13px] font-bold uppercase tracking-[0.14em] text-white hover:bg-[#2A2A2A]"
+                className="inline-flex min-h-[44px] items-center rounded-md bg-[#0A0A0A] px-6 text-[13px] font-bold uppercase tracking-[0.14em] text-white hover:bg-[#D5001C]"
               >
                 Renew
               </Link>
@@ -178,12 +178,12 @@ function HistoryTable({
     <div className="mt-6 rounded border border-[#E5E5E5] bg-white p-6 md:p-6">
       <h3 className="text-[16px] font-bold">{title}</h3>
       {rows.length === 0 ? (
-        <p className="mt-2 text-[14px] text-[#2A2A2A]">{empty}</p>
+        <p className="mt-2 text-[14px] text-[#6B6B6B]">{empty}</p>
       ) : (
         <div className="mt-4 overflow-x-auto">
           <table className="w-full min-w-[480px] text-left text-[14px]">
             <thead>
-              <tr className="border-b border-[#E5E5E5] text-[13px] uppercase tracking-wide text-[#2A2A2A]">
+              <tr className="border-b border-[#E5E5E5] text-[13px] uppercase tracking-wide text-[#6B6B6B]">
                 {headings.map((h) => (
                   <th key={h} className="py-2 pr-4 font-semibold">
                     {h}
@@ -193,7 +193,7 @@ function HistoryTable({
             </thead>
             <tbody>
               {rows.map((row) => (
-                <tr key={row.key} className="border-b border-[#F5F5F5] last:border-0">
+                <tr key={row.key} className="border-b border-[#E5E5E5] last:border-0">
                   {row.cells.map((cell, i) => (
                     <td key={i} className="max-w-[220px] truncate py-2 pr-4">
                       {cell}

@@ -34,7 +34,7 @@ function validate(v: Values): Errors {
 const FIELD_ORDER: Field[] = ['name', 'email', 'orderNumber', 'subject', 'message'];
 
 const INPUT =
-  'block w-full border-2 bg-white px-4 text-[17px] text-[#0A0A0A] outline-none transition-colors placeholder:text-[#2A2A2A] focus:border-[#E10600] disabled:bg-[#F5F5F5] disabled:text-[#2A2A2A]';
+  'block w-full border-2 bg-white px-4 text-[17px] text-[#0A0A0A] outline-none transition-colors placeholder:text-[#6B6B6B] focus:border-[#D5001C] disabled:bg-[#E5E5E5] disabled:text-[#6B6B6B]';
 
 export function ContactForm() {
   const uid = useId();
@@ -115,11 +115,11 @@ export function ContactForm() {
         role="status"
         className="border-2 border-[#0A0A0A] bg-white p-8 outline-none md:p-12"
       >
-        <span aria-hidden="true" className="flex h-14 w-14 items-center justify-center bg-[#E10600] text-[28px] font-bold text-white">
+        <span aria-hidden="true" className="flex h-14 w-14 items-center justify-center bg-[#D5001C] text-[28px] font-bold text-white">
           ✓
         </span>
         <h2 className="mt-6 text-[clamp(32px,6vw,48px)] font-bold uppercase leading-[1]">Message sent</h2>
-        <p className="mt-4 max-w-[44ch] text-[17px] leading-[1.7] text-[#2A2A2A]">
+        <p className="mt-4 max-w-[44ch] text-[17px] leading-[1.7] text-[#6B6B6B]">
           Thank you. We have received your message and will reply to the email address you gave us.
         </p>
         <button
@@ -148,19 +148,19 @@ export function ContactForm() {
     'aria-describedby': errors[f] ? `${id(f)}-error` : undefined,
     onChange: (e: { target: { value: string } }) => set(f, e.target.value),
     onBlur: () => blur(f),
-    className: cn(INPUT, errors[f] ? 'border-[#E10600]' : 'border-[#0A0A0A]'),
+    className: cn(INPUT, errors[f] ? 'border-[#D5001C]' : 'border-[#0A0A0A]'),
   });
 
   const Label = ({ f, children, optional }: { f: Field; children: string; optional?: boolean }) => (
     <label htmlFor={id(f)} className="mb-2 flex items-baseline justify-between text-[14px] font-bold uppercase tracking-[0.14em] text-[#0A0A0A]">
       {children}
-      {optional && <span className="text-[13px] font-medium normal-case tracking-normal text-[#2A2A2A]">Optional</span>}
+      {optional && <span className="text-[13px] font-medium normal-case tracking-normal text-[#6B6B6B]">Optional</span>}
     </label>
   );
 
   const FieldError = ({ f }: { f: Field }) =>
     errors[f] ? (
-      <p id={`${id(f)}-error`} className="mt-2 text-[15px] font-medium text-[#E10600]">
+      <p id={`${id(f)}-error`} className="mt-2 text-[15px] font-medium text-[#D5001C]">
         {errors[f]}
       </p>
     ) : null;
@@ -168,7 +168,7 @@ export function ContactForm() {
   return (
     <form ref={formRef} onSubmit={onSubmit} noValidate aria-busy={sending} className="space-y-6">
       {(status === 'error' || errorCount > 0) && (
-        <div role="alert" className="border-l-[4px] border-[#E10600] bg-[#F5F5F5] px-6 py-4 text-[16px] leading-[1.6] text-[#2A2A2A]">
+        <div role="alert" className="border-l-[4px] border-[#D5001C] bg-[#E5E5E5] px-6 py-4 text-[16px] leading-[1.6] text-[#6B6B6B]">
           {status === 'error' ? serverError : `Please fix ${errorCount} ${errorCount === 1 ? 'field' : 'fields'} below.`}
         </div>
       )}
@@ -212,7 +212,7 @@ export function ContactForm() {
           <div>
             <FieldError f="message" />
           </div>
-          <p className="ml-auto shrink-0 text-[13px] text-[#2A2A2A]" aria-hidden="true">
+          <p className="ml-auto shrink-0 text-[13px] text-[#6B6B6B]" aria-hidden="true">
             {values.message.length}/{LIMITS.message}
           </p>
         </div>
@@ -229,7 +229,7 @@ export function ContactForm() {
       <button
         type="submit"
         disabled={sending}
-        className="inline-flex min-h-[48px] w-full items-center justify-center gap-4 bg-[#E10600] px-8 text-[15px] font-bold uppercase tracking-[0.16em] text-white transition-colors hover:brightness-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E10600] disabled:cursor-not-allowed disabled:bg-[#2A2A2A] md:w-auto md:min-w-[260px]"
+        className="inline-flex min-h-[48px] w-full items-center justify-center gap-4 bg-[#D5001C] px-8 text-[15px] font-bold uppercase tracking-[0.16em] text-white transition-colors hover:brightness-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D5001C] disabled:cursor-not-allowed disabled:bg-[#6B6B6B] md:w-auto md:min-w-[260px]"
       >
         {sending && (
           <span aria-hidden="true" className="h-5 w-5 animate-spin rounded-full border-2 border-white/40 border-t-white" />

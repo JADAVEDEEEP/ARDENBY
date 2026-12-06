@@ -34,6 +34,7 @@ import { toast } from 'sonner';
 
 import { RatingLink } from '@/components/product/rating-link';
 import { MemberPriceTag } from '@/components/membership/member-price-tag';
+import { cdnImage } from '@/lib/cdn-image';
 
 /* ------------------------------------------------------------------
    CONFIG
@@ -58,12 +59,12 @@ const COLOR_HEX: Record<string, string> = {
   'royal blue': '#1e40d4',
   'sky blue': '#87CEEB',
   lilac: '#C8A2C8',
-  red: '#E10600',
+  red: '#D5001C',
   green: '#16a34a',
   'dark green': '#0f4d33',
   emerald: '#0e6d4c',
-  grey: '#2A2A2A',
-  gray: '#2A2A2A',
+  grey: '#6B6B6B',
+  gray: '#6B6B6B',
   brown: '#6f4e37',
   cream: '#F2E8D5',
   maroon: '#6d1f2c',
@@ -213,11 +214,11 @@ export function WishlistLoginModal({
         className="kv-modal-panel relative max-h-[calc(100dvh-2rem)] w-full max-w-[440px] overflow-y-auto overscroll-contain rounded-md bg-white px-6 pb-[max(1.5rem,env(safe-area-inset-bottom))] pt-9 text-center shadow-2xl sm:rounded-md sm:px-9 sm:pb-8 sm:pt-8"
       >
         {/* Brand-red top edge */}
-        <span aria-hidden="true" className="absolute inset-x-0 top-0 h-1 bg-[#E10600]" />
+        <span aria-hidden="true" className="absolute inset-x-0 top-0 h-1 bg-[#D5001C]" />
 
         {/* Heart badge: solid red heart in a soft ring */}
-        <span className="mx-auto mb-6 flex h-[68px] w-[68px] items-center justify-center rounded-full bg-[#E10600]/10">
-          <span className="flex h-12 w-12 items-center justify-center rounded-full bg-[#E10600] shadow-[0_6px_16px_rgba(229,57,53,0.35)]">
+        <span className="mx-auto mb-6 flex h-[68px] w-[68px] items-center justify-center rounded-full bg-[#D5001C]/10">
+          <span className="flex h-12 w-12 items-center justify-center rounded-full bg-[#D5001C] shadow-[0_6px_16px_rgba(229,57,53,0.35)]">
             <Heart className="h-6 w-6 fill-white text-white" aria-hidden="true" />
           </span>
         </span>
@@ -229,25 +230,25 @@ export function WishlistLoginModal({
           Save it to your wishlist
         </h2>
 
-        <p id={descId} className="mx-auto mt-4 max-w-[330px] text-[15px] leading-relaxed text-[#2A2A2A]">
+        <p id={descId} className="mx-auto mt-4 max-w-[330px] text-[15px] leading-relaxed text-[#6B6B6B]">
           Sign in to keep the pieces you love in one place, on any device.
         </p>
 
         {product && (
-          <div className="mt-6 flex items-center gap-4 border border-[#E5E5E5] bg-[#F5F5F5] p-2 text-left">
-            <span className="relative h-[60px] w-[48px] shrink-0 overflow-hidden bg-[#F5F5F5]">
+          <div className="mt-6 flex items-center gap-4 border border-[#E5E5E5] bg-[#E5E5E5] p-2 text-left">
+            <span className="relative h-[60px] w-[48px] shrink-0 overflow-hidden bg-[#E5E5E5]">
               {product.image && (
                 <Image src={product.image} alt="" fill sizes="48px" className="object-cover object-[50%_12%]" />
               )}
             </span>
             <span className="min-w-0">
-              <span className="block text-[13px] font-bold uppercase tracking-[0.14em] text-[#E10600]">You are saving</span>
+              <span className="block text-[13px] font-bold uppercase tracking-[0.14em] text-[#D5001C]">You are saving</span>
               <span className="mt-1 line-clamp-2 block text-[14px] font-bold leading-snug text-[#0A0A0A]">{product.name}</span>
             </span>
           </div>
         )}
 
-        <ul className="mt-6 space-y-2 text-left text-[14px] text-[#2A2A2A]">
+        <ul className="mt-6 space-y-2 text-left text-[14px] text-[#6B6B6B]">
           {[
             'Your wishlist follows you to any device',
             'Pick up right where you left off',
@@ -270,14 +271,14 @@ export function WishlistLoginModal({
               onClose();
               window.dispatchEvent(new Event('ardenby-open-auth'));
             }}
-            className="inline-flex min-h-[48px] w-full items-center justify-center bg-[#0A0A0A] px-6 text-[14px] font-bold uppercase tracking-[0.12em] text-white transition-colors hover:bg-[#E10600] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E10600]"
+            className="inline-flex min-h-[48px] w-full items-center justify-center bg-[#0A0A0A] px-6 text-[14px] font-bold uppercase tracking-[0.12em] text-white transition-colors hover:bg-[#D5001C] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D5001C]"
           >
             Sign in or create account
           </button>
           <button
             type="button"
             onClick={onClose}
-            className="inline-flex min-h-[44px] w-full items-center justify-center text-[14px] font-semibold text-[#0A0A0A]/70 transition-colors hover:text-[#0A0A0A] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#E10600]"
+            className="inline-flex min-h-[44px] w-full items-center justify-center text-[14px] font-semibold text-[#0A0A0A]/70 transition-colors hover:text-[#0A0A0A] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#D5001C]"
           >
             Maybe later
           </button>
@@ -287,7 +288,7 @@ export function WishlistLoginModal({
           type="button"
           onClick={onClose}
           aria-label="Close"
-          className="absolute right-2 top-2 z-10 flex h-11 w-11 items-center justify-center rounded-full text-[#0A0A0A]/70 transition hover:text-[#0A0A0A] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#E10600]"
+          className="absolute right-2 top-2 z-10 flex h-11 w-11 items-center justify-center rounded-full text-[#0A0A0A]/70 transition hover:text-[#0A0A0A] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#D5001C]"
         >
           <X className="h-5 w-5" />
         </button>
@@ -531,7 +532,7 @@ export function ProductCard({
           'group relative flex w-full min-w-0 flex-col',
           compact
             ? 'h-auto rounded-2xl'
-            : 'h-full overflow-hidden rounded-md border border-[#1B7A43] bg-gradient-to-b from-[#F5F5F5] to-[#FFFFFF]  transition-[border-color,box-shadow] duration-200 hover:border-[#1B7A43] '
+            : 'h-full overflow-hidden rounded-md border border-[#1B7A43] bg-white  transition-[border-color,box-shadow] duration-200 hover:border-[#1B7A43] '
         )}
       >
         {/* Image + overlays (wishlist is a sibling of the link, not nested) */}
@@ -543,14 +544,14 @@ export function ProductCard({
           >
             <div
               className={cn(
-                'relative w-full overflow-hidden bg-[#F5F5F5]',
+                'relative w-full overflow-hidden bg-[#E5E5E5]',
                 compact ? 'aspect-[4/5] rounded-2xl' : 'aspect-[10/9]'
               )}
             >
               {imageSrc ? (
                 // eslint-disable-next-line @next/next/no-img-element
                 <img
-                  src={imageSrc}
+                  src={cdnImage(imageSrc, 640)}
                   alt={product.name}
                   className={cn(
                     'h-full w-full object-cover object-center transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.03]',
@@ -558,14 +559,14 @@ export function ProductCard({
                   )}
                 />
               ) : (
-                <div className="h-full w-full bg-gradient-to-br from-[#F5F5F5] to-[#F5F5F5]" />
+                <div className="h-full w-full bg-[#E5E5E5]" />
               )}
             </div>
           </Link>
 
           {/* Single primary badge */}
           {compact && hasDiscount ? (
-            <span className="pointer-events-none absolute left-2 top-2 z-10 rounded-full bg-[#F5F5F5]/75 px-2 py-1 text-[13px] font-semibold uppercase leading-none tracking-wider text-[#0A0A0A] backdrop-blur-sm">
+            <span className="pointer-events-none absolute left-2 top-2 z-10 rounded-full bg-[#E5E5E5]/75 px-2 py-1 text-[13px] font-semibold uppercase leading-none tracking-wider text-[#0A0A0A] backdrop-blur-sm">
               {discountPct}% off
             </span>
           ) : primaryBadge && (
@@ -573,7 +574,7 @@ export function ProductCard({
               className={cn(
                 'pointer-events-none absolute left-1.5 top-1.5 z-10 max-w-[calc(100%-3rem)] truncate rounded-md px-2 py-1 text-[13px] font-bold uppercase leading-none tracking-wider',
                 primaryBadge.tone === 'gold'
-                  ? 'bg-[#E10600] text-[#FFFFFF]'
+                  ? 'bg-[#D5001C] text-[#FFFFFF]'
                   : 'border border-[#1B7A43] bg-[#1B7A43] text-[#FFFFFF]'
               )}
             >
@@ -589,7 +590,7 @@ export function ProductCard({
               isWishlisted ? 'Remove from wishlist' : 'Add to wishlist'
             }
             aria-pressed={isWishlisted}
-            className="absolute right-1.5 top-1.5 z-10 flex h-8 w-8 items-center justify-center rounded-full border border-[#0A0A0A]/10 bg-[#FFFFFF]/70 backdrop-blur-md transition-all duration-300 hover:scale-105 hover:border-[#E10600]/70 active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#E10600]"
+            className="absolute right-1.5 top-1.5 z-10 flex h-8 w-8 items-center justify-center rounded-full border border-[#0A0A0A]/10 bg-[#FFFFFF]/70 backdrop-blur-md transition-all duration-300 hover:scale-105 hover:border-[#D5001C]/70 active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#D5001C]"
           >
             <Heart
               className={cn(
@@ -619,7 +620,7 @@ export function ProductCard({
               className={cn(
                 'line-clamp-1 text-[14px] font-medium leading-snug tracking-tight text-[#0A0A0A] transition-colors group-hover:text-[#1B7A43] sm:text-[15px]',
                 compact &&
-                  'font-semibold uppercase tracking-[0.02em] group-hover:text-[#E10600]'
+                  'font-semibold uppercase tracking-[0.02em] group-hover:text-[#D5001C]'
               )}
             >
               {product.name}
@@ -635,7 +636,7 @@ export function ProductCard({
 
               {hasDiscount && (
                 <>
-                  <span className="text-[13px] leading-none text-[#2A2A2A] line-through">
+                  <span className="text-[13px] leading-none text-[#6B6B6B] line-through">
                     {formatINR(product.mrp)}
                   </span>
                   {!compact && (
@@ -726,9 +727,9 @@ export function ProductCard({
                       'h-7 min-w-[30px] rounded-md border px-2 text-[13px] font-semibold transition-colors disabled:cursor-not-allowed',
                       active
                         ? 'border-[#1B7A43] bg-[#1B7A43]/15 text-[#0A0A0A]'
-                        : 'border-[#E5E5E5] text-[#2A2A2A] hover:border-[#1B7A43]',
+                        : 'border-[#E5E5E5] text-[#6B6B6B] hover:border-[#1B7A43]',
                       !available &&
-                        'border-[#E5E5E5] text-[#2A2A2A] line-through hover:border-[#E5E5E5]'
+                        'border-[#E5E5E5] text-[#6B6B6B] line-through hover:border-[#E5E5E5]'
                     )}
                   >
                     {size}
@@ -745,7 +746,7 @@ export function ProductCard({
                 disabled
                 aria-label="Out of stock"
                 title="Out of stock"
-                className="flex h-9 w-9 shrink-0 cursor-not-allowed items-center justify-center rounded-md border border-[#E5E5E5] bg-[#F5F5F5] text-[#2A2A2A]"
+                className="flex h-9 w-9 shrink-0 cursor-not-allowed items-center justify-center rounded-md border border-[#E5E5E5] bg-[#E5E5E5] text-[#6B6B6B]"
               >
                 <ShoppingCart className="h-4 w-4" />
               </button>
@@ -757,7 +758,7 @@ export function ProductCard({
                 aria-busy={addStatus === 'adding'}
                 aria-label={addStatus === 'added' ? 'Added to cart' : 'Add to cart'}
                 title={addStatus === 'added' ? 'Added' : 'Add to cart'}
-                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md border border-[#E10600] bg-[#F5F5F5] text-[#E10600] transition hover:bg-[#E10600]/15 active:scale-95 disabled:cursor-not-allowed disabled:opacity-60 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E10600]"
+                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md border border-[#D5001C] bg-[#E5E5E5] text-[#D5001C] transition hover:bg-[#D5001C]/15 active:scale-95 disabled:cursor-not-allowed disabled:opacity-60 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D5001C]"
               >
                 <ShoppingCart className="h-4 w-4" />
               </button>
@@ -768,7 +769,7 @@ export function ProductCard({
                 href={`/product/${product.slug}`}
                 aria-label="View details"
                 title="View details"
-                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md border border-[#E10600]/70 text-[#E10600] transition hover:bg-[#E10600]/10"
+                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md border border-[#D5001C]/70 text-[#D5001C] transition hover:bg-[#D5001C]/10"
               >
                 <ShoppingCart className="h-4 w-4" />
               </Link>
@@ -780,16 +781,16 @@ export function ProductCard({
             <p
               className={cn(
                 'flex items-center gap-2 text-[13px] font-medium leading-tight',
-                stockState === 'out' && 'text-[#E10600]',
-                stockState === 'low' && 'text-[#E10600]'
+                stockState === 'out' && 'text-[#D5001C]',
+                stockState === 'low' && 'text-[#D5001C]'
               )}
             >
               <span
                 aria-hidden
                 className={cn(
                   'h-1.5 w-1.5 shrink-0 rounded-full',
-                  stockState === 'out' && 'bg-[#E10600]',
-                  stockState === 'low' && 'bg-[#E10600]'
+                  stockState === 'out' && 'bg-[#D5001C]',
+                  stockState === 'low' && 'bg-[#D5001C]'
                 )}
               />
               <span>

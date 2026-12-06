@@ -94,7 +94,7 @@ function Rail({ label, children }: { label: string; children: ReactNode }) {
   };
 
   const ARROW =
-    'absolute top-[38%] z-10 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full bg-white text-kv-ink shadow-[0_1px_6px_rgba(0,0,0,0.18)] transition hover:bg-kv-ink hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-kv-ink';
+    'absolute top-[38%] z-10 flex h-9 w-9 -translate-y-1/2 items-center justify-center border-2 border-kv-ink bg-white text-kv-ink transition hover:border-[#D5001C] hover:bg-[#D5001C] hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-kv-ink';
 
   return (
     <div className="relative min-w-0 flex-1">
@@ -203,9 +203,9 @@ function Skeletons() {
     <>
       {Array.from({ length: 6 }, (_, i) => (
         <li key={i} aria-hidden="true" className="w-[150px] shrink-0 xl:w-[168px]">
-          <div className="aspect-[3/4] animate-pulse bg-kv-img" />
-          <div className="mt-2 h-3 w-4/5 animate-pulse bg-kv-img" />
-          <div className="mt-2 h-3 w-1/3 animate-pulse bg-kv-img" />
+          <div className="kv-skeleton aspect-[3/4]" />
+          <div className="kv-skeleton mt-2 h-3 w-4/5" />
+          <div className="kv-skeleton mt-2 h-3 w-1/3" />
         </li>
       ))}
     </>
@@ -267,7 +267,7 @@ function Panel({ id, panel, onNavigate, products, loading }: { id: PanelKey; pan
         <Link
           href={panel.href}
           onClick={onNavigate}
-          className="group mt-6 inline-flex min-h-[46px] items-center justify-center gap-2 whitespace-nowrap bg-kv-ink px-4 text-[13px] font-bold uppercase tracking-[0.08em] text-white transition-colors hover:bg-[#E10600] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-kv-ink xl:px-6 xl:text-[13px] xl:tracking-[0.12em]"
+          className="kv-fill group mt-6 inline-flex min-h-[46px] items-center justify-center gap-2 whitespace-nowrap bg-kv-ink px-4 text-[13px] font-bold uppercase tracking-[0.08em] text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-kv-ink xl:px-6 xl:text-[13px] xl:tracking-[0.12em]"
         >
           {panel.cta}
           <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true" />
@@ -360,9 +360,18 @@ export function NavbarMega({ links, isActive, collectionsActive }: NavbarMegaPro
   }, [pinned, close]);
 
   const TRIGGER =
-    'relative flex h-full items-center gap-1 whitespace-nowrap text-[14px] font-extrabold uppercase tracking-[0.03em] text-kv-ink transition-colors duration-200 hover:text-kv-gold-text xl:text-[16px] 2xl:text-[17px]';
+    'group/nav kv-condensed relative flex h-full items-center gap-1 whitespace-nowrap text-[16px] tracking-[0.06em] text-[#0A0A0A] xl:text-[18px] 2xl:text-[19px]';
 
-  const underline = <span aria-hidden="true" className="absolute inset-x-0 bottom-0 h-[3px] bg-[#E10600]" />;
+  /** Red underline that grows from the left on hover / focus; held open for the current page and the open panel. */
+  const underline = (on: boolean) => (
+    <span
+      aria-hidden="true"
+      className={cn(
+        'absolute inset-x-0 bottom-0 h-[3px] origin-right scale-x-0 bg-[#D5001C] transition-transform duration-300 ease-out group-hover/nav:origin-left group-hover/nav:scale-x-100 group-focus-visible/nav:origin-left group-focus-visible/nav:scale-x-100 motion-reduce:transition-none',
+        on && 'origin-left scale-x-100'
+      )}
+    />
+  );
 
   return (
     <nav
@@ -388,11 +397,11 @@ export function NavbarMega({ links, isActive, collectionsActive }: NavbarMegaPro
                   aria-expanded={isOpen}
                   aria-controls="mega-collections"
                   onClick={() => (isOpen && pinned ? close() : (show('collections'), setPinned(true)))}
-                  className={cn(TRIGGER, isOpen && 'text-kv-gold-text')}
+                  className={TRIGGER}
                 >
                   Collections
                   <ChevronDown className={cn('h-4 w-4 transition-transform duration-200', isOpen && 'rotate-180')} aria-hidden="true" />
-                  {collectionsActive && underline}
+                  {underline(collectionsActive || isOpen)}
                 </button>
               </li>
             );
@@ -414,11 +423,11 @@ export function NavbarMega({ links, isActive, collectionsActive }: NavbarMegaPro
                 aria-expanded={panelKey ? isOpen : undefined}
                 aria-controls={panelKey ? `mega-${panelKey}` : undefined}
                 onClick={close}
-                className={cn(TRIGGER, isOpen && 'text-kv-gold-text')}
+                className={TRIGGER}
               >
                 {link.label}
                 {panelKey && <ChevronDown className={cn('h-4 w-4 transition-transform duration-200', isOpen && 'rotate-180')} aria-hidden="true" />}
-                {active && underline}
+                {underline(active || isOpen)}
               </Link>
             </li>
           );
@@ -434,7 +443,7 @@ export function NavbarMega({ links, isActive, collectionsActive }: NavbarMegaPro
             aria-hidden={!isOpen}
             onMouseEnter={cancelClose}
             className={cn(
-              'absolute inset-x-0 top-full z-50 border-t-2 border-kv-gold bg-kv-bg shadow-[0_18px_40px_rgba(0,0,0,0.14)] transition duration-200 ease-out motion-reduce:transition-none',
+              'absolute inset-x-0 top-full z-50 border-t-[3px] border-kv-gold bg-kv-bg text-kv-ink shadow-[0_18px_40px_rgba(0,0,0,0.18)] transition duration-300 ease-out motion-reduce:transition-none',
               isOpen ? 'visible translate-y-0 opacity-100' : 'invisible pointer-events-none -translate-y-2 opacity-0'
             )}
           >

@@ -39,7 +39,8 @@
     ".next-liq/types/**/*.ts",
     ".next-audit/types/**/*.ts",
     ".next-check/types/**/*.ts",
-    ".next-build/types/**/*.ts"
+    ".next-build/types/**/*.ts",
+    ".next-perf/types/**/*.ts"
   ],
   "exclude": [
     "node_modules"

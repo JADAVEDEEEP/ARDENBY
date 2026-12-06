@@ -34,7 +34,7 @@ export function CheckRow({
         aria-hidden
         className={cn(
           'flex h-[18px] w-[18px] shrink-0 items-center justify-center rounded-md border-[1.5px] transition-colors',
-          checked ? 'border-[var(--ink)] bg-[var(--ink)]' : 'border-[#8A8A8A] group-hover:border-[var(--ink)]'
+          checked ? 'border-[var(--ink)] bg-[var(--ink)]' : 'border-[#6B6B6B] group-hover:border-[var(--ink)]'
         )}
       >
         {checked && <Check className="h-3 w-3 stroke-[3] text-[var(--ivory)]" />}

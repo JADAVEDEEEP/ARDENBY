@@ -14,12 +14,13 @@ function XIcon({ className }: { className?: string }) {
  * URL is not shown at all, so there are never dead "#" buttons. */
 const url = (v: string | undefined) => (v && /^https?:\/\//i.test(v.trim()) ? v.trim() : '');
 
-const LINKS = [
+export const SOCIAL_LINKS = [
   { label: 'Instagram', href: url(process.env.NEXT_PUBLIC_INSTAGRAM_URL), icon: <Instagram className="h-5 w-5" strokeWidth={1.6} /> },
   { label: 'X', href: url(process.env.NEXT_PUBLIC_X_URL), icon: <XIcon className="h-[18px] w-[18px]" /> },
   { label: 'YouTube', href: url(process.env.NEXT_PUBLIC_YOUTUBE_URL), icon: <Youtube className="h-5 w-5" strokeWidth={1.6} /> },
 ].filter((l) => l.href);
 
+const LINKS = SOCIAL_LINKS;
 export const HAS_SOCIAL_LINKS = LINKS.length > 0;
 
 /** Round charcoal social buttons (44px tap targets). Shared by the footer and the side menu. */

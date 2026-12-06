@@ -50,7 +50,7 @@ function Field({
       <span className="text-[15px] font-semibold text-[#0A0A0A]">{label}</span>
       {children}
       {error && (
-        <span role="alert" className="flex items-center gap-2 text-[14px] font-medium text-[#E10600]">
+        <span role="alert" className="flex items-center gap-2 text-[14px] font-medium text-[#D5001C]">
           <AlertCircle className="h-4 w-4 shrink-0" /> {error}
         </span>
       )}
@@ -127,7 +127,7 @@ function AddressModal({
     />
   );
 
-  const sectionLabel = 'text-[13px] font-semibold uppercase tracking-[0.08em] text-[#2A2A2A]';
+  const sectionLabel = 'text-[13px] font-semibold uppercase tracking-[0.08em] text-[#6B6B6B]';
 
   const modal = (
     <div className="ck-scope fixed inset-0 z-[9500] flex items-center justify-center bg-black/50 p-4 backdrop-blur-sm sm:p-6"
@@ -138,7 +138,7 @@ function AddressModal({
         role="dialog"
         aria-modal="true"
         aria-labelledby="address-modal-title"
-        className="flex w-full max-w-xl flex-col overflow-hidden rounded-xl border border-[#E5E7EB] bg-white md:max-w-5xl"
+        className="flex w-full max-w-xl flex-col overflow-hidden rounded-xl border border-[#E5E5E5] bg-white md:max-w-5xl"
         style={{ maxHeight: 'calc(100dvh - 1.5rem)' }}
       >
         <div className="flex shrink-0 items-center justify-between border-b border-[#E5E5E5] px-6 py-4 sm:px-6">
@@ -146,7 +146,7 @@ function AddressModal({
             <h3 id="address-modal-title" className="ck-h">
               {editingId ? 'Edit address' : 'Add new address'}
             </h3>
-            <p className="mt-1 text-[14px] text-[#2A2A2A]">Pin your location on the map, then confirm your details.</p>
+            <p className="mt-1 text-[14px] text-[#6B6B6B]">Pin your location on the map, then confirm your details.</p>
           </div>
           <button
             type="button"
@@ -236,7 +236,7 @@ function AddressModal({
                       aria-checked={active}
                       onClick={() => set({ address_type: type })}
                       className={`min-h-[44px] rounded-lg border-2 text-[14px] font-bold transition-colors ${
-                        active ? 'border-[#0A0A0A] bg-[#0A0A0A] text-white' : 'border-[#8A8A8A] bg-white text-[#0A0A0A] hover:border-[#0A0A0A]'
+                        active ? 'border-[#0A0A0A] bg-[#0A0A0A] text-white' : 'border-[#6B6B6B] bg-white text-[#0A0A0A] hover:border-[#0A0A0A]'
                       }`}
                     >
                       {type}
@@ -251,7 +251,7 @@ function AddressModal({
                 type="checkbox"
                 checked={form.is_default}
                 onChange={(e) => set({ is_default: e.target.checked })}
-                className="h-5 w-5 accent-[#E10600]"
+                className="h-5 w-5 accent-[#D5001C]"
               />
               Make this my default address
             </label>
@@ -259,7 +259,7 @@ function AddressModal({
             {error && (
               <div
                 role="alert"
-                className="flex items-start gap-2 rounded-md border border-[#E10600] bg-white px-4 py-4 text-[15px] text-[#E10600]"
+                className="flex items-start gap-2 rounded-md border border-[#D5001C] bg-white px-4 py-4 text-[15px] text-[#D5001C]"
               >
                 <AlertCircle className="mt-1 h-4 w-4 shrink-0" />
                 {error}
@@ -487,7 +487,7 @@ export function AddressManager({
         {error && (
           <div
             role="alert"
-            className="mb-4 flex flex-wrap items-center justify-between gap-4 rounded-lg border border-[#E10600] bg-white px-4 py-4 text-[14px] font-medium text-[#E10600]"
+            className="mb-4 flex flex-wrap items-center justify-between gap-4 rounded-lg border border-[#D5001C] bg-white px-4 py-4 text-[14px] font-medium text-[#D5001C]"
           >
             <span className="flex items-center gap-2">
               <AlertCircle className="h-4 w-4 shrink-0" />

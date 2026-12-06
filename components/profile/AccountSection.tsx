@@ -21,11 +21,11 @@ function InfoTile({
 }) {
   return (
     <div className="kv-inner flex min-h-[120px] items-start gap-4 p-6">
-      <IconDisc icon={icon} size={44} className="!bg-[#F5F5F5]" />
+      <IconDisc icon={icon} size={44} className="!bg-[#E5E5E5]" />
       <div className="min-w-0">
-        <p className="text-[15px] text-[#2A2A2A]">{label}</p>
+        <p className="text-[15px] text-[#6B6B6B]">{label}</p>
         <p className="mt-1 break-words text-[20px] font-bold leading-6 text-[#0A0A0A]">{value}</p>
-        {hint && <div className="mt-2 text-[15px] text-[#2A2A2A]">{hint}</div>}
+        {hint && <div className="mt-2 text-[15px] text-[#6B6B6B]">{hint}</div>}
       </div>
     </div>
   );
@@ -103,7 +103,7 @@ export function AccountSection({ profile }: { profile: ProfileState }) {
             <label htmlFor="acc-email" className="kv-field-label">Email</label>
             <input id="acc-email" value={profile.user?.email || ''} readOnly className="kv-input" />
             {verified && (
-              <p className="mt-2 flex items-center gap-2 text-[15px] text-[#2A2A2A]">
+              <p className="mt-2 flex items-center gap-2 text-[15px] text-[#6B6B6B]">
                 <BadgeCheck className="h-4 w-4" /> Verified · your sign-in email
               </p>
             )}
@@ -111,10 +111,10 @@ export function AccountSection({ profile }: { profile: ProfileState }) {
 
           <div>
             <label htmlFor="acc-phone" className="kv-field-label">
-              Phone <span className="font-normal text-[#2A2A2A]">(optional)</span>
+              Phone <span className="font-normal text-[#6B6B6B]">(optional)</span>
             </label>
             <div className="flex">
-              <span className="flex min-h-[52px] items-center rounded-l-md border border-r-0 border-[#8A8A8A] bg-[#F5F5F5] px-4 text-[16px]">
+              <span className="flex min-h-[52px] items-center rounded-l-md border border-r-0 border-[#6B6B6B] bg-[#E5E5E5] px-4 text-[16px]">
                 +91
               </span>
               <input
@@ -140,7 +140,7 @@ export function AccountSection({ profile }: { profile: ProfileState }) {
 
           <div>
             <label htmlFor="acc-gender" className="kv-field-label">
-              Gender <span className="font-normal text-[#2A2A2A]">(optional)</span>
+              Gender <span className="font-normal text-[#6B6B6B]">(optional)</span>
             </label>
             <div className="relative">
               <select

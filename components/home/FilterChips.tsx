@@ -25,7 +25,7 @@ export function FilterChips({ options, active, onChange, label }: FilterChipsPro
             onClick={() => onChange(option.id)}
             aria-pressed={isActive}
             className={cn(
-              'inline-flex min-h-[36px] shrink-0 items-center rounded-full border px-4 text-[13px] hover:bg-[#F5F5F5] active:translate-y-px font-medium transition-colors md:min-h-[44px] md:px-6 md:text-[14px] md:font-semibold',
+              'inline-flex min-h-[36px] shrink-0 items-center rounded-full border px-4 text-[13px] hover:bg-[#E5E5E5] active:translate-y-px font-medium transition-colors md:min-h-[44px] md:px-6 md:text-[14px] md:font-semibold',
               isActive
                 ? 'border-kv-ink bg-kv-ink font-semibold text-white'
                 : 'border-kv-line bg-kv-bg text-kv-ink hover:border-kv-ink'
