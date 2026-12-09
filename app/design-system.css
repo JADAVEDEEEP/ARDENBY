@@ -10,7 +10,7 @@
      Contrast: ink on bone 17:1, stone on bone 5.9:1, white on signal 4.9:1 (AA), bone on ink 17:1.        */
   --ds-ink: #0F0F10;          /* text, dark sections, primary buttons */
   --ds-ink-2: #1B1B1D;        /* raised surface on dark */
-  --ds-bone: #F3F1EC;         /* page background (warm, not white) */
+  --ds-bone: #FFFFFF;         /* page background: pure white (user request 2026-12-09) */
   --ds-paper: #FFFFFF;        /* cards, inputs, drawers */
   --ds-concrete: #E2DFD8;     /* fills, skeletons, dividers on bone */
   --ds-stone: #5C5A55;        /* secondary text (on bone / paper only) */
@@ -20,7 +20,7 @@
   --ds-signal: #D92B14;       /* accent */
   --ds-signal-hover: #B8200C; /* accent pressed / hover */
   --ds-signal-bright: #FF4A2B;/* accent on dark backgrounds only (large type, icons) */
-  --ds-ink-rgb: 15 15 16; --ds-bone-rgb: 243 241 236; --ds-paper-rgb: 255 255 255; --ds-signal-rgb: 217 43 20; --ds-signal-bright-rgb: 255 74 43;  /* same colours as channels, for Tailwind opacity (bg-ds-signal/20) */
+  --ds-ink-rgb: 15 15 16; --ds-bone-rgb: 255 255 255; --ds-paper-rgb: 255 255 255; --ds-signal-rgb: 217 43 20; --ds-signal-bright-rgb: 255 74 43;  /* same colours as channels, for Tailwind opacity (bg-ds-signal/20) */
   --ds-ok: #1F7A4D;
   --ds-warn: #B7791F;
 
