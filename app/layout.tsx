@@ -38,20 +38,14 @@ export const metadata: Metadata = {
 
   icons: {
     icon: [
-      { url: '/favicon.ico', sizes: '48x48' },
-      {
-        url: '/image.png',
-        type: 'image/png',
-        sizes: '600x600',
-      },
+      { url: '/favicon.ico?v=2', sizes: '48x48' },
+      { url: '/icon-32.png?v=2', type: 'image/png', sizes: '32x32' },
+      { url: '/icon-192.png?v=2', type: 'image/png', sizes: '192x192' },
+      { url: '/icon-512.png?v=2', type: 'image/png', sizes: '512x512' },
     ],
-    shortcut: '/favicon.ico',
+    shortcut: '/favicon.ico?v=2',
     apple: [
-      {
-        url: '/image.png',
-        type: 'image/png',
-        sizes: '512x512',
-      },
+      { url: '/apple-icon.png?v=2', type: 'image/png', sizes: '180x180' },
     ],
   },
 
