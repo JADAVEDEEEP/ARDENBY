@@ -190,6 +190,8 @@ export function HeroCarousel({ products, loading = false }: HeroCarouselProps) {
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
   const [reduceMotion, setReduceMotion] = useState(false);
+  // Only the visible slide and the next one load their pictures (the others used to download too: ~7 MB of hero art on first paint).
+  const [seen, setSeen] = useState<Set<number>>(() => new Set([0]));
   const [failed, setFailed] = useState<Set<string>>(() => new Set());
   const [modelFailed, setModelFailed] = useState<Set<string>>(() => new Set());
   const swipe = useRef<{ x: number; moved: boolean } | null>(null);
@@ -226,6 +228,16 @@ export function HeroCarousel({ products, loading = false }: HeroCarouselProps) {
     });
   }, [categories, products]);
   const cardsLoading = loading || categoriesLoading;
+
+  useEffect(() => {
+    if (count === 0) return;
+    setSeen((prev) => {
+      const next = new Set(prev);
+      next.add(current);
+      next.add((current + 1) % count);
+      return next.size === prev.size ? prev : next;
+    });
+  }, [current, count]);
 
   useEffect(() => {
     const query = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -367,6 +379,7 @@ export function HeroCarousel({ products, loading = false }: HeroCarouselProps) {
             const link = isSafeBannerLink(banner.linkUrl) ? banner.linkUrl : null;
             // Only the first slide is loaded up front; the main model image gets fetch priority.
             const first = i === 0;
+            const load = isActive || seen.has(i);
             return (
               <div
                 key={banner.id}
@@ -381,6 +394,8 @@ export function HeroCarousel({ products, loading = false }: HeroCarouselProps) {
                 )}
               >
                 {/* 1. background. A plain banner is shown whole (never cropped, its text is baked in) over a blurred copy of itself. */}
+                {load && !modern && (
+                <>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={cdnImage(banner.imageUrl, 1920)}
@@ -391,7 +406,9 @@ export function HeroCarousel({ products, loading = false }: HeroCarouselProps) {
                   draggable={false}
                   className="absolute inset-0 h-full w-full scale-110 object-cover opacity-70 blur-2xl"
                 />
-                <picture>
+                </>
+                )}
+                {load && (                <picture>
                   {banner.mobileImageUrl && <source media={STACKED_QUERY} srcSet={banner.mobileImageUrl} />}
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
@@ -408,7 +425,7 @@ export function HeroCarousel({ products, loading = false }: HeroCarouselProps) {
                         : cn('ds-hero-bg absolute inset-0 h-full w-full', IMG_POS)
                     }
                   />
-                </picture>
+                </picture>)}
 
                 {modern ? (
                   <>
@@ -422,7 +439,7 @@ export function HeroCarousel({ products, loading = false }: HeroCarouselProps) {
                       Kovenik
                     </span>
                     {/* 4. transparent model, same size and position as the background */}
-                    <picture>
+                    {load && (<picture>
                       {banner.mobileModelImageUrl && (
                         <source media={STACKED_QUERY} srcSet={banner.mobileModelImageUrl} />
                       )}
@@ -438,7 +455,7 @@ export function HeroCarousel({ products, loading = false }: HeroCarouselProps) {
                         // The desktop cut-out sits 6% right of its box centre, so pull it back to the true centre of the banner.
                         className={cn('pointer-events-none', LAYER, 'lg:-translate-x-[56%]')}
                       />
-                    </picture>
+                    </picture>)}
                   </>
                 ) : (
                   link && (

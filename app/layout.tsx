@@ -9,6 +9,7 @@ import { Providers } from '@/components/providers';
 
 import { SiteShell } from '@/components/layout/site-shell';
 import { IS_STAGING, SITE_URL } from '@/lib/site';
+import { API_URL } from '@/lib/api-url';
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -75,6 +76,11 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" className={`${instrument.variable} ${anybody.variable}`}>
+      <head>
+        {/* Open the connections the home page needs first (API + image CDN) while the HTML is still parsing. */}
+        <link rel="preconnect" href={API_URL} crossOrigin="anonymous" />
+        <link rel="preconnect" href="https://res.cloudinary.com" crossOrigin="anonymous" />
+      </head>
       <body className="bg-ds-bone font-sans text-ds-ink">
         <Providers>
           <SiteShell>{children}</SiteShell>

@@ -34,8 +34,27 @@ export const BANNER_MAX_BYTES = 5 * 1024 * 1024;
 export const BANNER_TYPES = ['image/jpeg', 'image/png', 'image/webp', 'image/avif'];
 
 /** Fetches the banners customers should see right now. Throws when the server cannot be reached. */
-export async function fetchPublicBanners(signal?: AbortSignal): Promise<PublicBanner[]> {
-  const response = await fetch(apiUrl('/api/banners'), { signal });
+// The announcement bar and the hero both ask for banners on load: share one request while it is in flight.
+let bannersInFlight: Promise<PublicBanner[]> | null = null;
+
+export function fetchPublicBanners(signal?: AbortSignal): Promise<PublicBanner[]> {
+  if (!bannersInFlight) {
+    bannersInFlight = loadPublicBanners().finally(() => {
+      bannersInFlight = null;
+    });
+  }
+  const shared = bannersInFlight;
+  if (!signal) return shared;
+  return new Promise<PublicBanner[]>((resolve, reject) => {
+    const abort = () => reject(Object.assign(new Error('Aborted'), { name: 'AbortError' }));
+    if (signal.aborted) return abort();
+    signal.addEventListener('abort', abort, { once: true });
+    shared.then(resolve, reject).finally(() => signal.removeEventListener('abort', abort));
+  });
+}
+
+async function loadPublicBanners(): Promise<PublicBanner[]> {
+  const response = await fetch(apiUrl('/api/banners'));
   if (!response.ok) throw new Error(`Banners API failed with status ${response.status}`);
 
   const data: unknown = await response.json();

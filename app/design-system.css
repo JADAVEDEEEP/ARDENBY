@@ -196,7 +196,7 @@ h3 { font-size: var(--ds-fs-h3); line-height: 1; }
 @keyframes ds-mask-up { from { transform: translateY(105%); } to { transform: none; } }
 @keyframes ds-scale-in { from { opacity: 0; transform: scale(1.06); } to { opacity: 1; transform: none; } }
 .ds-in { animation: ds-rise var(--ds-t-reveal) var(--ds-ease) both; animation-delay: calc(var(--i, 0) * var(--ds-stagger)); }
-.ds-page { animation: ds-fade var(--ds-t-reveal) var(--ds-ease) both; }
+.ds-page { animation: ds-fade 160ms var(--ds-ease) both; }
 html.js .ds-reveal { opacity: 0; transform: translateY(16px); transition: opacity var(--ds-t-reveal) var(--ds-ease), transform var(--ds-t-reveal) var(--ds-ease); transition-delay: calc(var(--i, 0) * var(--ds-stagger)); }
 html.js .ds-reveal.is-in { opacity: 1; transform: none; }
 /* Hero headline lines: each line sits in .ds-mask (overflow hidden) and its child slides up. */
@@ -251,12 +251,12 @@ html.js .ds-reveal.is-in { opacity: 1; transform: none; }
 @keyframes ds-hero-word-in { from { opacity: 0; translate: 0 14%; } to { opacity: 1; translate: 0 0; } }
 @keyframes ds-hero-model-in { from { opacity: 0; translate: 0 5%; } to { opacity: 1; translate: 0 0; } }
 @keyframes ds-hero-rise { from { opacity: 0; translate: 0 28px; } to { opacity: 1; translate: 0 0; } }
-[data-hero-active="true"] .ds-hero-bg { animation: ds-hero-bg-in 900ms var(--ds-ease) both; }
-[data-hero-active="true"] .ds-hero-word { animation: ds-hero-word-in var(--ds-t-hero) var(--ds-ease) 120ms both; }
-[data-hero-active="true"] picture:last-of-type img { animation: ds-hero-model-in var(--ds-t-hero) var(--ds-ease) 260ms both; }
-.ds-hero-head { animation: ds-hero-rise 600ms var(--ds-ease) 360ms both; }
-.ds-hero-sub { animation: ds-hero-rise 500ms var(--ds-ease) 480ms both; }
-.ds-hero-cta { animation: ds-hero-rise 500ms var(--ds-ease) 580ms both; }
+[data-hero-active="true"] .ds-hero-bg { animation: ds-hero-bg-in 450ms var(--ds-ease) both; }
+[data-hero-active="true"] .ds-hero-word { animation: ds-hero-word-in 500ms var(--ds-ease) 40ms both; }
+[data-hero-active="true"] picture:last-of-type img { animation: ds-hero-model-in 500ms var(--ds-ease) 100ms both; }
+.ds-hero-head { animation: ds-hero-rise 400ms var(--ds-ease) 150ms both; }
+.ds-hero-sub { animation: ds-hero-rise 350ms var(--ds-ease) 230ms both; }
+.ds-hero-cta { animation: ds-hero-rise 350ms var(--ds-ease) 300ms both; }
 @media (prefers-reduced-motion: reduce) {
   .ds-hero-bg, .ds-hero-word, .ds-hero-head, .ds-hero-sub, .ds-hero-cta,
   [data-hero-active="true"] picture:last-of-type img { animation: none !important; }

@@ -10,8 +10,8 @@ type Entry = { bg: string; bgMobile: string; model: string; modelMobile: string;
 const art = (slug: string) => ({
   bg: `/images/hero/${slug}-desktop-bg.jpg`,
   bgMobile: `/images/hero/${slug}-mobile-bg.jpg`,
-  model: `/images/hero/${slug}-desktop-model.png`,
-  modelMobile: `/images/hero/${slug}-mobile-model.png`,
+  model: `/images/hero/${slug}-desktop-model.webp`,
+  modelMobile: `/images/hero/${slug}-mobile-model.webp`,
 });
 
 const LOCAL: Record<string, Entry> = {
