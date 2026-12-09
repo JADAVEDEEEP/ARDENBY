@@ -25,9 +25,8 @@ const EASE = 'cubic-bezier(0.45, 0, 0.2, 1)';
 const SWIPE_PX = 50;
 const MOBILE_QUERY = '(max-width: 767px)';
 /** Fixed ratio on the wrapper, so nothing shifts when pictures arrive. */
-// Desktop: 12:5, but never taller than what is left under the announcement bar + navbar (7rem), so banner, text,
-// button and dots all fit in one 100% zoom screen.
-const BOX = 'relative w-full aspect-[4/5] md:aspect-[12/5] md:max-h-[calc(100svh-7rem)]';
+// Desktop: 16:7 (a little taller than 12:5, like big fashion-store heroes), capped so it never gets huge on wide screens.
+const BOX = 'relative w-full aspect-[4/5] md:aspect-[16/7] md:max-h-[760px]';
 
 /** Shown while there is nothing to rotate (no live banners, or the API is down). */
 const FALLBACK = { image: '/images/hero-black-tee.jpg', alt: 'Model wearing a KOVENIK black oversized graphic tee' };
@@ -278,7 +277,7 @@ export function HeroCarousel() {
                     {/* Soft dark gradient behind the text, only when the banner has a title. */}
                     <div aria-hidden="true" className={cn('pointer-events-none absolute inset-0 bg-gradient-to-t from-black/75 via-black/25 to-transparent', banner.side === 'right' ? 'md:bg-gradient-to-l' : 'md:bg-gradient-to-r', 'md:from-black/70 md:via-black/30 md:to-transparent')} />
                     <div className={cn('pointer-events-none absolute inset-x-5 bottom-10 text-left text-white md:inset-x-auto md:bottom-auto md:top-1/2 md:max-w-[40%] md:-translate-y-1/2', banner.side === 'right' ? 'md:right-16 lg:right-24' : 'md:left-16 lg:left-24')}>
-                      <p className="kv-hero-fonts kv-condensed text-[clamp(34px,5.2vw,76px)] uppercase leading-[0.95]">
+                      <p className="kv-hero-fonts kv-condensed text-[clamp(38px,6vw,92px)] uppercase leading-[0.95]">
                         <span className="block text-ds-signal">{banner.title.trim().split(/\s+/)[0]}</span>
                         <span className="block">{banner.title.trim().split(/\s+/).slice(1).join(' ')}</span>
                       </p>
