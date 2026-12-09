@@ -360,7 +360,7 @@ export function NavbarMega({ links, isActive, collectionsActive }: NavbarMegaPro
   }, [pinned, close]);
 
   const TRIGGER =
-    'group/nav kv-condensed relative flex h-full items-center gap-1 whitespace-nowrap text-[16px] tracking-[0.06em] text-[#0A0A0A] xl:text-[18px] 2xl:text-[19px]';
+    'group/nav kv-condensed relative flex h-full items-center gap-1 whitespace-nowrap text-[18px] tracking-[0.06em] text-[#0A0A0A] min-[1100px]:text-[20px] xl:text-[22px] 2xl:text-[24px]';
 
   /** Red underline that grows from the left on hover / focus; held open for the current page and the open panel. */
   const underline = (on: boolean) => (
@@ -386,7 +386,7 @@ export function NavbarMega({ links, isActive, collectionsActive }: NavbarMegaPro
         if (e.key === 'Escape') close();
       }}
     >
-      <ul className="flex h-full items-center gap-2 min-[1100px]:gap-4 xl:gap-6 2xl:gap-6">
+      <ul className="flex h-full items-center gap-2 min-[1100px]:gap-4 xl:gap-7 2xl:gap-8">
         {links.map((link) => {
           if (link.key === 'collections') {
             const isOpen = open === 'collections';
@@ -400,7 +400,7 @@ export function NavbarMega({ links, isActive, collectionsActive }: NavbarMegaPro
                   className={TRIGGER}
                 >
                   Collections
-                  <ChevronDown className={cn('h-4 w-4 transition-transform duration-200', isOpen && 'rotate-180')} aria-hidden="true" />
+                  <ChevronDown className={cn('h-5 w-5 transition-transform duration-200', isOpen && 'rotate-180')} aria-hidden="true" />
                   {underline(collectionsActive || isOpen)}
                 </button>
               </li>
@@ -426,7 +426,7 @@ export function NavbarMega({ links, isActive, collectionsActive }: NavbarMegaPro
                 className={TRIGGER}
               >
                 {link.label}
-                {panelKey && <ChevronDown className={cn('h-4 w-4 transition-transform duration-200', isOpen && 'rotate-180')} aria-hidden="true" />}
+                {panelKey && <ChevronDown className={cn('h-5 w-5 transition-transform duration-200', isOpen && 'rotate-180')} aria-hidden="true" />}
                 {underline(active || isOpen)}
               </Link>
             </li>
