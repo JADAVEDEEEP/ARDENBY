@@ -1,8 +1,9 @@
 import './globals.css';
+import './design-system.css';
 
 import type { Metadata } from 'next';
 
-import { inter, oswald } from './fonts';
+import { instrument, anybody } from './fonts';
 
 import { Providers } from '@/components/providers';
 
@@ -73,7 +74,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={`${inter.variable} ${oswald.variable}`}>
+    <html lang="en" className={`${instrument.variable} ${anybody.variable}`}>
       <body className="bg-white font-sans text-[#0A0A0A]">
         <Providers>
           <SiteShell>{children}</SiteShell>

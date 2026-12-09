@@ -1,0 +1,232 @@
+/* =========================================================================================================
+   KOVENIK DESIGN SYSTEM v3 "fresh" (2026-12-09)  -  loaded AFTER globals.css, so it wins the cascade.
+   Tokens first (new names: --ds-*), then the legacy names re-pointed at them, then base type + motion helpers.
+   Rules: animate transform + opacity only. 150ms press / 220ms hover / 360ms reveal / 700ms hero. Reduced motion = none.
+   ========================================================================================================= */
+
+:root {
+  /* ---- Colour ----------------------------------------------------------------------------------------
+     Ink + bone + concrete carry the site; signal red is the ONLY accent (CTAs, sale, active, focus).
+     Contrast: ink on bone 17:1, stone on bone 5.9:1, white on signal 4.9:1 (AA), bone on ink 17:1.        */
+  --ds-ink: #0F0F10;          /* text, dark sections, primary buttons */
+  --ds-ink-2: #1B1B1D;        /* raised surface on dark */
+  --ds-bone: #F3F1EC;         /* page background (warm, not white) */
+  --ds-paper: #FFFFFF;        /* cards, inputs, drawers */
+  --ds-concrete: #E2DFD8;     /* fills, skeletons, dividers on bone */
+  --ds-stone: #5C5A55;        /* secondary text (on bone / paper only) */
+  --ds-mist: #A9A6A0;         /* secondary text on ink (7.7:1) */
+  --ds-line: #D7D4CC;         /* hairlines on bone/paper */
+  --ds-line-dark: #2C2C2F;    /* hairlines on ink */
+  --ds-signal: #D92B14;       /* accent */
+  --ds-signal-hover: #B8200C; /* accent pressed / hover */
+  --ds-signal-bright: #FF4A2B;/* accent on dark backgrounds only (large type, icons) */
+  --ds-ok: #1F7A4D;
+  --ds-warn: #B7791F;
+
+  /* ---- Typography -------------------------------------------------------------------------------------
+     Display = Anybody (narrow + heavy via font-stretch), body = Instrument Sans. Fluid sizes, 390 -> 1440. */
+  --ds-font-display: var(--font-display), Impact, "Arial Narrow", sans-serif;
+  --ds-font-body: var(--font-inter), system-ui, -apple-system, "Segoe UI", sans-serif;
+  --ds-fs-hero: clamp(3.5rem, 1.2rem + 11vw, 11rem);   /* 56px -> 176px */
+  --ds-fs-h1: clamp(2.5rem, 1.4rem + 4.6vw, 5.5rem);   /* 40 -> 88 */
+  --ds-fs-h2: clamp(1.875rem, 1.2rem + 2.8vw, 3.5rem); /* 30 -> 56 */
+  --ds-fs-h3: clamp(1.25rem, 1.05rem + 0.9vw, 1.75rem);/* 20 -> 28 */
+  --ds-fs-body: 1rem;
+  --ds-fs-small: 0.875rem;
+  --ds-fs-label: 0.75rem;                              /* eyebrow / tags, uppercase + tracking */
+  --ds-stretch-display: 72%;
+  --ds-lh-display: 0.92;
+  --ds-lh-body: 1.55;
+  --ds-track-label: 0.14em;
+
+  /* ---- Spacing (4px base) + layout ------------------------------------------------------------------- */
+  --ds-1: 4px;  --ds-2: 8px;  --ds-3: 12px; --ds-4: 16px; --ds-5: 24px;
+  --ds-6: 32px; --ds-7: 48px; --ds-8: 64px; --ds-9: 96px; --ds-10: 144px;
+  --ds-gutter: clamp(16px, 4vw, 48px);
+  --ds-max: 1440px;
+  --ds-section: clamp(64px, 9vw, 144px);               /* vertical rhythm between sections */
+
+  /* ---- Radius: nearly square, streetwear. Pills only for tiny tags. ---------------------------------- */
+  --ds-r-0: 0px;  --ds-r-1: 2px;  --ds-r-2: 4px;  --ds-r-3: 8px;  --ds-r-pill: 999px;
+
+  /* ---- Shadow: hard + short for lift, one soft one for overlays ------------------------------------- */
+  --ds-sh-1: 0 1px 0 rgba(15, 15, 16, 0.06);
+  --ds-sh-2: 0 10px 24px -12px rgba(15, 15, 16, 0.28);
+  --ds-sh-3: 0 24px 48px -20px rgba(15, 15, 16, 0.45);
+  --ds-sh-hard: 4px 4px 0 var(--ds-ink);               /* offset "sticker" shadow for hover on cards / CTAs */
+
+  /* ---- Motion ----------------------------------------------------------------------------------------- */
+  --ds-ease: cubic-bezier(0.22, 1, 0.36, 1);           /* out-expo-ish: default for entrances + hovers */
+  --ds-ease-io: cubic-bezier(0.65, 0, 0.35, 1);        /* on-screen moves (drawer, marquee) */
+  --ds-t-press: 150ms;
+  --ds-t-hover: 220ms;
+  --ds-t-reveal: 360ms;
+  --ds-t-hero: 700ms;
+  --ds-stagger: 60ms;
+  --ds-focus: 0 0 0 2px var(--ds-bone), 0 0 0 4px var(--ds-signal);
+
+  /* ---- Legacy token names re-pointed at the new system (old components pick these up automatically) --- */
+  --black: var(--ds-ink);
+  --grey: var(--ds-stone);
+  --line: var(--ds-line);
+  --red: var(--ds-signal);
+  --grey-50: var(--ds-concrete);
+  --grey-200: var(--ds-line);
+  --grey-400: var(--ds-stone);
+  --grey-800: var(--ds-stone);
+  --r-sm: var(--ds-r-1);
+  --r-md: var(--ds-r-2);
+  --r-lg: var(--ds-r-3);
+  --r-pill: var(--ds-r-pill);
+  --ease: var(--ds-ease);
+  --dur: var(--ds-t-hover);
+  --dur-slow: var(--ds-t-reveal);
+  --shadow-soft: var(--ds-sh-2);
+  --shadow-lift: var(--ds-sh-3);
+  --focus-ring: 0 0 0 3px rgba(217, 43, 20, 0.35);
+}
+
+/* ---------- Base ---------- */
+html { background: var(--ds-bone); -webkit-text-size-adjust: 100%; }
+body {
+  background: var(--ds-bone);
+  color: var(--ds-ink);
+  font-family: var(--ds-font-body);
+  font-size: var(--ds-fs-body);
+  line-height: var(--ds-lh-body);
+  font-optical-sizing: auto;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+.kv-site { background: var(--ds-bone); color: var(--ds-ink); font-family: var(--ds-font-body); }
+.kv-site ::selection { background: var(--ds-signal); color: #fff; }
+:focus-visible { outline: none; box-shadow: var(--ds-focus); border-radius: var(--ds-r-1); }
+
+/* Headings: narrow, heavy, uppercase, tight. Body copy never uses the display face. */
+h1, h2, h3, .ds-display {
+  font-family: var(--ds-font-display);
+  font-weight: 800;
+  font-stretch: var(--ds-stretch-display);
+  text-transform: uppercase;
+  letter-spacing: -0.005em;
+  line-height: var(--ds-lh-display);
+  text-wrap: balance;
+}
+h1 { font-size: var(--ds-fs-h1); }
+h2 { font-size: var(--ds-fs-h2); }
+h3 { font-size: var(--ds-fs-h3); line-height: 1; }
+.kv-condensed { font-family: var(--ds-font-display); font-weight: 800; font-stretch: var(--ds-stretch-display); text-transform: uppercase; line-height: var(--ds-lh-display); }
+
+/* ---------- Type helpers ---------- */
+.ds-hero-type { font-family: var(--ds-font-display); font-weight: 900; font-stretch: 62%; text-transform: uppercase; font-size: var(--ds-fs-hero); line-height: 0.86; letter-spacing: -0.01em; }
+.ds-wide { font-family: var(--ds-font-display); font-weight: 800; font-stretch: 125%; text-transform: uppercase; letter-spacing: 0; line-height: 1; }
+.ds-eyebrow { font-family: var(--ds-font-body); font-size: var(--ds-fs-label); font-weight: 600; letter-spacing: var(--ds-track-label); text-transform: uppercase; color: var(--ds-stone); }
+.ds-eyebrow--signal { color: var(--ds-signal); }
+.ds-outline { color: transparent; -webkit-text-stroke: 1.5px currentColor; }
+.ds-num { font-variant-numeric: tabular-nums; }
+
+/* ---------- Layout helpers ---------- */
+.ds-container { width: 100%; max-width: var(--ds-max); margin-inline: auto; padding-inline: var(--ds-gutter); }
+.ds-section { padding-block: var(--ds-section); }
+.ds-dark { background: var(--ds-ink); color: var(--ds-bone); --grey: var(--ds-mist); }
+.ds-dark .ds-eyebrow { color: var(--ds-mist); }
+
+/* ---------- Surfaces ---------- */
+.ds-card { background: var(--ds-paper); border: 1px solid var(--ds-line); border-radius: var(--ds-r-2); }
+.ds-hairline { border-color: var(--ds-line); }
+
+/* ---------- Buttons (opt-in: add .ds-btn + a variant; transform/opacity only for motion) ---------- */
+.ds-btn {
+  position: relative; isolation: isolate; overflow: hidden;
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--ds-2);
+  min-height: 48px; padding: 0 var(--ds-5);
+  font-family: var(--ds-font-body); font-size: var(--ds-fs-small); font-weight: 700;
+  letter-spacing: 0.08em; text-transform: uppercase; text-decoration: none;
+  border: 1.5px solid var(--ds-ink); border-radius: var(--ds-r-1);
+  background: var(--ds-ink); color: var(--ds-bone);
+  transition: transform var(--ds-t-press) var(--ds-ease), color var(--ds-t-hover) var(--ds-ease), border-color var(--ds-t-hover) var(--ds-ease);
+  -webkit-tap-highlight-color: transparent; touch-action: manipulation;
+}
+/* Fill sweeps in from below on a pseudo element: transform only. */
+.ds-btn::before {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background: var(--ds-signal); transform: translateY(101%);
+  transition: transform var(--ds-t-hover) var(--ds-ease);
+}
+.ds-btn:hover::before, .ds-btn:focus-visible::before { transform: translateY(0); }
+.ds-btn:hover { border-color: var(--ds-signal); color: #fff; }
+.ds-btn:active { transform: scale(0.97); }
+.ds-btn--signal { background: var(--ds-signal); border-color: var(--ds-signal); color: #fff; }
+.ds-btn--signal::before { background: var(--ds-ink); }
+.ds-btn--signal:hover { border-color: var(--ds-ink); }
+.ds-btn--ghost { background: transparent; color: var(--ds-ink); }
+.ds-btn--ghost:hover { color: #fff; border-color: var(--ds-ink); }
+.ds-btn--ghost::before { background: var(--ds-ink); }
+.ds-dark .ds-btn--ghost { color: var(--ds-bone); border-color: var(--ds-bone); }
+.ds-dark .ds-btn--ghost::before { background: var(--ds-bone); }
+.ds-dark .ds-btn--ghost:hover { color: var(--ds-ink); border-color: var(--ds-bone); }
+.ds-btn[disabled], .ds-btn[aria-disabled="true"] { opacity: 0.45; pointer-events: none; }
+
+/* ---------- Interaction helpers (drop on any element) ---------- */
+.ds-press { transition: transform var(--ds-t-press) var(--ds-ease); touch-action: manipulation; }
+.ds-press:active { transform: scale(0.97); }
+
+.ds-lift { transition: transform var(--ds-t-hover) var(--ds-ease), box-shadow var(--ds-t-hover) var(--ds-ease); }
+@media (hover: hover) { .ds-lift:hover { transform: translate(-2px, -2px); box-shadow: var(--ds-sh-hard); } }
+
+.ds-underline { position: relative; text-decoration: none; }
+.ds-underline::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: -3px; height: 2px; background: currentColor;
+  transform: scaleX(0); transform-origin: right; transition: transform var(--ds-t-hover) var(--ds-ease);
+}
+@media (hover: hover) { .ds-underline:hover::after { transform: scaleX(1); transform-origin: left; } }
+.ds-underline:focus-visible::after, .ds-underline[aria-current="page"]::after { transform: scaleX(1); transform-origin: left; }
+
+/* Image zoom on parent hover: the img sits inside an overflow-hidden frame. */
+.ds-zoom { overflow: hidden; }
+.ds-zoom > img, .ds-zoom > picture > img { transition: transform 360ms var(--ds-ease); will-change: auto; }
+@media (hover: hover) { .ds-zoom:hover > img, .ds-zoom:hover > picture > img { transform: scale(1.05); } }
+
+/* ---------- Entrances / scroll reveal ----------
+   .ds-in      : plays on mount (page enter, hero). Stagger with style="--i:n".
+   .ds-reveal  : hidden until JS adds .is-in (IntersectionObserver in Phase 2). No-JS safe: only hidden when html.js is set. */
+@keyframes ds-rise { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+@keyframes ds-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes ds-mask-up { from { transform: translateY(105%); } to { transform: none; } }
+@keyframes ds-scale-in { from { opacity: 0; transform: scale(1.06); } to { opacity: 1; transform: none; } }
+.ds-in { animation: ds-rise var(--ds-t-reveal) var(--ds-ease) both; animation-delay: calc(var(--i, 0) * var(--ds-stagger)); }
+.ds-page { animation: ds-fade var(--ds-t-reveal) var(--ds-ease) both; }
+html.js .ds-reveal { opacity: 0; transform: translateY(16px); transition: opacity var(--ds-t-reveal) var(--ds-ease), transform var(--ds-t-reveal) var(--ds-ease); transition-delay: calc(var(--i, 0) * var(--ds-stagger)); }
+html.js .ds-reveal.is-in { opacity: 1; transform: none; }
+/* Hero headline lines: each line sits in .ds-mask (overflow hidden) and its child slides up. */
+.ds-mask { display: block; overflow: hidden; }
+.ds-mask > * { display: block; animation: ds-mask-up var(--ds-t-hero) var(--ds-ease) both; animation-delay: calc(var(--i, 0) * 90ms); }
+.ds-hero-img { animation: ds-scale-in var(--ds-t-hero) var(--ds-ease) both; }
+
+/* Marquee: one transform loop, pause on hover. */
+@keyframes ds-marquee { to { transform: translateX(-50%); } }
+.ds-marquee { overflow: hidden; }
+.ds-marquee-track { display: flex; width: max-content; animation: ds-marquee 28s linear infinite; }
+.ds-marquee:hover .ds-marquee-track { animation-play-state: paused; }
+
+/* Skeleton: a pseudo-element sweeps across (transform only) so there is no repaint of the box itself. */
+.ds-skeleton { position: relative; overflow: hidden; background: var(--ds-concrete); border-radius: var(--ds-r-1); }
+.ds-skeleton::after {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.55), transparent);
+  transform: translateX(-100%); animation: ds-shimmer 1.2s var(--ds-ease-io) infinite;
+}
+@keyframes ds-shimmer { to { transform: translateX(100%); } }
+
+/* Drawer / sheet / overlay states (Phase 2 wires the classes): slide on transform, fade scrim on opacity. */
+.ds-scrim { opacity: 0; pointer-events: none; background: rgba(15, 15, 16, 0.55); transition: opacity var(--ds-t-reveal) var(--ds-ease); }
+.ds-scrim[data-open="true"] { opacity: 1; pointer-events: auto; }
+.ds-drawer-x { transform: translateX(-100%); transition: transform var(--ds-t-reveal) var(--ds-ease-io); }
+.ds-drawer-x[data-open="true"] { transform: none; }
+
+/* ---------- Reduced motion: no movement, instant state changes ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+  html.js .ds-reveal { opacity: 1; transform: none; }
+  .ds-marquee-track { animation: none; }
+}
