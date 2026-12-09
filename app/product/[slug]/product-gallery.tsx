@@ -13,8 +13,8 @@ type ProductGalleryProps = {
 };
 
 const PILL =
-  'pointer-events-none absolute z-10 rounded-full bg-[#0A0A0A]/85 px-[10px] py-[4px] text-[13px] font-semibold uppercase leading-none tracking-[0.08em] text-white';
-const ROUND = 'rounded-[16px]';
+  'pointer-events-none absolute z-10 rounded-[2px] bg-ds-ink px-[10px] py-[5px] text-[13px] font-semibold uppercase leading-none tracking-[0.08em] text-white';
+const ROUND = 'rounded-[2px]';
 
 /**
  * Product gallery.
@@ -150,8 +150,8 @@ export function ProductGallery({ images, name, labels = [], onOpenFullscreen }: 
             {images.map((_, index) => (
               <span
                 key={index}
-                className={`h-1.5 rounded-full transition-all duration-300 motion-reduce:transition-none ${
-                  active === index ? 'w-5 bg-[#0A0A0A]' : 'w-1.5 bg-[#0A0A0A]/35'
+                className={`h-[3px] w-6 transition-colors duration-200 motion-reduce:transition-none ${
+                  active === index ? 'bg-ds-ink' : 'bg-ds-ink/35'
                 }`}
               />
             ))}

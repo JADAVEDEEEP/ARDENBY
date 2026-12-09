@@ -298,3 +298,22 @@ html.js .ds-reveal.is-in { opacity: 1; transform: none; }
 .kv-footer .kv-footer-cta, .kv-footer .kv-footer-cta:hover { color: #fff; }
 .kv-footer-outline { -webkit-text-stroke: 1.5px var(--ds-bone); }
 .kv-footer-marquee-track { animation: ds-marquee 36s linear infinite; }
+
+/* =========================================================================================================
+   SHOP + PRODUCT PAGES
+   ========================================================================================================= */
+/* Arbitrary large radii in the older markup fall in line with the near-square system. */
+.kv-site [class*="rounded-[16px]"], .kv-site [class*="rounded-[12px]"], .kv-site [class*="rounded-[24px]"], .kv-site [class*="rounded-2xl"], .kv-site [class*="rounded-3xl"] { border-radius: var(--ds-r-2); }
+.kv-site [class*="rounded-md"]:not([class*="rounded-full"]) { border-radius: var(--ds-r-1); }
+
+/* Product titles + prices */
+.kv-site main h1 { font-size: clamp(2rem, 1.2rem + 3vw, 4rem); }
+.kv-site article h3 { font-family: var(--ds-font-body); text-transform: none; font-stretch: 100%; font-weight: 700; letter-spacing: 0; line-height: 1.25; font-size: inherit; }
+
+/* Size chips + swatches: press feedback and a signal ring for the selected one */
+.kv-site button[aria-pressed="true"], .kv-site [role="radio"][aria-checked="true"] { border-color: var(--ds-ink); }
+.kv-site button:not(:disabled):active { transform: scale(0.98); }
+.kv-site button { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+
+/* Sticky mobile add-to-cart bar + filter bars sit on paper so they read over the bone page */
+.kv-site .kv-quick { background: var(--ds-paper); border-top-color: var(--ds-ink); }

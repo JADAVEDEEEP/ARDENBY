@@ -12,7 +12,7 @@ export type FilterChip = { key: string; label: string; remove: () => void };
 
 export function Breadcrumb({ current }: { current: string }) {
   return (
-    <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-[13px] text-[#E5E5E5]">
+    <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-[13px] text-ds-stone">
       <Link href="/" className="hover:text-[var(--ink)]">
         Home
       </Link>
@@ -23,7 +23,7 @@ export function Breadcrumb({ current }: { current: string }) {
       {current.trim() && (
         <>
           <span aria-hidden>/</span>
-          <span aria-current="page" className="text-[#E5E5E5]">
+          <span aria-current="page" className="text-ds-ink">
             {current}
           </span>
         </>

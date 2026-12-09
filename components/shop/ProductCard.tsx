@@ -232,8 +232,8 @@ export function ProductCard({
   const hasSecond = images.length > 1;
 
   return (
-    <article className="group relative flex h-full min-w-0 flex-col transition-transform duration-200 ease-out motion-reduce:transition-none md:hover:-translate-y-0.5">
-      <div className="relative aspect-[3/4] overflow-hidden rounded-lg bg-[var(--ivory-2)] transition-shadow duration-200 group-hover:shadow-[0_12px_28px_rgba(10,10,10,0.14)] motion-reduce:transition-none">
+    <article className="group relative flex h-full min-w-0 flex-col transition-transform duration-200 ease-out motion-reduce:transition-none md:hover:-translate-y-1">
+      <div className="relative aspect-[3/4] overflow-hidden rounded-[2px] bg-ds-concrete motion-reduce:transition-none">
         <Link href={href} aria-label={product.name} className="absolute inset-0 block">
           {images[0] && (
             <Image
