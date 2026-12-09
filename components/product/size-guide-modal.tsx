@@ -59,7 +59,7 @@ function Tee({ oversized }: { oversized: boolean }) {
       <path d="M78 36 Q100 56 122 36" fill="none" stroke="#111" strokeWidth="5" strokeLinecap="round" />
       <text x="100" y="108" textAnchor="middle" fontSize="11" fontWeight="800" fill="#fff" letterSpacing="1.5">KOVENIK</text>
       {/* chest span marker */}
-      <line x1={oversized ? 52 : 62} y1="148" x2={oversized ? 148 : 138} y2="148" stroke="#D5001C" strokeWidth="1.5" strokeDasharray="4 3" />
+      <line x1={oversized ? 52 : 62} y1="148" x2={oversized ? 148 : 138} y2="148" stroke="var(--ds-signal)" strokeWidth="1.5" strokeDasharray="4 3" />
     </svg>
   );
 }

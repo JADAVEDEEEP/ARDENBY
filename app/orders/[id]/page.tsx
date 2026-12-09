@@ -125,7 +125,7 @@ function OrderDetailPageView() {
       <div className="mx-auto max-w-6xl">
         <Link
           href="/profile?section=orders"
-          className="inline-flex min-h-[44px] items-center gap-2 text-[14px] font-semibold uppercase tracking-[0.12em] text-[#6B6B6B] transition-colors hover:text-[#D5001C]"
+          className="inline-flex min-h-[44px] items-center gap-2 text-[14px] font-semibold uppercase tracking-[0.12em] text-[#6B6B6B] transition-colors hover:text-ds-signal"
         >
           <ArrowLeft className="h-4 w-4" aria-hidden />
           Back to my orders
@@ -133,13 +133,13 @@ function OrderDetailPageView() {
 
         {loading && (
           <div className="flex justify-center py-24">
-            <Loader2 className="h-6 w-6 animate-spin text-[#D5001C]" />
+            <Loader2 className="h-6 w-6 animate-spin text-ds-signal" />
           </div>
         )}
 
         {!loading && error && (
           <div className={`${PANEL} mt-8 text-center`}>
-            <Package className="mx-auto h-8 w-8 text-[#D5001C]" strokeWidth={1.4} />
+            <Package className="mx-auto h-8 w-8 text-ds-signal" strokeWidth={1.4} />
             <p className="mt-4 text-[16px] text-[#6B6B6B]">{error}</p>
             <Link href="/profile?section=orders" className="kv-btn-ghost mt-6">
               View my orders
@@ -200,7 +200,7 @@ function OrderDetailPageView() {
                           </p>
                           <p className="mt-1 text-[15px] tabular-nums text-[#6B6B6B]">{formatINR(Number(item.unit_price))} each</p>
                           {(item.cancelled_quantity ?? 0) > 0 && (
-                            <p className="mt-1 text-[14px] font-semibold text-[#D5001C]">{item.cancelled_quantity} cancelled</p>
+                            <p className="mt-1 text-[14px] font-semibold text-ds-signal">{item.cancelled_quantity} cancelled</p>
                           )}
                           {(item.returned_quantity ?? 0) > 0 && (
                             <p className="mt-1 text-[14px] font-semibold text-[#8A540C]">{item.returned_quantity} in a return</p>
@@ -225,7 +225,7 @@ function OrderDetailPageView() {
                     {Number(order.discount_amount) > 0 && (
                       <div className={row}>
                         <dt className="text-[#6B6B6B]">Discount{order.coupon_code ? ` (${order.coupon_code})` : ''}</dt>
-                        <dd className="tabular-nums text-[#D5001C]">−{formatINR(Number(order.discount_amount))}</dd>
+                        <dd className="tabular-nums text-ds-signal">−{formatINR(Number(order.discount_amount))}</dd>
                       </div>
                     )}
                     <div className={row}>

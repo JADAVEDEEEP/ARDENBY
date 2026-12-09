@@ -43,7 +43,7 @@ export function MembershipSection() {
     void load();
   }, [load]);
 
-  if (error) return <p className="text-[15px] text-[#D5001C]">{error}</p>;
+  if (error) return <p className="text-[15px] text-ds-signal">{error}</p>;
   if (!data) {
     return (
       <div className="flex items-center gap-2 text-[14px] text-[#6B6B6B]">
@@ -68,7 +68,7 @@ export function MembershipSection() {
           action={
             <Link
               href="/membership"
-              className="inline-flex min-h-[44px] items-center rounded-md bg-[#D5001C] px-6 text-[13px] font-bold uppercase tracking-[0.14em] text-white hover:brightness-90"
+              className="inline-flex min-h-[44px] items-center rounded-md bg-ds-signal px-6 text-[13px] font-bold uppercase tracking-[0.14em] text-white hover:brightness-90"
             >
               Join now
             </Link>
@@ -122,7 +122,7 @@ export function MembershipSection() {
             {!queued && (
               <Link
                 href="/membership"
-                className="inline-flex min-h-[44px] items-center rounded-md bg-[#0A0A0A] px-6 text-[13px] font-bold uppercase tracking-[0.14em] text-white hover:bg-[#D5001C]"
+                className="inline-flex min-h-[44px] items-center rounded-md bg-[#0A0A0A] px-6 text-[13px] font-bold uppercase tracking-[0.14em] text-white hover:bg-ds-signal"
               >
                 Renew
               </Link>

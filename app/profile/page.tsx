@@ -112,7 +112,7 @@ function ProfilePageView() {
     <div className="flex flex-wrap gap-2">
       {isMember && (
         <span className="kv-pill">
-          <Star className="h-4 w-4 fill-[#D5001C] text-[#D5001C]" strokeWidth={1.7} /> Inner Circle Member
+          <Star className="h-4 w-4 fill-ds-signal text-ds-signal" strokeWidth={1.7} /> Inner Circle Member
         </span>
       )}
       {verified && (
@@ -145,7 +145,7 @@ function ProfilePageView() {
               active ? 'bg-[#E5E5E5] font-bold text-[#0A0A0A]' : 'font-medium text-[#6B6B6B] hover:bg-[#E5E5E5]'
             }`}
           >
-            {active && <span className="absolute inset-y-0 left-0 w-[3px] bg-[#D5001C]" aria-hidden />}
+            {active && <span className="absolute inset-y-0 left-0 w-[3px] bg-ds-signal" aria-hidden />}
             <Icon className="h-[18px] w-[18px] shrink-0" strokeWidth={1.7} />
             <span className="flex-1 truncate">{item.label}</span>
             {count !== null && count > 0 &&
@@ -179,7 +179,7 @@ function ProfilePageView() {
                 </span>
                 <div className="relative grid min-h-[280px] grid-cols-[1fr_auto] items-center gap-8 px-12 py-8">
                   <div className="min-w-0">
-                    <p className="text-[16px] font-bold text-[#D5001C]">My Account</p>
+                    <p className="text-[16px] font-bold text-ds-signal">My Account</p>
                     <h1 className="kv-display mt-2 text-[44px] xl:text-[52px]">Welcome back, {profile.displayName}</h1>
                     <p className="mt-4 max-w-xl text-[17px] leading-7 text-[#6B6B6B]">
                       {isMember ? 'Your orders, saved pieces and Inner Circle privileges — all in one place.' : 'Your orders, saved pieces and account — all in one place.'}
@@ -194,7 +194,7 @@ function ProfilePageView() {
               <div className="rounded bg-[#0A0A0A] p-6 text-white lg:hidden">
                 <div className="flex items-start justify-between gap-4">
                   <p className="text-[15px] text-[#E5E5E5]">Welcome back</p>
-                  {isMember && <span className="text-[13px] font-bold tracking-[0.08em] text-[#D5001C]">INNER CIRCLE</span>}
+                  {isMember && <span className="text-[13px] font-bold tracking-[0.08em] text-ds-signal">INNER CIRCLE</span>}
                 </div>
                 <h1 className="mt-1 text-[32px] font-bold uppercase leading-[1.1]" style={SERIF_STYLE}>
                   {profile.displayName}
@@ -233,7 +233,7 @@ function ProfilePageView() {
                 <h1 className="kv-display text-[40px]">My Account</h1>
                 {isMember && (
                   <span className="kv-pill !bg-[#0A0A0A] !text-white">
-                    <Star className="h-4 w-4 fill-[#D5001C] text-[#D5001C]" strokeWidth={1.7} /> Inner Circle Member
+                    <Star className="h-4 w-4 fill-ds-signal text-ds-signal" strokeWidth={1.7} /> Inner Circle Member
                   </span>
                 )}
               </div>
@@ -264,7 +264,7 @@ function ProfilePageView() {
                 <button
                   type="button"
                   onClick={profile.logout}
-                  className="flex min-h-[48px] w-full items-center gap-4 px-4 text-[16px] font-semibold text-[#D5001C]"
+                  className="flex min-h-[48px] w-full items-center gap-4 px-4 text-[16px] font-semibold text-ds-signal"
                 >
                   <LogOut className="h-[18px] w-[18px]" strokeWidth={1.7} /> Log out
                 </button>
@@ -279,7 +279,7 @@ function ProfilePageView() {
               <div className="rounded-md border border-[#E5E5E5] bg-white p-4">
                 <div className="flex items-center gap-4 border-b border-[#E5E5E5] px-1 pb-4">
                   <span
-                    className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border-2 border-[#D5001C] bg-white text-[18px] font-bold text-[#0A0A0A]"
+                    className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border-2 border-ds-signal bg-white text-[18px] font-bold text-[#0A0A0A]"
                     style={SERIF_STYLE}
                   >
                     {profile.initial}
@@ -297,7 +297,7 @@ function ProfilePageView() {
                 <button
                   type="button"
                   onClick={profile.logout}
-                  className="flex min-h-[48px] w-full items-center gap-4 rounded-md px-4 text-[16px] font-semibold text-[#D5001C] transition hover:bg-[#E5E5E5]"
+                  className="flex min-h-[48px] w-full items-center gap-4 rounded-md px-4 text-[16px] font-semibold text-ds-signal transition hover:bg-[#E5E5E5]"
                 >
                   <LogOut className="h-[18px] w-[18px]" strokeWidth={1.7} />
                   Log out

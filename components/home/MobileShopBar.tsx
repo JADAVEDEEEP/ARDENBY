@@ -22,7 +22,7 @@ export function MobileShopBar({ variant = 'dark' }: { variant?: 'dark' | 'silver
   const silver = variant === 'silver';
   const idle = silver ? 'text-white/90 hover:text-white' : 'text-kv-sub hover:text-kv-ink';
   const activeCls = silver
-    ? 'bg-[#D5001C] text-white'
+    ? 'bg-ds-signal text-white'
     : 'text-kv-ink';
   const cartOpen = useCartStore((s) => s.isOpen);
   const cartCount = useCartStore((s) => getCartCount(s.items));
@@ -36,7 +36,7 @@ export function MobileShopBar({ variant = 'dark' }: { variant?: 'dark' | 'silver
 
   const badge = (count: number) =>
     mounted && count > 0 ? (
-      <span className="absolute right-2 top-1 flex h-4 min-w-[16px] items-center justify-center rounded-full bg-[#D5001C] px-1 text-[13px] font-bold leading-none text-white">
+      <span className="absolute right-2 top-1 flex h-4 min-w-[16px] items-center justify-center rounded-full bg-ds-signal px-1 text-[13px] font-bold leading-none text-white">
         {count}
       </span>
     ) : null;

@@ -263,7 +263,7 @@ export function NavbarMobileDrawer({
                 <button
                   type="button"
                   onClick={openProfile}
-                  className="flex min-h-[48px] items-center gap-2 text-[16px] font-bold text-[#0A0A0A] hover:text-[#D5001C]"
+                  className="flex min-h-[48px] items-center gap-2 text-[16px] font-bold text-[#0A0A0A] hover:text-ds-signal"
                 >
                   Hi, {firstName}
                   <User className="h-6 w-6" aria-hidden="true" />
@@ -272,7 +272,7 @@ export function NavbarMobileDrawer({
                 <button
                   type="button"
                   onClick={openProfile}
-                  className="kv-fill min-h-[48px] border-[1.5px] border-[#0A0A0A] px-6 text-[15px] font-bold text-[#0A0A0A] hover:border-[#D5001C]"
+                  className="kv-fill min-h-[48px] border-[1.5px] border-[#0A0A0A] px-6 text-[15px] font-bold text-[#0A0A0A] hover:border-ds-signal"
                 >
                   LOG IN / REGISTER
                 </button>
@@ -283,7 +283,7 @@ export function NavbarMobileDrawer({
                 data-autofocus
                 onClick={close}
                 aria-label="Close menu"
-                className="absolute right-3 top-3 flex h-11 w-11 items-center justify-center text-[#0A0A0A] hover:text-[#D5001C]"
+                className="absolute right-3 top-3 flex h-11 w-11 items-center justify-center text-[#0A0A0A] hover:text-ds-signal"
               >
                 <X className="h-7 w-7" strokeWidth={1.8} />
               </button>

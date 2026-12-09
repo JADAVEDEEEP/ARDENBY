@@ -19,7 +19,7 @@
     --white: #FFFFFF;      /* page and card backgrounds, text on dark areas */
     --grey: #6B6B6B;       /* secondary text: 5.3:1 on white. Never as text on black (3.9:1): use white there. */
     --line: #E5E5E5;       /* borders, section fills, skeletons */
-    --red: #D5001C;        /* main buttons, sale tags, active states, small accents */
+    --red: var(--ds-signal);        /* main buttons, sale tags, active states, small accents */
 
     /* Older token names, mapped onto the palette above. */
     --grey-50: var(--line);
@@ -377,13 +377,13 @@
   --kv-body: #b8bdc4;
   --kv-head: #eef0f2;
   --kv-muted: #b0b5bc;
-  --kv-gold-1: #D5001C;
-  --kv-gold-2: #D5001C;
-  --kv-gold-3: #D5001C;
+  --kv-gold-1: var(--ds-signal);
+  --kv-gold-2: var(--ds-signal);
+  --kv-gold-3: var(--ds-signal);
   --kv-chrome: linear-gradient(180deg, #ffffff 0%, #dfe3e8 40%, #8a9098 55%, #f1f3f5 72%, #b4b9c0 100%);
   --kv-chrome-ring: conic-gradient(from 210deg, #fff, #5a5f67, #eff1f4, #34373c, #c7ccd2, #fff);
   --kv-glass: linear-gradient(160deg, rgba(255, 255, 255, 0.10), rgba(255, 255, 255, 0.02));
-  --kv-gold: linear-gradient(135deg, #D5001C 0%, #D5001C 55%, #D5001C 100%);
+  --kv-gold: linear-gradient(135deg, var(--ds-signal) 0%, var(--ds-signal) 55%, var(--ds-signal) 100%);
 }
 
 /* Chrome gradient text */
@@ -545,7 +545,7 @@
 
 /* /shop: no gold in the footer or newsletter (navbar gold badges/search icon stay). */
 .kv-shop-shell footer .gold-fill { background-image: var(--kv-chrome-metal) !important; color: #0A0A0A !important; }
-.kv-shop-shell footer [class*='text-[#D5001C]'] { color: #d2d2d7 !important; }
+.kv-shop-shell footer [class*='text-ds-signal'] { color: #d2d2d7 !important; }
 @keyframes kv-float {
   0%, 100% { transform: translateY(0); }
   50%      { transform: translateY(-2.5px); }
@@ -728,7 +728,7 @@ html[data-bar='off'] { --kv-top: 80px; }
 /* =========================================================
    KOVENIK account + wishlist system (kv-*)
    Flat and light: white page, #F5F5F5 panels, #E5E5E5 borders,
-   #111 buttons, red (#D5001C / #D5001C for small text) only for meaning.
+   #111 buttons, red (var(--ds-signal) / var(--ds-signal) for small text) only for meaning.
    ========================================================= */
 .kv-page { background-color: #ffffff; background-image: none; }
 .kv-display {
@@ -761,7 +761,7 @@ html[data-bar='off'] { --kv-top: 80px; }
 .kv-btn-primary:focus-visible, .kv-btn-ghost:focus-visible, .kv-btn-danger:focus-visible { outline: none; box-shadow: var(--focus-ring); }
 .kv-btn-primary:disabled, .kv-btn-ghost:disabled, .kv-btn-danger:disabled { opacity: .5; cursor: not-allowed; }
 .kv-btn-sm { min-height: var(--control-h); padding: 0 var(--s-3); font-size: 15px; }
-.kv-link-danger { color: #D5001C; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.kv-link-danger { color: var(--ds-signal); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
 .kv-label { font-size: 14px; font-weight: 600; color: #2A2A2A; }
 .kv-pill {
   display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 14px; border-radius: var(--r-pill);
@@ -797,7 +797,7 @@ textarea.kv-input { padding-top: var(--s-3); padding-bottom: var(--s-3); resize:
 }
 .kv-status[data-tone='dark'] { background: #0A0A0A; color: #ffffff; }
 .kv-status[data-tone='dashed'] { border-style: dashed; }
-.kv-status[data-tone='danger'] { border-color: #D5001C; color: #D5001C; }
+.kv-status[data-tone='danger'] { border-color: var(--ds-signal); color: var(--ds-signal); }
 .kv-status[data-tone='muted'] { border-color: #8A8A8A; color: #2A2A2A; }
 .kv-page :focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
 @media (prefers-reduced-motion: reduce) { .kv-page * { transition: none !important; } }
@@ -812,7 +812,7 @@ textarea.kv-input { padding-top: var(--s-3); padding-bottom: var(--s-3); resize:
   --ivory-2: #E5E5E5;
   --ink: #0A0A0A;
   --charcoal: #0A0A0A;
-  --gold: #D5001C;
+  --gold: var(--ds-signal);
   --line: #E5E5E5;
   --line-2: #E5E5E5;
   --muted: #6B6B6B;
@@ -1186,27 +1186,27 @@ a:hover > .kv-nav-link::after, a:focus-visible > .kv-nav-link::after {
 /* Every solid red / black button on the storefront gets the sweep, without touching each component:
    red fills sweep to black, black fills sweep to red. Skipped for positioned elements (would break their placement),
    disabled controls and checkout (kept quiet there). */
-.kv-site :is(a, button)[class*="bg-[#D5001C]"]:not([class*="absolute"]):not([class*="fixed"]):not(.kv-fill):not(:disabled):not(.ck-root *),
+.kv-site :is(a, button)[class*="bg-ds-signal"]:not([class*="absolute"]):not([class*="fixed"]):not(.kv-fill):not(:disabled):not(.ck-root *),
 .kv-site :is(a, button)[class*="bg-kv-gold"]:not([class*="absolute"]):not([class*="fixed"]):not(.kv-fill):not(:disabled):not(.ck-root *),
 .kv-site :is(a, button)[class*="bg-[#0A0A0A]"]:not([class*="absolute"]):not([class*="fixed"]):not(.kv-fill):not(:disabled):not(.ck-root *),
 .kv-site :is(a, button)[class*="bg-kv-ink"]:not([class*="absolute"]):not([class*="fixed"]):not(.kv-fill):not(:disabled):not(.ck-root *) {
   position: relative; isolation: isolate; overflow: hidden;
 }
-.kv-site :is(a, button):is([class*="bg-[#D5001C]"], [class*="bg-kv-gold"], [class*="bg-[#0A0A0A]"], [class*="bg-kv-ink"]):not([class*="absolute"]):not([class*="fixed"]):not(.kv-fill):not(:disabled):not(.ck-root *)::before {
+.kv-site :is(a, button):is([class*="bg-ds-signal"], [class*="bg-kv-gold"], [class*="bg-[#0A0A0A]"], [class*="bg-kv-ink"]):not([class*="absolute"]):not([class*="fixed"]):not(.kv-fill):not(:disabled):not(.ck-root *)::before {
   content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
   background: var(--red);
   transform: scaleX(0); transform-origin: right;
   transition: transform var(--dur-slow) var(--ease);
 }
-.kv-site :is(a, button):is([class*="bg-[#D5001C]"], [class*="bg-kv-gold"]):not([class*="absolute"]):not([class*="fixed"]):not(.kv-fill):not(:disabled):not(.ck-root *)::before {
+.kv-site :is(a, button):is([class*="bg-ds-signal"], [class*="bg-kv-gold"]):not([class*="absolute"]):not([class*="fixed"]):not(.kv-fill):not(:disabled):not(.ck-root *)::before {
   background: var(--black);
 }
-.kv-site :is(a, button):is([class*="bg-[#D5001C]"], [class*="bg-kv-gold"], [class*="bg-[#0A0A0A]"], [class*="bg-kv-ink"]):not([class*="absolute"]):not([class*="fixed"]):not(.kv-fill):not(:disabled):not(.ck-root *):hover::before {
+.kv-site :is(a, button):is([class*="bg-ds-signal"], [class*="bg-kv-gold"], [class*="bg-[#0A0A0A]"], [class*="bg-kv-ink"]):not([class*="absolute"]):not([class*="fixed"]):not(.kv-fill):not(:disabled):not(.ck-root *):hover::before {
   transform: scaleX(1); transform-origin: left;
 }
 /* Let the sweep do the work: hold the base fill instead of snapping to the hover fill. */
-.kv-site :is(a, button)[class*="bg-[#0A0A0A]"][class*="hover:bg-[#D5001C]"]:not([class*="absolute"]):not(:disabled):hover { background-color: var(--black) !important; }
-.kv-site :is(a, button)[class*="bg-[#D5001C]"][class*="hover:bg-[#0A0A0A]"]:not([class*="absolute"]):not(:disabled):hover { background-color: var(--red) !important; }
+.kv-site :is(a, button)[class*="bg-[#0A0A0A]"][class*="hover:bg-ds-signal"]:not([class*="absolute"]):not(:disabled):hover { background-color: var(--black) !important; }
+.kv-site :is(a, button)[class*="bg-ds-signal"][class*="hover:bg-[#0A0A0A]"]:not([class*="absolute"]):not(:disabled):hover { background-color: var(--red) !important; }
 
 /* ---------- Product cards ---------- */
 .kv-site article.group { transition: transform var(--dur) var(--ease); }

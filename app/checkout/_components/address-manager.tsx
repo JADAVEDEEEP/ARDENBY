@@ -50,7 +50,7 @@ function Field({
       <span className="text-[15px] font-semibold text-[#0A0A0A]">{label}</span>
       {children}
       {error && (
-        <span role="alert" className="flex items-center gap-2 text-[14px] font-medium text-[#D5001C]">
+        <span role="alert" className="flex items-center gap-2 text-[14px] font-medium text-ds-signal">
           <AlertCircle className="h-4 w-4 shrink-0" /> {error}
         </span>
       )}
@@ -251,7 +251,7 @@ function AddressModal({
                 type="checkbox"
                 checked={form.is_default}
                 onChange={(e) => set({ is_default: e.target.checked })}
-                className="h-5 w-5 accent-[#D5001C]"
+                className="h-5 w-5 accent-ds-signal"
               />
               Make this my default address
             </label>
@@ -259,7 +259,7 @@ function AddressModal({
             {error && (
               <div
                 role="alert"
-                className="flex items-start gap-2 rounded-md border border-[#D5001C] bg-white px-4 py-4 text-[15px] text-[#D5001C]"
+                className="flex items-start gap-2 rounded-md border border-ds-signal bg-white px-4 py-4 text-[15px] text-ds-signal"
               >
                 <AlertCircle className="mt-1 h-4 w-4 shrink-0" />
                 {error}
@@ -487,7 +487,7 @@ export function AddressManager({
         {error && (
           <div
             role="alert"
-            className="mb-4 flex flex-wrap items-center justify-between gap-4 rounded-lg border border-[#D5001C] bg-white px-4 py-4 text-[14px] font-medium text-[#D5001C]"
+            className="mb-4 flex flex-wrap items-center justify-between gap-4 rounded-lg border border-ds-signal bg-white px-4 py-4 text-[14px] font-medium text-ds-signal"
           >
             <span className="flex items-center gap-2">
               <AlertCircle className="h-4 w-4 shrink-0" />

@@ -119,7 +119,7 @@ export function TrackingTimeline({ order }: { order: Pick<OrderDetail, 'status' 
               )}
               <span
                 className={`relative z-10 flex h-[28px] w-[28px] items-center justify-center rounded-full border-2 bg-white ${
-                  isCurrent ? 'border-[#D5001C] ring-4 ring-[#D5001C]/20' : done ? 'border-[#0A0A0A] bg-[#0A0A0A]' : 'border-[#6B6B6B]'
+                  isCurrent ? 'border-ds-signal ring-4 ring-ds-signal/20' : done ? 'border-[#0A0A0A] bg-[#0A0A0A]' : 'border-[#6B6B6B]'
                 }`}
               >
                 {reached && <Check className={`h-4 w-4 ${done ? 'text-white' : 'text-[#0A0A0A]'}`} strokeWidth={3} />}
@@ -148,7 +148,7 @@ export function TrackingTimeline({ order }: { order: Pick<OrderDetail, 'status' 
               )}
               <span
                 className={`relative z-10 flex h-[28px] w-[28px] shrink-0 items-center justify-center rounded-full border-2 bg-white ${
-                  isCurrent ? 'border-[#D5001C] ring-4 ring-[#D5001C]/20' : done ? 'border-[#0A0A0A] bg-[#0A0A0A]' : 'border-[#6B6B6B]'
+                  isCurrent ? 'border-ds-signal ring-4 ring-ds-signal/20' : done ? 'border-[#0A0A0A] bg-[#0A0A0A]' : 'border-[#6B6B6B]'
                 }`}
               >
                 {reached && <Check className={`h-4 w-4 ${done ? 'text-white' : 'text-[#0A0A0A]'}`} strokeWidth={3} />}
@@ -156,7 +156,7 @@ export function TrackingTimeline({ order }: { order: Pick<OrderDetail, 'status' 
               <span className="min-w-0 pt-1">
                 <span className={`block text-[16px] ${reached ? 'font-bold text-[#0A0A0A]' : 'text-[#6B6B6B]'}`}>
                   {step}
-                  {isCurrent && <span className="ml-2 text-[14px] font-semibold text-[#D5001C]">Current</span>}
+                  {isCurrent && <span className="ml-2 text-[14px] font-semibold text-ds-signal">Current</span>}
                 </span>
                 {dateFor(i) && <span className="block text-[14px] text-[#6B6B6B]">{dateFor(i)}</span>}
               </span>

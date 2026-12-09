@@ -35,7 +35,7 @@ const desktopLinks = PRIMARY_LINKS.filter((l) => DESKTOP_NAV_KEYS.includes(l.key
 
 /* White header: black icons, red on hover. */
 const ICON_BTN =
-  'relative flex h-11 w-11 shrink-0 items-center justify-center text-[#0A0A0A] transition-colors duration-200 hover:text-[#D5001C] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-[#0A0A0A]';
+  'relative flex h-11 w-11 shrink-0 items-center justify-center text-[#0A0A0A] transition-colors duration-200 hover:text-ds-signal focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-[#0A0A0A]';
 const BADGE =
   'absolute right-0.5 top-1 flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-kv-gold px-1 text-[11px] font-bold leading-none text-white ring-2 ring-white';
 
@@ -115,7 +115,7 @@ export function NavbarHeader({
         aria-label="Search KOVENIK"
         className="h-10 min-w-0 flex-1 bg-transparent text-[16px] text-[#0A0A0A] outline-none focus-visible:!outline-none placeholder:text-[#6B6B6B]"
       />
-      <button type="submit" aria-label="Search" className="flex h-10 w-10 items-center justify-center text-[#0A0A0A] hover:text-[#D5001C] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#0A0A0A]">
+      <button type="submit" aria-label="Search" className="flex h-10 w-10 items-center justify-center text-[#0A0A0A] hover:text-ds-signal focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#0A0A0A]">
         <Search className="h-[18px] w-[18px]" strokeWidth={1.8} />
       </button>
     </form>

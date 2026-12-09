@@ -260,7 +260,7 @@ export function AddressesSection({ profile }: { profile: ProfileState }) {
                 setDeleteId(null);
                 await profile.deleteAddress(id);
               }}
-              className="kv-btn-sm inline-flex items-center justify-center rounded-md bg-[#D5001C] px-4 text-[15px] font-semibold text-white hover:bg-[#D5001C]"
+              className="kv-btn-sm inline-flex items-center justify-center rounded-md bg-ds-signal px-4 text-[15px] font-semibold text-white hover:bg-ds-signal"
             >
               Delete address
             </button>

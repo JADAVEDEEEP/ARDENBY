@@ -34,7 +34,7 @@ export default function ContactPage() {
         <Container className="py-16 md:py-24 lg:py-24">
           <Eyebrow>Help · Contact</Eyebrow>
           <PageTitle className="mt-6">
-            Let’s <span className="text-[#D5001C]">talk</span>
+            Let’s <span className="text-ds-signal">talk</span>
           </PageTitle>
           <p className="mt-8 max-w-[52ch] text-[19px] leading-[1.65] text-[#6B6B6B] md:text-[22px]">
             A question about an order, a return or a fit? Send us a message and we will reply by email.
@@ -53,29 +53,29 @@ export default function ContactPage() {
               <div className="mt-6 space-y-6 text-[17px] leading-[1.7] text-[#6B6B6B]">
                 {BUSINESS.supportEmail && (
                   <p>
-                    <span className="block text-[13px] font-bold uppercase tracking-[0.18em] text-[#D5001C]">Email</span>
-                    <a className="font-semibold underline underline-offset-4 hover:text-[#D5001C]" href={`mailto:${BUSINESS.supportEmail}`}>
+                    <span className="block text-[13px] font-bold uppercase tracking-[0.18em] text-ds-signal">Email</span>
+                    <a className="font-semibold underline underline-offset-4 hover:text-ds-signal" href={`mailto:${BUSINESS.supportEmail}`}>
                       {BUSINESS.supportEmail}
                     </a>
                   </p>
                 )}
                 {BUSINESS.supportPhone && (
                   <p>
-                    <span className="block text-[13px] font-bold uppercase tracking-[0.18em] text-[#D5001C]">Phone</span>
-                    <a className="font-semibold underline underline-offset-4 hover:text-[#D5001C]" href={`tel:${BUSINESS.supportPhone.replace(/[^\d+]/g, '')}`}>
+                    <span className="block text-[13px] font-bold uppercase tracking-[0.18em] text-ds-signal">Phone</span>
+                    <a className="font-semibold underline underline-offset-4 hover:text-ds-signal" href={`tel:${BUSINESS.supportPhone.replace(/[^\d+]/g, '')}`}>
                       {BUSINESS.supportPhone}
                     </a>
                   </p>
                 )}
                 {BUSINESS.supportHours && (
                   <p>
-                    <span className="block text-[13px] font-bold uppercase tracking-[0.18em] text-[#D5001C]">Support hours</span>
+                    <span className="block text-[13px] font-bold uppercase tracking-[0.18em] text-ds-signal">Support hours</span>
                     {BUSINESS.supportHours}
                   </p>
                 )}
                 {BUSINESS.address && (
                   <p>
-                    <span className="block text-[13px] font-bold uppercase tracking-[0.18em] text-[#D5001C]">Location</span>
+                    <span className="block text-[13px] font-bold uppercase tracking-[0.18em] text-ds-signal">Location</span>
                     {BUSINESS.legalName && <span className="block font-semibold">{BUSINESS.legalName}</span>}
                     {BUSINESS.address}
                   </p>
@@ -105,13 +105,13 @@ export default function ContactPage() {
                 <Link
                   key={q.href}
                   href={q.href}
-                  className="group flex min-h-[72px] items-center justify-between gap-4 border-b border-[#E5E5E5] py-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#D5001C]"
+                  className="group flex min-h-[72px] items-center justify-between gap-4 border-b border-[#E5E5E5] py-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-ds-signal"
                 >
                   <span>
-                    <span className="kv-h block text-[22px] font-semibold uppercase tracking-[0.04em] group-hover:text-[#D5001C]">{q.title}</span>
+                    <span className="kv-h block text-[22px] font-semibold uppercase tracking-[0.04em] group-hover:text-ds-signal">{q.title}</span>
                     <span className="block text-[15px] text-[#6B6B6B]">{q.text}</span>
                   </span>
-                  <span aria-hidden="true" className="text-[24px] text-[#D5001C] transition-transform group-hover:translate-x-1">→</span>
+                  <span aria-hidden="true" className="text-[24px] text-ds-signal transition-transform group-hover:translate-x-1">→</span>
                 </Link>
               ))}
             </nav>

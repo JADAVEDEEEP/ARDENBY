@@ -13,7 +13,7 @@ export default function NotFound() {
         <div className="mb-6 flex justify-center">
           <KovenikWordmark height={64} />
         </div>
-        <p className="text-[13px] font-semibold uppercase tracking-[0.3em] text-[#D5001C]">
+        <p className="text-[13px] font-semibold uppercase tracking-[0.3em] text-ds-signal">
           Error 404
         </p>
         <h1 className="mt-4 text-[40px] leading-none sm:text-[60px]" style={SERIF}>
@@ -24,7 +24,7 @@ export default function NotFound() {
         </p>
         <Link
           href="/shop"
-          className="mt-9 inline-flex min-h-[48px] items-center rounded-md bg-[#0A0A0A] px-8 text-[13px] font-bold uppercase tracking-[0.16em] text-[#FFFFFF]  transition hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D5001C]/70"
+          className="mt-9 inline-flex min-h-[48px] items-center rounded-md bg-[#0A0A0A] px-8 text-[13px] font-bold uppercase tracking-[0.16em] text-[#FFFFFF]  transition hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ds-signal/70"
         >
           Explore collections
         </Link>

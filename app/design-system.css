@@ -20,6 +20,7 @@
   --ds-signal: #D92B14;       /* accent */
   --ds-signal-hover: #B8200C; /* accent pressed / hover */
   --ds-signal-bright: #FF4A2B;/* accent on dark backgrounds only (large type, icons) */
+  --ds-ink-rgb: 15 15 16; --ds-bone-rgb: 243 241 236; --ds-paper-rgb: 255 255 255; --ds-signal-rgb: 217 43 20; --ds-signal-bright-rgb: 255 74 43;  /* same colours as channels, for Tailwind opacity (bg-ds-signal/20) */
   --ds-ok: #1F7A4D;
   --ds-warn: #B7791F;
 
@@ -230,3 +231,70 @@ html.js .ds-reveal.is-in { opacity: 1; transform: none; }
   html.js .ds-reveal { opacity: 1; transform: none; }
   .ds-marquee-track { animation: none; }
 }
+
+/* =========================================================================================================
+   HERO (home). Layers back to front: ink stage -> text-free banner art -> giant signal-red KOVENIK word ->
+   transparent model cut-out -> headline / CTA / collection cards. All motion is transform + opacity.
+   ========================================================================================================= */
+.kv-hero-stage { background: var(--ds-ink); }
+.ds-hero-word {
+  font-family: var(--ds-font-display); font-weight: 900; font-stretch: 62%;
+  text-transform: uppercase; line-height: 0.8; letter-spacing: -0.01em;
+  color: var(--ds-signal);
+  font-size: min(27vw, 120px);
+  top: 4%;
+}
+@media (min-width: 1024px) {
+  .ds-hero-word { font-size: min(27.5vw, calc(var(--hero-h) * 0.62), 480px); top: 3%; }
+}
+@keyframes ds-hero-bg-in { from { opacity: 0; scale: 1.08; } to { opacity: 1; scale: 1; } }
+@keyframes ds-hero-word-in { from { opacity: 0; translate: 0 14%; } to { opacity: 1; translate: 0 0; } }
+@keyframes ds-hero-model-in { from { opacity: 0; translate: 0 5%; } to { opacity: 1; translate: 0 0; } }
+@keyframes ds-hero-rise { from { opacity: 0; translate: 0 28px; } to { opacity: 1; translate: 0 0; } }
+[data-hero-active="true"] .ds-hero-bg { animation: ds-hero-bg-in 900ms var(--ds-ease) both; }
+[data-hero-active="true"] .ds-hero-word { animation: ds-hero-word-in var(--ds-t-hero) var(--ds-ease) 120ms both; }
+[data-hero-active="true"] picture:last-of-type img { animation: ds-hero-model-in var(--ds-t-hero) var(--ds-ease) 260ms both; }
+.ds-hero-head { animation: ds-hero-rise 600ms var(--ds-ease) 360ms both; }
+.ds-hero-sub { animation: ds-hero-rise 500ms var(--ds-ease) 480ms both; }
+.ds-hero-cta { animation: ds-hero-rise 500ms var(--ds-ease) 580ms both; }
+@media (prefers-reduced-motion: reduce) {
+  .ds-hero-bg, .ds-hero-word, .ds-hero-head, .ds-hero-sub, .ds-hero-cta,
+  [data-hero-active="true"] picture:last-of-type img { animation: none !important; }
+}
+
+/* =========================================================================================================
+   SITE-WIDE RE-THEME of the older component tokens (--c-* feed the kv-* Tailwind colours used by home, header,
+   footer and most pages). One place, so every storefront page picks up the new palette.
+   ========================================================================================================= */
+:root {
+  --c-white: var(--ds-bone);
+  --c-band: var(--ds-concrete);
+  --c-img: var(--ds-concrete);
+  --c-footer: var(--ds-ink);
+  --c-line: var(--ds-line);
+  --c-ink: var(--ds-ink);
+  --c-sub: var(--ds-stone);
+  --c-gold: var(--ds-signal);
+  --c-gold-text: var(--ds-signal);
+  --c-gold-on-dark: var(--ds-signal-bright);
+  --c-mist: var(--ds-concrete);
+}
+
+/* Section titles + generic buttons */
+.kv-section-title { font-family: var(--ds-font-display); font-weight: 800; font-stretch: var(--ds-stretch-display); text-transform: uppercase; font-size: var(--ds-fs-h2); line-height: var(--ds-lh-display); letter-spacing: -0.005em; }
+.kv-btn-primary { background: var(--ds-ink); border-color: var(--ds-ink); color: var(--ds-bone); border-radius: var(--ds-r-1); transition: background-color var(--ds-t-hover) var(--ds-ease), transform var(--ds-t-press) var(--ds-ease); }
+.kv-btn-primary:hover:not(:disabled) { filter: none; background: var(--ds-signal); border-color: var(--ds-signal); color: #fff; }
+.kv-btn-ghost { border-radius: var(--ds-r-1); background: transparent; }
+.kv-btn-ghost:hover:not(:disabled) { background: var(--ds-ink); color: var(--ds-bone); }
+
+/* Footer: ink block, bone text, signal accents */
+.kv-footer { background: var(--ds-ink); color: var(--ds-mist); }
+.kv-footer h2, .kv-footer h3, .kv-footer h4 { color: var(--ds-bone); }
+.kv-footer a { color: var(--ds-bone); }
+.kv-footer .kv-footer-link { color: var(--ds-mist); }
+.kv-footer .kv-footer-link:hover { color: #fff; }
+.kv-footer .kv-nav-link::after { background: var(--ds-signal-bright); }
+.kv-footer .kv-footer-cell:hover { background: var(--ds-signal); color: #fff; }
+.kv-footer .kv-footer-cta, .kv-footer .kv-footer-cta:hover { color: #fff; }
+.kv-footer-outline { -webkit-text-stroke: 1.5px var(--ds-bone); }
+.kv-footer-marquee-track { animation: ds-marquee 36s linear infinite; }

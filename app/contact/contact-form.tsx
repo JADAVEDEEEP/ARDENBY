@@ -34,7 +34,7 @@ function validate(v: Values): Errors {
 const FIELD_ORDER: Field[] = ['name', 'email', 'orderNumber', 'subject', 'message'];
 
 const INPUT =
-  'block w-full border-2 bg-white px-4 text-[17px] text-[#0A0A0A] outline-none transition-colors placeholder:text-[#6B6B6B] focus:border-[#D5001C] disabled:bg-[#E5E5E5] disabled:text-[#6B6B6B]';
+  'block w-full border-2 bg-white px-4 text-[17px] text-[#0A0A0A] outline-none transition-colors placeholder:text-[#6B6B6B] focus:border-ds-signal disabled:bg-[#E5E5E5] disabled:text-[#6B6B6B]';
 
 export function ContactForm() {
   const uid = useId();
@@ -115,7 +115,7 @@ export function ContactForm() {
         role="status"
         className="border-2 border-[#0A0A0A] bg-white p-8 outline-none md:p-12"
       >
-        <span aria-hidden="true" className="flex h-14 w-14 items-center justify-center bg-[#D5001C] text-[28px] font-bold text-white">
+        <span aria-hidden="true" className="flex h-14 w-14 items-center justify-center bg-ds-signal text-[28px] font-bold text-white">
           ✓
         </span>
         <h2 className="mt-6 text-[clamp(32px,6vw,48px)] font-bold uppercase leading-[1]">Message sent</h2>
@@ -148,7 +148,7 @@ export function ContactForm() {
     'aria-describedby': errors[f] ? `${id(f)}-error` : undefined,
     onChange: (e: { target: { value: string } }) => set(f, e.target.value),
     onBlur: () => blur(f),
-    className: cn(INPUT, errors[f] ? 'border-[#D5001C]' : 'border-[#0A0A0A]'),
+    className: cn(INPUT, errors[f] ? 'border-ds-signal' : 'border-[#0A0A0A]'),
   });
 
   const Label = ({ f, children, optional }: { f: Field; children: string; optional?: boolean }) => (
@@ -160,7 +160,7 @@ export function ContactForm() {
 
   const FieldError = ({ f }: { f: Field }) =>
     errors[f] ? (
-      <p id={`${id(f)}-error`} className="mt-2 text-[15px] font-medium text-[#D5001C]">
+      <p id={`${id(f)}-error`} className="mt-2 text-[15px] font-medium text-ds-signal">
         {errors[f]}
       </p>
     ) : null;
@@ -168,7 +168,7 @@ export function ContactForm() {
   return (
     <form ref={formRef} onSubmit={onSubmit} noValidate aria-busy={sending} className="space-y-6">
       {(status === 'error' || errorCount > 0) && (
-        <div role="alert" className="border-l-[4px] border-[#D5001C] bg-[#E5E5E5] px-6 py-4 text-[16px] leading-[1.6] text-[#6B6B6B]">
+        <div role="alert" className="border-l-[4px] border-ds-signal bg-[#E5E5E5] px-6 py-4 text-[16px] leading-[1.6] text-[#6B6B6B]">
           {status === 'error' ? serverError : `Please fix ${errorCount} ${errorCount === 1 ? 'field' : 'fields'} below.`}
         </div>
       )}
@@ -229,7 +229,7 @@ export function ContactForm() {
       <button
         type="submit"
         disabled={sending}
-        className="inline-flex min-h-[48px] w-full items-center justify-center gap-4 bg-[#D5001C] px-8 text-[15px] font-bold uppercase tracking-[0.16em] text-white transition-colors hover:brightness-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D5001C] disabled:cursor-not-allowed disabled:bg-[#6B6B6B] md:w-auto md:min-w-[260px]"
+        className="inline-flex min-h-[48px] w-full items-center justify-center gap-4 bg-ds-signal px-8 text-[15px] font-bold uppercase tracking-[0.16em] text-white transition-colors hover:brightness-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ds-signal disabled:cursor-not-allowed disabled:bg-[#6B6B6B] md:w-auto md:min-w-[260px]"
       >
         {sending && (
           <span aria-hidden="true" className="h-5 w-5 animate-spin rounded-full border-2 border-white/40 border-t-white" />

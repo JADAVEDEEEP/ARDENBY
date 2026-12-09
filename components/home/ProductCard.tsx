@@ -126,7 +126,7 @@ export const ProductCard = memo(function ProductCard({ product, variant = 'grid'
             tabIndex={-1}
             aria-hidden="true"
             data-touch="show"
-            className="kv-quick kv-condensed absolute inset-x-0 bottom-0 z-[6] flex h-10 items-center justify-center bg-[#0A0A0A] text-[15px] tracking-[0.08em] text-white transition-colors hover:bg-[#D5001C] md:h-11 md:text-[16px]"
+            className="kv-quick kv-condensed absolute inset-x-0 bottom-0 z-[6] flex h-10 items-center justify-center bg-[#0A0A0A] text-[15px] tracking-[0.08em] text-white transition-colors hover:bg-ds-signal md:h-11 md:text-[16px]"
           >
             Choose size
           </Link>

@@ -160,7 +160,7 @@ export function MembershipClient() {
                 type="button"
                 disabled={action.disabled || busy}
                 onClick={join}
-                className="flex min-h-[48px] w-full items-center justify-center gap-2 rounded-md bg-[#D5001C] px-6 text-[13px] font-bold uppercase tracking-[0.16em] text-white transition hover:brightness-90 disabled:cursor-not-allowed disabled:opacity-50"
+                className="flex min-h-[48px] w-full items-center justify-center gap-2 rounded-md bg-ds-signal px-6 text-[13px] font-bold uppercase tracking-[0.16em] text-white transition hover:brightness-90 disabled:cursor-not-allowed disabled:opacity-50"
               >
                 {busy && <Loader2 className="h-4 w-4 animate-spin" aria-hidden />}
                 {busy ? (phase === 'verifying' ? 'Confirming payment…' : 'Opening payment…') : action.label}
@@ -188,7 +188,7 @@ export function MembershipClient() {
               'mx-auto mb-8 max-w-xl rounded border px-4 py-4 text-center text-[14px]',
               message.tone === 'ok'
                 ? 'border-[#1B7A43]/40 bg-[#1B7A43]/10 text-[#14602F]'
-                : 'border-[#D5001C]/40 bg-[#D5001C]/10 text-[#D5001C]'
+                : 'border-ds-signal/40 bg-ds-signal/10 text-ds-signal'
             )}
           >
             {message.text}
@@ -204,7 +204,7 @@ export function MembershipClient() {
         )}
 
         {loadError && (
-          <p className="text-center text-[15px] text-[#D5001C]">
+          <p className="text-center text-[15px] text-ds-signal">
             We could not load the membership right now. Please try again in a moment.
           </p>
         )}
@@ -222,7 +222,7 @@ export function MembershipClient() {
                 const Icon = BENEFIT_ICON[b.type.toUpperCase()] ?? Check;
                 return (
                   <li key={b.id} className="flex w-full flex-col items-start gap-4 rounded border border-[#E5E5E5] bg-white p-6 md:w-[calc(33.333%-0.75rem)] md:min-w-[280px] md:p-8">
-                    <Icon className="h-6 w-6 text-[#D5001C]" strokeWidth={1.8} aria-hidden />
+                    <Icon className="h-6 w-6 text-ds-signal" strokeWidth={1.8} aria-hidden />
                     <p className="text-[16px] font-semibold leading-snug">{b.description}</p>
                   </li>
                 );

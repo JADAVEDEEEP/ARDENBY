@@ -195,9 +195,9 @@ export function SecuritySection({ profile }: { profile: ProfileState }) {
 
             <div className="md:col-span-2">
               {passwordError && (
-                <div role="alert" className="flex items-start gap-2 rounded-md border border-[#D5001C] px-4 py-4">
-                  <AlertCircle className="mt-1 h-4 w-4 shrink-0 text-[#D5001C]" />
-                  <p className="text-[15px] leading-5 text-[#D5001C]">{passwordError}</p>
+                <div role="alert" className="flex items-start gap-2 rounded-md border border-ds-signal px-4 py-4">
+                  <AlertCircle className="mt-1 h-4 w-4 shrink-0 text-ds-signal" />
+                  <p className="text-[15px] leading-5 text-ds-signal">{passwordError}</p>
                 </div>
               )}
               {passwordMessage && (
@@ -218,8 +218,8 @@ export function SecuritySection({ profile }: { profile: ProfileState }) {
         </form>
       )}
 
-      <div className="rounded-md border border-[#D5001C] bg-white p-6 sm:p-8">
-        <h2 className="text-[22px] font-bold text-[#D5001C]">Danger zone</h2>
+      <div className="rounded-md border border-ds-signal bg-white p-6 sm:p-8">
+        <h2 className="text-[22px] font-bold text-ds-signal">Danger zone</h2>
         <div className="mt-4 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <p className="kv-h text-[18px] font-bold text-[#0A0A0A]">Delete account</p>

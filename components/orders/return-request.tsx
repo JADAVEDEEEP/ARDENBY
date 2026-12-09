@@ -61,7 +61,7 @@ type ReturnState = {
 const PANEL = 'border border-[#E5E5E5] bg-white p-5 sm:p-6';
 const LABEL = 'text-[13px] font-semibold uppercase tracking-[0.12em] text-[#6B6B6B]';
 const BUTTON =
-  'inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full bg-[#D5001C] px-6 text-sm font-semibold tracking-wide text-white transition-colors hover:brightness-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D5001C] disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto';
+  'inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full bg-ds-signal px-6 text-sm font-semibold tracking-wide text-white transition-colors hover:brightness-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ds-signal disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto';
 const OUTLINE =
   'inline-flex min-h-[48px] w-full items-center justify-center rounded-full border border-[#0A0A0A]/25 px-6 text-sm font-semibold transition-colors hover:border-[#0A0A0A] disabled:opacity-50 sm:w-auto';
 
@@ -72,7 +72,7 @@ const STATUS_STYLE: Record<string, { icon: typeof Clock3; tone: string }> = {
   Received: { icon: CheckCircle2, tone: 'border-[#2563EB]/40 bg-[#2563EB]/10 text-[#1D4ED8]' },
   Inspected: { icon: CheckCircle2, tone: 'border-[#2563EB]/40 bg-[#2563EB]/10 text-[#1D4ED8]' },
   Completed: { icon: CheckCircle2, tone: 'border-[#16845B]/40 bg-[#16845B]/10 text-[#0F6446]' },
-  Rejected: { icon: XCircle, tone: 'border-[#D5001C]/40 bg-[#D5001C]/10 text-[#D5001C]' },
+  Rejected: { icon: XCircle, tone: 'border-ds-signal/40 bg-ds-signal/10 text-ds-signal' },
 };
 
 const REFUND_LABEL = { pending: 'Pending', processing: 'Processing', refunded: 'Refunded', failed: 'Failed' } as const;
@@ -80,7 +80,7 @@ const REFUND_TONE = {
   pending: 'border-[#C47A16]/40 bg-[#C47A16]/10 text-[#8A540C]',
   processing: 'border-[#2563EB]/40 bg-[#2563EB]/10 text-[#1D4ED8]',
   refunded: 'border-[#16845B]/40 bg-[#16845B]/10 text-[#0F6446]',
-  failed: 'border-[#D5001C]/40 bg-[#D5001C]/10 text-[#D5001C]',
+  failed: 'border-ds-signal/40 bg-ds-signal/10 text-ds-signal',
 } as const;
 
 const when = (iso: string | null) =>
@@ -142,7 +142,7 @@ export function ReturnSection({
     return (
       <section className={PANEL} aria-busy="true" aria-label="Returns">
         <div className="flex items-center gap-2 text-sm text-[#0A0A0A]/60">
-          <Loader2 className="h-4 w-4 animate-spin text-[#D5001C]" /> Checking return options…
+          <Loader2 className="h-4 w-4 animate-spin text-ds-signal" /> Checking return options…
         </div>
       </section>
     );
@@ -154,7 +154,7 @@ export function ReturnSection({
         <p className="text-sm text-[#0A0A0A]/70" role="alert">
           {loadError}
         </p>
-        <button type="button" onClick={() => void load()} className="mt-4 text-sm font-semibold text-[#D5001C] underline">
+        <button type="button" onClick={() => void load()} className="mt-4 text-sm font-semibold text-ds-signal underline">
           Try again
         </button>
       </section>
@@ -209,7 +209,7 @@ export function ReturnSection({
       {closedNote && (
         <section className={PANEL} aria-label="Returns">
           <p className="flex items-start gap-2 text-sm text-[#0A0A0A]/65">
-            <PackageX className="mt-1 h-4 w-4 shrink-0 text-[#D5001C]" aria-hidden /> {closedNote}
+            <PackageX className="mt-1 h-4 w-4 shrink-0 text-ds-signal" aria-hidden /> {closedNote}
           </p>
         </section>
       )}
@@ -348,10 +348,10 @@ function RequestCard({
             onChange={(e) => setTracking(e.target.value)}
             maxLength={100}
             disabled={busy}
-            className="mt-1 min-h-[44px] w-full rounded-xl border border-[#0A0A0A]/20 px-4 text-sm outline-none focus:border-[#D5001C] focus:ring-2 focus:ring-[#D5001C]/20"
+            className="mt-1 min-h-[44px] w-full rounded-xl border border-[#0A0A0A]/20 px-4 text-sm outline-none focus:border-ds-signal focus:ring-2 focus:ring-ds-signal/20"
           />
           {error && (
-            <p role="alert" className="mt-2 text-sm text-[#D5001C]">
+            <p role="alert" className="mt-2 text-sm text-ds-signal">
               {error}
             </p>
           )}
@@ -363,7 +363,7 @@ function RequestCard({
       )}
 
       {!request.tracking && request.timeline.length > 0 && (
-        <ol className="mt-6 space-y-2 border-l-2 border-[#D5001C]/25 pl-4" aria-label="Return progress">
+        <ol className="mt-6 space-y-2 border-l-2 border-ds-signal/25 pl-4" aria-label="Return progress">
           {request.timeline.map((step, index) => (
             <li key={`${step.status}-${index}`} className="text-[13px] text-[#0A0A0A]/70">
               <span className="font-semibold text-[#0A0A0A]">{step.label}</span> · {when(step.at)}
@@ -507,7 +507,7 @@ function ReturnDialog({
                   value={reasonCode}
                   onChange={(e) => setReasonCode(e.target.value)}
                   disabled={submitting}
-                  className="min-h-[48px] w-full rounded-xl border border-[#0A0A0A]/20 bg-white px-4 text-sm outline-none transition focus:border-[#D5001C] focus:ring-2 focus:ring-[#D5001C]/20"
+                  className="min-h-[48px] w-full rounded-xl border border-[#0A0A0A]/20 bg-white px-4 text-sm outline-none transition focus:border-ds-signal focus:ring-2 focus:ring-ds-signal/20"
                 >
                   <option value="">Choose a reason…</option>
                   {reasons.map((r) => (
@@ -530,7 +530,7 @@ function ReturnDialog({
                   rows={3}
                   maxLength={REASON_MAX}
                   placeholder="For example: the size is too small."
-                  className="w-full rounded-xl border border-[#0A0A0A]/20 bg-white px-4 py-4 text-sm outline-none transition focus:border-[#D5001C] focus:ring-2 focus:ring-[#D5001C]/20 disabled:bg-[#0A0A0A]/5"
+                  className="w-full rounded-xl border border-[#0A0A0A]/20 bg-white px-4 py-4 text-sm outline-none transition focus:border-ds-signal focus:ring-2 focus:ring-ds-signal/20 disabled:bg-[#0A0A0A]/5"
                 />
                 <p className="mt-1 text-right text-[13px] text-[#0A0A0A]/55">
                   {description.length}/{REASON_MAX}
@@ -555,7 +555,7 @@ function ReturnDialog({
                     placeholder="name@bank"
                     aria-invalid={touched && !isValidUpi(upiId)}
                     aria-describedby="return-upi-help"
-                    className="min-h-[48px] w-full rounded-xl border border-[#0A0A0A]/20 bg-white px-4 text-sm outline-none transition focus:border-[#D5001C] focus:ring-2 focus:ring-[#D5001C]/20"
+                    className="min-h-[48px] w-full rounded-xl border border-[#0A0A0A]/20 bg-white px-4 text-sm outline-none transition focus:border-ds-signal focus:ring-2 focus:ring-ds-signal/20"
                   />
                   <p id="return-upi-help" className="mt-1 text-[13px] text-[#0A0A0A]/60">
                     You paid cash on delivery, so we send your refund to this UPI ID. {touched && !isValidUpi(upiId) ? UPI_HELP : ''}
@@ -580,7 +580,7 @@ function ReturnDialog({
               ) : null}
 
               {touched && problem && (
-                <p role="alert" className="rounded-lg border border-[#D5001C]/30 bg-[#D5001C]/8 px-4 py-2 text-sm text-[#D5001C]">
+                <p role="alert" className="rounded-lg border border-ds-signal/30 bg-ds-signal/8 px-4 py-2 text-sm text-ds-signal">
                   {problem}
                 </p>
               )}
@@ -619,7 +619,7 @@ function ReturnDialog({
           )}
 
           {error && (
-            <p role="alert" className="rounded-lg border border-[#D5001C]/30 bg-[#D5001C]/8 px-4 py-2 text-sm text-[#D5001C]">
+            <p role="alert" className="rounded-lg border border-ds-signal/30 bg-ds-signal/8 px-4 py-2 text-sm text-ds-signal">
               {error}
             </p>
           )}

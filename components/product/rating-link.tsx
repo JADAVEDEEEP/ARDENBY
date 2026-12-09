@@ -40,7 +40,7 @@ export function RatingLink({
             key={n}
             className={cn(
               'h-3.5 w-3.5',
-              n <= Math.round(average) ? 'fill-[#D5001C] text-[#D5001C]' : 'text-[#E5E5E5]'
+              n <= Math.round(average) ? 'fill-ds-signal text-ds-signal' : 'text-[#E5E5E5]'
             )}
           />
         ))}

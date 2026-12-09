@@ -373,7 +373,7 @@ export function ProductCard({
                 type="button"
                 onClick={handleAdd}
                 disabled={adding || !size}
-                className="kv-fill h-12 w-full bg-[#D5001C] text-[14px] font-bold uppercase tracking-[0.14em] text-white disabled:cursor-not-allowed disabled:bg-[#6B6B6B]"
+                className="kv-fill h-12 w-full bg-ds-signal text-[14px] font-bold uppercase tracking-[0.14em] text-white disabled:cursor-not-allowed disabled:bg-[#6B6B6B]"
                 data-sweep="black"
               >
                 {adding ? 'Checking stock…' : size ? 'Add to cart' : 'Choose a size'}

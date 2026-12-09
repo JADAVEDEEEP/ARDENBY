@@ -14,7 +14,7 @@
   /* Streetwear palette (2026-12-08). Green stays only as the semantic "success" colour. */
   --ck-black: #0A0A0A;
   --ck-white: #FFFFFF;
-  --ck-red: #D5001C;
+  --ck-red: var(--ds-signal);
   --ck-green: #1a7f4b;
   --ck-g50: #FFFFFF;      /* selected / quiet surface (selection is shown by the black border) */
   --ck-g100: #E5E5E5;     /* chips */

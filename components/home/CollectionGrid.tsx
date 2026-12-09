@@ -94,7 +94,7 @@ export function CollectionGrid({ products }: { products: Product[] }) {
                   <div aria-hidden="true" className="absolute inset-0 bg-black/45" />
                   <p className="absolute inset-0 flex flex-wrap content-center items-center justify-center gap-x-1 px-1 text-center kv-condensed text-[16px] leading-tight tracking-[0.06em] text-white [text-shadow:2px_2px_0_#0A0A0A] sm:text-[18px]">
                     {c.label.split(' ').map((word, w, all) => (
-                      <span key={w} className={all.length > 1 && w === all.length - 1 ? 'underline decoration-[#D5001C] decoration-[3px] underline-offset-4' : undefined}>
+                      <span key={w} className={all.length > 1 && w === all.length - 1 ? 'underline decoration-ds-signal decoration-[3px] underline-offset-4' : undefined}>
                         {word}
                       </span>
                     ))}

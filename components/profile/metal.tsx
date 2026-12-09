@@ -80,7 +80,7 @@ export function MembershipCard({
           <span className="text-[20px] font-bold tracking-[0.04em] text-white" style={SERIF_STYLE}>
             KOVENIK
           </span>
-          {isMember && <span className="text-[13px] font-bold tracking-[0.1em] text-[#D5001C]">INNER CIRCLE</span>}
+          {isMember && <span className="text-[13px] font-bold tracking-[0.1em] text-ds-signal">INNER CIRCLE</span>}
         </div>
         <div className="kv-chip h-8 w-11" />
         <div className="flex items-end justify-between gap-4">

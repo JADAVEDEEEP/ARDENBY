@@ -66,7 +66,7 @@ export function ItemPicker({
             type="button"
             onClick={toggleAll}
             disabled={disabled}
-            className="text-[13px] font-semibold text-[#D5001C] underline disabled:opacity-50"
+            className="text-[13px] font-semibold text-ds-signal underline disabled:opacity-50"
           >
             {allChecked ? 'Clear all' : 'Select all'}
           </button>
@@ -81,7 +81,7 @@ export function ItemPicker({
             <li
               key={item.orderItemId}
               className={`rounded-xl border p-4 transition-colors ${
-                checked ? 'border-[#D5001C]/60 bg-[#D5001C]/5' : 'border-[#0A0A0A]/15'
+                checked ? 'border-ds-signal/60 bg-ds-signal/5' : 'border-[#0A0A0A]/15'
               }`}
             >
               <div className="flex items-start gap-4">
@@ -92,7 +92,7 @@ export function ItemPicker({
                   checked={checked}
                   onChange={() => toggle(item)}
                   disabled={disabled}
-                  className="mt-1 h-5 w-5 shrink-0 accent-[#D5001C]"
+                  className="mt-1 h-5 w-5 shrink-0 accent-ds-signal"
                 />
                 <label htmlFor={id} className="flex min-w-0 flex-1 cursor-pointer items-start gap-4">
                   {item.image ? (
@@ -167,7 +167,7 @@ export function RefundBreakdown({ breakdown, title, note }: { breakdown: Breakdo
   const row = 'flex justify-between gap-4 text-sm';
   return (
     <div className="rounded-xl border border-[#0A0A0A]/15 bg-[#E5E5E5] p-4" aria-live="polite">
-      <p className="text-[13px] font-semibold uppercase tracking-[0.15em] text-[#D5001C]">{title}</p>
+      <p className="text-[13px] font-semibold uppercase tracking-[0.15em] text-ds-signal">{title}</p>
       <div className="mt-4 space-y-2">
         <p className={row}>
           <span className="text-[#0A0A0A]/70">Items</span>
@@ -199,7 +199,7 @@ export function RefundBreakdown({ breakdown, title, note }: { breakdown: Breakdo
         )}
         <p className={`${row} border-t border-[#0A0A0A]/15 pt-2 text-base font-bold`}>
           <span>Total refund</span>
-          <span className="text-[#D5001C]">{formatINR(breakdown.final)}</span>
+          <span className="text-ds-signal">{formatINR(breakdown.final)}</span>
         </p>
       </div>
       <p className="mt-2 text-[13px] text-[#0A0A0A]/55">{note}</p>

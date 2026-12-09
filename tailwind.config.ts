@@ -76,9 +76,9 @@ const config: Config = {
         // KOVENIK chrome theme
         // Design system v3 (values live in design-system.css)
         ds: {
-          ink: 'var(--ds-ink)', bone: 'var(--ds-bone)', paper: 'var(--ds-paper)', concrete: 'var(--ds-concrete)',
-          stone: 'var(--ds-stone)', mist: 'var(--ds-mist)', line: 'var(--ds-line)',
-          signal: 'var(--ds-signal)', 'signal-hover': 'var(--ds-signal-hover)', 'signal-bright': 'var(--ds-signal-bright)',
+          ink: 'rgb(var(--ds-ink-rgb) / <alpha-value>)', bone: 'rgb(var(--ds-bone-rgb) / <alpha-value>)', paper: 'rgb(var(--ds-paper-rgb) / <alpha-value>)',
+          concrete: 'var(--ds-concrete)', stone: 'var(--ds-stone)', mist: 'var(--ds-mist)', line: 'var(--ds-line)',
+          signal: 'rgb(var(--ds-signal-rgb) / <alpha-value>)', 'signal-hover': 'var(--ds-signal-hover)', 'signal-bright': 'rgb(var(--ds-signal-bright-rgb) / <alpha-value>)',
         },
         // KOVENIK flat storefront (values live in globals.css :root)
         kv: {

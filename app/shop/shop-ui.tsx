@@ -41,11 +41,11 @@ const TOAST_STYLE: Record<
   ToastVariant,
   { bg: string; border: string; accent: string; bar: string }
 > = {
-  stock: { bg: '#E5E5E5', border: 'rgba(179,38,30,.4)', accent: '#D5001C', bar: '#D5001C' },
-  low: { bg: '#E5E5E5', border: 'rgba(229, 57, 53,.55)', accent: '#D5001C', bar: '#D5001C' },
-  bag: { bg: '#FFFFFF', border: '#E5E5E5', accent: '#0A0A0A', bar: '#D5001C' },
-  filter: { bg: '#FFFFFF', border: '#E5E5E5', accent: '#0A0A0A', bar: '#D5001C' },
-  wish: { bg: '#FFFFFF', border: '#E5E5E5', accent: '#0A0A0A', bar: '#D5001C' },
+  stock: { bg: '#E5E5E5', border: 'rgba(179,38,30,.4)', accent: 'var(--ds-signal)', bar: 'var(--ds-signal)' },
+  low: { bg: '#E5E5E5', border: 'rgba(229, 57, 53,.55)', accent: 'var(--ds-signal)', bar: 'var(--ds-signal)' },
+  bag: { bg: '#FFFFFF', border: '#E5E5E5', accent: '#0A0A0A', bar: 'var(--ds-signal)' },
+  filter: { bg: '#FFFFFF', border: '#E5E5E5', accent: '#0A0A0A', bar: 'var(--ds-signal)' },
+  wish: { bg: '#FFFFFF', border: '#E5E5E5', accent: '#0A0A0A', bar: 'var(--ds-signal)' },
 };
 
 export function useToasts() {

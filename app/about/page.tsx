@@ -39,7 +39,7 @@ export default function AboutPage() {
                 <br />
                 beyond
                 <br />
-                <span className="text-[#D5001C]">ordinary.</span>
+                <span className="text-ds-signal">ordinary.</span>
               </h1>
             </div>
             <div className="md:col-span-5">
@@ -62,7 +62,7 @@ export default function AboutPage() {
       <section aria-labelledby="intro-title" className="py-16 md:py-28">
         <Container>
           <div className="grid gap-8 md:grid-cols-12">
-            <p className="text-[15px] font-semibold uppercase tracking-[0.22em] text-[#D5001C] md:col-span-3">Who we are</p>
+            <p className="text-[15px] font-semibold uppercase tracking-[0.22em] text-ds-signal md:col-span-3">Who we are</p>
             <div className="md:col-span-8 md:col-start-5">
               <h2 id="intro-title" className="text-[clamp(32px,6vw,68px)] font-bold uppercase leading-[1]">
                 Premium men’s clothing crafted for the bold.
@@ -84,7 +84,7 @@ export default function AboutPage() {
             <div className="md:col-span-5">
               <Eyebrow tone="dark">Philosophy</Eyebrow>
               <h2 id="philosophy-title" className="mt-6 text-[clamp(36px,7vw,84px)] font-bold uppercase leading-[0.95]">
-                Quiet <span className="text-[#D5001C]">confidence</span>
+                Quiet <span className="text-ds-signal">confidence</span>
               </h2>
               <p className="mt-8 max-w-[44ch] text-[18px] leading-[1.75] text-[#E5E5E5] md:text-[20px]">
                 Minimalist luxury is not about more. It is about the right silhouette, a heavyweight hand-feel and one
@@ -140,11 +140,11 @@ export default function AboutPage() {
               </div>
               <ul className="mt-8 grid grid-cols-2 gap-px bg-[#E5E5E5]">
                 <li className="bg-white py-6 pr-4">
-                  <p className="kv-h text-[34px] font-bold leading-none text-[#D5001C]">Drop</p>
+                  <p className="kv-h text-[34px] font-bold leading-none text-ds-signal">Drop</p>
                   <p className="mt-2 text-[15px] text-[#6B6B6B]">shoulder silhouette</p>
                 </li>
                 <li className="bg-white py-6 pl-6">
-                  <p className="kv-h text-[34px] font-bold leading-none text-[#D5001C]">Limited</p>
+                  <p className="kv-h text-[34px] font-bold leading-none text-ds-signal">Limited</p>
                   <p className="mt-2 text-[15px] text-[#6B6B6B]">edition artwork drops</p>
                 </li>
               </ul>
@@ -181,7 +181,7 @@ export default function AboutPage() {
           <ol className="mt-12 grid border-t-2 border-[#0A0A0A] sm:grid-cols-2 lg:grid-cols-4">
             {values.map((v) => (
               <li key={v.n} className="border-b border-[#E5E5E5] py-8 sm:pr-8 lg:border-b-0 lg:border-r lg:px-8 lg:first:pl-0 lg:last:border-r-0 lg:last:pr-0">
-                <span className="text-[15px] font-semibold tracking-[0.2em] text-[#D5001C]">{v.n}</span>
+                <span className="text-[15px] font-semibold tracking-[0.2em] text-ds-signal">{v.n}</span>
                 <h3 className="mt-4 text-[28px] font-bold uppercase tracking-[0.03em]">{v.title}</h3>
                 <p className="mt-4 text-[17px] leading-[1.7] text-[#6B6B6B]">{v.text}</p>
               </li>
@@ -191,7 +191,7 @@ export default function AboutPage() {
       </section>
 
       {/* 7. Closing statement */}
-      <section aria-labelledby="closing-title" className="bg-[#D5001C] text-white">
+      <section aria-labelledby="closing-title" className="bg-ds-signal text-white">
         <Container className="py-24 md:py-32">
           <h2 id="closing-title" className="max-w-[12ch] text-[clamp(48px,12vw,168px)] font-bold uppercase leading-[0.88] tracking-[-0.01em]">
             Choose your own direction.

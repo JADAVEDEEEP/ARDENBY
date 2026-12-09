@@ -263,7 +263,7 @@ function WishlistPageView() {
                         type="button"
                         onClick={clearAll}
                         disabled={clearing}
-                        className={`min-h-[44px] text-[#D5001C] disabled:opacity-60 ${FOCUS}`}
+                        className={`min-h-[44px] text-ds-signal disabled:opacity-60 ${FOCUS}`}
                       >
                         {clearing ? 'Clearing…' : 'Yes, clear'}
                       </button>

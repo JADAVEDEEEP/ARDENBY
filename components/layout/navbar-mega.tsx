@@ -94,7 +94,7 @@ function Rail({ label, children }: { label: string; children: ReactNode }) {
   };
 
   const ARROW =
-    'absolute top-[38%] z-10 flex h-9 w-9 -translate-y-1/2 items-center justify-center border-2 border-kv-ink bg-white text-kv-ink transition hover:border-[#D5001C] hover:bg-[#D5001C] hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-kv-ink';
+    'absolute top-[38%] z-10 flex h-9 w-9 -translate-y-1/2 items-center justify-center border-2 border-kv-ink bg-white text-kv-ink transition hover:border-ds-signal hover:bg-ds-signal hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-kv-ink';
 
   return (
     <div className="relative min-w-0 flex-1">
@@ -367,7 +367,7 @@ export function NavbarMega({ links, isActive, collectionsActive }: NavbarMegaPro
     <span
       aria-hidden="true"
       className={cn(
-        'absolute inset-x-0 bottom-0 h-[3px] origin-right scale-x-0 bg-[#D5001C] transition-transform duration-300 ease-out group-hover/nav:origin-left group-hover/nav:scale-x-100 group-focus-visible/nav:origin-left group-focus-visible/nav:scale-x-100 motion-reduce:transition-none',
+        'absolute inset-x-0 bottom-0 h-[3px] origin-right scale-x-0 bg-ds-signal transition-transform duration-300 ease-out group-hover/nav:origin-left group-hover/nav:scale-x-100 group-focus-visible/nav:origin-left group-focus-visible/nav:scale-x-100 motion-reduce:transition-none',
         on && 'origin-left scale-x-100'
       )}
     />

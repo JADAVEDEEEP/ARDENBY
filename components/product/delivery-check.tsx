@@ -52,13 +52,13 @@ export function DeliveryAndTrust({ fit, productName }: { fit?: string; productNa
           />
           <button
             type="submit"
-            className="h-11 shrink-0 rounded-[8px] px-4 text-[13px] font-bold uppercase tracking-[0.12em] text-[#D5001C] transition-colors duration-200 hover:bg-[#E5E5E5] active:bg-[#E5E5E5] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#0A0A0A]"
+            className="h-11 shrink-0 rounded-[8px] px-4 text-[13px] font-bold uppercase tracking-[0.12em] text-ds-signal transition-colors duration-200 hover:bg-[#E5E5E5] active:bg-[#E5E5E5] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#0A0A0A]"
           >
             Check
           </button>
         </div>
         {result && (
-          <p id="pdp-pincode-result" role="status" className={`mt-2 ${result.ok ? 'text-[var(--charcoal)]' : 'text-[#D5001C]'}`}>
+          <p id="pdp-pincode-result" role="status" className={`mt-2 ${result.ok ? 'text-[var(--charcoal)]' : 'text-ds-signal'}`}>
             {result.text}
           </p>
         )}

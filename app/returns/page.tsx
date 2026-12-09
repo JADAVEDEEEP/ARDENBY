@@ -67,7 +67,7 @@ export default function ReturnsPage() {
             <div>
               <Eyebrow>Policy · Returns</Eyebrow>
               <PageTitle className="mt-6">
-                Return <span className="text-[#D5001C]">&amp;</span> Refund
+                Return <span className="text-ds-signal">&amp;</span> Refund
               </PageTitle>
               <p className="mt-8 max-w-[56ch] text-[19px] leading-[1.65] text-[#6B6B6B] md:text-[22px]">
                 Changed your mind before it ships, or something is not right once it arrives? Here is exactly how
@@ -103,7 +103,7 @@ export default function ReturnsPage() {
                 key={s.title}
                 className="relative border-b border-[#E5E5E5] py-8 md:pr-6 lg:border-b-0 lg:border-r lg:px-6 lg:first:pl-0 lg:last:border-r-0 lg:last:pr-0"
               >
-                <span className="text-[56px] font-bold leading-none text-[#D5001C]">
+                <span className="text-[56px] font-bold leading-none text-ds-signal">
                   {String(i + 1).padStart(2, '0')}
                 </span>
                 <h3 className="mt-4 text-[24px] font-semibold uppercase tracking-[0.04em]">{s.title}</h3>
@@ -141,12 +141,12 @@ export default function ReturnsPage() {
                 ))}
               </ul>
             </div>
-            <div className="border-t-[6px] border-[#D5001C] bg-white p-8 md:p-9">
+            <div className="border-t-[6px] border-ds-signal bg-white p-8 md:p-9">
               <h3 className="text-[26px] font-semibold uppercase tracking-[0.04em]">Not eligible when</h3>
               <ul className="mt-6 space-y-4">
                 {notEligible.map((t) => (
                   <li key={t} className="flex gap-4 text-[17px] leading-[1.65] text-[#6B6B6B]">
-                    <span aria-hidden="true" className="mt-[4px] flex h-6 w-6 shrink-0 items-center justify-center bg-[#D5001C] text-[14px] font-bold text-white">✕</span>
+                    <span aria-hidden="true" className="mt-[4px] flex h-6 w-6 shrink-0 items-center justify-center bg-ds-signal text-[14px] font-bold text-white">✕</span>
                     {t}
                   </li>
                 ))}

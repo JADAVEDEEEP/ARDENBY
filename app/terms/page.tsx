@@ -282,7 +282,7 @@ export default function TermsPage() {
         <Container className="py-16 md:py-24 lg:py-24">
           <Eyebrow tone="dark">Legal · Terms</Eyebrow>
           <PageTitle className="mt-6 max-w-[11ch]">
-            Terms &amp; <span className="text-[#D5001C]">Conditions</span>
+            Terms &amp; <span className="text-ds-signal">Conditions</span>
           </PageTitle>
           <div className="mt-8 flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
             <p className="max-w-[56ch] text-[19px] leading-[1.65] text-[#E5E5E5] md:text-[22px]">

@@ -220,7 +220,7 @@ export function BannerSlider() {
                 <span
                   className={cn(
                     'block h-2 rounded-full transition-all duration-300',
-                    i === current ? 'w-6 bg-[#D5001C]' : 'w-2 bg-white/70'
+                    i === current ? 'w-6 bg-ds-signal' : 'w-2 bg-white/70'
                   )}
                 />
               </button>

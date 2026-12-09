@@ -36,9 +36,9 @@ export function DeleteAccountModal({ profile }: { profile: ProfileState }) {
           </button>
 
           <span className="kv-disc mb-6 h-12 w-12">
-            <ShieldAlert className="h-5 w-5 text-[#D5001C]" strokeWidth={1.7} />
+            <ShieldAlert className="h-5 w-5 text-ds-signal" strokeWidth={1.7} />
           </span>
-          <p className="text-[13px] font-semibold uppercase tracking-[0.24em] text-[#D5001C]">KOVENIK — Danger zone</p>
+          <p className="text-[13px] font-semibold uppercase tracking-[0.24em] text-ds-signal">KOVENIK — Danger zone</p>
           <h2
             id="kv-delete-title"
             className="mt-4 text-[28px] font-normal leading-tight text-[#0A0A0A]"
@@ -54,7 +54,7 @@ export function DeleteAccountModal({ profile }: { profile: ProfileState }) {
 
           {profile.isGoogleAccount ? (
             <div className="kv-inner flex items-start gap-4 p-4">
-              <ShieldAlert className="mt-1 h-4 w-4 shrink-0 text-[#D5001C]" strokeWidth={1.7} />
+              <ShieldAlert className="mt-1 h-4 w-4 shrink-0 text-ds-signal" strokeWidth={1.7} />
               <div>
                 <p className="kv-label">Google account</p>
                 <p className="mt-2 text-[13px] leading-5 text-[#6B6B6B]">
@@ -95,7 +95,7 @@ export function DeleteAccountModal({ profile }: { profile: ProfileState }) {
           )}
 
           {profile.error && (
-            <div role="alert" className="mt-6 flex items-start gap-4 rounded-xl border border-[#D5001C] bg-[#E5E5E5] px-4 py-4 text-[13px] text-[#D5001C]">
+            <div role="alert" className="mt-6 flex items-start gap-4 rounded-xl border border-ds-signal bg-[#E5E5E5] px-4 py-4 text-[13px] text-ds-signal">
               <AlertCircle className="mt-1 h-4 w-4 shrink-0" />
               <span className="leading-5">{profile.error}</span>
             </div>

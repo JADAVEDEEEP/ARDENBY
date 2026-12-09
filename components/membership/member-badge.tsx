@@ -1,6 +1,6 @@
 import { cn } from '@/lib/utils';
 
-export const MEMBER_RED = '#D5001C';
+export const MEMBER_RED = 'var(--ds-signal)';
 
 /**
  * The one KOVENIK membership mark: an all-red shield with a K, and "MEMBER" underneath.

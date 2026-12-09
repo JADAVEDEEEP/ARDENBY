@@ -41,7 +41,7 @@ export function UnsubscribeClient() {
             type="button"
             onClick={unsubscribe}
             disabled={state === 'loading'}
-            className="mt-8 inline-flex min-h-[48px] items-center justify-center bg-[#0A0A0A] px-8 text-[14px] font-bold uppercase tracking-[0.14em] text-white transition-colors hover:bg-[#D5001C] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A0A0A] disabled:cursor-not-allowed disabled:opacity-60"
+            className="mt-8 inline-flex min-h-[48px] items-center justify-center bg-[#0A0A0A] px-8 text-[14px] font-bold uppercase tracking-[0.14em] text-white transition-colors hover:bg-ds-signal focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A0A0A] disabled:cursor-not-allowed disabled:opacity-60"
           >
             {state === 'loading' ? 'Unsubscribing…' : 'Unsubscribe me'}
           </button>
@@ -57,7 +57,7 @@ export function UnsubscribeClient() {
       {state === 'error' && (
         <p
           role="alert"
-          className="mt-4 max-w-[52ch] border-l-[4px] border-[#D5001C] bg-[#E5E5E5] px-6 py-4 text-[16px] leading-[1.6] text-[#6B6B6B]"
+          className="mt-4 max-w-[52ch] border-l-[4px] border-ds-signal bg-[#E5E5E5] px-6 py-4 text-[16px] leading-[1.6] text-[#6B6B6B]"
         >
           {message}
         </p>

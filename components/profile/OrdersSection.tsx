@@ -90,7 +90,7 @@ function CancelOrderModal({
         </button>
 
         <span className="kv-disc mb-4 h-12 w-12">
-          <ShieldAlert className="h-5 w-5 text-[#D5001C]" strokeWidth={1.7} />
+          <ShieldAlert className="h-5 w-5 text-ds-signal" strokeWidth={1.7} />
         </span>
         <h2 id="kv-cancel-title" className="kv-display text-[30px]">
           Cancel this order?
@@ -134,14 +134,14 @@ function CancelOrderModal({
             className="mt-4 w-full rounded-md border border-[#E5E5E5] bg-white px-4 py-2 text-[15px] text-[#0A0A0A] outline-none focus:border-[#0A0A0A]"
           />
           {touched && reasonProblem && (
-            <p role="alert" className="mt-2 text-[14px] text-[#D5001C]">
+            <p role="alert" className="mt-2 text-[14px] text-ds-signal">
               {reasonProblem}
             </p>
           )}
         </div>
 
         {profile.error && (
-          <div role="alert" className="mt-6 flex items-start gap-4 rounded-md border border-[#D5001C] px-4 py-4 text-[15px] text-[#D5001C]">
+          <div role="alert" className="mt-6 flex items-start gap-4 rounded-md border border-ds-signal px-4 py-4 text-[15px] text-ds-signal">
             <AlertCircle className="mt-1 h-4 w-4 shrink-0" />
             <span className="leading-5">{profile.error}</span>
           </div>
@@ -252,12 +252,12 @@ export function OrdersSection({ profile }: { profile: ProfileState }) {
           <div
             role={profile.error ? 'alert' : 'status'}
             className={`pointer-events-auto flex items-start gap-4 rounded-md border bg-white px-4 py-4 ${
-              profile.error ? 'border-[#D5001C]' : 'border-[#0A0A0A]'
+              profile.error ? 'border-ds-signal' : 'border-[#0A0A0A]'
             }`}
           >
             <span
               className={`mt-1 flex h-8 w-8 shrink-0 items-center justify-center rounded-full ${
-                profile.error ? 'text-[#D5001C]' : 'text-[#0A0A0A]'
+                profile.error ? 'text-ds-signal' : 'text-[#0A0A0A]'
               }`}
             >
               {profile.error ? <X className="h-4 w-4" /> : <Check className="h-4 w-4" />}
@@ -364,7 +364,7 @@ export function OrdersSection({ profile }: { profile: ProfileState }) {
                     <header className="grid gap-x-6 gap-y-4 border-b border-[#E5E5E5] bg-[#E5E5E5] px-4 py-4 sm:grid-cols-[1.4fr_1fr_0.7fr_1fr_auto] sm:items-center sm:px-6">
                       <div className="min-w-0">
                         <p className="text-[14px] text-[#6B6B6B]">Order ID</p>
-                        <Link href={href} className="block truncate text-[17px] font-bold text-[#0A0A0A] hover:text-[#D5001C]">
+                        <Link href={href} className="block truncate text-[17px] font-bold text-[#0A0A0A] hover:text-ds-signal">
                           #{order.order_number}
                         </Link>
                       </div>

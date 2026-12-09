@@ -91,11 +91,11 @@ export function ProfileNavigation({
                 }`}
               >
                 <span className={`absolute left-0 h-4 w-px transition ${
-                  active ? 'bg-[#D5001C]' : 'bg-transparent group-hover:brightness-90'
+                  active ? 'bg-ds-signal' : 'bg-transparent group-hover:brightness-90'
                 }`} />
-                <Icon className={`ml-2 h-[15px] w-[15px] ${active ? 'text-[#D5001C]' : ''}`} strokeWidth={1.5} />
+                <Icon className={`ml-2 h-[15px] w-[15px] ${active ? 'text-ds-signal' : ''}`} strokeWidth={1.5} />
                 <span className="text-[13px] uppercase tracking-[0.13em]">{item.label}</span>
-                {active && <ChevronRight className="ml-auto h-3.5 w-3.5 text-[#D5001C]" />}
+                {active && <ChevronRight className="ml-auto h-3.5 w-3.5 text-ds-signal" />}
               </button>
             );
           })}
@@ -103,7 +103,7 @@ export function ProfileNavigation({
 
         <button
           onClick={onLogout}
-          className="mt-4 flex w-full items-center gap-4 px-1 py-4 text-left text-[13px] uppercase tracking-[0.13em] text-[#D5001C] transition hover:text-[#D5001C]"
+          className="mt-4 flex w-full items-center gap-4 px-1 py-4 text-left text-[13px] uppercase tracking-[0.13em] text-ds-signal transition hover:text-ds-signal"
         >
           <LogOut className="ml-2 h-[15px] w-[15px]" strokeWidth={1.5} />
           Logout

@@ -124,7 +124,7 @@ export function OverviewSection({ profile }: { profile: ProfileState }) {
               <ArrowRight className="h-4 w-4 text-[#6B6B6B] transition group-hover:translate-x-0.5" aria-hidden />
             </span>
             <span
-              className={`kv-display mt-4 text-[40px] tabular-nums lg:text-[48px] ${s.accent ? '!text-[#D5001C]' : ''}`}
+              className={`kv-display mt-4 text-[40px] tabular-nums lg:text-[48px] ${s.accent ? '!text-ds-signal' : ''}`}
             >
               {s.value}
             </span>
@@ -248,7 +248,7 @@ export function OverviewSection({ profile }: { profile: ProfileState }) {
           {coupon ? (
             <>
               <div className="min-w-0 flex-1 p-6 sm:p-6">
-                <p className="text-[16px] font-bold text-[#D5001C]">Your offer</p>
+                <p className="text-[16px] font-bold text-ds-signal">Your offer</p>
                 <p className="kv-display mt-1 text-[44px] leading-none sm:text-[52px]">{discountText} off</p>
                 <p className="mt-4 text-[15px] leading-6 text-[#6B6B6B]">
                   {Number(coupon.min_order) > 0 && <>On orders above ₹{Number(coupon.min_order).toLocaleString('en-IN')}</>}

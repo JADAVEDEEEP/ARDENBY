@@ -38,18 +38,18 @@ function Row({
           onClick={onToggle}
           aria-expanded={open}
           aria-controls={panelId}
-          className="group flex min-h-[64px] w-full items-start justify-between gap-6 py-6 text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D5001C]"
+          className="group flex min-h-[64px] w-full items-start justify-between gap-6 py-6 text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ds-signal"
         >
           <span className="min-w-0">
             {showCategory && (
-              <span className="mb-1 block text-[13px] font-bold uppercase tracking-[0.18em] text-[#D5001C]">
+              <span className="mb-1 block text-[13px] font-bold uppercase tracking-[0.18em] text-ds-signal">
                 {item.category}
               </span>
             )}
             <span
               className={cn(
                 'block text-[19px] font-semibold leading-snug transition-colors md:text-[22px]',
-                open ? 'text-[#D5001C]' : 'text-[#0A0A0A] group-hover:text-[#D5001C]'
+                open ? 'text-ds-signal' : 'text-[#0A0A0A] group-hover:text-ds-signal'
               )}
             >
               {item.q}
@@ -59,7 +59,7 @@ function Row({
             aria-hidden="true"
             className={cn(
               'mt-1 flex h-9 w-9 shrink-0 items-center justify-center border-2 text-[22px] leading-none transition-all duration-300',
-              open ? 'rotate-45 border-[#D5001C] bg-[#D5001C] text-white' : 'border-[#0A0A0A] text-[#0A0A0A] group-hover:border-[#D5001C] group-hover:text-[#D5001C]'
+              open ? 'rotate-45 border-ds-signal bg-ds-signal text-white' : 'border-[#0A0A0A] text-[#0A0A0A] group-hover:border-ds-signal group-hover:text-ds-signal'
             )}
           >
             +
@@ -87,7 +87,7 @@ function Row({
               <Link
                 href={item.link.href}
                 tabIndex={open ? 0 : -1}
-                className="mt-4 inline-block text-[15px] font-bold uppercase tracking-[0.12em] text-[#D5001C] underline underline-offset-4 hover:text-[#D5001C]"
+                className="mt-4 inline-block text-[15px] font-bold uppercase tracking-[0.12em] text-ds-signal underline underline-offset-4 hover:text-ds-signal"
               >
                 {item.link.label} →
               </Link>
@@ -160,7 +160,7 @@ export function FaqClient() {
                 }}
                 placeholder="Search orders, shipping, returns, sizing…"
                 autoComplete="off"
-                className="h-[60px] w-full border-2 border-[#0A0A0A] bg-white pl-16 pr-4 text-[17px] text-[#0A0A0A] outline-none placeholder:text-[#6B6B6B] focus:border-[#D5001C] md:h-[68px] md:text-[19px]"
+                className="h-[60px] w-full border-2 border-[#0A0A0A] bg-white pl-16 pr-4 text-[17px] text-[#0A0A0A] outline-none placeholder:text-[#6B6B6B] focus:border-ds-signal md:h-[68px] md:text-[19px]"
               />
             </div>
           </form>
@@ -179,9 +179,9 @@ export function FaqClient() {
                     setOpenId(null);
                   }}
                   className={cn(
-                    'min-h-[44px] border-2 px-4 text-[14px] font-bold uppercase tracking-[0.1em] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D5001C]',
+                    'min-h-[44px] border-2 px-4 text-[14px] font-bold uppercase tracking-[0.1em] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ds-signal',
                     active
-                      ? 'border-[#D5001C] bg-[#D5001C] text-white'
+                      ? 'border-ds-signal bg-ds-signal text-white'
                       : 'border-[#E5E5E5] bg-white text-[#0A0A0A] hover:border-[#0A0A0A]'
                   )}
                 >
@@ -231,7 +231,7 @@ export function FaqClient() {
               </button>
               <Link
                 href="/contact"
-                className="inline-flex min-h-[48px] items-center justify-center bg-[#D5001C] px-8 text-[14px] font-bold uppercase tracking-[0.14em] text-white transition-colors hover:brightness-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D5001C]"
+                className="inline-flex min-h-[48px] items-center justify-center bg-ds-signal px-8 text-[14px] font-bold uppercase tracking-[0.14em] text-white transition-colors hover:brightness-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ds-signal"
               >
                 Contact support
               </Link>

@@ -81,7 +81,7 @@ export default function ShippingPage() {
         <Container className="py-16 md:py-24 lg:py-24">
           <Eyebrow>Policy · Shipping</Eyebrow>
           <PageTitle className="mt-6">
-            Shipping <span className="text-[#D5001C]">&amp;</span> Delivery
+            Shipping <span className="text-ds-signal">&amp;</span> Delivery
           </PageTitle>
           <p className="mt-8 max-w-[58ch] text-[19px] leading-[1.65] text-[#6B6B6B] md:text-[22px]">
             What delivery costs, when it is free, and how your order travels from our hands to yours.
@@ -93,7 +93,7 @@ export default function ShippingPage() {
               <dd className="mt-4 text-[clamp(48px,8vw,72px)] font-bold leading-none text-[#0A0A0A]">{inr(SHIPPING_FEE)}</dd>
               <dd className="mt-4 text-[16px] leading-[1.6] text-[#6B6B6B]">Flat shipping fee per order, added at checkout. There is no minimum order value.</dd>
             </div>
-            <div className="bg-[#D5001C] p-8 text-white md:p-8">
+            <div className="bg-ds-signal p-8 text-white md:p-8">
               <dt className="text-[13px] font-bold uppercase tracking-[0.2em] text-white/85">KOVENIK MEMBERS</dt>
               <dd className="mt-4 text-[clamp(48px,8vw,72px)] font-bold uppercase leading-none">Free</dd>
               <dd className="mt-4 text-[16px] leading-[1.6] text-white">Free shipping on every order while your membership is active.</dd>
@@ -126,7 +126,7 @@ export default function ShippingPage() {
                   className={
                     'relative z-10 flex h-14 w-14 shrink-0 items-center justify-center rounded-full border-2 text-[20px] font-bold ' +
                     (i === journey.length - 1
-                      ? 'border-[#D5001C] bg-[#D5001C] text-white'
+                      ? 'border-ds-signal bg-ds-signal text-white'
                       : 'border-[#0A0A0A] bg-white text-[#0A0A0A]')
                   }
                 >
@@ -219,7 +219,7 @@ export default function ShippingPage() {
             {faqish.map((f) => (
               <article key={f.q} className="bg-white p-8 md:p-8">
                 <h3 className="text-[24px] font-semibold uppercase leading-tight tracking-[0.03em]">{f.q}</h3>
-                <p className="mt-4 text-[16px] leading-[1.75] text-[#6B6B6B] [&_a]:font-semibold [&_a]:text-[#D5001C] [&_a]:underline [&_a]:underline-offset-4">
+                <p className="mt-4 text-[16px] leading-[1.75] text-[#6B6B6B] [&_a]:font-semibold [&_a]:text-ds-signal [&_a]:underline [&_a]:underline-offset-4">
                   {f.a}
                 </p>
               </article>

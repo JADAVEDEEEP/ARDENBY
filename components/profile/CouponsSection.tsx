@@ -71,7 +71,7 @@ export function CouponsSection({ profile }: { profile: ProfileState }) {
               aria-selected={active}
               onClick={() => setTab(t.id)}
               className={`-mb-px min-h-[48px] border-b-[3px] px-4 text-[16px] ${
-                active ? 'border-[#D5001C] font-bold text-[#0A0A0A]' : 'border-transparent font-medium text-[#6B6B6B]'
+                active ? 'border-ds-signal font-bold text-[#0A0A0A]' : 'border-transparent font-medium text-[#6B6B6B]'
               }`}
             >
               {t.label}
@@ -124,7 +124,7 @@ export function CouponsSection({ profile }: { profile: ProfileState }) {
                   >
                     {off ? 'Expired' : 'Available'}
                   </span>
-                  <p className={`kv-display mt-4 text-[44px] leading-none sm:text-[56px] ${off ? '!text-[#6B6B6B]' : '!text-[#D5001C]'}`}>
+                  <p className={`kv-display mt-4 text-[44px] leading-none sm:text-[56px] ${off ? '!text-[#6B6B6B]' : '!text-ds-signal'}`}>
                     {discount} off
                   </p>
                   <p className={`mt-2 break-words text-[17px] font-semibold ${off ? 'text-[#6B6B6B]' : 'text-[#0A0A0A]'}`}>

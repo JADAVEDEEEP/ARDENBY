@@ -320,7 +320,7 @@ export default function PrivacyPage() {
             <div>
               <Eyebrow>Legal · Privacy</Eyebrow>
               <PageTitle className="mt-6">
-                Privacy <span className="text-[#D5001C]">Policy</span>
+                Privacy <span className="text-ds-signal">Policy</span>
               </PageTitle>
               <p className="mt-8 max-w-[60ch] text-[19px] leading-[1.65] text-[#6B6B6B] md:text-[22px]">
                 What we collect, why we collect it, who helps us handle it, and the choices you have. Written in plain

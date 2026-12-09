@@ -39,13 +39,13 @@ import { formatINR } from '@/lib/format';
 import type { CartItem } from '@/types';
 import { cdnImage } from '@/lib/cdn-image';
 
-const RED = 'text-[#D5001C]';
+const RED = 'text-ds-signal';
 // CHANGE: muted green for savings (replaces red on savings text)
 const GREEN = 'text-[#1a7f4b]';
 
 const CARD = 'rounded-2xl bg-[#E5E5E5]';
 // CHANGE: banners - light neutral fill, 1px #eee border, 6px radius, thin 3px red left border
-const BANNER = 'rounded-md border border-[#E5E5E5] border-l-[3px] border-l-[#D5001C] bg-[#E5E5E5]';
+const BANNER = 'rounded-md border border-[#E5E5E5] border-l-[3px] border-l-ds-signal bg-[#E5E5E5]';
 
 const focusRing =
   'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A0A0A]';
@@ -127,7 +127,7 @@ function ShippingNote({ free }: { free: boolean }) {
   return (
     <div className={`px-4 py-4 sm:px-6 ${BANNER}`}>
       <div className="flex items-center gap-4">
-        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white text-[#D5001C]">
+        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white text-ds-signal">
           {free ? <Check className="h-4 w-4" strokeWidth={2.5} /> : <Truck className="h-4 w-4" strokeWidth={1.75} />}
         </span>
         <p className="min-w-0 text-sm font-normal text-[#6B6B6B]">
@@ -139,7 +139,7 @@ function ShippingNote({ free }: { free: boolean }) {
           ) : (
             <>
               <span className="font-bold text-[#0A0A0A]">Flat {formatINR(SHIPPING_FEE)} shipping</span> on this order.{' '}
-              <Link href="/membership" className={`rounded-sm font-bold text-[#0A0A0A] underline underline-offset-2 transition-colors duration-150 hover:text-[#D5001C] ${focusRing}`}>
+              <Link href="/membership" className={`rounded-sm font-bold text-[#0A0A0A] underline underline-offset-2 transition-colors duration-150 hover:text-ds-signal ${focusRing}`}>
                 KOVENIK members ship free
               </Link>
               .
@@ -184,7 +184,7 @@ function MemberSavingsBanner({
       <p className="min-w-0 text-sm font-normal text-[#6B6B6B]">
         Join KOVENIK Membership and save{' '}
         <strong className="font-bold tabular-nums text-[#0A0A0A]">{formatINR(joinSavings)}</strong> on this order.{' '}
-        <Link href="/membership" className={`rounded-sm font-semibold underline underline-offset-2 transition-colors duration-150 hover:text-[#D5001C] ${focusRing}`}>
+        <Link href="/membership" className={`rounded-sm font-semibold underline underline-offset-2 transition-colors duration-150 hover:text-ds-signal ${focusRing}`}>
           View plans
         </Link>
       </p>
@@ -472,7 +472,7 @@ function CouponPanel({
               autoComplete="off"
               disabled={applying}
               className={`h-12 min-w-0 flex-1 rounded-lg border bg-white px-4 text-sm uppercase tracking-wider text-[#0A0A0A] transition-colors duration-150 placeholder:text-[#6B6B6B]/70 hover:border-[#0A0A0A] focus:border-[#0A0A0A] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A0A0A] disabled:opacity-60 ${
-                error ? 'border-[#D5001C]' : 'border-[#E5E5E5]'
+                error ? 'border-ds-signal' : 'border-[#E5E5E5]'
               }`}
             />
             <button
@@ -745,7 +745,7 @@ export default function CartPage() {
     [safeItems]
   );
 
-  const checkoutClass = `group flex min-h-[48px] w-full items-center justify-center gap-4 rounded-lg bg-[#D5001C] text-sm font-bold uppercase tracking-[0.18em] text-white kv-fill active:scale-[0.99] motion-reduce:transition-none motion-reduce:active:scale-100 ${hasOutOfStock ? 'opacity-50' : ''} ${focusRing}`;
+  const checkoutClass = `group flex min-h-[48px] w-full items-center justify-center gap-4 rounded-lg bg-ds-signal text-sm font-bold uppercase tracking-[0.18em] text-white kv-fill active:scale-[0.99] motion-reduce:transition-none motion-reduce:active:scale-100 ${hasOutOfStock ? 'opacity-50' : ''} ${focusRing}`;
 
   return (
     <div className="min-h-screen bg-white py-8 text-[#6B6B6B] lg:py-12">
@@ -779,7 +779,7 @@ export default function CartPage() {
               </p>
               <Link
                 href="/shop"
-                className={`inline-flex min-h-[48px] items-center gap-2 rounded-lg bg-[#0A0A0A] px-8 text-[13px] font-bold uppercase tracking-[0.18em] text-white transition-colors duration-200 hover:bg-[#D5001C] active:bg-[#0A0A0A] ${focusRing}`}
+                className={`inline-flex min-h-[48px] items-center gap-2 rounded-lg bg-[#0A0A0A] px-8 text-[13px] font-bold uppercase tracking-[0.18em] text-white transition-colors duration-200 hover:bg-ds-signal active:bg-[#0A0A0A] ${focusRing}`}
               >
                 Continue shopping
                 <ArrowRight className="h-4 w-4" />
@@ -1019,7 +1019,7 @@ export default function CartPage() {
               href="/checkout"
               onClick={handleCheckout}
               aria-disabled={hasOutOfStock || undefined}
-              className={`flex min-h-[48px] shrink-0 items-center rounded-lg bg-[#0A0A0A] px-6 text-[13px] font-bold uppercase tracking-[0.14em] text-white transition-all duration-200 hover:bg-[#D5001C] active:scale-[0.98] active:bg-[#0A0A0A] motion-reduce:transition-none motion-reduce:active:scale-100 ${hasOutOfStock ? 'opacity-50' : ''} ${focusRing}`}
+              className={`flex min-h-[48px] shrink-0 items-center rounded-lg bg-[#0A0A0A] px-6 text-[13px] font-bold uppercase tracking-[0.14em] text-white transition-all duration-200 hover:bg-ds-signal active:scale-[0.98] active:bg-[#0A0A0A] motion-reduce:transition-none motion-reduce:active:scale-100 ${hasOutOfStock ? 'opacity-50' : ''} ${focusRing}`}
             >
               Proceed to checkout
             </Link>

@@ -6,7 +6,7 @@ import type { UserProfile } from './types';
 export function ProfileHeader({ user, displayName }: { user: UserProfile; displayName: string }) {
   return (
     <header className="mb-8 border-b border-[#0A0A0A] pb-6 sm:mb-9 sm:pb-8">
-      <p className="text-[13px] font-medium uppercase tracking-[0.34em] text-[#D5001C]">
+      <p className="text-[13px] font-medium uppercase tracking-[0.34em] text-ds-signal">
         KOVENIK / PRIVATE ACCOUNT
       </p>
       <div className="mt-2 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
@@ -19,7 +19,7 @@ export function ProfileHeader({ user, displayName }: { user: UserProfile; displa
           </p>
         </div>
         <div className="hidden border-l border-[#0A0A0A] pl-6 text-right sm:block">
-          <p className="text-[13px] uppercase tracking-[0.22em] text-[#D5001C]">Customer</p>
+          <p className="text-[13px] uppercase tracking-[0.22em] text-ds-signal">Customer</p>
           <p className="mt-1 text-sm font-medium">{displayName}</p>
           <p className="mt-1 text-[13px] text-[#6B6B6B]">{user.email}</p>
         </div>
@@ -42,7 +42,7 @@ export function ProfileFeedback({
   return (
     <div role={error ? 'alert' : 'status'}
       className={`mb-6 flex items-center gap-4 rounded-md border px-4 py-4 text-[15px] ${
-      error ? 'border-[#D5001C] bg-white text-[#D5001C]' : 'border-[#0A0A0A] bg-[#E5E5E5] text-[#0A0A0A]'
+      error ? 'border-ds-signal bg-white text-ds-signal' : 'border-[#0A0A0A] bg-[#E5E5E5] text-[#0A0A0A]'
     }`}>
       {error ? <AlertCircle className="h-4 w-4 shrink-0" /> : <ShieldCheck className="h-4 w-4 shrink-0" />}
       <span>{error || message}</span>

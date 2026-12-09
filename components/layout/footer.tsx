@@ -142,7 +142,7 @@ export function Footer() {
           padding: 16px !important;
           font-family: var(--font-inter), Inter, Arial, system-ui, sans-serif !important;
           font-size: 14px !important;
-          border-left: 4px solid #D5001C !important;
+          border-left: 4px solid var(--ds-signal) !important;
           box-shadow: 0 10px 24px rgba(10, 10, 10, 0.14) !important;
           max-width: calc(100vw - 32px) !important;
         }
@@ -158,7 +158,7 @@ export function Footer() {
         }
         [data-sonner-toast] [data-button],
         [data-sonner-toast] [data-close-button] {
-          background: #D5001C !important;
+          background: var(--ds-signal) !important;
           color: #FFFFFF !important;
           border: 1px solid #E5E5E5 !important;
         }
@@ -221,8 +221,7 @@ export function Footer() {
           </p>
           <Link
             href="/shop"
-            className="kv-fill kv-footer-cta inline-flex min-h-[52px] w-fit items-center justify-center border-2 border-[#0A0A0A] bg-white px-8 text-[14px] text-[#0A0A0A] shadow-[4px_4px_0_#0A0A0A] md:min-h-[56px] md:text-[15px]"
-            data-sweep="black"
+            className="ds-btn ds-btn--signal kv-footer-cta !min-h-[56px] w-fit px-8"
           >
             Shop the drop
           </Link>
@@ -230,7 +229,7 @@ export function Footer() {
 
         {/* 2. "Spot us on": boxed cells with black borders, like a sticker strip. */}
         <p className="mt-10 text-[12px] font-bold uppercase tracking-[0.16em] text-white md:mt-14 md:text-[13px]">Spot us on</p>
-        <div className="mt-3 grid grid-cols-2 border-2 border-[#0A0A0A] bg-[#D5001C] shadow-[4px_4px_0_#0A0A0A] md:grid-cols-4">
+        <div className="mt-3 grid grid-cols-2 border border-white/20 md:grid-cols-4">
           {SPOT_US.map((item, i) => (
             <a
               key={item.label}
@@ -238,9 +237,9 @@ export function Footer() {
               {...(item.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
               className={cn(
                 "kv-footer-cell flex min-h-[56px] items-center gap-3 px-4 text-[13px] font-bold uppercase tracking-[0.1em] md:min-h-[64px] md:px-6 md:text-[14px]",
-                i % 2 === 1 && "border-l-2 border-[#0A0A0A]",
-                i >= 2 && "border-t-2 border-[#0A0A0A] md:border-t-0",
-                i % 4 !== 0 && "md:border-l-2 md:border-[#0A0A0A]",
+                i % 2 === 1 && "border-l border-white/20",
+                i >= 2 && "border-t border-white/20 md:border-t-0",
+                i % 4 !== 0 && "md:border-l md:border-white/20",
               )}
             >
               {item.icon}
@@ -257,9 +256,9 @@ export function Footer() {
         </div>
 
         {/* 4. Est. line + payment methods (same logos as checkout), on a white rule. */}
-        <div className="mt-10 flex flex-col gap-4 border-t-2 border-white/40 pt-6 md:mt-14 md:flex-row md:items-center md:justify-between">
+        <div className="mt-10 flex flex-col gap-4 border-t border-white/20 pt-6 md:mt-14 md:flex-row md:items-center md:justify-between">
           <span className="text-[12px] font-bold uppercase tracking-[0.16em] text-white md:text-[13px]">Est. 2026 · India · © 2026 KOVENIK</span>
-          <div className="flex flex-wrap items-center gap-1.5 md:gap-3 [&>span]:border [&>span]:border-[#0A0A0A] [&>span]:h-7 [&>span]:!px-1 md:[&>span]:h-10 md:[&>span]:!px-2 max-md:[&_img]:!h-[12px] max-md:[&_img]:!w-auto" role="group" aria-label="Payment methods we accept">
+          <div className="flex flex-wrap items-center gap-1.5 md:gap-3 [&>span]:border [&>span]:border-white/20 [&>span]:h-7 [&>span]:!px-1 md:[&>span]:h-10 md:[&>span]:!px-2 max-md:[&_img]:!h-[12px] max-md:[&_img]:!w-auto" role="group" aria-label="Payment methods we accept">
             {PAYMENT_LOGOS.map((name) => (
               <LogoChip key={name} name={name} tall />
             ))}
@@ -270,7 +269,7 @@ export function Footer() {
       {/* 5. Endless marquee on a black band: solid white words alternate with outlined ones, red stars between.
           The track holds the phrase list twice and slides by exactly half its width, so the loop has no seam.
           Pauses on hover; stands still for people who ask for reduced motion. */}
-      <div aria-hidden="true" className="kv-footer-marquee mt-10 select-none overflow-hidden border-y-2 border-[#0A0A0A] bg-[#0A0A0A] py-4 md:mt-14 md:py-6">
+      <div aria-hidden="true" className="kv-footer-marquee mt-10 select-none overflow-hidden border-y border-white/15 bg-ds-ink py-4 md:mt-14 md:py-6">
         <div className="kv-footer-marquee-track flex w-max">
           {[0, 1].map((copy) => (
             <div key={copy} className="flex shrink-0 items-center">
@@ -284,7 +283,7 @@ export function Footer() {
                   >
                     {word}
                   </span>
-                  <span className="text-[28px] leading-none text-[#D5001C] md:text-[52px]">✦</span>
+                  <span className="text-[28px] leading-none text-ds-signal md:text-[52px]">✦</span>
                 </span>
               ))}
             </div>

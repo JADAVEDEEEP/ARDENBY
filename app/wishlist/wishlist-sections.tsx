@@ -16,7 +16,7 @@ function Stat({ label, value, gold = false }: { label: string; value: string; go
       <dt className="text-[13px] font-bold uppercase tracking-[0.16em] text-[#6B6B6B]">{label}</dt>
       <dd
         className={`mt-2 whitespace-nowrap text-[26px] font-bold leading-none lg:text-[34px] ${
-          gold ? 'text-[#D5001C]' : 'text-[#0A0A0A]'
+          gold ? 'text-ds-signal' : 'text-[#0A0A0A]'
         }`}
         style={DISPLAY}
       >
@@ -44,7 +44,7 @@ export function AddAllButton({
       onClick={onClick}
       disabled={busy}
       aria-busy={busy}
-      className={`flex items-center justify-center gap-2 rounded-md bg-[#D5001C] text-white transition-opacity disabled:opacity-70 ${BTN_TEXT} ${FOCUS} ${className}`}
+      className={`flex items-center justify-center gap-2 rounded-md bg-ds-signal text-white transition-opacity disabled:opacity-70 ${BTN_TEXT} ${FOCUS} ${className}`}
     >
       {busy ? (
         <>
@@ -94,7 +94,7 @@ export function WishlistHero({
             </span>
           </nav>
 
-          <p className="mt-4 text-[13px] font-bold uppercase tracking-[0.22em] text-[#D5001C] lg:mt-8">
+          <p className="mt-4 text-[13px] font-bold uppercase tracking-[0.22em] text-ds-signal lg:mt-8">
             KOVENIK — SAVED PIECES
           </p>
 
@@ -155,7 +155,7 @@ export function WishlistHero({
 export function ExploreTile() {
   return (
     <li className="col-span-2 flex min-w-0 flex-col justify-center border border-[#E5E5E5] bg-white p-6 sm:col-span-1 lg:p-9">
-      <p className="text-[13px] font-bold uppercase tracking-[0.22em] text-[#D5001C]">KEEP EXPLORING</p>
+      <p className="text-[13px] font-bold uppercase tracking-[0.22em] text-ds-signal">KEEP EXPLORING</p>
       <h2
         className="mt-4 text-[28px] font-bold uppercase leading-[0.95] text-[#0A0A0A] lg:text-[40px]"
         style={DISPLAY}
@@ -219,7 +219,7 @@ export function EmptyWishlist() {
       <p className="mt-4 max-w-sm text-[16px] text-[#6B6B6B]">Save pieces you love and find them here anytime.</p>
       <Link
         href="/shop"
-        className={`mt-8 flex h-[52px] items-center justify-center rounded-md bg-[#D5001C] px-8 text-white ${BTN_TEXT} ${FOCUS}`}
+        className={`mt-8 flex h-[52px] items-center justify-center rounded-md bg-ds-signal px-8 text-white ${BTN_TEXT} ${FOCUS}`}
       >
         START SHOPPING
       </Link>

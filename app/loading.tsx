@@ -3,7 +3,7 @@ export default function Loading() {
   return (
     <div role="status" aria-label="Loading" className="min-h-[70vh]">
       <div className="fixed inset-x-0 top-0 z-[10001] h-[3px] overflow-hidden bg-transparent">
-        <div className="route-progress h-full w-1/3 bg-[#D5001C]" />
+        <div className="route-progress h-full w-1/3 bg-ds-signal" />
       </div>
       <div className="mx-auto max-w-6xl px-4 py-8">
         <div className="mb-6 h-6 w-40 rounded-[8px] kv-skeleton" />

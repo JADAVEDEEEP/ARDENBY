@@ -59,7 +59,7 @@ const COLOR_HEX: Record<string, string> = {
   'royal blue': '#1e40d4',
   'sky blue': '#87CEEB',
   lilac: '#C8A2C8',
-  red: '#D5001C',
+  red: 'var(--ds-signal)',
   green: '#16a34a',
   'dark green': '#0f4d33',
   emerald: '#0e6d4c',
@@ -214,11 +214,11 @@ export function WishlistLoginModal({
         className="kv-modal-panel relative max-h-[calc(100dvh-2rem)] w-full max-w-[440px] overflow-y-auto overscroll-contain rounded-md bg-white px-6 pb-[max(1.5rem,env(safe-area-inset-bottom))] pt-9 text-center shadow-2xl sm:rounded-md sm:px-9 sm:pb-8 sm:pt-8"
       >
         {/* Brand-red top edge */}
-        <span aria-hidden="true" className="absolute inset-x-0 top-0 h-1 bg-[#D5001C]" />
+        <span aria-hidden="true" className="absolute inset-x-0 top-0 h-1 bg-ds-signal" />
 
         {/* Heart badge: solid red heart in a soft ring */}
-        <span className="mx-auto mb-6 flex h-[68px] w-[68px] items-center justify-center rounded-full bg-[#D5001C]/10">
-          <span className="flex h-12 w-12 items-center justify-center rounded-full bg-[#D5001C] shadow-[0_6px_16px_rgba(229,57,53,0.35)]">
+        <span className="mx-auto mb-6 flex h-[68px] w-[68px] items-center justify-center rounded-full bg-ds-signal/10">
+          <span className="flex h-12 w-12 items-center justify-center rounded-full bg-ds-signal shadow-[0_6px_16px_rgba(229,57,53,0.35)]">
             <Heart className="h-6 w-6 fill-white text-white" aria-hidden="true" />
           </span>
         </span>
@@ -242,7 +242,7 @@ export function WishlistLoginModal({
               )}
             </span>
             <span className="min-w-0">
-              <span className="block text-[13px] font-bold uppercase tracking-[0.14em] text-[#D5001C]">You are saving</span>
+              <span className="block text-[13px] font-bold uppercase tracking-[0.14em] text-ds-signal">You are saving</span>
               <span className="mt-1 line-clamp-2 block text-[14px] font-bold leading-snug text-[#0A0A0A]">{product.name}</span>
             </span>
           </div>
@@ -271,14 +271,14 @@ export function WishlistLoginModal({
               onClose();
               window.dispatchEvent(new Event('ardenby-open-auth'));
             }}
-            className="inline-flex min-h-[48px] w-full items-center justify-center bg-[#0A0A0A] px-6 text-[14px] font-bold uppercase tracking-[0.12em] text-white transition-colors hover:bg-[#D5001C] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D5001C]"
+            className="inline-flex min-h-[48px] w-full items-center justify-center bg-[#0A0A0A] px-6 text-[14px] font-bold uppercase tracking-[0.12em] text-white transition-colors hover:bg-ds-signal focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ds-signal"
           >
             Sign in or create account
           </button>
           <button
             type="button"
             onClick={onClose}
-            className="inline-flex min-h-[44px] w-full items-center justify-center text-[14px] font-semibold text-[#0A0A0A]/70 transition-colors hover:text-[#0A0A0A] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#D5001C]"
+            className="inline-flex min-h-[44px] w-full items-center justify-center text-[14px] font-semibold text-[#0A0A0A]/70 transition-colors hover:text-[#0A0A0A] focus-visible:outline focus-visible:outline-2 focus-visible:outline-ds-signal"
           >
             Maybe later
           </button>
@@ -288,7 +288,7 @@ export function WishlistLoginModal({
           type="button"
           onClick={onClose}
           aria-label="Close"
-          className="absolute right-2 top-2 z-10 flex h-11 w-11 items-center justify-center rounded-full text-[#0A0A0A]/70 transition hover:text-[#0A0A0A] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#D5001C]"
+          className="absolute right-2 top-2 z-10 flex h-11 w-11 items-center justify-center rounded-full text-[#0A0A0A]/70 transition hover:text-[#0A0A0A] focus-visible:outline focus-visible:outline-2 focus-visible:outline-ds-signal"
         >
           <X className="h-5 w-5" />
         </button>
@@ -574,7 +574,7 @@ export function ProductCard({
               className={cn(
                 'pointer-events-none absolute left-1.5 top-1.5 z-10 max-w-[calc(100%-3rem)] truncate rounded-md px-2 py-1 text-[13px] font-bold uppercase leading-none tracking-wider',
                 primaryBadge.tone === 'gold'
-                  ? 'bg-[#D5001C] text-[#FFFFFF]'
+                  ? 'bg-ds-signal text-[#FFFFFF]'
                   : 'border border-[#1B7A43] bg-[#1B7A43] text-[#FFFFFF]'
               )}
             >
@@ -590,7 +590,7 @@ export function ProductCard({
               isWishlisted ? 'Remove from wishlist' : 'Add to wishlist'
             }
             aria-pressed={isWishlisted}
-            className="absolute right-1.5 top-1.5 z-10 flex h-8 w-8 items-center justify-center rounded-full border border-[#0A0A0A]/10 bg-[#FFFFFF]/70 backdrop-blur-md transition-all duration-300 hover:scale-105 hover:border-[#D5001C]/70 active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#D5001C]"
+            className="absolute right-1.5 top-1.5 z-10 flex h-8 w-8 items-center justify-center rounded-full border border-[#0A0A0A]/10 bg-[#FFFFFF]/70 backdrop-blur-md transition-all duration-300 hover:scale-105 hover:border-ds-signal/70 active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-ds-signal"
           >
             <Heart
               className={cn(
@@ -620,7 +620,7 @@ export function ProductCard({
               className={cn(
                 'line-clamp-1 text-[14px] font-medium leading-snug tracking-tight text-[#0A0A0A] transition-colors group-hover:text-[#1B7A43] sm:text-[15px]',
                 compact &&
-                  'font-semibold uppercase tracking-[0.02em] group-hover:text-[#D5001C]'
+                  'font-semibold uppercase tracking-[0.02em] group-hover:text-ds-signal'
               )}
             >
               {product.name}
@@ -758,7 +758,7 @@ export function ProductCard({
                 aria-busy={addStatus === 'adding'}
                 aria-label={addStatus === 'added' ? 'Added to cart' : 'Add to cart'}
                 title={addStatus === 'added' ? 'Added' : 'Add to cart'}
-                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md border border-[#D5001C] bg-[#E5E5E5] text-[#D5001C] transition hover:bg-[#D5001C]/15 active:scale-95 disabled:cursor-not-allowed disabled:opacity-60 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D5001C]"
+                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md border border-ds-signal bg-[#E5E5E5] text-ds-signal transition hover:bg-ds-signal/15 active:scale-95 disabled:cursor-not-allowed disabled:opacity-60 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ds-signal"
               >
                 <ShoppingCart className="h-4 w-4" />
               </button>
@@ -769,7 +769,7 @@ export function ProductCard({
                 href={`/product/${product.slug}`}
                 aria-label="View details"
                 title="View details"
-                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md border border-[#D5001C]/70 text-[#D5001C] transition hover:bg-[#D5001C]/10"
+                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md border border-ds-signal/70 text-ds-signal transition hover:bg-ds-signal/10"
               >
                 <ShoppingCart className="h-4 w-4" />
               </Link>
@@ -781,16 +781,16 @@ export function ProductCard({
             <p
               className={cn(
                 'flex items-center gap-2 text-[13px] font-medium leading-tight',
-                stockState === 'out' && 'text-[#D5001C]',
-                stockState === 'low' && 'text-[#D5001C]'
+                stockState === 'out' && 'text-ds-signal',
+                stockState === 'low' && 'text-ds-signal'
               )}
             >
               <span
                 aria-hidden
                 className={cn(
                   'h-1.5 w-1.5 shrink-0 rounded-full',
-                  stockState === 'out' && 'bg-[#D5001C]',
-                  stockState === 'low' && 'bg-[#D5001C]'
+                  stockState === 'out' && 'bg-ds-signal',
+                  stockState === 'low' && 'bg-ds-signal'
                 )}
               />
               <span>

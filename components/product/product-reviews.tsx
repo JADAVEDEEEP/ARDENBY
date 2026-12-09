@@ -75,7 +75,7 @@ function Stars({ value, size = 16 }: { value: number; size?: number }) {
               <Star
                 width={size}
                 height={size}
-                className="fill-[#D5001C] text-[#D5001C]"
+                className="fill-ds-signal text-ds-signal"
                 strokeWidth={1.5}
                 style={{ maxWidth: 'none' }}
               />
@@ -257,7 +257,7 @@ export function ProductReviews({
             />
           )}
           <div className="min-w-0">
-            <p className="text-[13px] font-semibold uppercase tracking-[0.2em] text-[#D5001C]">Reviews</p>
+            <p className="text-[13px] font-semibold uppercase tracking-[0.2em] text-ds-signal">Reviews</p>
             <h2 id="reviews-heading" className="mt-1 text-[26px] font-semibold uppercase tracking-[0.04em] text-[#0A0A0A] lg:text-[34px]">
               Customer Reviews
             </h2>
@@ -270,7 +270,7 @@ export function ProductReviews({
         <button
           type="button"
           onClick={openReviewForm}
-          className="inline-flex min-h-[48px] items-center justify-center bg-[#0A0A0A] px-8 text-[13px] font-semibold uppercase tracking-[0.18em] text-[#FFFFFF] transition hover:bg-[#D5001C]"
+          className="inline-flex min-h-[48px] items-center justify-center bg-[#0A0A0A] px-8 text-[13px] font-semibold uppercase tracking-[0.18em] text-[#FFFFFF] transition hover:bg-ds-signal"
         >
           {buttonLabel}
         </button>
@@ -280,7 +280,7 @@ export function ProductReviews({
         <p
           role={notice.tone === 'error' ? 'alert' : 'status'}
           className={`mt-6 border-l-4 bg-[#E5E5E5] px-4 py-4 text-[14px] ${
-            notice.tone === 'error' ? 'border-[#D5001C] text-[#D5001C]' : 'border-[#D5001C] text-[#0A0A0A]'
+            notice.tone === 'error' ? 'border-ds-signal text-ds-signal' : 'border-ds-signal text-[#0A0A0A]'
           }`}
         >
           {notice.text}
@@ -308,7 +308,7 @@ export function ProductReviews({
         </div>
       ) : count === 0 ? (
         <div className="mt-8 bg-[#E5E5E5] px-6 py-16 text-center">
-          <Star className="mx-auto h-8 w-8 text-[#D5001C]" strokeWidth={1.4} />
+          <Star className="mx-auto h-8 w-8 text-ds-signal" strokeWidth={1.4} />
           <h3 className="mt-4 text-[18px] font-semibold uppercase tracking-[0.06em] text-[#0A0A0A]">No reviews yet</h3>
           <p className="mx-auto mt-2 max-w-md text-[14px] leading-6 text-[#6B6B6B]">
             Customers who have received the {productName} can be the first to share how it fits and feels.
@@ -335,7 +335,7 @@ export function ProductReviews({
                   <li key={stars} className="flex items-center gap-4 text-[13px] text-[#0A0A0A]">
                     <span className="w-9 shrink-0">{stars} star</span>
                     <span className="h-2 flex-1 overflow-hidden bg-[#FFFFFF]">
-                      <span className="block h-full bg-[#D5001C]" style={{ width: `${pct}%` }} />
+                      <span className="block h-full bg-ds-signal" style={{ width: `${pct}%` }} />
                     </span>
                     <span className="w-8 shrink-0 text-right tabular-nums text-[#6B6B6B]">{n}</span>
                   </li>
@@ -403,7 +403,7 @@ export function ProductReviews({
                               type="button"
                               disabled={deleting}
                               onClick={deleteMine}
-                              className="bg-[#D5001C] px-4 py-2 text-[#FFFFFF] disabled:opacity-60"
+                              className="bg-ds-signal px-4 py-2 text-[#FFFFFF] disabled:opacity-60"
                             >
                               {deleting ? 'Deleting…' : 'Yes, delete'}
                             </button>
@@ -418,10 +418,10 @@ export function ProductReviews({
                           </>
                         ) : (
                           <>
-                            <button type="button" onClick={() => setFormMode('edit')} className="text-[#0A0A0A] underline underline-offset-4 hover:text-[#D5001C]">
+                            <button type="button" onClick={() => setFormMode('edit')} className="text-[#0A0A0A] underline underline-offset-4 hover:text-ds-signal">
                               Edit
                             </button>
-                            <button type="button" onClick={() => setConfirmDelete(true)} className="text-[#D5001C] underline underline-offset-4">
+                            <button type="button" onClick={() => setConfirmDelete(true)} className="text-ds-signal underline underline-offset-4">
                               Delete
                             </button>
                           </>
@@ -433,7 +433,7 @@ export function ProductReviews({
               })}
             </ul>
 
-            {loadError && <p className="mt-4 text-[13px] text-[#D5001C]">{loadError}</p>}
+            {loadError && <p className="mt-4 text-[13px] text-ds-signal">{loadError}</p>}
 
             {hasMore && (
               <div className="mt-6 text-center">
@@ -649,7 +649,7 @@ function ReviewForm({
             onClick={onClose}
             disabled={submitting}
             aria-label="Close review form"
-            className="p-1 text-[#0A0A0A] hover:text-[#D5001C]"
+            className="p-1 text-[#0A0A0A] hover:text-ds-signal"
           >
             <X className="h-6 w-6" />
           </button>
@@ -671,7 +671,7 @@ function ReviewForm({
                   className="p-1"
                 >
                   <Star
-                    className={`h-8 w-8 transition ${n <= shown ? 'fill-[#D5001C] text-[#D5001C]' : 'text-[#E5E5E5]'}`}
+                    className={`h-8 w-8 transition ${n <= shown ? 'fill-ds-signal text-ds-signal' : 'text-[#E5E5E5]'}`}
                     strokeWidth={1.5}
                   />
                 </button>
@@ -777,13 +777,13 @@ function ReviewForm({
 
           {verifiedPurchase && (
             <p className="flex items-center gap-2 bg-[#E5E5E5] px-4 py-2 text-[13px] text-[#0A0A0A]">
-              <BadgeCheck className="h-4 w-4 text-[#D5001C]" aria-hidden="true" />
+              <BadgeCheck className="h-4 w-4 text-ds-signal" aria-hidden="true" />
               Your delivered order was found. Your review shows a Verified Purchase badge.
             </p>
           )}
 
           {error && (
-            <p role="alert" className="border-l-4 border-[#D5001C] bg-[#E5E5E5] px-4 py-2 text-[13px] text-[#D5001C]">
+            <p role="alert" className="border-l-4 border-ds-signal bg-[#E5E5E5] px-4 py-2 text-[13px] text-ds-signal">
               {error}
             </p>
           )}
@@ -791,7 +791,7 @@ function ReviewForm({
           <button
             type="submit"
             disabled={submitting}
-            className="min-h-[50px] w-full bg-[#0A0A0A] text-[13px] font-semibold uppercase tracking-[0.18em] text-[#FFFFFF] transition hover:bg-[#D5001C] disabled:opacity-60"
+            className="min-h-[50px] w-full bg-[#0A0A0A] text-[13px] font-semibold uppercase tracking-[0.18em] text-[#FFFFFF] transition hover:bg-ds-signal disabled:opacity-60"
           >
             {submitting ? 'Saving…' : mode === 'edit' ? 'Save changes' : 'Submit review'}
           </button>

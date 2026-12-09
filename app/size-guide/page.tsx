@@ -100,7 +100,7 @@ export default function SizeGuidePage() {
               ['Relaxed', 'Roomier than regular but less exaggerated than oversized. Easy movement and clean drape.'],
             ].map(([t, d]) => (
               <div key={t}>
-                <dt className="text-[13px] font-bold uppercase tracking-[0.14em] text-[#D5001C]">{t}</dt>
+                <dt className="text-[13px] font-bold uppercase tracking-[0.14em] text-ds-signal">{t}</dt>
                 <dd className="mt-2 text-[16px] leading-[1.6] text-[#6B6B6B]">{d}</dd>
               </div>
             ))}

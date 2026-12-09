@@ -66,7 +66,7 @@ export function MemberPriceTag({
         <strong className="whitespace-nowrap font-bold tabular-nums">{rupees(info.memberPrice)}</strong>
         {/* "Save ₹X" and "Join" always travel together: on a very narrow card they drop to the second line as a pair. */}
         <span className="inline-flex gap-x-2 whitespace-nowrap">
-          <span className="font-medium text-[#D5001C]/70">{info.isMember ? 'You save' : 'Save'} {rupees(info.saving)}</span>
+          <span className="font-medium text-ds-signal/70">{info.isMember ? 'You save' : 'Save'} {rupees(info.saving)}</span>
           {!info.isMember && (
             <ChevronRight
               aria-hidden="true"
@@ -87,13 +87,13 @@ export function MemberPriceTag({
           <strong className="text-[14px] font-bold tabular-nums">{rupees(info.memberPrice)}</strong>
         </p>
         {info.isMember ? (
-          <p className="mt-1 truncate text-[13px] font-medium leading-tight text-[#D5001C]/70 md:text-[13px]">
+          <p className="mt-1 truncate text-[13px] font-medium leading-tight text-ds-signal/70 md:text-[13px]">
             You save {rupees(info.saving)}
           </p>
         ) : (
           <Link
             href="/membership"
-            className="mt-1 block truncate text-[13px] font-medium leading-tight text-[#D5001C]/70 underline underline-offset-2 hover:text-[#0A0A0A] md:text-[13px]"
+            className="mt-1 block truncate text-[13px] font-medium leading-tight text-ds-signal/70 underline underline-offset-2 hover:text-[#0A0A0A] md:text-[13px]"
           >
             Save {rupees(info.saving)} · Join
           </Link>
@@ -215,7 +215,7 @@ export function PdpPriceBlock({
             </span>
           )}
           {discount > 0 && (
-            <span className="rounded-full bg-[#D5001C] px-[12px] py-[6px] text-[13px] font-semibold leading-none text-white">{discount}% OFF</span>
+            <span className="rounded-full bg-ds-signal px-[12px] py-[6px] text-[13px] font-semibold leading-none text-white">{discount}% OFF</span>
           )}
         </div>
         <p className="mt-2 text-[13px] text-[#6B6B6B]">+ 5% GST at checkout</p>
@@ -229,7 +229,7 @@ export function PdpPriceBlock({
         <Link
           href="/membership"
           aria-label={`${info.isMember ? 'Your member price' : 'Member price'} ${rupees(info.memberPrice)}. ${info.isMember ? 'View your membership' : 'View membership'}`}
-                    className="inline-flex min-h-[44px] items-center gap-2 rounded-[8px] bg-[#0A0A0A] px-4 py-2 text-[16px] text-white transition-colors duration-200 hover:bg-[#D5001C] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A0A0A]"
+                    className="inline-flex min-h-[44px] items-center gap-2 rounded-[8px] bg-[#0A0A0A] px-4 py-2 text-[16px] text-white transition-colors duration-200 hover:bg-ds-signal focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A0A0A]"
         >
           <span>{info.isMember ? 'Your member price' : 'KOVENIK Member'}</span>
           <strong className="text-[20px] font-bold tabular-nums">{rupees(info.memberPrice)}</strong>

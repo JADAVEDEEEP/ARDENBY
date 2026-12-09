@@ -55,7 +55,7 @@ export function Newsletter() {
                 maxLength={254}
                 aria-invalid={hasError}
                 aria-describedby="newsletter-feedback newsletter-consent"
-                className="h-[56px] min-w-0 flex-none border border-[#6B6B6B] bg-transparent focus:shadow-[0_0_0_3px_rgba(213,0,28,0.35)] px-5 text-[16px] md:h-[64px] md:text-[18px] text-white outline-none transition-colors placeholder:text-[#E5E5E5] focus:border-white disabled:cursor-not-allowed disabled:opacity-60 aria-[invalid=true]:border-[#D5001C] sm:flex-1"
+                className="h-[56px] min-w-0 flex-none border border-[#6B6B6B] bg-transparent focus:shadow-[0_0_0_3px_rgba(213,0,28,0.35)] px-5 text-[16px] md:h-[64px] md:text-[18px] text-white outline-none transition-colors placeholder:text-[#E5E5E5] focus:border-white disabled:cursor-not-allowed disabled:opacity-60 aria-[invalid=true]:border-ds-signal sm:flex-1"
               />
               {/* Honeypot: invisible to people and screen readers; bots fill it in. */}
               <div aria-hidden="true" className="absolute left-[-9999px] h-0 w-0 overflow-hidden">

@@ -42,7 +42,7 @@ export function EmptyState({
 }) {
   return (
     <div className="py-16 text-center border border-dashed border-[#0A0A0A] rounded-xl">
-      <Icon className="w-8 h-8 mx-auto text-[#D5001C]" />
+      <Icon className="w-8 h-8 mx-auto text-ds-signal" />
       <h3 className="text-xl mt-4">{title}</h3>
       <p className="text-[13px] text-[#6B6B6B] mt-2">{text}</p>
       {action && onAction && (
@@ -57,7 +57,7 @@ export function EmptyState({
 export function Stat({ label, value }: { label: string; value: string }) {
   return (
     <div>
-      <p className="text-[13px] uppercase tracking-wider text-[#D5001C]">{label}</p>
+      <p className="text-[13px] uppercase tracking-wider text-ds-signal">{label}</p>
       <p className="text-[13px] font-semibold mt-1 break-words">{value}</p>
     </div>
   );
@@ -66,7 +66,7 @@ export function Stat({ label, value }: { label: string; value: string }) {
 export function Info({ label, value }: { label: string; value: string }) {
   return (
     <div>
-      <p className="text-[13px] uppercase tracking-wider text-[#D5001C]">{label}</p>
+      <p className="text-[13px] uppercase tracking-wider text-ds-signal">{label}</p>
       <p className="text-sm mt-1">{value}</p>
     </div>
   );

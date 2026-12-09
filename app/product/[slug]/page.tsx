@@ -233,7 +233,7 @@ function normalizeProduct(input: unknown): ProductData {
 const FADE_CSS = `
 body:has([data-kovenik-product]){background:#FFFFFF}
 
-[data-kovenik-product]{--ivory:#FFFFFF;--ivory-2:#E5E5E5;--ink:#0A0A0A;--charcoal:#0A0A0A;--gold:#D5001C;
+[data-kovenik-product]{--ivory:#FFFFFF;--ivory-2:#E5E5E5;--ink:#0A0A0A;--charcoal:#0A0A0A;--gold:var(--ds-signal);
   --line:#E5E5E5;--line-2:#E5E5E5;--muted:#6B6B6B;--soft:#6B6B6B;--ok:#3E7B4F}
 [data-kovenik-product] *:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 
@@ -659,7 +659,7 @@ export default function ProductPage() {
 
   const stockView = (() => {
     const pluralItems = (n: number) => (n === 1 ? 'item' : 'items');
-    const red = { text: 'text-[#D5001C]', sub: 'text-[#D5001C]/80', dot: 'bg-[#D5001C]' };
+    const red = { text: 'text-ds-signal', sub: 'text-ds-signal/80', dot: 'bg-ds-signal' };
     switch (stockState) {
       case 'in':
         return {
@@ -702,7 +702,7 @@ export default function ProductPage() {
         return {
           headline: `Select ${missing} to check availability`,
           detail: '',
-          text: needSelection ? 'text-[#D5001C]' : 'text-[var(--ink)]',
+          text: needSelection ? 'text-ds-signal' : 'text-[var(--ink)]',
           sub: 'text-[var(--muted)]',
           dot: 'bg-[var(--line)]',
           short: 'Select variant',
@@ -1108,7 +1108,7 @@ export default function ProductPage() {
                       {[1, 2, 3, 4, 5].map((n) => (
                         <Star
                           key={n}
-                          className={`h-4 w-4 ${n <= Math.round(Number(product.rating)) ? 'fill-[#D5001C] text-[#D5001C]' : 'text-[#E5E5E5]'}`}
+                          className={`h-4 w-4 ${n <= Math.round(Number(product.rating)) ? 'fill-ds-signal text-ds-signal' : 'text-[#E5E5E5]'}`}
                         />
                       ))}
                     </span>
@@ -1191,7 +1191,7 @@ export default function ProductPage() {
                       <button
                         type="button"
                         onClick={openSizeGuide}
-                        className="inline-flex min-h-[44px] items-center gap-2 text-[14px] font-semibold text-[var(--ink)] underline underline-offset-4 transition-colors duration-200 hover:text-[#D5001C]"
+                        className="inline-flex min-h-[44px] items-center gap-2 text-[14px] font-semibold text-[var(--ink)] underline underline-offset-4 transition-colors duration-200 hover:text-ds-signal"
                       >
                         <Ruler className="h-4 w-4" aria-hidden="true" /> Size guide
                       </button>
@@ -1213,7 +1213,7 @@ export default function ProductPage() {
                                 ? 'border-[var(--ink)] bg-[var(--ink)] text-white'
                                 : soldOut
                                   ? 'border-[#E5E5E5] bg-[#E5E5E5] text-[#6B6B6B]'
-                                  : `bg-white text-[var(--ink)] hover:border-[var(--ink)] ${needSelection ? 'border-[#D5001C]' : 'border-[#6B6B6B]'}`
+                                  : `bg-white text-[var(--ink)] hover:border-[var(--ink)] ${needSelection ? 'border-ds-signal' : 'border-[#6B6B6B]'}`
                             }`}
                           >
                             {size}
@@ -1232,7 +1232,7 @@ export default function ProductPage() {
                       })}
                     </div>
                     {needSelection && (
-                      <p id="size-error" role="alert" className="mt-2 text-[13px] font-semibold text-[#D5001C]">
+                      <p id="size-error" role="alert" className="mt-2 text-[13px] font-semibold text-ds-signal">
                         Pick a size to continue
                       </p>
                     )}
@@ -1281,7 +1281,7 @@ export default function ProductPage() {
                   onClick={handleAddToCart}
                   disabled={stockBlocked || cartBusy}
                   aria-busy={cartBusy}
-                  className="flex h-12 min-w-0 items-center justify-center gap-3 rounded-[8px] bg-[#D5001C] text-[14px] font-semibold uppercase tracking-[0.12em] text-white transition-colors duration-200 hover:bg-[#0A0A0A] active:bg-[#0A0A0A] disabled:cursor-not-allowed disabled:opacity-45"
+                  className="flex h-12 min-w-0 items-center justify-center gap-3 rounded-[8px] bg-ds-signal text-[14px] font-semibold uppercase tracking-[0.12em] text-white transition-colors duration-200 hover:bg-[#0A0A0A] active:bg-[#0A0A0A] disabled:cursor-not-allowed disabled:opacity-45"
                 >
                   {cartBusy ? <Loader2 className="h-[18px] w-[18px] animate-spin motion-reduce:animate-none" aria-hidden="true" /> : <ShoppingBag className="h-[18px] w-[18px]" aria-hidden="true" />}
                   {cartBusy ? 'Adding…' : stockState === 'out' ? 'Out of stock' : 'Add to cart'}
@@ -1295,7 +1295,7 @@ export default function ProductPage() {
                   className="flex h-12 min-w-0 items-center justify-center gap-2 rounded-[8px] border border-[var(--ink)] bg-white text-[14px] font-semibold uppercase tracking-[0.12em] text-[var(--ink)] transition-colors duration-200 hover:bg-[#E5E5E5] active:bg-[#E5E5E5] disabled:opacity-60"
                 >
                   Wishlist
-                  <Heart className={`h-[18px] w-[18px] ${isWishlisted ? 'fill-[#D5001C] text-[#D5001C]' : ''}`} aria-hidden="true" />
+                  <Heart className={`h-[18px] w-[18px] ${isWishlisted ? 'fill-ds-signal text-ds-signal' : ''}`} aria-hidden="true" />
                 </button>
               </div>
 
@@ -1403,7 +1403,7 @@ export default function ProductPage() {
           <div className="flex items-center justify-between gap-3">
             <h2 id="related-heading" className="min-w-0 whitespace-nowrap text-[20px] font-bold leading-none tracking-[-0.01em] text-[var(--ink)] sm:text-[22px] lg:text-[26px]">You may also like</h2>
             <div className="flex shrink-0 items-center gap-2">
-              <Link href={categoryHref} className="whitespace-nowrap text-[13px] font-semibold uppercase tracking-[0.08em] text-[var(--ink)] underline underline-offset-4 hover:text-[#D5001C] sm:mr-2 sm:text-[14px]">View all</Link>
+              <Link href={categoryHref} className="whitespace-nowrap text-[13px] font-semibold uppercase tracking-[0.08em] text-[var(--ink)] underline underline-offset-4 hover:text-ds-signal sm:mr-2 sm:text-[14px]">View all</Link>
               {(['prev', 'next'] as const).map((dir) => (
                 <button
                   key={dir}
@@ -1461,7 +1461,7 @@ export default function ProductPage() {
                       onClick={() => toggleRelatedWishlist(item)}
                       className="absolute right-2 top-2 flex h-11 w-11 items-center justify-center rounded-full bg-white/95 text-[var(--ink)] transition-colors duration-200 hover:bg-white active:scale-95"
                     >
-                      <Heart className={`h-4 w-4 ${itemWishlisted ? 'fill-[#D5001C] text-[#D5001C]' : ''}`} strokeWidth={1.6} aria-hidden="true" />
+                      <Heart className={`h-4 w-4 ${itemWishlisted ? 'fill-ds-signal text-ds-signal' : ''}`} strokeWidth={1.6} aria-hidden="true" />
                     </button>
                   </div>
 
@@ -1476,7 +1476,7 @@ export default function ProductPage() {
                     {(item.categoryLabel || item.category) && (
                       <p className="line-clamp-1 text-[13px] text-[var(--soft)]">{item.categoryLabel || item.category}</p>
                     )}
-                    <MemberPriceTag productId={item.id} price={itemPrice} pill className="!mt-1 !rounded-[8px] !bg-[#0A0A0A] !text-white hover:!bg-[#D5001C]" />
+                    <MemberPriceTag productId={item.id} price={itemPrice} pill className="!mt-1 !rounded-[8px] !bg-[#0A0A0A] !text-white hover:!bg-ds-signal" />
                     <p className="flex flex-wrap items-baseline gap-x-2 text-[15px]">
                       <span className="font-semibold text-[var(--ink)]">{formatINR(itemPrice)}</span>
                       {itemMrp !== undefined && itemMrp > itemPrice && (
@@ -1492,7 +1492,7 @@ export default function ProductPage() {
       )}
 
       {/* BRAND STRIP */}
-      <section aria-label="About KOVENIK" className="mt-16 w-full bg-[#D5001C] px-4 py-6 text-center lg:mt-[96px]">
+      <section aria-label="About KOVENIK" className="mt-16 w-full bg-ds-signal px-4 py-6 text-center lg:mt-[96px]">
         <p className="text-[18px] font-semibold uppercase tracking-[0.18em] text-white lg:text-[24px]">Premium brand KOVENIK</p>
       </section>
 
@@ -1514,14 +1514,14 @@ export default function ProductPage() {
               disabled={wishlistBusy}
               className="flex h-12 w-12 shrink-0 items-center justify-center rounded-[8px] border border-[var(--ink)] bg-white text-[var(--ink)] transition-colors duration-200 hover:bg-[#E5E5E5] active:bg-[#E5E5E5] disabled:opacity-60"
             >
-              <Heart className={`h-5 w-5 ${isWishlisted ? 'fill-[#D5001C] text-[#D5001C]' : ''}`} aria-hidden="true" />
+              <Heart className={`h-5 w-5 ${isWishlisted ? 'fill-ds-signal text-ds-signal' : ''}`} aria-hidden="true" />
             </button>
             <button
               type="button"
               onClick={handleAddToCart}
               disabled={stockBlocked || cartBusy}
               aria-busy={cartBusy}
-              className="flex h-12 min-w-0 flex-1 items-center justify-center gap-2 rounded-[8px] bg-[#D5001C] text-[14px] font-semibold uppercase tracking-[0.12em] text-white transition-colors duration-200 hover:bg-[#0A0A0A] active:bg-[#0A0A0A] disabled:cursor-not-allowed disabled:opacity-45"
+              className="flex h-12 min-w-0 flex-1 items-center justify-center gap-2 rounded-[8px] bg-ds-signal text-[14px] font-semibold uppercase tracking-[0.12em] text-white transition-colors duration-200 hover:bg-[#0A0A0A] active:bg-[#0A0A0A] disabled:cursor-not-allowed disabled:opacity-45"
             >
               {cartBusy ? <Loader2 className="h-[18px] w-[18px] animate-spin motion-reduce:animate-none" aria-hidden="true" /> : <ShoppingBag className="h-[18px] w-[18px]" aria-hidden="true" />}
               {cartBusy ? 'Adding…' : stockState === 'out' ? 'Out of stock' : 'Add to cart'}
@@ -1538,9 +1538,9 @@ export default function ProductPage() {
           aria-live="polite"
         >
           <div
-            className={`relative flex items-start gap-3 rounded-[16px] border bg-white px-4 py-4 text-[var(--ink)] shadow-[0_12px_32px_rgba(0,0,0,0.10)] ${notice.tone === 'error' ? 'border-[#D5001C]' : 'border-[var(--ink)]'}`}
+            className={`relative flex items-start gap-3 rounded-[16px] border bg-white px-4 py-4 text-[var(--ink)] shadow-[0_12px_32px_rgba(0,0,0,0.10)] ${notice.tone === 'error' ? 'border-ds-signal' : 'border-[var(--ink)]'}`}
           >
-            <span className={`mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center ${notice.tone === 'error' ? 'text-[#D5001C]' : 'text-[var(--ink)]'}`}>
+            <span className={`mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center ${notice.tone === 'error' ? 'text-ds-signal' : 'text-[var(--ink)]'}`}>
               {notice.icon === 'heart' ? <Heart className="h-[18px] w-[18px] fill-current" aria-hidden="true" /> : notice.tone === 'success' ? <Check className="h-[18px] w-[18px]" aria-hidden="true" /> : <ShoppingBag className="h-[18px] w-[18px]" aria-hidden="true" />}
             </span>
 

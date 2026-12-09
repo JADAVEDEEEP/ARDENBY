@@ -159,7 +159,7 @@ export function WishlistCard({
               <img loading="lazy" decoding="async" src={cdnImage(item.image, 600)} alt={item.name} className="h-full w-full object-cover object-center" />
             ) : null}
             {off > 0 && (
-              <span className="absolute left-0 top-3 bg-[#D5001C] px-2 py-2 text-[14px] font-bold leading-none text-white">
+              <span className="absolute left-0 top-3 bg-ds-signal px-2 py-2 text-[14px] font-bold leading-none text-white">
                 {off}% OFF
               </span>
             )}
@@ -174,7 +174,7 @@ export function WishlistCard({
           className={`absolute right-1 top-1 flex h-11 w-11 items-center justify-center ${FOCUS}`}
         >
           <span className="flex h-10 w-10 items-center justify-center rounded-full bg-white">
-            <Heart className="h-5 w-5 fill-[#D5001C] text-[#D5001C]" strokeWidth={1.8} />
+            <Heart className="h-5 w-5 fill-ds-signal text-ds-signal" strokeWidth={1.8} />
           </span>
         </button>
       </div>
@@ -206,7 +206,7 @@ export function WishlistCard({
         <MemberPriceTag productId={item.productId} price={item.price} />
 
         {product !== undefined && (
-          <p className={`flex items-center gap-2 text-[15px] ${soldOut ? 'font-semibold text-[#D5001C]' : 'text-[#6B6B6B]'}`}>
+          <p className={`flex items-center gap-2 text-[15px] ${soldOut ? 'font-semibold text-ds-signal' : 'text-[#6B6B6B]'}`}>
             {soldOut ? 'Out of stock' : (
               <>
                 <span aria-hidden className="h-2 w-2 rounded-full bg-[#0A0A0A]" /> In stock

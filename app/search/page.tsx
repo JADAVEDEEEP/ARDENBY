@@ -44,8 +44,8 @@ export default async function SearchPage({ searchParams }: { searchParams: { q?:
     >
       <div className="mx-auto max-w-[1360px]">
         <div className="mb-4 flex items-center gap-2">
-          <span className="h-1.5 w-1.5 rotate-45 bg-[#D5001C]" />
-          <p className="text-[13px] font-semibold uppercase tracking-[0.25em] text-[#D5001C]">
+          <span className="h-1.5 w-1.5 rotate-45 bg-ds-signal" />
+          <p className="text-[13px] font-semibold uppercase tracking-[0.25em] text-ds-signal">
             Search
           </p>
         </div>
@@ -67,7 +67,7 @@ export default async function SearchPage({ searchParams }: { searchParams: { q?:
             ))}
           </div>
         ) : (
-          <div className="mt-12 rounded-2xl border border-dashed border-[#D5001C]/30 bg-[#FFFFFF] px-6 py-16 text-center">
+          <div className="mt-12 rounded-2xl border border-dashed border-ds-signal/30 bg-[#FFFFFF] px-6 py-16 text-center">
             <p className="text-[15px] text-[#0A0A0A]/70">
               {failed
                 ? 'Search is temporarily unavailable. Please try again shortly.'

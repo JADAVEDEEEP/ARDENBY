@@ -31,7 +31,7 @@ export default function FaqsPage() {
         <Container className="py-16 md:py-24 lg:py-24">
           <Eyebrow tone="dark">Help · FAQ</Eyebrow>
           <PageTitle className="mt-6">
-            Questions, <span className="text-[#D5001C]">answered</span>
+            Questions, <span className="text-ds-signal">answered</span>
           </PageTitle>
           <p className="mt-8 max-w-[56ch] text-[19px] leading-[1.65] text-[#E5E5E5] md:text-[22px]">
             Search, or pick a topic. Every answer reflects how KOVENIK actually works today.

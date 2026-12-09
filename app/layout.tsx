@@ -75,7 +75,7 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" className={`${instrument.variable} ${anybody.variable}`}>
-      <body className="bg-white font-sans text-[#0A0A0A]">
+      <body className="bg-ds-bone font-sans text-ds-ink">
         <Providers>
           <SiteShell>{children}</SiteShell>
         </Providers>

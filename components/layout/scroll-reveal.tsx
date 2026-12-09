@@ -26,6 +26,11 @@ export function ScrollReveal() {
   const pathname = usePathname() ?? '';
   const skip = SKIP_PATHS.some((p) => pathname.startsWith(p));
 
+  // Marks <html> as scripted so the .ds-reveal CSS hidden state only applies when JS can reveal it again.
+  useEffect(() => {
+    document.documentElement.classList.add('js');
+  }, []);
+
   useEffect(() => {
     if (skip) return;
     if (typeof IntersectionObserver === 'undefined' || typeof Element.prototype.animate !== 'function') return;
