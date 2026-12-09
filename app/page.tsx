@@ -25,7 +25,7 @@ export default function HomePage() {
   return (
     <>
       <div className="kv-flat w-full overflow-x-clip bg-kv-bg">
-        <HeroCarousel products={products} loading={loading} />
+        <HeroCarousel />
         <USPStrip />
         <ProductRail
           id="home-new-arrivals"

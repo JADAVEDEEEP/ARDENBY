@@ -1045,6 +1045,8 @@ textarea.kv-input { padding-top: var(--s-3); padding-bottom: var(--s-3); resize:
 /* ...except small round things (icon buttons, count badges, colour swatches, dots, avatars): a little radius, not square, not a full circle. */
 .rounded-full, .rounded-full::before, .rounded-full::after { border-radius: 6px !important; }
 .rounded-full[class*="h-1"][class*="w-1"], .rounded-full[class*="h-2"][class*="w-2"] { border-radius: 4px !important; }
+/* Hero carousel arrows and dots are true circles / pills (requested for the banner carousel). */
+.kv-round, .kv-round.rounded-full[class*="h-"][class*="w-"] { border-radius: 9999px !important; }
 
 /* Home section titles ("New arrivals", "Collections"...): big condensed caps. */
 .kv-site h2.kv-section-title {
