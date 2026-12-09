@@ -311,14 +311,14 @@ export function ProductCard({
         {/* Quick add: slides up on hover / keyboard focus (hover devices), or opened by the bar above (touch). */}
         <div
           data-open={panelOpen ? 'true' : undefined}
-          className={cn('kv-quick absolute inset-x-0 bottom-0 z-10 border-t-2 border-[#0A0A0A] bg-white p-3', panelOpen && 'pt-11')}
+          className={cn('kv-quick absolute inset-x-0 bottom-0 z-10 bg-ds-ink p-3', panelOpen && 'pt-11')}
         >
           {panelOpen && (
             <button
               type="button"
               onClick={() => setPanelOpen(false)}
               aria-label="Close quick add"
-              className="kv-quick-touch-only absolute right-1 top-1 z-10 flex h-9 w-9 items-center justify-center text-[var(--ink)]"
+              className="kv-quick-touch-only absolute right-1 top-1 z-10 flex h-9 w-9 items-center justify-center text-white"
             >
               <Plus className="h-[18px] w-[18px] rotate-45" strokeWidth={2} aria-hidden="true" />
             </button>
@@ -327,7 +327,7 @@ export function ProductCard({
             <button
               type="button"
               onClick={() => notify()}
-              className="kv-fill h-12 w-full border-2 border-[#0A0A0A] text-[13px] font-bold uppercase tracking-[0.16em] text-[#0A0A0A]"
+              className="h-12 w-full border-2 border-white text-[13px] font-bold uppercase tracking-[0.16em] text-white transition-colors hover:bg-white hover:text-ds-ink"
             >
               Notify me
             </button>
@@ -348,10 +348,10 @@ export function ProductCard({
                       className={cn(
                         'relative h-9 min-w-[44px] overflow-hidden border px-2 text-[13px] font-semibold',
                         out
-                          ? 'cursor-not-allowed border-[#6B6B6B] bg-[#E5E5E5] text-[#6B6B6B]'
+                          ? 'cursor-not-allowed border-white/30 bg-transparent text-white/40'
                           : on
-                            ? 'border-[#0A0A0A] bg-[#0A0A0A] text-white'
-                            : 'border-[#6B6B6B] bg-white text-[#0A0A0A] hover:border-[#0A0A0A]'
+                            ? 'border-white bg-white text-ds-ink'
+                            : 'border-white/40 bg-transparent text-white hover:border-white'
                       )}
                     >
                       {s}
@@ -361,7 +361,7 @@ export function ProductCard({
                           className="absolute inset-0"
                           style={{
                             background:
-                              'linear-gradient(to top right, transparent calc(50% - 0.5px), #6B6B6B calc(50% - 0.5px), #6B6B6B calc(50% + 0.5px), transparent calc(50% + 0.5px))',
+                              'linear-gradient(to top right, transparent calc(50% - 0.5px), rgba(255,255,255,0.4) calc(50% - 0.5px), rgba(255,255,255,0.4) calc(50% + 0.5px), transparent calc(50% + 0.5px))',
                           }}
                         />
                       )}

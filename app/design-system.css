@@ -316,4 +316,4 @@ html.js .ds-reveal.is-in { opacity: 1; transform: none; }
 .kv-site button { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
 
 /* Sticky mobile add-to-cart bar + filter bars sit on paper so they read over the bone page */
-.kv-site .kv-quick { background: var(--ds-paper); border-top-color: var(--ds-ink); }
+.kv-site .kv-quick { background: var(--ds-ink); }
