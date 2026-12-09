@@ -64,7 +64,7 @@
 }
 .ck-back, .ck-secure {
   display: inline-flex; align-items: center; gap: 8px; min-height: 44px;
-  font-size: 14px; font-weight: 500; color: var(--ck-black); margin: 0; white-space: nowrap;
+  font-size: 16px; font-weight: 500; color: var(--ck-black); margin: 0; white-space: nowrap;
 }
 .ck-back { justify-self: start; border-radius: var(--ck-r-ctl) !important; transition: color var(--ck-ease); }
 .ck-back:hover { color: var(--ck-g600); }
@@ -74,15 +74,15 @@
 
 /* ---------- title + compact stepper ---------- */
 .ck-titlebar { display: flex; flex-direction: column; gap: 12px; }
-.ck-title { margin: 0; font-size: 24px; line-height: 1.2; font-weight: 600; letter-spacing: -0.01em; color: var(--ck-black); }
-.ck-sub { margin: 4px 0 0; font-size: 14px; line-height: 1.5; color: var(--ck-g600); }
+.ck-title { margin: 0; font-size: 26px; line-height: 1.2; font-weight: 600; letter-spacing: -0.01em; color: var(--ck-black); }
+.ck-sub { margin: 4px 0 0; font-size: 16px; line-height: 1.5; color: var(--ck-g600); }
 @media (min-width: 640px) {
   .ck-titlebar { flex-direction: row; align-items: flex-end; justify-content: space-between; gap: 24px; }
-  .ck-title { font-size: 28px; }
+  .ck-title { font-size: 30px; }
 }
 
 .ck-steps { display: flex; align-items: center; margin: 0; padding: 0; list-style: none; }
-.ck-steps li { display: flex; align-items: center; gap: 4px; font-size: 13px; font-weight: 500; color: var(--ck-g600); }
+.ck-steps li { display: flex; align-items: center; gap: 4px; font-size: 15px; font-weight: 500; color: var(--ck-g600); }
 .ck-steps li + li::before { content: ''; width: 24px; height: 1px; background: var(--ck-g200); margin: 0 12px; }
 .ck-steps li[data-done='true'] + li::before, .ck-steps li[data-current='true']::before { background: var(--ck-black); }
 .ck-steps li[data-done='true'], .ck-steps li[data-current='true'] { color: var(--ck-black); }
@@ -115,17 +115,17 @@
 @media (min-width: 1024px) { .ck-panel { padding: 24px; } }
 .ck-card-head { display: flex; align-items: center; justify-content: space-between; gap: 8px 16px; margin-bottom: 16px; flex-wrap: wrap; }
 .ck-h, .ck-heading {
-  margin: 0; font-size: 17px; font-weight: 600; line-height: 1.3; letter-spacing: 0; color: var(--ck-black);
+  margin: 0; font-size: 19px; font-weight: 600; line-height: 1.3; letter-spacing: 0; color: var(--ck-black);
 }
-.ck-h1 { margin: 0; font-size: 24px; font-weight: 600; line-height: 1.25; letter-spacing: -0.01em; color: var(--ck-black); }
-.ck-card-note { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 500; color: var(--ck-g600); }
+.ck-h1 { margin: 0; font-size: 26px; font-weight: 600; line-height: 1.25; letter-spacing: -0.01em; color: var(--ck-black); }
+.ck-card-note { display: inline-flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 500; color: var(--ck-g600); }
 
 /* ---------- buttons ---------- */
 /* Secondary: outlined, small. */
 .ck-ghost, .ck-add {
   display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 40px; padding: 0 16px;
   background: var(--ck-white); color: var(--ck-black); border: 1px solid var(--ck-g400);
-  border-radius: var(--ck-r-ctl) !important; font-size: 14px; font-weight: 600;
+  border-radius: var(--ck-r-ctl) !important; font-size: 16px; font-weight: 600;
   cursor: pointer; transition: border-color var(--ck-ease), background var(--ck-ease);
 }
 .ck-ghost:hover:not(:disabled), .ck-add:hover:not(:disabled) { border-color: var(--ck-black); background: var(--ck-g50); }
@@ -135,7 +135,7 @@
 .ck-textbtn {
   display: inline-flex; align-items: center; gap: 6px; min-height: 44px; margin: -8px -8px -8px 0; padding: 0 8px;
   background: none; border: 0; border-radius: var(--ck-r-ctl) !important; cursor: pointer;
-  font-size: 14px; font-weight: 600; color: var(--ck-black); transition: color var(--ck-ease), background var(--ck-ease);
+  font-size: 16px; font-weight: 600; color: var(--ck-black); transition: color var(--ck-ease), background var(--ck-ease);
 }
 .ck-textbtn:hover { background: var(--ck-g100); }
 
@@ -143,7 +143,7 @@
 .ck-cta {
   display: flex; width: 100%; min-height: 48px; align-items: center; justify-content: center; gap: 8px;
   background: var(--ck-red); color: var(--ck-white); border: 1px solid var(--ck-red);
-  border-radius: var(--ck-r-ctl) !important; padding: 0 20px; font-size: 15px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;
+  border-radius: var(--ck-r-ctl) !important; padding: 0 20px; font-size: 17px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;
   font-variant-numeric: tabular-nums; cursor: pointer; transition: background var(--ck-ease), border-color var(--ck-ease), opacity var(--ck-ease);
 }
 .ck-cta:hover:not(:disabled) { background: var(--ck-black); border-color: var(--ck-black); }
@@ -151,7 +151,7 @@
 
 /* Small grey text links (Edit / Set as default / Remove). */
 .ck-link {
-  background: none; border: 0; padding: 0 4px; min-height: 44px; font-size: 13px; font-weight: 500; cursor: pointer;
+  background: none; border: 0; padding: 0 4px; min-height: 44px; font-size: 15px; font-weight: 500; cursor: pointer;
   color: var(--ck-g600); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: transparent;
   border-radius: 0 !important; transition: color var(--ck-ease), text-decoration-color var(--ck-ease);
 }
@@ -164,7 +164,7 @@
 /* ---------- inputs: 44px, 1px border, 2px black focus ---------- */
 .ck-input {
   width: 100%; min-height: 44px; background: var(--ck-white); color: var(--ck-black);
-  border: 1px solid var(--ck-g400); border-radius: var(--ck-r-ctl) !important; padding: 8px 12px; font-size: 16px; outline: none;
+  border: 1px solid var(--ck-g400); border-radius: var(--ck-r-ctl) !important; padding: 8px 12px; font-size: 18px; outline: none;
   transition: border-color var(--ck-ease);
 }
 .ck-input::placeholder { color: var(--ck-g600); }
@@ -172,8 +172,8 @@
 .ck-input:focus-visible { border-color: var(--ck-black); outline: 2px solid var(--ck-black); outline-offset: 1px; }
 .ck-input[aria-invalid='true'] { border-color: var(--ck-red); }
 select.ck-input { appearance: auto; }
-.ck-field-label { display: block; margin-bottom: 6px; font-size: 14px; font-weight: 500; color: var(--ck-black); }
-.ck-field-error { display: flex; align-items: center; gap: 8px; margin: 12px 0 0; font-size: 14px; font-weight: 500; color: var(--ck-red); }
+.ck-field-label { display: block; margin-bottom: 6px; font-size: 16px; font-weight: 500; color: var(--ck-black); }
+.ck-field-error { display: flex; align-items: center; gap: 8px; margin: 12px 0 0; font-size: 16px; font-weight: 500; color: var(--ck-red); }
 
 /* ---------- option rows (address, delivery, payment) ---------- */
 .ck-stack { display: flex; flex-direction: column; gap: 12px; }
@@ -200,11 +200,11 @@ select.ck-input { appearance: auto; }
 .ck-opt-label > input[type='radio']:focus-visible { outline: none; }
 .ck-opt-label > input[type='radio']:disabled { cursor: not-allowed; opacity: .6; }
 .ck-opt-body { min-width: 0; flex: 1; }
-.ck-opt-title { margin: 0; font-size: 15px; font-weight: 600; line-height: 1.4; color: var(--ck-black); overflow-wrap: anywhere; }
-.ck-opt-text { margin: 4px 0 0; font-size: 14px; line-height: 1.5; color: var(--ck-g600); overflow-wrap: anywhere; }
+.ck-opt-title { margin: 0; font-size: 17px; font-weight: 600; line-height: 1.4; color: var(--ck-black); overflow-wrap: anywhere; }
+.ck-opt-text { margin: 4px 0 0; font-size: 16px; line-height: 1.5; color: var(--ck-g600); overflow-wrap: anywhere; }
 .ck-opt[data-disabled='true'] .ck-opt-title { color: var(--ck-g600); }
 .ck-opt-row { display: flex; align-items: center; gap: 8px; }
-.ck-price { flex-shrink: 0; font-size: 14px; font-weight: 600; font-variant-numeric: tabular-nums; color: var(--ck-black); }
+.ck-price { flex-shrink: 0; font-size: 16px; font-weight: 600; font-variant-numeric: tabular-nums; color: var(--ck-black); }
 
 /* Address rows: actions below on mobile, stacked on the right on desktop. */
 .ck-opt-actions { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; padding: 0 16px 4px 48px; }
@@ -218,7 +218,7 @@ select.ck-input { appearance: auto; }
 /* Chips: subtle grey tag + Default. */
 .ck-pill, .ck-pill-line {
   display: inline-flex; align-items: center; min-height: 22px; padding: 1px 8px; flex-shrink: 0; white-space: nowrap;
-  border-radius: var(--ck-r-pill) !important; font-size: 12px; font-weight: 500;
+  border-radius: var(--ck-r-pill) !important; font-size: 14px; font-weight: 500;
 }
 .ck-pill { background: var(--ck-g100); color: var(--ck-g800); }
 .ck-pill-default { background: var(--ck-white); color: var(--ck-black); border: 1px solid var(--ck-g400); }
@@ -231,7 +231,7 @@ select.ck-input { appearance: auto; }
 .ck-icobox svg { width: 22px; height: 22px; stroke-width: 1.8; }
 .ck-ico { background: var(--ck-white); border: 1px solid var(--ck-black); color: var(--ck-black); }
 
-.ck-note { margin: 12px 0 0; font-size: 14px; line-height: 1.5; color: var(--ck-g600); }
+.ck-note { margin: 12px 0 0; font-size: 16px; line-height: 1.5; color: var(--ck-g600); }
 
 /* ---------- order summary ---------- */
 /* Mobile: collapsed bar "Show order summary  ₹679". */
@@ -239,10 +239,10 @@ select.ck-input { appearance: auto; }
   display: flex; width: 100%; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px;
   background: none; border: 0; padding: 0; text-align: left; cursor: pointer; color: var(--ck-black); font: inherit;
 }
-.ck-sum-toggle-label { display: inline-flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 600; }
+.ck-sum-toggle-label { display: inline-flex; align-items: center; gap: 8px; font-size: 17px; font-weight: 600; }
 .ck-sum-head { align-items: baseline; justify-content: space-between; gap: 12px; }
-.ck-sum-count { font-size: 14px; font-weight: 400; color: var(--ck-g600); }
-.ck-sum-total-sm { font-size: 17px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.ck-sum-count { font-size: 16px; font-weight: 400; color: var(--ck-g600); }
+.ck-sum-total-sm { font-size: 19px; font-weight: 700; font-variant-numeric: tabular-nums; }
 .ck-chev { width: 18px; height: 18px; transition: transform var(--ck-ease); }
 [aria-expanded='true'] > .ck-chev, [aria-expanded='true'] .ck-chev { transform: rotate(180deg); }
 
@@ -260,30 +260,30 @@ select.ck-input { appearance: auto; }
 .ck-item { display: grid; grid-template-columns: 64px minmax(0, 1fr) auto; gap: 12px; align-items: start; }
 .ck-thumb { width: 64px; height: 80px; border-radius: var(--ck-r-ctl) !important; background: var(--ck-g50); border: 1px solid var(--ck-g200); overflow: hidden; display: flex; align-items: center; justify-content: center; }
 .ck-thumb img { width: 100%; height: 100%; object-fit: cover; }
-.ck-item-name { margin: 0; font-size: 14px; font-weight: 600; line-height: 1.4; overflow-wrap: anywhere; }
-.ck-item-meta { margin: 2px 0 0; font-size: 13px; line-height: 1.4; color: var(--ck-g600); overflow-wrap: anywhere; }
+.ck-item-name { margin: 0; font-size: 16px; font-weight: 600; line-height: 1.4; overflow-wrap: anywhere; }
+.ck-item-meta { margin: 2px 0 0; font-size: 15px; line-height: 1.4; color: var(--ck-g600); overflow-wrap: anywhere; }
 .ck-item-price { text-align: right; font-variant-numeric: tabular-nums; }
-.ck-item-price b { display: block; font-size: 14px; font-weight: 600; }
-.ck-item-price s { display: block; font-size: 13px; color: var(--ck-g600); }
+.ck-item-price b { display: block; font-size: 16px; font-weight: 600; }
+.ck-item-price s { display: block; font-size: 15px; color: var(--ck-g600); }
 
 /* Promo: labelled input + outlined Apply (disabled until text is entered). */
 .ck-promo { display: flex; align-items: flex-end; gap: 8px; margin-top: 20px; }
 .ck-promo label { flex: 1; min-width: 0; }
 .ck-promo .ck-apply {
   min-height: 44px; padding: 0 20px; background: var(--ck-white); color: var(--ck-black); border: 1px solid var(--ck-black);
-  border-radius: var(--ck-r-ctl) !important; font-size: 14px; font-weight: 600; cursor: pointer;
+  border-radius: var(--ck-r-ctl) !important; font-size: 16px; font-weight: 600; cursor: pointer;
   transition: background var(--ck-ease), border-color var(--ck-ease), opacity var(--ck-ease);
 }
 .ck-promo .ck-apply:hover:not(:disabled) { background: var(--ck-g50); }
 .ck-promo .ck-apply:disabled { border-color: var(--ck-g200); color: var(--ck-g600); cursor: not-allowed; }
-.ck-promo-error { margin: 8px 0 0; font-size: 14px; font-weight: 500; color: var(--ck-red); }
+.ck-promo-error { margin: 8px 0 0; font-size: 16px; font-weight: 500; color: var(--ck-red); }
 .ck-promo-applied {
   display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 20px; min-height: 44px; padding: 0 4px 0 12px;
-  background: var(--ck-g50); border: 1px solid var(--ck-g200); border-radius: var(--ck-r-ctl) !important; font-size: 14px; font-weight: 600;
+  background: var(--ck-g50); border: 1px solid var(--ck-g200); border-radius: var(--ck-r-ctl) !important; font-size: 16px; font-weight: 600;
 }
 
 /* Price rows: lighter by default, Subtotal strongest, savings green. */
-.ck-lines { margin: 20px 0 0; padding: 20px 0 0; border-top: 1px solid var(--ck-g200); display: flex; flex-direction: column; gap: 12px; font-size: 14px; }
+.ck-lines { margin: 20px 0 0; padding: 20px 0 0; border-top: 1px solid var(--ck-g200); display: flex; flex-direction: column; gap: 12px; font-size: 16px; }
 .ck-line { display: flex; justify-content: space-between; gap: 16px; color: var(--ck-g600); }
 .ck-line dd { margin: 0; font-weight: 500; color: var(--ck-black); font-variant-numeric: tabular-nums; text-align: right; }
 .ck-line[data-tone='green'] dt, .ck-line[data-tone='green'] dd { color: var(--ck-green); }
@@ -293,19 +293,19 @@ select.ck-input { appearance: auto; }
 
 /* Total: 28px bold, fixed line height so a changing price never shifts the layout. */
 .ck-total { margin-top: 20px; padding-top: 20px; border-top: 1px solid var(--ck-g200); }
-.ck-total-label { margin: 0; font-size: 14px; font-weight: 500; color: var(--ck-g600); }
-.ck-total-amt { margin: 4px 0 0; font-size: 28px; line-height: 36px; min-height: 36px; font-weight: 700; letter-spacing: -0.01em; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
-.ck-total-note { margin: 4px 0 0; font-size: 13px; color: var(--ck-g600); }
+.ck-total-label { margin: 0; font-size: 16px; font-weight: 500; color: var(--ck-g600); }
+.ck-total-amt { margin: 4px 0 0; font-size: 30px; line-height: 36px; min-height: 36px; font-weight: 700; letter-spacing: -0.01em; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.ck-total-note { margin: 4px 0 0; font-size: 15px; color: var(--ck-g600); }
 
-.ck-save { margin: 12px 0 0; font-size: 14px; font-weight: 500; color: var(--ck-green); }
+.ck-save { margin: 12px 0 0; font-size: 16px; font-weight: 500; color: var(--ck-green); }
 .ck-pay-wrap { margin-top: 20px; }
-.ck-terms { margin: 12px 0 0; font-size: 12px; line-height: 1.5; color: var(--ck-g600); text-align: center; }
+.ck-terms { margin: 12px 0 0; font-size: 14px; line-height: 1.5; color: var(--ck-g600); text-align: center; }
 .ck-terms a { color: var(--ck-black); font-weight: 500; text-decoration: underline; text-underline-offset: 3px; transition: color var(--ck-ease); }
 .ck-terms a:hover { color: var(--ck-g600); }
 
 /* Three small icon + text trust items in one row. */
 .ck-trust { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
-.ck-trust li { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 4px; text-align: center; font-size: 12px; font-weight: 500; line-height: 1.3; color: var(--ck-g600); }
+.ck-trust li { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 4px; text-align: center; font-size: 14px; font-weight: 500; line-height: 1.3; color: var(--ck-g600); }
 .ck-trust svg { width: 18px; height: 18px; stroke-width: 1.6; color: var(--ck-black); }
 .ck-trust-in { margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--ck-g200); }
 
@@ -315,8 +315,8 @@ select.ck-input { appearance: auto; }
   padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); display: flex; align-items: center; gap: 16px;
 }
 .ck-dock-total { flex-shrink: 0; min-width: 88px; }
-.ck-dock-total small { display: block; font-size: 12px; color: var(--ck-g600); }
-.ck-dock-total strong { font-size: 18px; font-weight: 700; line-height: 1.2; font-variant-numeric: tabular-nums; }
+.ck-dock-total small { display: block; font-size: 14px; color: var(--ck-g600); }
+.ck-dock-total strong { font-size: 20px; font-weight: 700; line-height: 1.2; font-variant-numeric: tabular-nums; }
 .ck-dock .ck-cta { flex: 1; min-width: 0; padding: 0 12px; }
 @media (min-width: 1024px) { .ck-dock { display: none; } }
 
@@ -333,7 +333,7 @@ select.ck-input { appearance: auto; }
 
 /* ---------- minimal footer ---------- */
 .ck-footer { background: var(--ck-white); border-top: 1px solid var(--ck-g200); }
-.ck-footer-in { max-width: 1120px; margin: 0 auto; padding: 16px 16px 24px; display: flex; flex-direction: column; gap: 4px; font-size: 13px; color: var(--ck-g600); }
+.ck-footer-in { max-width: 1120px; margin: 0 auto; padding: 16px 16px 24px; display: flex; flex-direction: column; gap: 4px; font-size: 15px; color: var(--ck-g600); }
 .ck-footer-in p { margin: 0; }
 .ck-footer-in nav { display: flex; flex-wrap: wrap; gap: 0 20px; }
 .ck-footer-in a { display: inline-flex; align-items: center; min-height: 44px; color: var(--ck-g600); transition: color var(--ck-ease); }
@@ -348,13 +348,13 @@ select.ck-input { appearance: auto; }
 
 /* The storefront forces its own heading size/weight with !important (.kv-site h1-h4); checkout headings are restated
    here with higher specificity so the sizes above win. */
-.kv-site .ck-root .ck-title { font-weight: 700 !important; text-transform: uppercase !important; letter-spacing: 0.01em !important; line-height: 1.05 !important; font-size: 28px !important; }
-.kv-site .ck-root .ck-h1 { font-weight: 700 !important; text-transform: uppercase !important; letter-spacing: 0.01em !important; line-height: 1.05 !important; font-size: 28px !important; }
+.kv-site .ck-root .ck-title { font-weight: 700 !important; text-transform: uppercase !important; letter-spacing: 0.01em !important; line-height: 1.05 !important; font-size: 30px !important; }
+.kv-site .ck-root .ck-h1 { font-weight: 700 !important; text-transform: uppercase !important; letter-spacing: 0.01em !important; line-height: 1.05 !important; font-size: 30px !important; }
 /* Section headings inside checkout stay Inter sentence case: small, quick to scan. */
-.kv-site .ck-root .ck-h, .kv-site .ck-root .ck-heading { font-family: var(--font-inter), system-ui, sans-serif !important; font-weight: 700 !important; text-transform: none !important; letter-spacing: 0 !important; line-height: 1.3 !important; font-size: 17px !important; }
+.kv-site .ck-root .ck-h, .kv-site .ck-root .ck-heading { font-family: var(--font-inter), system-ui, sans-serif !important; font-weight: 700 !important; text-transform: none !important; letter-spacing: 0 !important; line-height: 1.3 !important; font-size: 19px !important; }
 @media (min-width: 640px) {
   .kv-site .ck-root .ck-title, .kv-site .ck-root .ck-h1 { font-size: 36px !important; }
-  .kv-site .ck-root .ck-h, .kv-site .ck-root .ck-heading { font-size: 18px !important; }
+  .kv-site .ck-root .ck-h, .kv-site .ck-root .ck-heading { font-size: 20px !important; }
 }
 
 /* Visibility helpers (own classes: component display rules above would beat Tailwind's hidden/lg:). */
@@ -363,7 +363,7 @@ select.ck-input { appearance: auto; }
 @media (min-width: 1024px) { .ck-lg-up { display: block !important; } .ck-sum-head.ck-lg-up { display: flex !important; } .ck-lg-down { display: none !important; } }
 
 /* offline + change notices */
-.ck-offline { margin: 0; padding: 12px 16px; border: 1px solid var(--ck-black); border-radius: var(--ck-r-card) !important; background: var(--ck-g50); font-size: 14px; font-weight: 500; }
+.ck-offline { margin: 0; padding: 12px 16px; border: 1px solid var(--ck-black); border-radius: var(--ck-r-card) !important; background: var(--ck-g50); font-size: 16px; font-weight: 500; }
 .ck-notice { margin-bottom: 24px; border-color: var(--ck-red); }
 
 /* option-row payment logos */
@@ -374,7 +374,7 @@ select.ck-input { appearance: auto; }
 .ck-done { max-width: 1040px; margin: 0 auto; padding: 24px 16px 64px; }
 @media (min-width: 768px) { .ck-done { padding-left: 24px; padding-right: 24px; } }
 .ck-done-hero { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 12px; padding: 16px 0 32px; }
-.ck-done-sub { margin: 0; max-width: 520px; font-size: 15px; line-height: 1.6; color: var(--ck-g600); }
+.ck-done-sub { margin: 0; max-width: 520px; font-size: 17px; line-height: 1.6; color: var(--ck-g600); }
 .ck-done-sub strong { color: var(--ck-black); font-weight: 600; }
 .ck-done-check { width: 72px; height: 72px; }
 .ck-done-circle { stroke: var(--ck-green); stroke-width: 2.5; stroke-dasharray: 151; stroke-dashoffset: 151; animation: ck-draw .6s ease-out forwards; }
@@ -383,7 +383,7 @@ select.ck-input { appearance: auto; }
 .ck-done-copy {
   display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 14px; margin-top: 4px; cursor: pointer;
   background: var(--ck-g50); border: 1px dashed var(--ck-g400); border-radius: var(--ck-r-ctl) !important;
-  font-size: 14px; font-weight: 600; letter-spacing: .04em; font-variant-numeric: tabular-nums; color: var(--ck-black);
+  font-size: 16px; font-weight: 600; letter-spacing: .04em; font-variant-numeric: tabular-nums; color: var(--ck-black);
   transition: border-color var(--ck-ease);
 }
 .ck-done-copy:hover { border-color: var(--ck-black); }
@@ -391,18 +391,18 @@ select.ck-input { appearance: auto; }
 .ck-done-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; align-items: start; }
 @media (min-width: 900px) { .ck-done-grid { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 32px; } }
 .ck-done-track { padding: 8px 0 4px; }
-.ck-done-note { display: flex; align-items: center; gap: 8px; margin: 20px 0 0; padding-top: 16px; border-top: 1px solid var(--ck-g200); font-size: 13px; color: var(--ck-g600); }
-.ck-live { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 500; color: var(--ck-g600); }
+.ck-done-note { display: flex; align-items: center; gap: 8px; margin: 20px 0 0; padding-top: 16px; border-top: 1px solid var(--ck-g200); font-size: 15px; color: var(--ck-g600); }
+.ck-live { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 500; color: var(--ck-g600); }
 .ck-live-dot { width: 8px; height: 8px; border-radius: 50% !important; background: var(--ck-g400); }
 .ck-live[data-live='true'] .ck-live-dot { background: var(--ck-green); animation: ck-pulse 1.6s ease-out infinite; }
 @keyframes ck-pulse { 0% { box-shadow: 0 0 0 0 rgba(26,127,75,.45); } 100% { box-shadow: 0 0 0 8px rgba(26,127,75,0); } }
 
-.ck-done-facts { margin: 20px 0 0; padding: 16px 0 0; border-top: 1px solid var(--ck-g200); display: flex; flex-direction: column; gap: 16px; font-size: 14px; }
-.ck-done-facts dt { display: flex; align-items: center; gap: 6px; font-size: 13px; color: var(--ck-g600); margin-bottom: 2px; }
+.ck-done-facts { margin: 20px 0 0; padding: 16px 0 0; border-top: 1px solid var(--ck-g200); display: flex; flex-direction: column; gap: 16px; font-size: 16px; }
+.ck-done-facts dt { display: flex; align-items: center; gap: 6px; font-size: 15px; color: var(--ck-g600); margin-bottom: 2px; }
 .ck-done-facts dd { margin: 0; line-height: 1.5; overflow-wrap: anywhere; }
 .ck-done-total { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding-top: 16px; border-top: 1px solid var(--ck-g200); }
-.ck-done-total dt { margin: 0; font-size: 14px; font-weight: 600; color: var(--ck-black); }
-.ck-done-total dd { font-size: 24px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.ck-done-total dt { margin: 0; font-size: 16px; font-weight: 600; color: var(--ck-black); }
+.ck-done-total dd { font-size: 26px; font-weight: 700; font-variant-numeric: tabular-nums; }
 
 .ck-done-actions { display: grid; gap: 12px; max-width: 420px; margin: 32px auto 0; }
 @media (min-width: 640px) { .ck-done-actions { grid-template-columns: 1fr 1fr; max-width: 560px; } }

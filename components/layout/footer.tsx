@@ -128,7 +128,7 @@ const PAYMENT_LOGOS: LogoName[] = ["razorpay", "gpay", "phonepe", "upi", "paytm"
 
 export function Footer() {
   return (
-    <footer className="kv-flat kv-footer relative w-full overflow-hidden bg-kv-footer text-white">
+    <footer className="kv-flat kv-footer relative w-full overflow-hidden !bg-[var(--red)] text-white">
       <style jsx global>{`
         [data-sonner-toaster] {
           --width: min(356px, calc(100vw - 32px));
@@ -269,7 +269,7 @@ export function Footer() {
       {/* 5. Endless marquee on a black band: solid white words alternate with outlined ones, red stars between.
           The track holds the phrase list twice and slides by exactly half its width, so the loop has no seam.
           Pauses on hover; stands still for people who ask for reduced motion. */}
-      <div aria-hidden="true" className="kv-footer-marquee mt-10 select-none overflow-hidden border-y border-white/15 bg-ds-ink py-4 md:mt-14 md:py-6">
+      <div aria-hidden="true" className="kv-footer-marquee mt-10 select-none overflow-hidden border-y border-white/15 !bg-[var(--red)] py-4 md:mt-14 md:py-6">
         <div className="kv-footer-marquee-track flex w-max">
           {[0, 1].map((copy) => (
             <div key={copy} className="flex shrink-0 items-center">

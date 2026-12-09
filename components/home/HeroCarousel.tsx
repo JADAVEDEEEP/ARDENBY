@@ -31,8 +31,10 @@ import { cdnImage } from '@/lib/cdn-image';
 const LAYERED_HERO = true;
 const SLIDE_MS = 6000;
 const SWIPE_PX = 50;
+const RED = '#D5001C';
+const BUTTON_RED = '#D5001C';
 /** One corner style for the button, the collection cards and the header search bar (`--kv-radius`, globals.css). */
-const RADIUS = 'rounded-[2px]';
+const RADIUS = 'rounded-md';
 
 /** Shown while there is nothing to rotate (no live banners, or the API is down). */
 const FALLBACK = { image: '/images/hero-black-tee.jpg', alt: 'Model wearing a KOVENIK black oversized graphic tee' };
@@ -77,7 +79,8 @@ function CollectionCards({ cards, loading }: { cards: Card[]; loading: boolean }
       <Link
         href="/shop"
         className={cn(
-          'ds-btn ds-btn--ghost text-white'
+          'inline-flex min-h-[48px] items-center justify-center border border-white/40 px-6 text-[13px] font-bold uppercase tracking-[0.1em] text-white transition-colors hover:border-white hover:bg-white hover:text-black focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white',
+          RADIUS
         )}
       >
         Shop all products
@@ -97,8 +100,8 @@ function CollectionCards({ cards, loading }: { cards: Card[]; loading: boolean }
               >
                 <span
                   className={cn(
-                    'relative block aspect-[3/4] w-full overflow-hidden bg-white/10 ring-1 ring-white/25 transition-transform duration-200 motion-reduce:transition-none group-hover:-translate-y-1',
-                    'group-hover:ring-ds-signal-bright group-focus-visible:ring-2 group-focus-visible:ring-white group-focus-visible:ring-offset-2 group-focus-visible:ring-offset-ds-ink',
+                    'relative block aspect-[3/4] w-full overflow-hidden bg-white/10 ring-1 ring-white/30 transition duration-200 motion-reduce:transition-none',
+                    'group-hover:ring-white/60 group-focus-visible:ring-2 group-focus-visible:ring-white group-focus-visible:ring-offset-2 group-focus-visible:ring-offset-[#0a0a0a]',
                     RADIUS
                   )}
                 >
@@ -109,11 +112,11 @@ function CollectionCards({ cards, loading }: { cards: Card[]; loading: boolean }
                       fill
                       loading="lazy"
                       sizes="(min-width: 1024px) 110px, (min-width: 768px) 150px, 30vw"
-                      className="object-cover object-top transition-transform duration-300 motion-reduce:transition-none group-hover:scale-105"
+                      className="object-cover object-top transition duration-300 motion-reduce:transition-none group-hover:scale-105"
                     />
                   )}
                 </span>
-                <span className="mt-2 line-clamp-2 block break-words text-center text-[12px] font-bold uppercase leading-tight tracking-[0.1em] text-white underline-offset-4 group-hover:text-ds-signal-bright group-focus-visible:underline md:text-[13px]">
+                <span className="mt-2 line-clamp-2 block break-words text-center text-[13px] font-bold uppercase leading-tight tracking-[0.06em] text-white underline-offset-4 group-hover:underline group-focus-visible:underline md:text-[14px]">
                   {card.name}
                 </span>
               </Link>
@@ -127,9 +130,11 @@ function HeroButton({ banner, modern, className }: { banner: PublicBanner | null
   const href = banner && isSafeBannerLink(banner.linkUrl) ? banner.linkUrl : '/shop';
   const label = modern && banner?.buttonText ? banner.buttonText : 'Shop now';
   const cls = cn(
-    'ds-btn ds-btn--signal max-w-full !min-h-[56px] px-8 text-center leading-tight',
+    'kv-fill inline-flex min-h-[56px] max-w-full items-center justify-center px-8 text-center text-[15px] font-bold uppercase leading-tight tracking-[0.1em] text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:text-[16px] sm:tracking-[0.12em]',
+    RADIUS,
     className
   );
+  const style = { backgroundColor: BUTTON_RED };
   const text = (
     <>
       <span className="line-clamp-2">{label}</span> <span aria-hidden="true" className="ml-2 shrink-0">→</span>
@@ -137,13 +142,13 @@ function HeroButton({ banner, modern, className }: { banner: PublicBanner | null
   );
   if (href.startsWith('/')) {
     return (
-      <Link href={href} className={cls}>
+      <Link href={href} className={cls} style={style} data-sweep="black">
         {text}
       </Link>
     );
   }
   return (
-    <a href={href} target="_blank" rel="noopener noreferrer" className={cls}>
+    <a href={href} target="_blank" rel="noopener noreferrer" className={cls} style={style} data-sweep="black">
       {text}
     </a>
   );
@@ -295,12 +300,12 @@ export function HeroCarousel({ products, loading = false }: HeroCarouselProps) {
             onClick={() => go(i)}
             aria-label={`Show banner ${i + 1} of ${count}: ${banner.name}`}
             aria-current={i === current}
-            className="group flex h-11 w-11 items-center justify-center focus-visible:outline focus-visible:outline-2 focus-visible:outline-white sm:w-12"
+            className="flex h-11 w-11 items-center justify-center focus-visible:outline focus-visible:outline-2 focus-visible:outline-white"
           >
             <span
               className={cn(
-                'block h-[3px] w-full transition-colors duration-200',
-                i === current ? 'bg-ds-signal-bright' : 'bg-[rgba(255,255,255,0.6)] group-hover:bg-white'
+                'block h-3 rounded-full transition-all duration-300 group-hover:bg-white',
+                i === current ? 'w-8 bg-[#D5001C]' : 'w-3 bg-white/70 hover:bg-white'
               )}
             />
           </button>
@@ -311,12 +316,12 @@ export function HeroCarousel({ products, loading = false }: HeroCarouselProps) {
   const showCardsHeading = cardsLoading || cards.length > 0;
 
   return (
-    <section aria-label="Featured collection" className="ds-dark w-full bg-ds-ink text-white">
+    <section aria-label="Featured collection" className="kv-hero-fonts w-full bg-[#0a0a0a] text-white">
       <h1 className="sr-only">KOVENIK: art you can wear</h1>
 
       {/* ============ STAGE: banner, word, model and overlay content ============ */}
       <div
-        className="kv-hero-stage relative w-full overflow-hidden bg-ds-ink"
+        className="kv-hero-stage relative w-full overflow-hidden bg-[#0a0a0a]"
         data-hero-active={!bannersLoading && count === 0 ? 'true' : undefined}
         onMouseEnter={() => setPaused(true)}
         onMouseLeave={() => setPaused(false)}
@@ -337,7 +342,7 @@ export function HeroCarousel({ products, loading = false }: HeroCarouselProps) {
         aria-label={count > 0 ? 'Promotional banners' : undefined}
       >
         {bannersLoading ? (
-          <div className="absolute inset-0 bg-ds-ink" role="status" aria-label="Loading banners">
+          <div className="absolute inset-0 bg-[#0A0A0A]" role="status" aria-label="Loading banners">
             <span className="sr-only">Loading banners</span>
             {/* Skeleton of the real layout: title, subtitle and button on the left, a model silhouette in the middle. */}
             <div className="absolute inset-0 animate-pulse">
@@ -354,7 +359,7 @@ export function HeroCarousel({ products, loading = false }: HeroCarouselProps) {
           <>
             {/* Empty list or API down: a static campaign photo and a way into the shop, never a blank box. */}
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={FALLBACK.image} alt={FALLBACK.alt} className={cn('ds-hero-bg absolute inset-0 h-full w-full', IMG_POS)} />
+            <img src={FALLBACK.image} alt={FALLBACK.alt} className={cn('kv-hero-bg absolute inset-0 h-full w-full', IMG_POS)} />
             <div className="absolute inset-x-4 bottom-6 z-20 flex flex-wrap items-center gap-4 lg:inset-x-12">
               <HeroButton banner={null} modern={false} />
               {error && (
@@ -421,8 +426,8 @@ export function HeroCarousel({ products, loading = false }: HeroCarouselProps) {
                     onError={() => setFailed((prev) => new Set(prev).add(banner.id))}
                     className={
                       modern
-                        ? cn('ds-hero-bg', LAYER, '[mask-image:linear-gradient(90deg,transparent,#000_12%,#000_88%,transparent),linear-gradient(180deg,transparent,#000_14%)] [-webkit-mask-composite:source-in] [mask-composite:intersect]')
-                        : cn('ds-hero-bg absolute inset-0 h-full w-full', IMG_POS)
+                        ? cn('kv-hero-bg', LAYER, '[mask-image:linear-gradient(90deg,transparent,#000_12%,#000_88%,transparent),linear-gradient(180deg,transparent,#000_14%)] [-webkit-mask-composite:source-in] [mask-composite:intersect]')
+                        : cn('kv-hero-bg absolute inset-0 h-full w-full', IMG_POS)
                     }
                   />
                 </picture>)}
@@ -430,11 +435,11 @@ export function HeroCarousel({ products, loading = false }: HeroCarouselProps) {
                 {modern ? (
                   <>
                     {/* 2. one flat dark wash over the banner so the white text always reads (no gradients) */}
-                    <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-ds-ink/30" />
+                    <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[#0A0A0A]/35" />
                     {/* 3. giant word, behind the model: faint, and fading out towards the bottom */}
                     <span
                       aria-hidden="true"
-                      className="ds-hero-word pointer-events-none absolute left-1/2 -translate-x-1/2 select-none whitespace-nowrap"
+                      className="kv-hero-word pointer-events-none absolute left-1/2 top-[4%] -translate-x-1/2 select-none whitespace-nowrap uppercase leading-none lg:top-[5%]"
                     >
                       Kovenik
                     </span>
@@ -482,25 +487,27 @@ export function HeroCarousel({ products, loading = false }: HeroCarouselProps) {
             {active && activeModern && (
               <div
                 key={active.id}
-                className="pointer-events-auto absolute bottom-[88px] left-8 hidden w-[min(44%,640px)] lg:left-12 lg:block"
+                className="pointer-events-auto absolute left-8 top-1/2 hidden w-[min(42%,560px)] -translate-y-1/2 lg:left-12 lg:block"
               >
-                <p className="ds-display ds-hero-head text-[clamp(56px,6.4vw,112px)] leading-[0.9] [overflow-wrap:anywhere]">
-                  <span className="block line-clamp-2 text-white">{title.first}</span>
+                <p className="kv-condensed kv-hero-head text-[clamp(56px,6.2vw,120px)] leading-[0.92] [overflow-wrap:anywhere]">
+                  <span className="block line-clamp-2" style={{ color: RED }}>
+                    {title.first}
+                  </span>
                   {title.rest && <span className="block line-clamp-3 text-white">{title.rest}</span>}
                 </p>
                 {active.subtitle && (
-                  <p className="ds-hero-sub mt-4 line-clamp-3 max-w-[34ch] text-[clamp(16px,1.3vw,20px)] leading-snug text-white/85">
+                  <p className="kv-hero-sub mt-4 line-clamp-3 max-w-[34ch] text-[clamp(17px,1.5vw,22px)] leading-snug text-white">
                     {active.subtitle}
                   </p>
                 )}
-                <HeroButton banner={active} modern className="ds-hero-cta mt-7" />
+                <HeroButton banner={active} modern className="kv-hero-cta mt-8" />
               </div>
             )}
 
             {/* Heading + 3 collections: bottom right (from 1024px). Below that they sit under the stage. */}
             {showCardsHeading && (
               <div className="pointer-events-auto absolute bottom-6 right-8 hidden w-[min(32vw,400px)] lg:right-12 lg:block">
-                <p className="ds-eyebrow mb-3 !text-white">
+                <p className="kv-condensed mb-3 text-[clamp(20px,1.7vw,26px)] tracking-[0.06em] text-white">
                   Art you can wear
                 </p>
                 <CollectionCards cards={cards} loading={cardsLoading} />
@@ -525,12 +532,14 @@ export function HeroCarousel({ products, loading = false }: HeroCarouselProps) {
         <div className="mx-auto max-w-[560px] md:mx-0">
           {active && activeModern && (
             <div key={`text-${active.id}`}>
-              <p className="ds-display ds-hero-head text-[clamp(48px,15vw,80px)] leading-[0.9] [overflow-wrap:anywhere]">
-                <span className="line-clamp-2 block text-white">{title.first}</span>
-                {title.rest && <span className="line-clamp-3 block text-ds-signal-bright">{title.rest}</span>}
+              <p className="kv-condensed kv-hero-head text-[clamp(44px,13vw,72px)] leading-[0.95] [overflow-wrap:anywhere]">
+                <span className="line-clamp-2" style={{ color: RED }}>
+                  {title.first}
+                </span>
+                {title.rest && <span className="line-clamp-3 text-white">{title.rest}</span>}
               </p>
               {active.subtitle && (
-                <p className="ds-hero-sub mt-3 line-clamp-3 text-[16px] leading-snug text-white/85">{active.subtitle}</p>
+                <p className="kv-hero-sub mt-3 line-clamp-3 text-[17px] leading-snug text-white">{active.subtitle}</p>
               )}
             </div>
           )}
@@ -538,11 +547,11 @@ export function HeroCarousel({ products, loading = false }: HeroCarouselProps) {
             key={`cta-${active?.id ?? 'none'}`}
             banner={activeModern ? active : null}
             modern={activeModern}
-            className="ds-hero-cta mt-6 w-full sm:w-auto"
+            className="kv-hero-cta mt-6 w-full sm:w-auto"
           />
           <div className="mt-8">
             {showCardsHeading && (
-              <p className="ds-eyebrow mb-4 !text-white">
+              <p className="kv-condensed mb-4 text-[24px] tracking-[0.06em] text-white">
                 Art you can wear
               </p>
             )}

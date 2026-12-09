@@ -20,5 +20,13 @@ export const anybody = localFont({
   fallback: ['Impact', 'Arial Narrow', 'sans-serif'],
 });
 
+// Hero only: the original condensed Oswald, so the giant KOVENIK word and headline keep their narrow staging look.
+export const heroOswald = localFont({
+  src: [{ path: './fonts/oswald-normal-500-700.woff2', weight: '500 700', style: 'normal' }],
+  variable: '--font-hero',
+  display: 'swap',
+  fallback: ['Impact', 'Arial Narrow', 'sans-serif'],
+});
+
 export const inter = instrument;
 export const oswald = anybody;

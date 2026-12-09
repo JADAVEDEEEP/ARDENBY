@@ -58,7 +58,7 @@ export function MemberPriceTag({
         aria-label={`${info.isMember ? 'Your member price' : 'Member price'} ${rupees(info.memberPrice)}, ${info.isMember ? 'you save' : 'save'} ${rupees(info.saving)}${info.isMember ? '' : ', join membership'}`}
         // The ::before stretches the tap area to 44px tall without changing how big the pill looks.
         className={cn(
-          "group/pill relative mt-2 inline-flex max-w-full flex-wrap items-center gap-x-2 self-start rounded-md bg-[#E5E5E5] px-2 py-1 text-[13px] leading-5 text-[#0A0A0A] transition-colors duration-200 hover:bg-[#E5E5E5] before:absolute before:inset-x-0 before:-inset-y-2 before:content-[''] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#0A0A0A]",
+          "group/pill relative mt-2 inline-flex max-w-full flex-wrap items-center gap-x-2 self-start rounded-md border border-[rgba(213,0,28,0.18)] bg-[linear-gradient(90deg,rgba(213,0,28,0.12),rgba(255,184,77,0.22))] px-2 py-1 text-[13px] leading-5 text-[#0A0A0A] transition-colors duration-200 before:absolute before:inset-x-0 before:-inset-y-2 before:content-[''] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#0A0A0A]",
           className
         )}
       >
@@ -79,7 +79,7 @@ export function MemberPriceTag({
   }
 
   return (
-    <div className={cn('mt-2 flex min-w-0 items-center gap-2 rounded-md bg-[#E5E5E5] px-2 py-2', className)}>
+    <div className={cn('mt-2 flex min-w-0 items-center gap-2 rounded-md border border-[rgba(213,0,28,0.18)] bg-[linear-gradient(90deg,rgba(213,0,28,0.12),rgba(255,184,77,0.22))] px-2 py-2', className)}>
       <MemberBadge size={18} label={false} tone="ink" className="shrink-0" />
       <div className="min-w-0 flex-1 text-[#0A0A0A]">
         <p className="flex flex-col leading-tight md:flex-row md:items-baseline md:gap-2 md:whitespace-nowrap">
@@ -288,7 +288,7 @@ export function CardPrice({
   if (info) {
     return (
       <div className={cn('flex flex-nowrap items-center gap-x-2', className)}>
-        <span className="inline-flex min-w-0 items-center gap-1 whitespace-nowrap rounded-[4px] bg-[#E5E5E5] px-1.5 py-[3px] text-[11px] font-medium leading-4 text-kv-ink md:px-2 md:text-[13px]">
+        <span className="inline-flex min-w-0 items-center gap-1 whitespace-nowrap rounded-[4px] border border-[rgba(213,0,28,0.18)] bg-[linear-gradient(90deg,rgba(213,0,28,0.12),rgba(255,184,77,0.22))] px-1.5 py-[3px] text-[11px] font-medium leading-4 text-kv-ink md:px-2 md:text-[13px]">
           Member Price <strong className="font-bold tabular-nums">{rupees(info.memberPrice)}</strong>
         </span>
         <span className="whitespace-nowrap text-[11px] leading-4 text-kv-ink line-through opacity-40 md:text-[13px]">{rupees(price)}</span>

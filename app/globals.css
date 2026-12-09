@@ -1327,3 +1327,13 @@ a:hover > .kv-nav-link::after, a:focus-visible > .kv-nav-link::after {
   .kv-site button:active, .kv-site a:active { scale: 1 !important; }
   .kv-site :is(a, button)::before { transition: none !important; }
 }
+
+/* Footer on light red (2026-12-09): readable white links, white CTA button. */
+.kv-footer .kv-footer-link, .kv-footer ul a, .kv-footer nav a { color: rgba(255,255,255,0.72) !important; }
+.kv-footer .kv-footer-link:hover, .kv-footer ul a:hover { color: #FFFFFF !important; }
+.kv-footer .kv-footer-cta { background: #FFFFFF !important; color: #0A0A0A !important; }
+.kv-footer .kv-footer-cta:hover { background: #0A0A0A !important; color: #FFFFFF !important; }
+
+/* Hero keeps the original condensed Oswald (the rest of the site uses Anybody). */
+.kv-hero-fonts { --grey: #6B6B6B; --red: #D5001C; --black: #0A0A0A; --font-display: var(--font-hero); --ds-font-display: var(--font-hero), Impact, "Arial Narrow", sans-serif; }
+.kv-hero-fonts .kv-condensed { font-weight: 700; font-stretch: normal; letter-spacing: 0.01em; }

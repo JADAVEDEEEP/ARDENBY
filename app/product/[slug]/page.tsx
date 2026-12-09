@@ -5,6 +5,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { useParams } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import {
   Check,
   ChevronDown,
@@ -1531,7 +1532,7 @@ export default function ProductPage() {
       )}
 
       {/* TOAST (cart, wishlist and share feedback) */}
-      {notice && (
+      {notice && typeof document !== 'undefined' && createPortal(
         <div
           className="fixed left-1/2 top-5 z-[10000] w-[calc(100%-2rem)] max-w-[380px] -translate-x-1/2"
           role="status"
@@ -1563,7 +1564,8 @@ export default function ProductPage() {
               <X className="h-4 w-4" aria-hidden="true" />
             </button>
           </div>
-        </div>
+        </div>,
+        document.body
       )}
 
       <SizeGuideModal open={sizeGuideOpen} onClose={() => setSizeGuideOpen(false)} />

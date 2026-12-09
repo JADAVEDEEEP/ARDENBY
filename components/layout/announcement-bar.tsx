@@ -66,7 +66,7 @@ export function AnnouncementBar() {
   );
 
   return (
-    <div role="note" data-kv-bar className="group relative flex w-full overflow-hidden bg-[var(--red)] py-2 pr-11">
+    <div role="note" data-kv-bar className="kv-hero-fonts group relative flex w-full overflow-hidden bg-[var(--red)] py-2 pr-11">
       <div className="kv-bar-track flex w-max group-hover:[animation-play-state:paused]">
         {row('a', false)}
         {row('b', true)}

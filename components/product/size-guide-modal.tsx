@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { X } from 'lucide-react';
 
 const EXIT_MS = 220;
@@ -14,7 +15,7 @@ const SIZE_ROWS = [
 ];
 
 const CSS = `
-.kv-sg-overlay{position:fixed;inset:0;z-index:10000;display:flex;align-items:center;justify-content:center;
+.kv-sg-overlay{position:fixed;inset:0;z-index:100000;display:flex;align-items:center;justify-content:center;
   padding:16px;background:rgba(10,10,10,.6);backdrop-filter:blur(2px);overscroll-behavior:contain;
   animation:kvSgFade ${EXIT_MS}ms ease both}
 .kv-sg-overlay[data-state=closing]{animation:kvSgFadeOut ${EXIT_MS}ms ease both}
@@ -115,7 +116,7 @@ export function SizeGuideModal({ open, onClose }: { open: boolean; onClose: () =
 
   if (!mounted) return null;
 
-  return (
+  return createPortal(
     <div
       className="kv-sg-overlay"
       data-state={closing ? 'closing' : 'open'}
@@ -177,6 +178,7 @@ export function SizeGuideModal({ open, onClose }: { open: boolean; onClose: () =
           Measurements are garment dimensions in cm and may vary by ±1 cm.
         </p>
       </div>
-    </div>
+    </div>,
+    document.body
   );
 }

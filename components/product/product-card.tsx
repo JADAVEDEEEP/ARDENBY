@@ -211,59 +211,59 @@ export function WishlistLoginModal({
         aria-modal="true"
         aria-labelledby={titleId}
         aria-describedby={descId}
-        className="kv-modal-panel relative max-h-[calc(100dvh-2rem)] w-full max-w-[440px] overflow-y-auto overscroll-contain rounded-md bg-white px-6 pb-[max(1.5rem,env(safe-area-inset-bottom))] pt-9 text-center shadow-2xl sm:rounded-md sm:px-9 sm:pb-8 sm:pt-8"
+        className="kv-modal-panel relative max-h-[calc(100dvh-2rem)] w-full max-w-[540px] overflow-y-auto overscroll-contain rounded-none border-2 border-[#0A0A0A] bg-white px-6 pb-[max(1.5rem,env(safe-area-inset-bottom))] pt-8 text-center shadow-[8px_8px_0_0_#D5001C] sm:px-9 sm:pb-6 sm:pt-7"
       >
         {/* Brand-red top edge */}
-        <span aria-hidden="true" className="absolute inset-x-0 top-0 h-1 bg-ds-signal" />
+        <span aria-hidden="true" className="absolute inset-x-0 top-0 h-2 bg-ds-signal" />
 
         {/* Heart badge: solid red heart in a soft ring */}
-        <span className="mx-auto mb-6 flex h-[68px] w-[68px] items-center justify-center rounded-full bg-ds-signal/10">
-          <span className="flex h-12 w-12 items-center justify-center rounded-full bg-ds-signal shadow-[0_6px_16px_rgba(229,57,53,0.35)]">
+        <span className="mx-auto mb-3 flex h-[60px] w-[60px] items-center justify-center rounded-none bg-ds-signal/10">
+          <span className="flex h-11 w-11 items-center justify-center rounded-none bg-ds-signal shadow-[4px_4px_0_0_#0A0A0A]">
             <Heart className="h-6 w-6 fill-white text-white" aria-hidden="true" />
           </span>
         </span>
 
         <h2
           id={titleId}
-          className="text-[28px] font-bold uppercase leading-[1.1] tracking-[0.04em] text-[#0A0A0A] sm:text-[32px]"
+          className="text-[30px] font-bold uppercase leading-[1.05] tracking-[0.02em] text-[#0A0A0A] sm:text-[38px]"
         >
           Save it to your wishlist
         </h2>
 
-        <p id={descId} className="mx-auto mt-4 max-w-[330px] text-[15px] leading-relaxed text-[#6B6B6B]">
+        <p id={descId} className="mx-auto mt-2 max-w-[420px] text-[16px] leading-relaxed text-[#3a3a3a]">
           Sign in to keep the pieces you love in one place, on any device.
         </p>
 
         {product && (
-          <div className="mt-6 flex items-center gap-4 border border-[#E5E5E5] bg-[#E5E5E5] p-2 text-left">
-            <span className="relative h-[60px] w-[48px] shrink-0 overflow-hidden bg-[#E5E5E5]">
+          <div className="mt-4 flex items-center gap-4 border-2 border-[#0A0A0A] bg-[#F5F5F5] p-2.5 text-left">
+            <span className="relative h-[64px] w-[50px] shrink-0 overflow-hidden bg-[#E5E5E5]">
               {product.image && (
-                <Image src={product.image} alt="" fill sizes="48px" className="object-cover object-[50%_12%]" />
+                <Image src={product.image} alt="" fill sizes="60px" className="object-cover object-[50%_12%]" />
               )}
             </span>
             <span className="min-w-0">
-              <span className="block text-[13px] font-bold uppercase tracking-[0.14em] text-ds-signal">You are saving</span>
-              <span className="mt-1 line-clamp-2 block text-[14px] font-bold leading-snug text-[#0A0A0A]">{product.name}</span>
+              <span className="block text-[14px] font-bold uppercase tracking-[0.14em] text-ds-signal">You are saving</span>
+              <span className="mt-1 line-clamp-2 block text-[17px] font-bold leading-snug text-[#0A0A0A]">{product.name}</span>
             </span>
           </div>
         )}
 
-        <ul className="mt-6 space-y-2 text-left text-[14px] text-[#6B6B6B]">
+        <ul className="mt-4 space-y-2 text-left text-[16px] font-medium text-[#1a1a1a]">
           {[
             'Your wishlist follows you to any device',
             'Pick up right where you left off',
             'Saved details make checkout quicker',
           ].map((line) => (
             <li key={line} className="flex items-start gap-2">
-              <span className="mt-[0px] flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#0A0A0A]">
+              <span className="mt-[0px] flex h-6 w-6 shrink-0 items-center justify-center rounded-none bg-ds-signal">
                 <Check className="h-3 w-3 text-white" strokeWidth={3} aria-hidden="true" />
               </span>
-              <span className="leading-5">{line}</span>
+              <span className="leading-6">{line}</span>
             </li>
           ))}
         </ul>
 
-        <div className="mt-8 flex flex-col gap-2">
+        <div className="mt-5 flex flex-col gap-1">
           <button
             type="button"
             data-autofocus
@@ -271,16 +271,9 @@ export function WishlistLoginModal({
               onClose();
               window.dispatchEvent(new Event('ardenby-open-auth'));
             }}
-            className="inline-flex min-h-[48px] w-full items-center justify-center bg-[#0A0A0A] px-6 text-[14px] font-bold uppercase tracking-[0.12em] text-white transition-colors hover:bg-ds-signal focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ds-signal"
+            className="inline-flex min-h-[54px] w-full items-center justify-center bg-ds-signal px-6 text-[16px] font-bold uppercase tracking-[0.1em] text-white shadow-[4px_4px_0_0_#0A0A0A] transition-all hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[2px_2px_0_0_#0A0A0A] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ds-signal"
           >
             Sign in or create account
-          </button>
-          <button
-            type="button"
-            onClick={onClose}
-            className="inline-flex min-h-[44px] w-full items-center justify-center text-[14px] font-semibold text-[#0A0A0A]/70 transition-colors hover:text-[#0A0A0A] focus-visible:outline focus-visible:outline-2 focus-visible:outline-ds-signal"
-          >
-            Maybe later
           </button>
         </div>
 
