@@ -10,6 +10,8 @@ import { useBanners } from '@/hooks/use-banners';
 import { isSafeBannerLink, type PublicBanner } from '@/lib/banner-api';
 import { cn } from '@/lib/utils';
 
+import { withHeroArt } from './hero-banner-assets';
+
 /**
  * Full-width banner carousel. Each slide is only the banner picture (edge to edge) and the whole slide is the link.
  * Banners come from the existing public banner API (useBanners): imageUrl (desktop), mobileImageUrl, linkUrl, name.
@@ -20,7 +22,9 @@ const SLIDE_MS = 5000;
 const SWIPE_PX = 50;
 const MOBILE_QUERY = '(max-width: 767px)';
 /** Fixed ratio on the wrapper, so nothing shifts when pictures arrive. */
-const BOX = 'relative w-full aspect-[4/5] md:aspect-[12/5] md:max-h-[70vh]';
+// Desktop: 12:5, but never taller than what is left under the announcement bar + navbar (7rem), so banner, text,
+// button and dots all fit in one 100% zoom screen.
+const BOX = 'relative w-full aspect-[4/5] md:aspect-[12/5] md:max-h-[calc(100svh-7rem)]';
 
 /** Shown while there is nothing to rotate (no live banners, or the API is down). */
 const FALLBACK = { image: '/images/hero-black-tee.jpg', alt: 'Model wearing a KOVENIK black oversized graphic tee' };
@@ -71,7 +75,7 @@ export function HeroCarousel() {
   const swipe = useRef<{ x: number; moved: boolean } | null>(null);
 
   // A banner whose picture will not load is skipped instead of showing a hole.
-  const slides = banners.filter((b) => !failed.has(b.id));
+  const slides = banners.map(withHeroArt).filter((b) => !failed.has(b.id));
   const count = slides.length;
   const current = count > 0 ? Math.min(index, count - 1) : 0;
 
@@ -213,18 +217,22 @@ export function HeroCarousel() {
                     sizes="100vw"
                     draggable={false}
                     onError={() => setFailed((prev) => new Set(prev).add(banner.id))}
-                    className="object-cover object-top"
+                    className="object-cover"
+                    style={{ objectPosition: `${mobile ? banner.focus ?? '50%' : '50%'} 0%` }}
                   />
                   </>
                 )}
                 {banner.title?.trim() && (
                   <>
-                    {/* Soft dark gradient on the text side, only when the banner has a title. */}
-                    <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent md:bg-gradient-to-r md:from-black/70 md:via-black/30 md:to-transparent" />
-                    <div className="pointer-events-none absolute inset-x-5 bottom-10 text-left text-white md:inset-x-auto md:bottom-auto md:left-16 md:top-1/2 md:max-w-[45%] md:-translate-y-1/2 lg:left-24">
-                      <p className="text-[clamp(32px,6vw,72px)] font-extrabold uppercase leading-[0.95] tracking-tight">{banner.title}</p>
-                      {banner.subtitle && <p className="mt-2 line-clamp-2 text-[15px] leading-snug md:mt-3 md:text-[clamp(16px,1.5vw,22px)]">{banner.subtitle}</p>}
-                      <span className="mt-4 inline-flex min-h-[44px] items-center bg-ds-signal px-6 text-[14px] font-bold uppercase tracking-[0.1em] text-white md:mt-6">
+                    {/* Soft dark gradient behind the text, only when the banner has a title. */}
+                    <div aria-hidden="true" className={cn('pointer-events-none absolute inset-0 bg-gradient-to-t from-black/75 via-black/25 to-transparent', banner.side === 'right' ? 'md:bg-gradient-to-l' : 'md:bg-gradient-to-r', 'md:from-black/70 md:via-black/30 md:to-transparent')} />
+                    <div className={cn('pointer-events-none absolute inset-x-5 bottom-10 text-left text-white md:inset-x-auto md:bottom-auto md:top-1/2 md:max-w-[40%] md:-translate-y-1/2', banner.side === 'right' ? 'md:right-16 lg:right-24' : 'md:left-16 lg:left-24')}>
+                      <p className="kv-hero-fonts kv-condensed text-[clamp(34px,5.2vw,76px)] uppercase leading-[0.95]">
+                        <span className="block text-ds-signal">{banner.title.trim().split(/\s+/)[0]}</span>
+                        <span className="block">{banner.title.trim().split(/\s+/).slice(1).join(' ')}</span>
+                      </p>
+                      {banner.subtitle && <p className="mt-2 line-clamp-2 text-[15px] leading-snug md:mt-3 md:text-[clamp(15px,1.4vw,21px)]">{banner.subtitle}</p>}
+                      <span className="mt-4 inline-flex min-h-[44px] items-center bg-ds-signal px-6 text-[14px] font-bold uppercase tracking-[0.1em] text-white md:mt-5">
                         {banner.buttonText || 'Shop now'} <span aria-hidden="true" className="ml-2">→</span>
                       </span>
                     </div>
