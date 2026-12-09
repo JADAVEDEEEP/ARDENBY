@@ -25,8 +25,9 @@ const EASE = 'cubic-bezier(0.45, 0, 0.2, 1)';
 const SWIPE_PX = 50;
 const MOBILE_QUERY = '(max-width: 767px)';
 /** Fixed ratio on the wrapper, so nothing shifts when pictures arrive. */
-// Desktop: 16:7 (a little taller than 12:5, like big fashion-store heroes), capped so it never gets huge on wide screens.
-const BOX = 'relative w-full aspect-[4/5] md:aspect-[16/7] md:max-h-[760px]';
+// Desktop: fills exactly the screen left under the announcement bar + navbar (--kv-top, measured live below), so the
+// banner is as big as it can be while the whole hero, dots included, stays on one 100% zoom screen. Mobile: 4:5.
+const BOX = 'relative w-full aspect-[4/5] md:aspect-auto md:h-[calc(100svh-var(--kv-top))] md:min-h-[420px]';
 
 /** Shown while there is nothing to rotate (no live banners, or the API is down). */
 const FALLBACK = { image: '/images/hero-black-tee.jpg', alt: 'Model wearing a KOVENIK black oversized graphic tee' };
@@ -68,7 +69,38 @@ function SlideLink({ banner, active, children }: { banner: PublicBanner; active:
   );
 }
 
+/** Keeps `--kv-top` (announcement bar + header height) equal to the real thing, bar open or closed. */
+function useChromeHeight() {
+  useEffect(() => {
+    const root = document.documentElement;
+    const measure = () => {
+      const header = document.querySelector<HTMLElement>('header.sticky');
+      const bar = document.querySelector<HTMLElement>('[data-kv-bar]');
+      if (!header) return;
+      const total = Math.round(header.getBoundingClientRect().height + (bar ? bar.getBoundingClientRect().height : 0));
+      if (total > 0) root.style.setProperty('--kv-top', `${total}px`);
+    };
+    measure();
+    const resize = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(measure) : null;
+    const header = document.querySelector('header.sticky');
+    if (header) resize?.observe(header);
+    const bar = document.querySelector('[data-kv-bar]');
+    if (bar) resize?.observe(bar);
+    // Closing the bar removes it from the page, which a size observer cannot see: watch the flag it sets on <html>.
+    const mutation = new MutationObserver(measure);
+    mutation.observe(root, { attributes: true, attributeFilter: ['data-bar'] });
+    window.addEventListener('resize', measure);
+    return () => {
+      resize?.disconnect();
+      mutation.disconnect();
+      window.removeEventListener('resize', measure);
+      root.style.removeProperty('--kv-top');
+    };
+  }, []);
+}
+
 export function HeroCarousel() {
+  useChromeHeight();
   const { banners, loading, error, retry } = useBanners();
   // Position on the track. The track holds every slide plus a copy of the first one at the end, so "next" from the
   // last slide moves forward onto the copy and then quietly jumps back to the real first slide (no rewind).
