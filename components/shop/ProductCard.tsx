@@ -390,28 +390,23 @@ export function ProductCard({
         <Link
           href={href}
           title={product.name}
-          className="block border-b border-[var(--line-2)] pb-2 text-[14px] font-bold leading-[1.3] text-[var(--ink)] transition-colors hover:border-[var(--ink)] lg:text-[15px]"
+          className="block border-b border-[var(--line-2)] pb-2 text-[15px] font-bold leading-[1.3] text-[var(--ink)] transition-colors hover:border-[var(--ink)] lg:text-[16px]"
         >
           <span className="line-clamp-1">{product.name}</span>
         </Link>
-        {/* Category on the left, colour dot(s) at the right end of the same row. */}
-        <div className="flex items-center justify-between gap-2">
-          {product.categoryLabel ? (
-            <p className="line-clamp-1 min-w-0 flex-1 text-[14px] leading-5 text-[var(--soft)] lg:text-[15px]">
-              {product.categoryLabel}
-              {product.fit ? ` · ${product.fit}` : ''}
-            </p>
-          ) : (
-            <span />
-          )}
-          <ColourDots colors={colors} status={colorStatus} onRetry={() => onRetryColors(product)} />
-        </div>
+        {/* Category line (no colour dots, like the reference stores). */}
+        {product.categoryLabel && (
+          <p className="line-clamp-1 min-w-0 text-[15px] leading-5 text-[var(--soft)] lg:text-[16px]">
+            {product.categoryLabel}
+            {product.fit ? ` · ${product.fit}` : ''}
+          </p>
+        )}
         {memberInfo ? (
           <div className="flex flex-nowrap items-center gap-x-2">
-            <span className="inline-flex min-w-0 items-center gap-1 whitespace-nowrap rounded-[4px] border border-[rgba(213,0,28,0.18)] bg-[linear-gradient(90deg,rgba(213,0,28,0.12),rgba(255,184,77,0.22))] px-1.5 py-[3px] text-[11px] font-medium leading-4 text-[var(--ink)] md:px-2 md:text-[13px]">
+            <span className="inline-flex min-w-0 items-center gap-1 whitespace-nowrap rounded-[4px] border border-[rgba(213,0,28,0.18)] bg-[linear-gradient(90deg,rgba(213,0,28,0.12),rgba(255,184,77,0.22))] px-1.5 py-[3px] text-[12px] font-medium leading-4 text-[var(--ink)] md:px-2 md:text-[14px]">
               Member Price <strong className="font-bold tabular-nums">{formatINR(Math.round(memberInfo.memberPrice))}</strong>
             </span>
-            <span className="whitespace-nowrap text-[11px] leading-4 text-[var(--ink)] line-through opacity-40 md:text-[13px]">{formatINR(price)}</span>
+            <span className="whitespace-nowrap text-[12px] leading-4 text-[var(--ink)] line-through opacity-40 md:text-[14px]">{formatINR(price)}</span>
           </div>
         ) : (
           <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[16px] lg:text-[17px]">

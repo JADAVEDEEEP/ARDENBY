@@ -523,7 +523,12 @@ export default function ProductPage() {
     };
 
     window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      window.removeEventListener('keydown', onKey);
+      document.body.style.overflow = prevOverflow;
+    };
   }, [lightboxOpen, imageCount]);
 
   useEffect(
@@ -1571,25 +1576,25 @@ export default function ProductPage() {
       <SizeGuideModal open={sizeGuideOpen} onClose={() => setSizeGuideOpen(false)} />
 
       {/* FULL SCREEN IMAGE VIEWER */}
-      {lightboxOpen && images.length > 0 && (
+      {lightboxOpen && images.length > 0 && typeof document !== 'undefined' && createPortal(
         <div
-          className="pointer-events-auto fixed inset-0 z-[9999] flex h-dvh w-dvw items-center justify-center overscroll-none bg-[var(--ivory)]"
+          className="pointer-events-auto fixed inset-0 z-[9999] flex h-dvh w-dvw items-center justify-center overscroll-none bg-black/75 backdrop-blur-xl"
           role="dialog"
           aria-modal="true"
           aria-label="Product image viewer"
           onTouchStart={handleLightboxTouchStart}
           onTouchEnd={handleLightboxTouchEnd}
         >
-          <button type="button" onClick={() => setLightboxOpen(false)} className="absolute left-4 top-[calc(1rem+env(safe-area-inset-top))] z-20 flex h-11 w-11 items-center justify-center rounded-full bg-white/[0.92] text-[var(--ink)]" aria-label="Close image viewer">
+          <button type="button" onClick={() => setLightboxOpen(false)} className="absolute left-4 top-[calc(1rem+env(safe-area-inset-top))] z-20 flex h-11 w-11 items-center justify-center rounded-full bg-white/[0.92] text-[#0A0A0A]" aria-label="Close image viewer">
             <X className="h-5 w-5" />
           </button>
 
-          <div className="absolute right-4 top-[calc(1rem+env(safe-area-inset-top))] z-20 rounded-full bg-white/[0.92] px-4 py-2 text-[13px] font-semibold text-[var(--ink)]">
+          <div className="absolute right-4 top-[calc(1rem+env(safe-area-inset-top))] z-20 rounded-full bg-white/[0.92] px-4 py-2 text-[13px] font-semibold text-[#0A0A0A]">
             {lightboxImage + 1} / {images.length}
           </div>
 
           {images.length > 1 && (
-            <button type="button" onClick={() => goToLightboxImage(-1)} className="absolute left-3 top-1/2 z-20 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-white/[0.92] text-[var(--ink)]" aria-label="Previous image"><ChevronLeft className="h-5 w-5" /></button>
+            <button type="button" onClick={() => goToLightboxImage(-1)} className="absolute left-3 top-1/2 z-20 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-white/[0.92] text-[#0A0A0A]" aria-label="Previous image"><ChevronLeft className="h-5 w-5" /></button>
           )}
 
           <div className="flex h-dvh w-full items-center justify-center p-0">
@@ -1602,9 +1607,10 @@ export default function ProductPage() {
           </div>
 
           {images.length > 1 && (
-            <button type="button" onClick={() => goToLightboxImage(1)} className="absolute right-3 top-1/2 z-20 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-white/[0.92] text-[var(--ink)]" aria-label="Next image"><ChevronRight className="h-5 w-5" /></button>
+            <button type="button" onClick={() => goToLightboxImage(1)} className="absolute right-3 top-1/2 z-20 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-white/[0.92] text-[#0A0A0A]" aria-label="Next image"><ChevronRight className="h-5 w-5" /></button>
           )}
-        </div>
+        </div>,
+        document.body
       )}
     </main>
   );

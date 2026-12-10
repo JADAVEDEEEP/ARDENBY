@@ -111,9 +111,10 @@ export function NavbarHeader({
         type="search"
         value={searchQuery}
         onChange={(e) => setSearchQuery(e.target.value)}
-        placeholder="What are you looking for?"
+        placeholder="Search products…"
         aria-label="Search KOVENIK"
-        className="h-10 min-w-0 flex-1 bg-transparent text-[16px] text-[#0A0A0A] outline-none focus-visible:!outline-none placeholder:text-[#6B6B6B]"
+        autoComplete="off"
+        className="h-10 min-w-0 flex-1 bg-transparent text-[16px] text-[#0A0A0A] outline-none focus-visible:!outline-none focus-visible:!shadow-none placeholder:text-[#6B6B6B]"
       />
       <button type="submit" aria-label="Search" className="flex h-10 w-10 items-center justify-center text-[#0A0A0A] hover:text-ds-signal focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#0A0A0A]">
         <Search className="h-[18px] w-[18px]" strokeWidth={1.8} />

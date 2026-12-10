@@ -5,7 +5,7 @@ import type { LogoName } from '@/app/checkout/_components/payment-logos';
 import { useState } from "react";
 
 import Link from "next/link";
-import { ChevronDown, Headphones, Mail, MessageCircle, Package } from "lucide-react";
+import { Headphones, Mail, MessageCircle, Package, Plus } from "lucide-react";
 import type { ReactNode } from "react";
 
 import { BUSINESS } from "@/lib/policy-facts";
@@ -74,7 +74,7 @@ const footerColumns = [
   },
 ];
 
-/** Link column: an accordion below md (Help starts open), always open from md up. */
+/** Link column: a collapsed "+" accordion below md, always open from md up. */
 function FooterColumn({
   title,
   links,
@@ -88,23 +88,23 @@ function FooterColumn({
   const panelId = `footer-${title.replace(/\s+/g, "-").toLowerCase()}`;
 
   return (
-    <nav aria-label={title} className="min-w-0">
+    <nav aria-label={title} className="min-w-0 border-b border-white/20 md:border-b-0">
       <h3>
         <button
           type="button"
           onClick={() => setOpen((v) => !v)}
           aria-expanded={open}
           aria-controls={panelId}
-          className="kv-condensed pointer-events-none flex min-h-[28px] w-full cursor-default items-center justify-start whitespace-nowrap text-left text-[16px] tracking-[0.08em] text-white md:min-h-0 md:text-[18px]"
+          className="kv-condensed flex min-h-[52px] w-full items-center justify-between whitespace-nowrap text-left text-[16px] tracking-[0.08em] text-white md:pointer-events-none md:min-h-0 md:cursor-default md:justify-start md:text-[18px]"
         >
           {title}
-          <ChevronDown
-            className={cn("hidden h-4 w-4 transition-transform", open && "rotate-180")}
+          <Plus
+            className={cn("h-5 w-5 transition-transform duration-200 md:hidden", open && "rotate-45")}
             aria-hidden="true"
           />
         </button>
       </h3>
-      <ul id={panelId} className="mt-2 block pb-1 md:mt-4 md:pb-0">
+      <ul id={panelId} className={cn("pb-3 md:mt-4 md:block md:pb-0", open ? "block" : "hidden")}>
         {links.map((link) => (
           <li key={link.label}>
             <Link
@@ -128,7 +128,7 @@ const PAYMENT_LOGOS: LogoName[] = ["razorpay", "gpay", "phonepe", "upi", "paytm"
 
 export function Footer() {
   return (
-    <footer className="kv-flat kv-footer relative w-full overflow-hidden !bg-[var(--red)] text-white">
+    <footer className="kv-flat kv-footer relative flex w-full flex-col overflow-hidden !bg-[var(--red)] text-white md:block">
       <style jsx global>{`
         [data-sonner-toaster] {
           --width: min(356px, calc(100vw - 32px));
@@ -211,17 +211,17 @@ export function Footer() {
         }
       `}</style>
 
-      <div className="mx-auto w-full max-w-[1280px] px-4 pt-10 md:px-6 md:pt-16">
+      <div className="order-1 mx-auto w-full max-w-[1280px] px-4 pt-10 md:px-6 md:pt-16">
         {/* 1. Brand line: big white condensed tagline, black "Shop now" with a hard black shadow. */}
         <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
-          <p className="kv-condensed text-[38px] uppercase leading-[0.95] tracking-[0.02em] text-white md:text-[64px]">
+          <p className="kv-condensed text-center text-[min(16vw,96px)] uppercase leading-[0.9] tracking-[0.02em] text-white md:text-left md:text-[64px]">
             Wear beyond
             <br />
             ordinary
           </p>
           <Link
             href="/shop"
-            className="ds-btn ds-btn--signal kv-footer-cta !min-h-[56px] w-fit px-8"
+            className="ds-btn ds-btn--signal kv-footer-cta !min-h-[56px] w-fit px-8 max-md:!hidden"
           >
             Shop the drop
           </Link>
@@ -249,18 +249,22 @@ export function Footer() {
         </div>
 
         {/* 3. Link columns. */}
-        <div className="mt-10 grid grid-cols-2 items-start gap-x-4 gap-y-8 md:mt-14 md:grid-cols-4 md:gap-8">
-          {footerColumns.map((col, i) => (
-            <FooterColumn key={col.title} title={col.title} links={col.links} defaultOpen={i === 0} />
+        <div className="mt-8 grid grid-cols-1 items-start md:mt-14 md:grid-cols-4 md:gap-8">
+          {footerColumns.map((col) => (
+            <FooterColumn key={col.title} title={col.title} links={col.links} />
           ))}
         </div>
+      </div>
+
+      {/* Mobile: comes after the marquee (Veirdo-style order). Desktop: right under the link columns as before. */}
+      <div className="order-3 mx-auto w-full max-w-[1280px] px-4 pb-6 md:px-6 md:pb-0">
 
         {/* 4. Est. line + payment methods (same logos as checkout), on a white rule. */}
-        <div className="mt-10 flex flex-col gap-4 border-t border-white/20 pt-6 md:mt-14 md:flex-row md:items-center md:justify-between">
+        <div className="mt-6 flex flex-col gap-4 pt-0 md:mt-14 md:border-t md:border-white/20 md:pt-6 md:flex-row md:items-center md:justify-between">
           <span className="text-[12px] font-bold uppercase tracking-[0.16em] text-white md:text-[13px]">Est. 2026 · India · © 2026 KOVENIK</span>
-          <div className="flex flex-wrap items-center gap-1.5 md:gap-3 [&>span]:border [&>span]:border-white/20 [&>span]:h-7 [&>span]:!px-1 md:[&>span]:h-10 md:[&>span]:!px-2 max-md:[&_img]:!h-[12px] max-md:[&_img]:!w-auto" role="group" aria-label="Payment methods we accept">
+          <div className="flex flex-wrap items-center gap-1.5 md:gap-2 [&>span]:border [&>span]:border-white/20 [&>span]:h-7 [&>span]:!px-1 md:[&>span]:h-8 md:[&>span]:!px-1.5 max-md:[&_img]:!h-[12px] max-md:[&_img]:!w-auto" role="group" aria-label="Payment methods we accept">
             {PAYMENT_LOGOS.map((name) => (
-              <LogoChip key={name} name={name} tall />
+              <LogoChip key={name} name={name} small />
             ))}
           </div>
         </div>
@@ -269,7 +273,7 @@ export function Footer() {
       {/* 5. Endless marquee on a black band: solid white words alternate with outlined ones, red stars between.
           The track holds the phrase list twice and slides by exactly half its width, so the loop has no seam.
           Pauses on hover; stands still for people who ask for reduced motion. */}
-      <div aria-hidden="true" className="kv-footer-marquee mt-10 select-none overflow-hidden border-y border-white/15 !bg-[var(--red)] py-4 md:mt-14 md:py-6">
+      <div aria-hidden="true" className="kv-footer-marquee order-2 mt-8 select-none overflow-hidden border-y border-white/15 !bg-[var(--red)] py-4 md:mt-14 md:py-6">
         <div className="kv-footer-marquee-track flex w-max">
           {[0, 1].map((copy) => (
             <div key={copy} className="flex shrink-0 items-center">

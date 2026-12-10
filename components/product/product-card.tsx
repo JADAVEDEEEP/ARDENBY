@@ -211,77 +211,51 @@ export function WishlistLoginModal({
         aria-modal="true"
         aria-labelledby={titleId}
         aria-describedby={descId}
-        className="kv-modal-panel relative max-h-[calc(100dvh-2rem)] w-full max-w-[540px] overflow-y-auto overscroll-contain rounded-none border-2 border-[#0A0A0A] bg-white px-6 pb-[max(1.5rem,env(safe-area-inset-bottom))] pt-8 text-center shadow-[8px_8px_0_0_#D5001C] sm:px-9 sm:pb-6 sm:pt-7"
+        className="kv-modal-panel relative max-h-[calc(100dvh-2rem)] w-full max-w-[420px] overflow-y-auto overscroll-contain border border-[#E5E5E5] bg-white px-6 pb-[max(1.5rem,env(safe-area-inset-bottom))] pt-6 text-left shadow-[0_24px_60px_rgba(0,0,0,0.18)] sm:px-7 sm:pb-7"
       >
-        {/* Brand-red top edge */}
-        <span aria-hidden="true" className="absolute inset-x-0 top-0 h-2 bg-ds-signal" />
-
-        {/* Heart badge: solid red heart in a soft ring */}
-        <span className="mx-auto mb-3 flex h-[60px] w-[60px] items-center justify-center rounded-none bg-ds-signal/10">
-          <span className="flex h-11 w-11 items-center justify-center rounded-none bg-ds-signal shadow-[4px_4px_0_0_#0A0A0A]">
-            <Heart className="h-6 w-6 fill-white text-white" aria-hidden="true" />
-          </span>
-        </span>
-
-        <h2
-          id={titleId}
-          className="text-[30px] font-bold uppercase leading-[1.05] tracking-[0.02em] text-[#0A0A0A] sm:text-[38px]"
-        >
-          Save it to your wishlist
+        <h2 id={titleId} className="pr-8 text-[22px] font-bold uppercase leading-tight tracking-[0.02em] text-[#0A0A0A]">
+          Save to wishlist
         </h2>
 
-        <p id={descId} className="mx-auto mt-2 max-w-[420px] text-[16px] leading-relaxed text-[#3a3a3a]">
-          Sign in to keep the pieces you love in one place, on any device.
+        <p id={descId} className="mt-1.5 text-[15px] leading-relaxed text-[#6B6B6B]">
+          Sign in to save pieces you love and see them on any device.
         </p>
 
         {product && (
-          <div className="mt-4 flex items-center gap-4 border-2 border-[#0A0A0A] bg-[#F5F5F5] p-2.5 text-left">
-            <span className="relative h-[64px] w-[50px] shrink-0 overflow-hidden bg-[#E5E5E5]">
+          <div className="mt-5 flex items-center gap-3 border-y border-[#E5E5E5] py-3">
+            <span className="relative h-[56px] w-[44px] shrink-0 overflow-hidden bg-[#F3F1EC]">
               {product.image && (
-                <Image src={product.image} alt="" fill sizes="60px" className="object-cover object-[50%_12%]" />
+                <Image src={product.image} alt="" fill sizes="48px" className="object-cover object-[50%_12%]" />
               )}
             </span>
-            <span className="min-w-0">
-              <span className="block text-[14px] font-bold uppercase tracking-[0.14em] text-ds-signal">You are saving</span>
-              <span className="mt-1 line-clamp-2 block text-[17px] font-bold leading-snug text-[#0A0A0A]">{product.name}</span>
-            </span>
+            <span className="line-clamp-2 min-w-0 text-[15px] font-medium leading-snug text-[#0A0A0A]">{product.name}</span>
           </div>
         )}
 
-        <ul className="mt-4 space-y-2 text-left text-[16px] font-medium text-[#1a1a1a]">
-          {[
-            'Your wishlist follows you to any device',
-            'Pick up right where you left off',
-            'Saved details make checkout quicker',
-          ].map((line) => (
-            <li key={line} className="flex items-start gap-2">
-              <span className="mt-[0px] flex h-6 w-6 shrink-0 items-center justify-center rounded-none bg-ds-signal">
-                <Check className="h-3 w-3 text-white" strokeWidth={3} aria-hidden="true" />
-              </span>
-              <span className="leading-6">{line}</span>
-            </li>
-          ))}
-        </ul>
-
-        <div className="mt-5 flex flex-col gap-1">
-          <button
-            type="button"
-            data-autofocus
-            onClick={() => {
-              onClose();
-              window.dispatchEvent(new Event('ardenby-open-auth'));
-            }}
-            className="inline-flex min-h-[54px] w-full items-center justify-center bg-ds-signal px-6 text-[16px] font-bold uppercase tracking-[0.1em] text-white shadow-[4px_4px_0_0_#0A0A0A] transition-all hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[2px_2px_0_0_#0A0A0A] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ds-signal"
-          >
-            Sign in or create account
-          </button>
-        </div>
+        <button
+          type="button"
+          data-autofocus
+          onClick={() => {
+            onClose();
+            window.dispatchEvent(new Event('ardenby-open-auth'));
+          }}
+          className="mt-5 inline-flex min-h-[48px] w-full items-center justify-center bg-ds-signal px-6 text-[14px] font-bold uppercase tracking-[0.1em] text-white transition-colors hover:bg-[#0A0A0A] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A0A0A]"
+        >
+          Sign in or create account
+        </button>
+        <button
+          type="button"
+          onClick={onClose}
+          className="mt-2 inline-flex min-h-[44px] w-full items-center justify-center text-[14px] font-medium text-[#6B6B6B] underline-offset-4 transition-colors hover:text-[#0A0A0A] hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#0A0A0A]"
+        >
+          Continue browsing
+        </button>
 
         <button
           type="button"
           onClick={onClose}
           aria-label="Close"
-          className="absolute right-2 top-2 z-10 flex h-11 w-11 items-center justify-center rounded-full text-[#0A0A0A]/70 transition hover:text-[#0A0A0A] focus-visible:outline focus-visible:outline-2 focus-visible:outline-ds-signal"
+          className="absolute right-2 top-2 z-10 flex h-11 w-11 items-center justify-center text-[#6B6B6B] transition-colors hover:text-[#0A0A0A] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#0A0A0A]"
         >
           <X className="h-5 w-5" />
         </button>

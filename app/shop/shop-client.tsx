@@ -236,6 +236,22 @@ export function ShopClient() {
   const activeCount = countActive(filters);
   const visible = filtered.slice(0, visibleCount);
 
+  // Infinite scroll: show the next page when the marker under the grid comes within 600px of the screen.
+  const loadMoreRef = useRef<HTMLDivElement>(null);
+  const hasMore = visible.length < filtered.length;
+  useEffect(() => {
+    const el = loadMoreRef.current;
+    if (!el || !hasMore || typeof IntersectionObserver === 'undefined') return;
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) setVisibleCount((c) => c + PAGE_SIZE);
+      },
+      { rootMargin: '600px 0px' }
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, [hasMore, visibleCount]);
+
   // New query (filter / sort / category change) starts again from the first page.
   useEffect(() => {
     setVisibleCount(PAGE_SIZE);
@@ -477,26 +493,13 @@ export function ShopClient() {
                   onToast={push}
                 />
 
-                <div className="mt-16 flex flex-col items-center gap-4 text-center">
-                  <p className="text-[14px] text-[var(--muted)]" aria-live="polite">
-                    You&apos;ve viewed {visible.length} of {filtered.length} products
-                  </p>
-                  <div className="h-[2px] w-[240px] max-w-full bg-[var(--line)]" aria-hidden>
-                    <div
-                      className="h-full bg-[var(--ink)] transition-[width] duration-500"
-                      style={{ width: `${(visible.length / filtered.length) * 100}%` }}
-                    />
+                {/* No "Load more" button: the next page loads on its own as this marker nears the screen. */}
+                {visible.length < filtered.length && (
+                  <div ref={loadMoreRef} className="flex justify-center py-10" role="status" aria-live="polite">
+                    <span className="h-6 w-6 animate-spin rounded-full border-2 border-[var(--line)] border-t-[var(--ink)] motion-reduce:animate-none" aria-hidden />
+                    <span className="sr-only">Loading more products</span>
                   </div>
-                  {visible.length < filtered.length && (
-                    <button
-                      type="button"
-                      onClick={() => setVisibleCount((c) => c + PAGE_SIZE)}
-                      className="mt-2 h-12 border border-[var(--ink)] px-16 text-[14px] font-semibold uppercase tracking-[0.18em] text-[var(--ink)] transition-colors hover:bg-[var(--ink)] hover:text-[var(--ivory)]"
-                    >
-                      Load more
-                    </button>
-                  )}
-                </div>
+                )}
               </>
             )}
           </div>

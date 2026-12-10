@@ -41,11 +41,11 @@ const TOAST_STYLE: Record<
   ToastVariant,
   { bg: string; border: string; accent: string; bar: string }
 > = {
-  stock: { bg: '#E5E5E5', border: 'rgba(179,38,30,.4)', accent: 'var(--ds-signal)', bar: 'var(--ds-signal)' },
-  low: { bg: '#E5E5E5', border: 'rgba(229, 57, 53,.55)', accent: 'var(--ds-signal)', bar: 'var(--ds-signal)' },
-  bag: { bg: '#FFFFFF', border: '#E5E5E5', accent: '#0A0A0A', bar: 'var(--ds-signal)' },
-  filter: { bg: '#FFFFFF', border: '#E5E5E5', accent: '#0A0A0A', bar: 'var(--ds-signal)' },
-  wish: { bg: '#FFFFFF', border: '#E5E5E5', accent: '#0A0A0A', bar: 'var(--ds-signal)' },
+  stock: { bg: '#FFFFFF', border: 'var(--ds-signal)', accent: 'var(--ds-signal)', bar: 'var(--ds-signal)' },
+  low: { bg: '#FFFFFF', border: 'var(--ds-signal)', accent: 'var(--ds-signal)', bar: 'var(--ds-signal)' },
+  bag: { bg: '#FFFFFF', border: 'var(--ds-signal)', accent: 'var(--ds-signal)', bar: 'var(--ds-signal)' },
+  filter: { bg: '#FFFFFF', border: 'var(--ds-signal)', accent: 'var(--ds-signal)', bar: 'var(--ds-signal)' },
+  wish: { bg: '#FFFFFF', border: 'var(--ds-signal)', accent: 'var(--ds-signal)', bar: 'var(--ds-signal)' },
 };
 
 export function useToasts() {
@@ -183,7 +183,7 @@ export function ToastStack({
   return (
     <div
       aria-live="polite"
-      className="pointer-events-none fixed inset-x-3 top-[172px] z-[200] flex flex-col gap-4 sm:left-auto sm:right-4 sm:w-[380px] lg:right-6 lg:top-[140px]"
+      className="pointer-events-none fixed left-1/2 top-[172px] z-[200] flex w-[min(380px,calc(100vw-1.5rem))] -translate-x-1/2 flex-col gap-4 lg:top-[140px]"
     >
       {toasts.map((t) => (
         <ToastItem key={t.id} toast={t} onDismiss={onDismiss} />

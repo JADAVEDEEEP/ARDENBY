@@ -1,5 +1,5 @@
 /**
- * The one KOVENIK logo: the supplied artwork (/kovenik-wordmark.png, 2880x800, transparent).
+ * The one KOVENIK logo: the supplied artwork (/kovenik-wordmark.png, 1200x352, transparent).
  * Used as-is: only the height is set, width stays auto, so it is never stretched, cropped or filtered.
  * Every place that shows the logo (header, mobile menu, footer, login, admin, 404) renders this.
  * The PNG has transparent padding around the letters, so the visible lettering is roughly 70% of `height`.
@@ -17,8 +17,8 @@ export function KovenikWordmark({
   className?: string;
 }) {
   const h = Math.min(height ?? HEIGHTS[size], 800);
-  // Pre-scaled copies (Lanczos) for the header sizes so the artwork stays crisp instead of being squeezed down by the browser.
-  const sharp = h === 44 || h === 56;
+  // Pre-scaled copies (Lanczos) at 1x/2x/3x for the header sizes, so the artwork stays crisp on normal and retina screens.
+  const sharp = h === 44 || h === 56 || h === 64 || h === 76;
   return (
     // Plain <img> on purpose: next/image would re-encode and resize the artwork.
     // eslint-disable-next-line @next/next/no-img-element

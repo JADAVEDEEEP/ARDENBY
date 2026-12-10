@@ -42,7 +42,7 @@ function Arrow({ dir, onClick }: { dir: 'prev' | 'next'; onClick: () => void }) 
       type="button"
       onClick={onClick}
       aria-label={dir === 'prev' ? 'Previous banner' : 'Next banner'}
-      className={cn(ARROW, dir === 'prev' ? 'left-1 md:left-4' : 'right-1 md:right-4')}
+      className={cn(ARROW, 'max-md:hidden', dir === 'prev' ? 'left-1 md:left-4' : 'right-1 md:right-4')}
     >
       <svg viewBox="0 0 24 24" className="h-7 w-7 md:h-8 md:w-8" fill="none" stroke="currentColor" strokeWidth="2.25" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
         <path d={dir === 'prev' ? 'M15 4l-8 8 8 8' : 'M9 4l8 8-8 8'} />
@@ -243,7 +243,7 @@ export function HeroCarousel() {
     <section
       aria-label="Featured collection"
       aria-roledescription="carousel"
-      className={cn(BOX, 'touch-pan-y select-none overflow-hidden bg-[#0a0a0a]')}
+      className={cn(BOX, 'touch-pan-y select-none overflow-hidden bg-[#0a0a0a] max-md:bg-white')}
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
       onFocus={() => setPaused(true)}
@@ -264,7 +264,7 @@ export function HeroCarousel() {
 
       <div
         aria-live={paused ? 'polite' : 'off'}
-        className="absolute inset-0 flex will-change-transform"
+        className="absolute inset-x-0 bottom-7 top-0 flex will-change-transform md:bottom-0"
         style={{
           transform: `translate3d(${-pos * 100}%, 0, 0)`,
           transition: animate && !reduceMotion ? `transform ${MOVE_MS}ms ${EASE}` : 'none',
@@ -289,7 +289,7 @@ export function HeroCarousel() {
             >
               <SlideLink banner={banner} active={active}>
                 {(first || near) && (
-                  <>
+                  <div className="absolute inset-0">
                   <Image
                     src={src}
                     alt={banner.name}
@@ -302,21 +302,24 @@ export function HeroCarousel() {
                     className="object-cover"
                     style={{ objectPosition: `${mobile ? banner.focus ?? '50%' : '50%'} 0%` }}
                   />
-                  </>
+                  </div>
                 )}
                 {banner.title?.trim() && (
                   <>
                     {/* Soft dark gradient behind the text, only when the banner has a title. */}
-                    <div aria-hidden="true" className={cn('pointer-events-none absolute inset-0 bg-gradient-to-t from-black/75 via-black/25 to-transparent', banner.side === 'right' ? 'md:bg-gradient-to-l' : 'md:bg-gradient-to-r', 'md:from-black/70 md:via-black/30 md:to-transparent')} />
-                    <div className={cn('pointer-events-none absolute inset-x-5 bottom-10 text-left text-white md:inset-x-auto md:bottom-auto md:top-1/2 md:max-w-[40%] md:-translate-y-1/2', banner.side === 'right' ? 'md:right-16 lg:right-24' : 'md:left-16 lg:left-24')}>
-                      <p className="kv-hero-fonts kv-condensed text-[clamp(38px,6vw,92px)] uppercase leading-[0.95]">
-                        <span className="block text-ds-signal">{banner.title.trim().split(/\s+/)[0]}</span>
+                    <div aria-hidden="true" className={cn('pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_90%_45%_at_50%_58%,rgba(0,0,0,0.68),transparent_78%)]', banner.side === 'right' ? 'md:bg-gradient-to-l' : 'md:bg-gradient-to-r', 'md:from-black/70 md:via-black/30 md:to-transparent')} />
+                    {/* Flex wrapper: text sits at the bottom on mobile and is vertically centred on desktop. */}
+                    <div className={cn('pointer-events-none absolute inset-0 flex items-center max-md:pt-[16%] md:pt-0', banner.side === 'right' && 'md:justify-end')}>
+                    <div className={cn('mx-5 flex-1 text-center max-md:[text-shadow:0_2px_14px_rgba(0,0,0,0.6)] text-white md:mx-0 md:max-w-[40%] md:flex-none md:text-left', banner.side === 'right' ? 'md:mr-16 lg:mr-24' : 'md:ml-16 lg:ml-24')}>
+                      <p className="kv-hero-fonts kv-condensed text-[clamp(44px,12vw,92px)] uppercase leading-[0.95] md:text-[clamp(38px,6vw,92px)]">
+                        <span className="block text-ds-signal max-md:text-[0.62em] max-md:tracking-[0.06em]">{banner.title.trim().split(/\s+/)[0]}</span>
                         <span className="block">{banner.title.trim().split(/\s+/).slice(1).join(' ')}</span>
                       </p>
-                      {banner.subtitle && <p className="mt-2 line-clamp-2 text-[15px] leading-snug md:mt-3 md:text-[clamp(15px,1.4vw,21px)]">{banner.subtitle}</p>}
-                      <span className="mt-4 inline-flex min-h-[44px] items-center bg-ds-signal px-6 text-[14px] font-bold uppercase tracking-[0.1em] text-white md:mt-5">
+                      {banner.subtitle && <p className="line-clamp-2 leading-snug max-md:mt-2 max-md:block max-md:truncate max-md:text-[clamp(12px,3.6vw,15px)] max-md:font-medium md:mt-3 md:text-[clamp(15px,1.4vw,21px)]">{banner.subtitle}</p>}
+                      <span className="mt-4 inline-flex min-h-[44px] items-center bg-ds-signal [text-shadow:none] md:inline-flex px-6 text-[14px] font-bold uppercase tracking-[0.1em] text-white md:mt-5">
                         {banner.buttonText || 'Shop now'} <span aria-hidden="true" className="ml-2">→</span>
                       </span>
+                    </div>
                     </div>
                   </>
                 )}
@@ -330,7 +333,7 @@ export function HeroCarousel() {
         <>
           <Arrow dir="prev" onClick={prev} />
           <Arrow dir="next" onClick={next} />
-          <div className="pointer-events-none absolute inset-x-0 bottom-1 z-10 flex justify-center md:bottom-3">
+          <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 flex justify-center md:bottom-3">
             <div className="pointer-events-auto flex items-center" role="group" aria-label="Choose banner">
               {slides.map((banner, i) => (
                 <button
@@ -344,7 +347,7 @@ export function HeroCarousel() {
                   <span
                     className={cn(
                       'kv-round block h-2 rounded-full shadow-[0_0_0_1px_rgba(0,0,0,0.25)] transition-[width,background-color] duration-300 motion-reduce:transition-none',
-                      i === current ? 'w-6 bg-ds-signal' : 'w-2 bg-white/80 hover:bg-white'
+                      i === current ? 'w-6 bg-ds-signal' : 'w-2 bg-[#0A0A0A]/25 md:bg-white/80 md:hover:bg-white'
                     )}
                   />
                 </button>
