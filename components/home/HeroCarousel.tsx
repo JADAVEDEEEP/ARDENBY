@@ -136,9 +136,20 @@ export function HeroCarousel() {
   const next = useCallback(() => {
     if (count < 2) return;
     if (reduceMotion) return setPos((p) => (Math.min(p, count - 1) + 1) % count);
+    if (pos >= count) {
+      // Still on the copy of the first slide (the loop-back has not happened yet): jump (unseen) to the real first
+      // slide and move on from there, instead of ignoring the click.
+      setAnimate(false);
+      setPos(0);
+      requestAnimationFrame(() => requestAnimationFrame(() => {
+        setAnimate(true);
+        setPos(1);
+      }));
+      return;
+    }
     setAnimate(true);
     setPos((p) => (p >= count ? p : p + 1));
-  }, [count, reduceMotion]);
+  }, [count, reduceMotion, pos]);
 
   const prev = useCallback(() => {
     if (count < 2) return;
