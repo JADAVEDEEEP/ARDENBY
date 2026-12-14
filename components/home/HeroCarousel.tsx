@@ -18,10 +18,10 @@ import { withHeroArt } from './hero-banner-assets';
  * Desktop box is 12:5, mobile box is 4:5; a banner without a mobile picture shows its desktop picture, cropped to cover.
  */
 
-/** A new banner every second (requested 2026-12-14). */
-const SLIDE_MS = 1000;
-/** One slide-to-slide move: half of the second, so each banner still sits still for a moment. */
-const MOVE_MS = 500;
+/** A new banner every 3 seconds (requested 2026-12-14). */
+const SLIDE_MS = 3000;
+/** One slide-to-slide move: long enough to feel relaxed, short enough not to drag. */
+const MOVE_MS = 700;
 const EASE = 'cubic-bezier(0.45, 0, 0.2, 1)';
 const SWIPE_PX = 50;
 const MOBILE_QUERY = '(max-width: 767px)';
@@ -171,7 +171,7 @@ export function HeroCarousel() {
     if (count > 0 && pos > count) setPos(0);
   }, [count, pos]);
 
-  // Steady one-second rhythm (an interval, so the loop back to slide 1 does not add a pause). Choosing a dot or
+  // Steady 3-second rhythm (an interval, so the loop back to slide 1 does not add a pause). Choosing a dot or
   // swiping restarts it, so the chosen banner gets its full second.
   const nextRef = useRef(next);
   nextRef.current = next;
