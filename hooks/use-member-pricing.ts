@@ -51,6 +51,8 @@ function refresh(force = false) {
   inFlight = (async () => {
     let member: MemberPricing['member'] = null;
     let prices: Record<string, number> = {};
+    // Started alongside the member call (not after it) so a non-member waits one round trip, not two.
+    const previewPromise = loadPreview();
     if (signedIn()) {
       try {
         const data = await fetchMemberPricing();
@@ -61,7 +63,7 @@ function refresh(force = false) {
       }
     }
     loadedAt = Date.now();
-    publish({ member, prices, preview: member ? null : await loadPreview() });
+    publish({ member, prices, preview: member ? null : await previewPromise });
   })().finally(() => {
     inFlight = null;
   });
