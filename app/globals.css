@@ -1348,3 +1348,19 @@ a:hover > .kv-nav-link::after, a:focus-visible > .kv-nav-link::after {
 /* Hero keeps the original condensed Oswald (the rest of the site uses Anybody). */
 .kv-hero-fonts { --grey: #6B6B6B; --red: #D5001C; --black: #0A0A0A; --font-display: var(--font-hero); --ds-font-display: var(--font-hero), Impact, "Arial Narrow", sans-serif; }
 .kv-hero-fonts .kv-condensed { font-weight: 700; font-stretch: normal; letter-spacing: 0.01em; }
+
+/* Mobile app-style home (components/home/MobileHome.tsx, 2026-12-14): its own fonts and rounded corners,
+   scoped to .kv-mh so the site-wide square corners and display headings above stay as they are everywhere else. */
+.kv-site .kv-mh h1, .kv-site .kv-mh h2 {
+  font-family: var(--font-mh-display), Impact, "Arial Narrow", sans-serif !important;
+  font-weight: 400 !important;
+  letter-spacing: 0.02em !important;
+  line-height: 1 !important;
+}
+.kv-site .kv-mh h1 { font-size: 38px !important; }
+.kv-site .kv-mh h2 { font-size: 26px !important; }
+.kv-mh .mh-r20 { border-radius: 20px !important; }
+.kv-mh .mh-r15 { border-radius: 15px !important; }
+.kv-mh .mh-r6 { border-radius: 6px !important; }
+/* Doubled class beats the global .rounded-full[class*="h-1"][class*="w-1"] rule (h-11 w-11 icon buttons). */
+.kv-mh .mh-pill.mh-pill.mh-pill, .kv-mh.mh-pill { border-radius: 9999px !important; }

@@ -5,6 +5,7 @@ import { useMemo } from 'react';
 import { CollectionGrid } from '@/components/home/CollectionGrid';
 import { ExploreCategory } from '@/components/home/ExploreCategory';
 import { HeroCarousel } from '@/components/home/HeroCarousel';
+import { MobileHome } from '@/components/home/MobileHome';
 import { MembershipBanner } from '@/components/home/MembershipBanner';
 import { Newsletter } from '@/components/home/Newsletter';
 import { ProductRail } from '@/components/home/ProductRail';
@@ -25,8 +26,15 @@ export default function HomePage() {
   return (
     <>
       <div className="kv-flat w-full overflow-x-clip bg-kv-bg">
-        <HeroCarousel />
-        <USPStrip />
+        {/* Phones and tablets: app-style home top. Desktop keeps the hero carousel. */}
+        <MobileHome products={products} loading={loading} />
+        <div className="hidden lg:block">
+          <HeroCarousel />
+        </div>
+        {/* Trust badges strip: desktop only (removed from the phone home on request, 2026-12-14). */}
+        <div className="hidden lg:block">
+          <USPStrip />
+        </div>
         <ProductRail
           id="home-new-arrivals"
           title="New arrivals"
@@ -40,7 +48,6 @@ export default function HomePage() {
         <MembershipBanner />
         <Newsletter />
       </div>
-
     </>
   );
 }
