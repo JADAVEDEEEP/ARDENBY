@@ -1053,6 +1053,7 @@ textarea.kv-input { padding-top: var(--s-3); padding-bottom: var(--s-3); resize:
   font-size: clamp(2rem, 1.4rem + 2.4vw, 3.25rem) !important;
   line-height: 1 !important;
   letter-spacing: 0.01em !important;
+  color: #6B6B6B !important; /* same grey as the cart's "Your shopping bag" heading (requested 2026-12-14) */
 }
 
 /* Product card names: medium size (beats the generic h3 size above). */
@@ -1330,11 +1331,19 @@ a:hover > .kv-nav-link::after, a:focus-visible > .kv-nav-link::after {
   .kv-site :is(a, button)::before { transition: none !important; }
 }
 
-/* Footer on light red (2026-12-09): readable white links, white CTA button. */
-.kv-footer .kv-footer-link, .kv-footer ul a, .kv-footer nav a { color: rgba(255,255,255,0.72) !important; }
-.kv-footer .kv-footer-link:hover, .kv-footer ul a:hover { color: #FFFFFF !important; }
-.kv-footer .kv-footer-cta { background: #FFFFFF !important; color: #0A0A0A !important; }
-.kv-footer .kv-footer-cta:hover { background: #0A0A0A !important; color: #FFFFFF !important; }
+/* Footer on near-black #111111 (2026-12-14): white headings/text, grey links that turn red on hover,
+   20% white borders, white CTA with black text. */
+.kv-footer { background: #111111 !important; color: #FFFFFF; }
+.kv-footer h2, .kv-footer h3, .kv-footer h4, .kv-footer p { color: #FFFFFF; }
+.kv-footer .kv-footer-link, .kv-footer ul a, .kv-footer nav a { color: #BDBDBD !important; }
+.kv-footer .kv-footer-link:hover, .kv-footer ul a:hover, .kv-footer nav a:hover { color: #D92B14 !important; }
+.kv-footer .kv-nav-link::after { background: #D92B14; }
+.kv-footer-rule { border-top-color: rgba(255, 255, 255, 0.2); }
+.kv-footer .kv-footer-cell { color: #FFFFFF; }
+.kv-footer .kv-footer-cell:hover { background: rgba(255, 255, 255, 0.06); color: #FFFFFF; }
+.kv-footer .kv-footer-cta { background: #FFFFFF !important; color: #0A0A0A !important; border-color: #FFFFFF !important; }
+.kv-footer .kv-footer-cta::before { background: #D92B14 !important; }
+.kv-footer .kv-footer-cta:hover { color: #FFFFFF !important; border-color: #D92B14 !important; }
 
 /* Hero keeps the original condensed Oswald (the rest of the site uses Anybody). */
 .kv-hero-fonts { --grey: #6B6B6B; --red: #D5001C; --black: #0A0A0A; --font-display: var(--font-hero); --ds-font-display: var(--font-hero), Impact, "Arial Narrow", sans-serif; }

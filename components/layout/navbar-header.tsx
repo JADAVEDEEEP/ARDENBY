@@ -193,8 +193,8 @@ export function NavbarHeader({
             {/* Both side columns are equal (1fr), so the logo sits exactly at the viewport centre. The grid never
                 shrinks a side column below its content, so a crowded width pushes the logo aside instead of overlapping. */}
             <div className="justify-self-center">
-              <span className="block xl:hidden">{logo(64)}</span>
-              <span className="hidden xl:block">{logo(76)}</span>
+              <span className="block xl:hidden">{logo(50)}</span>
+              <span className="hidden xl:block">{logo(58)}</span>
             </div>
 
             <div className="flex items-center gap-1 justify-self-end">
@@ -219,7 +219,7 @@ export function NavbarHeader({
                 <Search className="h-[22px] w-[22px]" strokeWidth={1.6} />
               </button>
             </div>
-            <div className="justify-self-center">{logo(56)}</div>
+            <div className="justify-self-center">{logo(42)}</div>
             <div className="flex items-center gap-1 justify-self-end">
               {iconButtons(false)}
             </div>
