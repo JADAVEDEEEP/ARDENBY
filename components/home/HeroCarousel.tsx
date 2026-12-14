@@ -18,9 +18,10 @@ import { withHeroArt } from './hero-banner-assets';
  * Desktop box is 12:5, mobile box is 4:5; a banner without a mobile picture shows its desktop picture, cropped to cover.
  */
 
-const SLIDE_MS = 5000;
-/** One slide-to-slide move: long enough to feel relaxed, short enough not to drag. */
-const MOVE_MS = 700;
+/** A new banner every second (requested 2026-12-14). */
+const SLIDE_MS = 1000;
+/** One slide-to-slide move: half of the second, so each banner still sits still for a moment. */
+const MOVE_MS = 500;
 const EASE = 'cubic-bezier(0.45, 0, 0.2, 1)';
 const SWIPE_PX = 50;
 const MOBILE_QUERY = '(max-width: 767px)';
@@ -31,25 +32,6 @@ const BOX = 'relative w-full aspect-[4/5] md:aspect-auto md:h-[calc(100svh-var(-
 
 /** Shown while there is nothing to rotate (no live banners, or the API is down). */
 const FALLBACK = { image: '/images/hero-black-tee.jpg', alt: 'Model wearing a KOVENIK black oversized graphic tee' };
-
-/** Plain white chevron, no plate (a soft shadow keeps it visible on light photos). */
-const ARROW =
-  'absolute top-1/2 z-10 flex h-12 w-12 -translate-y-1/2 items-center justify-center text-white opacity-90 drop-shadow-[0_1px_3px_rgba(0,0,0,0.6)] transition-opacity hover:opacity-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-white';
-
-function Arrow({ dir, onClick }: { dir: 'prev' | 'next'; onClick: () => void }) {
-  return (
-    <button
-      type="button"
-      onClick={onClick}
-      aria-label={dir === 'prev' ? 'Previous banner' : 'Next banner'}
-      className={cn(ARROW, 'max-md:hidden', dir === 'prev' ? 'left-1 md:left-4' : 'right-1 md:right-4')}
-    >
-      <svg viewBox="0 0 24 24" className="h-7 w-7 md:h-8 md:w-8" fill="none" stroke="currentColor" strokeWidth="2.25" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-        <path d={dir === 'prev' ? 'M15 4l-8 8 8 8' : 'M9 4l8 8-8 8'} />
-      </svg>
-    </button>
-  );
-}
 
 function SlideLink({ banner, active, children }: { banner: PublicBanner; active: boolean; children: React.ReactNode }) {
   const className = 'absolute inset-0 block focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-white';
@@ -171,6 +153,7 @@ export function HeroCarousel() {
   const goTo = useCallback((i: number) => {
     setAnimate(!reduceMotion);
     setPos(i);
+    setRestart((n) => n + 1);
   }, [reduceMotion]);
 
   // Landed on the copy of the first slide: once the move has finished, swap to the real one without animating.
@@ -188,12 +171,16 @@ export function HeroCarousel() {
     if (count > 0 && pos > count) setPos(0);
   }, [count, pos]);
 
-  // Re-armed after every slide change, so using an arrow or dot restarts the countdown.
+  // Steady one-second rhythm (an interval, so the loop back to slide 1 does not add a pause). Choosing a dot or
+  // swiping restarts it, so the chosen banner gets its full second.
+  const nextRef = useRef(next);
+  nextRef.current = next;
+  const [restart, setRestart] = useState(0);
   useEffect(() => {
-    if (count < 2 || paused || reduceMotion) return;
-    const timer = window.setTimeout(next, SLIDE_MS);
-    return () => window.clearTimeout(timer);
-  }, [count, paused, reduceMotion, pos, next]);
+    if (count < 2 || paused) return;
+    const timer = window.setInterval(() => nextRef.current(), SLIDE_MS);
+    return () => window.clearInterval(timer);
+  }, [count, paused, restart]);
 
   // No rotation while the tab is in the background.
   useEffect(() => {
@@ -212,6 +199,7 @@ export function HeroCarousel() {
     const dx = event.clientX - start.x;
     if (Math.abs(dx) >= SWIPE_PX) {
       swipe.current = { x: 0, moved: true };
+      setRestart((n) => n + 1);
       if (dx < 0) next();
       else prev();
     }
@@ -255,10 +243,6 @@ export function HeroCarousel() {
       aria-label="Featured collection"
       aria-roledescription="carousel"
       className={cn(BOX, 'touch-pan-y select-none overflow-hidden bg-[#0a0a0a] max-md:bg-white')}
-      onMouseEnter={() => setPaused(true)}
-      onMouseLeave={() => setPaused(false)}
-      onFocus={() => setPaused(true)}
-      onBlur={() => setPaused(false)}
       onPointerDown={onPointerDown}
       onPointerUp={onPointerUp}
       onPointerCancel={() => (swipe.current = null)}
@@ -274,7 +258,7 @@ export function HeroCarousel() {
       <h1 className="sr-only">KOVENIK: art you can wear</h1>
 
       <div
-        aria-live={paused ? 'polite' : 'off'}
+        aria-live="off"
         className="absolute inset-x-0 bottom-7 top-0 flex will-change-transform md:bottom-0"
         style={{
           transform: `translate3d(${-pos * 100}%, 0, 0)`,
@@ -342,8 +326,6 @@ export function HeroCarousel() {
 
       {count > 1 && (
         <>
-          <Arrow dir="prev" onClick={prev} />
-          <Arrow dir="next" onClick={next} />
           <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 flex justify-center md:bottom-3">
             <div className="pointer-events-auto flex items-center" role="group" aria-label="Choose banner">
               {slides.map((banner, i) => (
