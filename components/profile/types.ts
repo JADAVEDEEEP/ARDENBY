@@ -34,6 +34,9 @@ export interface Order {
   cod_fee?: number;
   cod_fee_tax?: number;
   total_amount: number;
+  /** Cash on delivery with advance (payment_method cod_partial): paid online / still due in cash. */
+  advance_amount?: number;
+  balance_due?: number;
   coupon_code?: string | null;
   created_at: string;
 }

@@ -9,6 +9,8 @@ import { formatINR } from '@/lib/format';
 import { CustomerAuthGate } from '@/components/auth/customer-auth-gate';
 import { CancelSection } from '@/components/orders/cancel-order';
 import { ReturnSection } from '@/components/orders/return-request';
+import { PartialPaidBadge } from '@/components/orders/partial-paid-badge';
+import { isCodMethod, isPartialCodMethod, isPartialPaid } from '@/lib/partial-cod';
 import { OrderStatusChip, Thumb, TrackingTimeline, trackIndex } from '@/components/profile/order-ui';
 
 type OrderItem = {
@@ -40,6 +42,9 @@ type OrderDetail = {
   cod_fee?: number | string;
   cod_fee_tax?: number | string;
   total_amount: number | string;
+  /** Cash on delivery with advance (cod_partial): paid online / still due in cash. */
+  advance_amount?: number | string;
+  balance_due?: number | string;
   coupon_code?: string | null;
   shipping_name: string;
   shipping_phone: string;
@@ -107,7 +112,10 @@ function OrderDetailPageView() {
     };
   }, [load]);
 
-  const isCod = order ? String(order.payment_method).toLowerCase() === 'cod' : false;
+  // Either form of cash on delivery: a return is then refunded to the customer's UPI ID.
+  const isCod = order ? isCodMethod(order.payment_method) : false;
+  const isPartial = order ? isPartialCodMethod(order.payment_method) : false;
+  const partialOpen = order ? isPartial && isPartialPaid(order.payment_status) : false;
   const cancelled = order ? ['cancelled', 'canceled'].includes(String(order.status).toLowerCase()) : false;
   const units = order ? order.items.reduce((n, it) => n + Number(it.quantity || 0), 0) : 0;
   const tracking = order ? trackIndex(order.status) >= 0 : false;
@@ -248,6 +256,18 @@ function OrderDetailPageView() {
                       <dt>Total</dt>
                       <dd className="tabular-nums">{formatINR(Number(order.total_amount))}</dd>
                     </div>
+                    {isPartial && Number(order.advance_amount) > 0 && (
+                      <>
+                        <div className={row}>
+                          <dt className="text-[#6B6B6B]">Advance paid online</dt>
+                          <dd className="tabular-nums">{formatINR(Number(order.advance_amount))}</dd>
+                        </div>
+                        <div className={`${row} font-semibold`}>
+                          <dt>{partialOpen ? 'To pay on delivery' : 'Balance on delivery'}</dt>
+                          <dd className="tabular-nums">{formatINR(Number(order.balance_due || 0))}</dd>
+                        </div>
+                      </>
+                    )}
                   </dl>
                 </section>
 
@@ -276,13 +296,22 @@ function OrderDetailPageView() {
                   <dl className="mt-4 space-y-3">
                     <div className={row}>
                       <dt className="text-[#6B6B6B]">Method</dt>
-                      <dd className="font-semibold">{isCod ? 'Cash on Delivery' : 'Online (Razorpay)'}</dd>
+                      <dd className="font-semibold">
+                        {isPartial ? 'Cash on Delivery with advance' : isCod ? 'Cash on Delivery' : 'Online (Razorpay)'}
+                      </dd>
                     </div>
                     <div className={row}>
                       <dt className="text-[#6B6B6B]">Status</dt>
-                      <dd className="font-semibold">{cancelled ? 'Cancelled' : order.payment_status}</dd>
+                      <dd className="font-semibold">{cancelled ? 'Cancelled' : partialOpen ? 'Partial Paid' : order.payment_status}</dd>
                     </div>
                   </dl>
+                  {partialOpen && !cancelled && (
+                    <PartialPaidBadge
+                      className="mt-4"
+                      paid={Number(order.advance_amount || 0)}
+                      due={Number(order.balance_due || 0)}
+                    />
+                  )}
                 </section>
               </aside>
             </div>

@@ -8,6 +8,7 @@ import { TrackingTimeline } from '@/components/profile/order-ui';
 import { apiRequest, unwrap } from './shared';
 import type { CartItem } from '@/types';
 import { cdnImage } from '@/lib/cdn-image';
+import { PartialPaidBadge } from '@/components/orders/partial-paid-badge';
 
 /** What the customer just ordered, captured before the bag is cleared. */
 export type OrderSnapshot = {
@@ -15,7 +16,10 @@ export type OrderSnapshot = {
   number: string | null;
   items: CartItem[];
   total: number;
-  method: 'online' | 'cod';
+  method: 'online' | 'cod' | 'cod_partial';
+  /** Cash on delivery with advance: paid online now / still to pay on delivery. */
+  advance?: number;
+  balance?: number;
   address: { name: string; phone: string; address: string; city: string; state: string; pincode: string } | null;
 };
 
@@ -101,7 +105,8 @@ function CopyNumber({ value }: { value: string }) {
 export function OrderConfirmation({ snapshot, eta }: { snapshot: OrderSnapshot; eta?: string }) {
   const { order, checkedAt, live } = useLiveOrder(snapshot.id);
   const ago = useAgo(checkedAt);
-  const cod = snapshot.method === 'cod';
+  const partial = snapshot.method === 'cod_partial' && snapshot.advance != null && snapshot.balance != null;
+  const cod = snapshot.method === 'cod' || partial;
   const now = new Date().toISOString();
   const status = order?.status || 'Ordered';
   const paid = String(order?.payment_status || '').toLowerCase() === 'paid';
@@ -116,8 +121,23 @@ export function OrderConfirmation({ snapshot, eta }: { snapshot: OrderSnapshot; 
           <path className="ck-done-tick" fill="none" d="M15 27l8 8 14-16" />
         </svg>
         <h1 className="ck-h1">Thank you, your order is placed</h1>
+        {partial && (
+          <p className="ck-done-advance" role="status">
+            <span className="ck-done-placed">Order placed</span>
+            <span aria-hidden>·</span>
+            <span>
+              Advance paid <strong className="ck-green">{formatINR(snapshot.advance!)}</strong> · Pay{' '}
+              <strong style={{ color: 'var(--ck-black)' }}>{formatINR(snapshot.balance!)}</strong> on delivery
+            </span>
+          </p>
+        )}
         <p className="ck-done-sub">
-          {cod ? 'Pay the courier when it arrives.' : 'Payment received.'} We&apos;ve started getting it ready.
+          {partial
+            ? `Keep ${formatINR(snapshot.balance!)} ready for the courier.`
+            : cod
+              ? 'Pay the courier when it arrives.'
+              : 'Payment received.'}{' '}
+          We&apos;ve started getting it ready.
           {eta && <> Estimated delivery <strong>{eta}</strong>.</>}
         </p>
         {snapshot.number && <CopyNumber value={snapshot.number} />}
@@ -173,8 +193,13 @@ export function OrderConfirmation({ snapshot, eta }: { snapshot: OrderSnapshot; 
             <div>
               <dt><Wallet className="ck-ico-s" aria-hidden /> Payment</dt>
               <dd>
-                {cod ? 'Cash on delivery' : 'Paid online (Razorpay)'}
+                {partial ? 'Cash on delivery with advance' : cod ? 'Cash on delivery' : 'Paid online (Razorpay)'}
                 {paid && <span className="ck-pill ck-pill-default" style={{ marginLeft: 8 }}>Paid</span>}
+                {partial && !paid && (
+                  <span style={{ display: 'block', marginTop: 8 }}>
+                    <PartialPaidBadge paid={snapshot.advance!} due={snapshot.balance!} />
+                  </span>
+                )}
               </dd>
             </div>
             {a && (
@@ -187,9 +212,15 @@ export function OrderConfirmation({ snapshot, eta }: { snapshot: OrderSnapshot; 
                 </dd>
               </div>
             )}
+            {partial && (
+              <div>
+                <dt>Order total</dt>
+                <dd>{formatINR(snapshot.total)}</dd>
+              </div>
+            )}
             <div className="ck-done-total">
               <dt>{cod ? 'To pay on delivery' : 'Total paid'}</dt>
-              <dd>{formatINR(snapshot.total)}</dd>
+              <dd>{formatINR(partial ? snapshot.balance! : snapshot.total)}</dd>
             </div>
           </dl>
         </section>

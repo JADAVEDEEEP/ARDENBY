@@ -12,6 +12,9 @@ type Options = {
   message: string;
   reasons: { code: string; label: string }[];
   paidOnline: boolean;
+  /** Cash on delivery with advance: cancelled as a whole; the advance is refunded through Razorpay. */
+  wholeOrderOnly?: boolean;
+  advanceRefund?: number;
   items: {
     orderItemId: string;
     name: string;
@@ -155,7 +158,15 @@ export function AdminCancelDialog({
 
         {options?.eligible && step === 'form' && (
           <div className="mt-4 space-y-5">
-            <fieldset>
+            {options.wholeOrderOnly && (
+              <Notice tone="warning">
+                Partial COD order: it can only be cancelled as a whole.
+                {Number(options.advanceRefund) > 0
+                  ? ` The advance of ${inr(Number(options.advanceRefund))} is refunded through Razorpay and the balance due drops to ₹0.`
+                  : ''}
+              </Notice>
+            )}
+            <fieldset disabled={options.wholeOrderOnly}>
               <legend className={labelClass}>Items to cancel</legend>
               <ul className="space-y-2">
                 {options.items
@@ -217,7 +228,7 @@ export function AdminCancelDialog({
               />
             </div>
 
-            {options.paidOnline ? (
+            {options.wholeOrderOnly ? null : options.paidOnline ? (
               preview?.breakdown && (
                 <div className="rounded-lg border border-[#E3E5EE] bg-[#F5F6FA] p-3 text-[14px] text-[#5A6075]">
                   <p className="font-semibold text-[#11162B]">Refund the server will send</p>
@@ -257,7 +268,11 @@ export function AdminCancelDialog({
           <div className="mt-4 space-y-4">
             <Notice tone="warning">
               {preview?.wholeOrder ? 'The whole order will be cancelled' : 'Part of the order will be cancelled'}
-              {preview?.breakdown ? ` and ${inr(preview.breakdown.final)} refunded through Razorpay` : ''}. Stock goes back for the cancelled quantities. The customer is e-mailed. This cannot be undone.
+              {preview?.breakdown
+                ? ` and ${inr(preview.breakdown.final)} refunded through Razorpay`
+                : options.wholeOrderOnly && Number(options.advanceRefund) > 0
+                  ? ` and the advance of ${inr(Number(options.advanceRefund))} refunded through Razorpay`
+                  : ''}. Stock goes back for the cancelled quantities. The customer is e-mailed. This cannot be undone.
             </Notice>
             {error && <Notice tone="error">{error}</Notice>}
             <div className="flex justify-end gap-3">

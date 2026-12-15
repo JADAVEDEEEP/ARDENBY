@@ -16,6 +16,9 @@ type Options = {
   partialAvailable: boolean;
   reasons: { code: string; label: string }[];
   paidOnline: boolean;
+  /** Cash on delivery with advance: cancelled as a whole, and the advance is refunded. */
+  wholeOrderOnly?: boolean;
+  advanceRefund?: number;
   items: {
     orderItemId: string;
     name: string;
@@ -201,7 +204,9 @@ function CancelDialog({
   }, [picked, reasonCode, note]);
 
   useEffect(() => {
-    first.current?.focus();
+    // Whole-order-only orders have no item list: start on the reason instead.
+    if (first.current) first.current.focus();
+    else document.getElementById('cancel-reason')?.focus();
     const previous = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
     const onKey = (event: KeyboardEvent) => {
@@ -284,14 +289,20 @@ function CancelDialog({
         <div className="flex-1 space-y-6 overflow-y-auto px-6 py-4 sm:px-6">
           {step === 'form' ? (
             <>
-              <ItemPicker
-                legend="Items to cancel"
-                items={items}
-                selection={selection}
-                onChange={setSelection}
-                disabled={busy}
-                firstRef={first}
-              />
+              {options.wholeOrderOnly ? (
+                <p className="rounded-xl bg-[#0A0A0A]/5 px-4 py-4 text-sm text-[#0A0A0A]/75">
+                  This order was placed with an advance payment, so it is cancelled as a whole ({summary}).
+                </p>
+              ) : (
+                <ItemPicker
+                  legend="Items to cancel"
+                  items={items}
+                  selection={selection}
+                  onChange={setSelection}
+                  disabled={busy}
+                  firstRef={first}
+                />
+              )}
 
               <div>
                 <label htmlFor="cancel-reason" className="mb-2 block text-sm font-semibold">
@@ -328,7 +339,14 @@ function CancelDialog({
                 />
               </div>
 
-              {options.paidOnline ? (
+              {options.wholeOrderOnly ? (
+                Number(options.advanceRefund) > 0 ? (
+                  <p className="rounded-xl bg-[#0A0A0A]/5 px-4 py-4 text-sm text-[#0A0A0A]/75">
+                    Your advance of <strong>{formatINR(Number(options.advanceRefund))}</strong> will be refunded to your original
+                    payment method. Nothing is due on delivery any more.
+                  </p>
+                ) : null
+              ) : options.paidOnline ? (
                 estimating && !estimate ? (
                   <p className="flex items-center gap-2 text-sm text-[#0A0A0A]/60">
                     <Loader2 className="h-4 w-4 animate-spin" aria-hidden /> Working out your refund…
@@ -363,6 +381,12 @@ function CancelDialog({
               {options.paidOnline && estimate?.breakdown && (
                 <p className="text-sm text-[#0A0A0A]/75">
                   We will refund <strong>{formatINR(estimate.breakdown.final)}</strong> to your original payment method.
+                </p>
+              )}
+              {options.wholeOrderOnly && Number(options.advanceRefund) > 0 && (
+                <p className="text-sm text-[#0A0A0A]/75">
+                  We will refund your advance of <strong>{formatINR(Number(options.advanceRefund))}</strong> to your original payment
+                  method.
                 </p>
               )}
             </div>

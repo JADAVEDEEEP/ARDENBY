@@ -7,6 +7,8 @@ import { AlertCircle, ArrowRight, Check, ChevronDown, Loader2, Package, Search, 
 import { startRazorpayPayment, syncOrderPayment } from '../../lib/razorpay-checkout';
 import { useCartStore } from '../../store/cart-store';
 import { EmptyPanel, SectionTitle } from './metal';
+import { PartialPaidBadge } from '../orders/partial-paid-badge';
+import { isPartialCodMethod, isPartialPaid } from '../../lib/partial-cod';
 import { CUSTOMER_CANCEL_REASONS, NOTE_MAX, validateCancelReason } from '../../lib/cancel-reasons';
 import { OrderStatusChip, Thumb, fmtDate, trackIndex, useOrderDetails } from './order-ui';
 
@@ -53,8 +55,10 @@ function CancelOrderModal({
   }, [busy, onClose]);
 
   // Only says what is true: a payment was taken, and it goes back to the original method.
-  const paymentNote =
-    isOnline && isPaid
+  const advanceHeld = isPartialCodMethod(order.payment_method) && isPartialPaid(order.payment_status);
+  const paymentNote = advanceHeld
+    ? `Your advance of ${profile.money(Number(order.advance_amount || 0))} will be refunded to your original payment method. Nothing is due on delivery any more.`
+    : isOnline && isPaid
       ? `Your payment of ${profile.money(order.total_amount)} will be returned to your original payment method.`
       : isOnline
         ? 'No payment has been received for this order, so there is nothing to refund.'
@@ -354,6 +358,8 @@ export function OrdersSection({ profile }: { profile: ProfileState }) {
                 const detail = details[order.id];
                 const items = detail?.items ?? [];
                 const isCod = String(order.payment_method).toLowerCase() === 'cod';
+                const isPartial = isPartialCodMethod(order.payment_method);
+                const partialOpen = isPartial && isPartialPaid(order.payment_status);
                 const href = `/orders/${encodeURIComponent(order.id)}`;
                 const tracking = trackIndex(order.status) >= 0;
                 const arriving = String(order.status).toLowerCase() === 'delivered' ? `Delivered ${fmtDate(detail?.updated_at) ?? ''}` : null;
@@ -390,9 +396,20 @@ export function OrdersSection({ profile }: { profile: ProfileState }) {
                     {/* body */}
                     <div className="p-4 sm:p-6">
                       <p className="text-[15px] text-[#6B6B6B]">
-                        {isCod ? 'Cash on Delivery' : `Online payment · ${order.payment_status}`}
+                        {isPartial
+                          ? `Cash on Delivery with advance${partialOpen ? '' : ` · ${order.payment_status}`}`
+                          : isCod
+                            ? 'Cash on Delivery'
+                            : `Online payment · ${order.payment_status}`}
                         {arriving ? ` · ${arriving}` : ''}
                       </p>
+                      {partialOpen && (
+                        <PartialPaidBadge
+                          className="mt-2"
+                          paid={Number(order.advance_amount || 0)}
+                          due={Number(order.balance_due || 0)}
+                        />
+                      )}
 
                       {items.length > 0 && (
                         <ul className="mt-4 space-y-4">

@@ -406,3 +406,18 @@ select.ck-input { appearance: auto; }
 
 .ck-done-actions { display: grid; gap: 12px; max-width: 420px; margin: 32px auto 0; }
 @media (min-width: 640px) { .ck-done-actions { grid-template-columns: 1fr 1fr; max-width: 560px; } }
+
+/* ---------- partial COD: advance now, balance on delivery ---------- */
+.ck-advance { margin: 0 16px 16px 48px; padding: 16px; border: 1px solid var(--ds-warn, #B7791F); background: #FFF7E8; border-radius: var(--ck-r-ctl) !important; }
+.ck-advance-head { margin: 0; font-size: 17px; line-height: 1.4; color: var(--ck-black); }
+.ck-advance-head strong { font-weight: 700; font-variant-numeric: tabular-nums; }
+.ck-advance-rows { margin: 12px 0 0; display: flex; flex-direction: column; gap: 8px; font-size: 16px; }
+.ck-advance-rows > div { display: flex; justify-content: space-between; gap: 16px; color: var(--ck-g600); }
+.ck-advance-rows dd { margin: 0; color: var(--ck-black); font-weight: 500; font-variant-numeric: tabular-nums; text-align: right; }
+.ck-advance-rows > div[data-strong='true'] dt, .ck-advance-rows > div[data-strong='true'] dd { color: var(--ck-black); font-weight: 700; }
+.ck-advance-note { margin: 12px 0 0; font-size: 15px; line-height: 1.5; color: #7A4E0E; }
+@media (max-width: 479px) { .ck-advance { margin-left: 16px; } }
+
+/* Confirmation: "Order placed" line for an order paid with an advance. */
+.ck-done-advance { display: inline-flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 8px; margin: 0; font-size: 16px; color: var(--ck-g600); }
+.ck-done-placed { color: var(--ck-green); font-weight: 700; }

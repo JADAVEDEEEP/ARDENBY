@@ -20,6 +20,8 @@ import { apiUrl } from "@/lib/api-url";
 import { getAdminToken } from "@/components/admin/admin-auth";
 import { AdminCancelDialog } from "@/components/admin/cancel-order-dialog";
 import { RefundHistory } from "@/components/admin/refund-history";
+import { PartialPaidBadge } from "@/components/orders/partial-paid-badge";
+import { isPartialCodMethod, isPartialPaid } from "@/lib/partial-cod";
 
 /* =========================================================
    TYPES
@@ -108,6 +110,11 @@ type Order = {
 
   payment_status?: string;
   paymentStatus?: string;
+
+  /** Cash on delivery with advance (payment_method cod_partial). */
+  advance_amount?: number | string;
+  balance_due?: number | string;
+  advance_payment_id?: string | null;
 
   status?: string;
 
@@ -418,7 +425,26 @@ function refundState(order: Order) {
   return "none";
 }
 
+/* Partial COD: advance paid online, balance still to collect in cash on delivery. */
+function isPartialPaidOrder(order: Order) {
+  return (
+    isPartialCodMethod(order.payment_method || order.paymentMethod) &&
+    isPartialPaid(order.payment_status || order.paymentStatus)
+  );
+}
+
+/* Payment badge next to the order: refund state, or "Partial Paid" for an
+   open partial-COD order (the two never apply at the same time). */
 function RefundBadge({ order }: { order: Order }) {
+  if (isPartialPaidOrder(order)) {
+    return (
+      <PartialPaidBadge
+        paid={Number(order.advance_amount || 0)}
+        due={Number(order.balance_due || 0)}
+      />
+    );
+  }
+
   const state = refundState(order);
   if (state === "none") return null;
 
@@ -732,6 +758,11 @@ export default function AdminOrdersPage() {
               value ===
               "cancellation requested"
           ).length,
+
+        partialPaid:
+          orders.filter(
+            isPartialPaidOrder
+          ).length,
       };
     }, [orders]);
 
@@ -804,6 +835,17 @@ export default function AdminOrdersPage() {
             matchesFilter =
               currentStatus ===
               "cancellation requested";
+          }
+
+          // payment_status partial_paid: balance still to collect on delivery
+          if (
+            activeFilter ===
+            "Partial Paid"
+          ) {
+            matchesFilter =
+              isPartialPaidOrder(
+                order
+              );
           }
 
           if (!matchesFilter) {
@@ -1253,6 +1295,7 @@ export default function AdminOrdersPage() {
                   "Shipped",
                   "Delivered",
                   "Cancellations",
+                  "Partial Paid",
                 ].map(
                   (filter) => {
 
@@ -1272,6 +1315,9 @@ export default function AdminOrdersPage() {
                         : filter ===
                           "Cancellations"
                         ? totals.cancellations
+                        : filter ===
+                          "Partial Paid"
+                        ? totals.partialPaid
                         : totals.delivered;
 
                     const active =
@@ -2051,11 +2097,40 @@ export default function AdminOrdersPage() {
                   <InfoBox
                     label="Payment"
                     value={
-                      selectedOrder.payment_method ||
-                      selectedOrder.paymentMethod ||
-                      "—"
+                      isPartialCodMethod(
+                        selectedOrder.payment_method ||
+                          selectedOrder.paymentMethod
+                      )
+                        ? "COD with advance (cod_partial)"
+                        : selectedOrder.payment_method ||
+                          selectedOrder.paymentMethod ||
+                          "—"
                     }
                   />
+
+                  {isPartialCodMethod(
+                    selectedOrder.payment_method ||
+                      selectedOrder.paymentMethod
+                  ) && (
+                    <>
+                      <InfoBox
+                        label="Advance paid (Razorpay)"
+                        value={`${formatMoney(
+                          Number(selectedOrder.advance_amount || 0)
+                        )}${
+                          selectedOrder.advance_payment_id
+                            ? ` · ${selectedOrder.advance_payment_id}`
+                            : ""
+                        }`}
+                      />
+                      <InfoBox
+                        label="Balance to collect on delivery"
+                        value={formatMoney(
+                          Number(selectedOrder.balance_due || 0)
+                        )}
+                      />
+                    </>
+                  )}
 
                   {Number(selectedOrder.cod_fee) > 0 && (
                     <InfoBox

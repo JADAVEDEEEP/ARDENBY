@@ -68,7 +68,7 @@ async function paymentRequest(path: string, body: unknown) {
 
 let scriptPromise: Promise<void> | null = null;
 
-function loadCheckoutScript(): Promise<void> {
+export function loadCheckoutScript(): Promise<void> {
   if (typeof window === 'undefined') return Promise.reject(new Error('No window'));
   if (window.Razorpay) return Promise.resolve();
   if (scriptPromise) return scriptPromise;

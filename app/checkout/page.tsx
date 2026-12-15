@@ -12,6 +12,9 @@ import { useMemberCartItems } from '@/hooks/use-member-pricing';
 import { useCartCoupon } from '@/features/cart/use-cart-coupon';
 import { track } from '@/lib/analytics';
 import { useOnline } from '@/hooks/use-online';
+import { splitAdvance, usePartialCodConfig } from '@/lib/partial-cod';
+import { formatINR } from '@/lib/format';
+import { payAdvanceAndPlaceOrder } from './_components/partial-cod-payment';
 
 import { AddressManager } from './_components/address-manager';
 import { PaymentSection } from './_components/payment-section';
@@ -152,6 +155,9 @@ function CheckoutPageView() {
   const statusRef = useRef<HTMLDivElement>(null);
 
   const startedTracked = useRef(false);
+  // Partial COD rules come from the server (it also recomputes the advance when paying).
+  const partialCod = usePartialCodConfig();
+  const partialOn = Boolean(partialCod.config?.enabled);
 
   const busy = phase === 'creating' || phase === 'opening' || phase === 'awaiting' || phase === 'verifying';
 
@@ -206,12 +212,18 @@ function CheckoutPageView() {
     }
   };
 
-  const takeSnapshot = (id: string | null, number: string | null, method: 'online' | 'cod'): OrderSnapshot => ({
+  const takeSnapshot = (
+    id: string | null,
+    number: string | null,
+    method: OrderSnapshot['method'],
+    amounts?: { total: number; advance: number; balance: number }
+  ): OrderSnapshot => ({
     id,
     number,
     method,
     items: [...items],
-    total,
+    total: amounts?.total ?? total,
+    ...(amounts ? { advance: amounts.advance, balance: amounts.balance } : {}),
     address: selectedAddress
       ? {
           name: selectedAddress.name,
@@ -246,7 +258,7 @@ function CheckoutPageView() {
     if (lock.current || !selectedAddress) return;
     lock.current = true;
 
-    if (selectedPayment === 'cod' && !codAvailable) {
+    if (selectedPayment === 'cod' && !codAllowed) {
       lock.current = false;
       setSelectedPayment('online');
       toast.error(COD_LIMIT_MESSAGE);
@@ -269,8 +281,57 @@ function CheckoutPageView() {
 
       await waitForPendingCartUpdates();
 
-      const sig = `${addressId}|${isOnline ? 'online' : 'cod'}|${totalPaise}|${items.map((i) => `${i.variantId}x${i.quantity}`).join(',')}`;
+      const methodKey = isOnline ? 'online' : partialOn ? 'cod_partial' : 'cod';
+      const sig = `${addressId}|${methodKey}|${totalPaise}|${items.map((i) => `${i.variantId}x${i.quantity}`).join(',')}`;
       if (attempt.current?.sig !== sig) attempt.current = { sig, key: newIdempotencyKey() };
+
+      // Cash on delivery with advance: pay the advance first; the server creates the order only
+      // after it has verified that payment. Nothing exists if the window is closed or it fails.
+      if (!isOnline && partialOn) {
+        setPhase('opening');
+        track('payment_initiated', { method: 'cod_partial' });
+        const result = await payAdvanceAndPlaceOrder(
+          {
+            addressId,
+            shippingAddress: { name, phone, pincode, address, city, state },
+            expectedTotal: total,
+            idempotencyKey: attempt.current.key,
+          },
+          { name, contact: phone },
+          (p) => setPhase(p === 'opened' ? 'awaiting' : 'verifying')
+        );
+
+        if (result.status === 'placed') {
+          track('order_placed', { method: 'cod_partial' });
+          setOrderNumber(result.order.orderNumber);
+          setSnapshot(
+            takeSnapshot(result.order.id, result.order.orderNumber, 'cod_partial', {
+              total: result.order.totalAmount,
+              advance: result.order.advanceAmount,
+              balance: result.order.balanceDue,
+            })
+          );
+          clearCart();
+          setPhase('confirmed');
+          setPlaced(true);
+          return;
+        }
+
+        track('payment_failed', { method: 'cod_partial', reason: result.status === 'failed' ? result.code ?? 'failed' : result.status });
+        if (result.status === 'dismissed') {
+          fail('The advance payment was not completed, so no order was placed. Your bag is safe: try again whenever you are ready.');
+        } else if (result.status === 'pending') {
+          fail(result.message);
+        } else {
+          // The bag changed or sold out while paying: the server refunded the advance. Show the new bag.
+          if (result.code === 'BAG_CHANGED' || result.code === 'OUT_OF_STOCK') {
+            attempt.current = null;
+            void useCartStore.getState().loadUserCart();
+          }
+          fail(result.message);
+        }
+        return;
+      }
 
       const data = await apiRequest('/api/orders', {
         method: 'POST',
@@ -357,7 +418,9 @@ function CheckoutPageView() {
   // Shared with the cart and the order API (lib/pricing.ts).
   const baseOptions = { freeShipping: memberCart.freeShipping };
   const { codAvailable } = calculateCartPricing(items, coupon.pricingCoupon, baseOptions);
-  const codSelected = selectedPayment === 'cod' && codAvailable;
+  // With partial COD the advance replaces the COD limit, so cash on delivery is open for any total.
+  const codAllowed = partialOn || codAvailable;
+  const codSelected = selectedPayment === 'cod' && codAllowed;
   const { subtotal, taxableAmount, taxIncluded, totalPaise, productSavings: calcProductSavings, discount, shipping, gst, codFee, codFeeTax, total, totalSavings } = calculateCartPricing(
     items,
     coupon.pricingCoupon,
@@ -366,8 +429,10 @@ function CheckoutPageView() {
   // COD switches itself off when the goods value goes over the limit (and the server
   // refuses it too); the customer is moved to online payment.
   useEffect(() => {
-    if (!codAvailable && selectedPayment === 'cod') setSelectedPayment('online');
-  }, [codAvailable, selectedPayment]);
+    // Wait for the partial COD rules before deciding (they lift the limit).
+    if (partialCod.loaded && !codAllowed && selectedPayment === 'cod') setSelectedPayment('online');
+  }, [partialCod.loaded, codAllowed, selectedPayment]);
+  const split = codSelected && partialOn && partialCod.config ? splitAdvance(total, partialCod.config.rules) : null;
   const itemCount = items.reduce((acc, item) => acc + item.quantity, 0);
   const productSavings = calcProductSavings;
   const memberSavings = Math.min(memberCart.memberSavings, productSavings);
@@ -385,11 +450,19 @@ function CheckoutPageView() {
     total,
     itemCount,
     totalSavings,
+    advance: split ? { advance: split.advance, balance: split.balance } : null,
   };
 
   const isOnline = selectedPayment === 'online';
   const ctaLabel =
-    BUSY_LABEL[phase] ?? (phase === 'failed' ? 'Try again' : isOnline ? 'Place order' : 'Place COD order');
+    BUSY_LABEL[phase] ??
+    (split
+      ? `Pay ${formatINR(split.advance)} & place order`
+      : phase === 'failed'
+        ? 'Try again'
+        : isOnline
+          ? 'Place order'
+          : 'Place COD order');
   const resumable = Boolean(pendingOrder);
 
   // All hooks are declared above, so these early returns are safe.
@@ -428,7 +501,7 @@ function CheckoutPageView() {
     );
   }
 
-  const cta = <PlaceOrderButton label={ctaLabel} busy={busy} total={total} disabled={!online} />;
+  const cta = <PlaceOrderButton label={ctaLabel} busy={busy} total={total} showTotal={!split} disabled={!online} />;
 
   return (
     <Shell>
@@ -467,7 +540,15 @@ function CheckoutPageView() {
               </span>
             }
           >
-            <PaymentSection value={selectedPayment} onChange={setSelectedPayment} disabled={busy} codAvailable={codAvailable} goodsValue={taxableAmount} />
+            <PaymentSection
+              value={selectedPayment}
+              onChange={setSelectedPayment}
+              disabled={busy}
+              codAvailable={codAllowed}
+              goodsValue={taxableAmount}
+              partialCod={partialOn}
+              split={split}
+            />
           </SectionCard>
 
           <div ref={statusRef} style={{ scrollMarginTop: 96 }}>
@@ -476,7 +557,7 @@ function CheckoutPageView() {
               phase={phase}
               message={failure}
               orderNumber={pendingOrder?.number ?? orderNumber}
-              retryLabel={resumable && isOnline ? 'Retry payment' : 'Retry'}
+              retryLabel={(resumable && isOnline) || split ? 'Retry payment' : 'Retry'}
               onRetry={() => (resumable && isOnline ? void retryPayment() : void placeOrder())}
               onReset={() => {
                 setPhase('idle');
@@ -493,7 +574,7 @@ function CheckoutPageView() {
         </aside>
       </form>
 
-      <StickyPayBar total={total} label={ctaLabel} busy={busy} disabled={!online} />
+      <StickyPayBar total={total} label={split && !BUSY_LABEL[phase] ? 'Place order' : ctaLabel} busy={busy} disabled={!online} payNow={split?.advance ?? null} />
     </Shell>
   );
 }

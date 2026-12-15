@@ -27,6 +27,8 @@ export type SummaryPricing = {
   total: number;
   itemCount: number;
   totalSavings: number;
+  /** Cash on delivery with advance: what is paid now and what is left for delivery. */
+  advance?: { advance: number; balance: number } | null;
 };
 
 export type PromoControls = {
@@ -273,6 +275,18 @@ export function OrderSummary({
             <p className="ck-total-note">
               {pricing.taxIncluded ? `Inclusive of all taxes (GST ${formatINR(pricing.gst)})` : `Includes GST of ${formatINR(pricing.gst)}`}
             </p>
+            {pricing.advance && (
+              <dl className="ck-advance-rows" aria-label="How you pay">
+                <div data-strong="true">
+                  <dt>Pay now (advance)</dt>
+                  <dd>{formatINR(pricing.advance.advance)}</dd>
+                </div>
+                <div>
+                  <dt>Pay on delivery</dt>
+                  <dd>{formatINR(pricing.advance.balance)}</dd>
+                </div>
+              </dl>
+            )}
           </div>
 
           {pricing.totalSavings > 0 && (
@@ -294,12 +308,25 @@ export function OrderSummary({
 }
 
 /** Mobile bottom bar: total on the left, Place order on the right. */
-export function StickyPayBar({ total, label, busy, disabled = false }: { total: number; label: string; busy: boolean; disabled?: boolean }) {
+export function StickyPayBar({
+  total,
+  label,
+  busy,
+  disabled = false,
+  payNow = null,
+}: {
+  total: number;
+  label: string;
+  busy: boolean;
+  disabled?: boolean;
+  /** Cash on delivery with advance: the amount paid now (the rest is paid on delivery). */
+  payNow?: number | null;
+}) {
   return (
     <div className="ck-dock">
       <div className="ck-dock-total">
-        <small>Total payable</small>
-        <strong aria-live="polite" aria-atomic="true">{formatINR(total)}</strong>
+        <small>{payNow != null ? `Pay now · total ${formatINR(total)}` : 'Total payable'}</small>
+        <strong aria-live="polite" aria-atomic="true">{formatINR(payNow ?? total)}</strong>
       </div>
       <PlaceOrderButton label={label} busy={busy} total={total} showTotal={false} disabled={disabled} />
     </div>

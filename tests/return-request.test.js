@@ -91,7 +91,9 @@ test('the order page includes the cancel and return sections and reloads after a
   const inline = /<ReturnSection orderId=\{order\.id\} isCod=\{[^}]*'cod'\} onChanged=\{\(\) => load\(\)\} \/>/.test(page);
   const viaVar =
     /<ReturnSection orderId=\{order\.id\} isCod=\{isCod\} onChanged=\{\(\) => load\(\)\} \/>/.test(page) &&
-    /const isCod = [^;]*payment_method[^;]*=== 'cod'/.test(page);
+    (/const isCod = [^;]*payment_method[^;]*=== 'cod'/.test(page) ||
+      // cash on delivery in either form (plain COD, or COD with an advance: lib/partial-cod isCodMethod)
+      /const isCod = [^;]*isCodMethod\(order\.payment_method\)/.test(page));
   assert.ok(inline || viaVar, 'ReturnSection must get isCod from the order payment method');
 });
 
