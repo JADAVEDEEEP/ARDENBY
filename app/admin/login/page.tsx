@@ -177,12 +177,12 @@ export default function AdminLoginPage() {
     <div className="grid h-full w-full grid-cols-1 lg:grid-cols-2">
 
       {/* ================= LEFT BRAND PANEL ================= */}
-      <section className="relative hidden h-full overflow-hidden bg-[#11162B] lg:block">
+      <section className="relative hidden h-full flex-col justify-between gap-8 overflow-hidden bg-[#11162B] px-12 py-12 lg:flex">
 
-        <div className="absolute left-12 top-12 z-10">
-          <KovenikWordmark height={96} />
+        <div className="shrink-0">
+          <KovenikWordmark height={80} />
 
-          <div className="mt-3 flex items-center gap-3">
+          <div className="mt-4 flex items-center gap-3">
             <span className="h-px w-10 bg-[#CFCCF4]/50" />
 
             <span className="text-[11px] font-semibold uppercase tracking-[0.4em] text-[#CFCCF4]">
@@ -193,14 +193,14 @@ export default function AdminLoginPage() {
           </div>
         </div>
 
-        <div className="absolute inset-x-12 top-1/2 z-10 -translate-y-1/2">
+        <div>
           <div className="max-w-xl">
 
             <p className="text-[12px] font-semibold uppercase tracking-[0.4em] text-[#CFCCF4]">
               Private Store Administration
             </p>
 
-            <h2 className="mt-5 font-serif text-5xl leading-[1.08] text-white xl:text-6xl">
+            <h2 className="mt-5 font-serif text-[44px] leading-[1.05] text-white xl:text-[56px]">
               Crafted for the
               <br />
               <span className="text-[#CFCCF4]">KOVENIK</span> experience.
@@ -220,7 +220,7 @@ export default function AdminLoginPage() {
           </div>
         </div>
 
-        <div className="absolute bottom-10 left-12 z-10">
+        <div className="shrink-0">
           <p className="text-[11px] uppercase tracking-[0.35em] text-[#C9CCDD]">
             KOVENIK · Private Administration
           </p>
@@ -313,7 +313,7 @@ export default function AdminLoginPage() {
                       Email Address
                     </span>
 
-                    <span className="flex h-14 items-center gap-3 rounded-xl border border-[#E3E5EE] bg-[#FFFFFF] px-4 transition focus-within:border-[#4338CA] focus-within:ring-1 focus-within:ring-[#4338CA]/20">
+                    <span className="flex h-14 items-center gap-3 rounded-xl border border-[#E3E5EE] bg-[#FFFFFF] px-4 transition focus-within:border-[#4338CA] focus-within:ring-2 focus-within:ring-[#4338CA]/15">
 
                       <Mail className="h-5 w-5 shrink-0 text-[#4338CA]" />
 
@@ -322,7 +322,7 @@ export default function AdminLoginPage() {
                         onChange={(event) =>
                           setEmail(event.target.value)
                         }
-                        className="min-w-0 flex-1 bg-transparent text-[16px] text-[#11162B] outline-none placeholder:text-[#5A6075]"
+                        className="min-w-0 flex-1 bg-transparent text-[16px] text-[#11162B] outline-none focus:!outline-none focus-visible:!outline-none focus-visible:!shadow-none placeholder:text-[#5A6075]"
                         type="email"
                         autoComplete="email"
                         placeholder="admin@kovenik.com"
@@ -346,7 +346,7 @@ export default function AdminLoginPage() {
 
                     </div>
 
-                    <span className="flex h-14 items-center gap-3 rounded-xl border border-[#E3E5EE] bg-[#FFFFFF] px-4 transition focus-within:border-[#4338CA] focus-within:ring-1 focus-within:ring-[#4338CA]/20">
+                    <span className="flex h-14 items-center gap-3 rounded-xl border border-[#E3E5EE] bg-[#FFFFFF] px-4 transition focus-within:border-[#4338CA] focus-within:ring-2 focus-within:ring-[#4338CA]/15">
 
                       <LockKeyhole className="h-5 w-5 shrink-0 text-[#4338CA]" />
 
@@ -355,7 +355,7 @@ export default function AdminLoginPage() {
                         onChange={(event) =>
                           setPassword(event.target.value)
                         }
-                        className="min-w-0 flex-1 bg-transparent text-[16px] text-[#11162B] outline-none placeholder:text-[#5A6075]"
+                        className="min-w-0 flex-1 bg-transparent text-[16px] text-[#11162B] outline-none focus:!outline-none focus-visible:!outline-none focus-visible:!shadow-none placeholder:text-[#5A6075]"
                         type="password"
                         autoComplete="current-password"
                         placeholder="Enter your password"
@@ -413,7 +413,7 @@ export default function AdminLoginPage() {
                           .slice(0, 6)
                       )
                     }
-                    className="h-14 w-full rounded-xl border border-[#E3E5EE] bg-[#FFFFFF] px-4 text-center text-xl font-semibold tracking-[0.65em] text-[#11162B] outline-none transition focus:border-[#4338CA] focus:ring-1 focus:ring-[#4338CA]/20"
+                    className="h-14 w-full rounded-xl border border-[#E3E5EE] bg-[#FFFFFF] px-4 text-center text-xl font-semibold tracking-[0.65em] text-[#11162B] outline-none transition focus:border-[#4338CA] focus:ring-2 focus:ring-[#4338CA]/15 focus-visible:!outline-none focus-visible:![box-shadow:0_0_0_2px_rgba(67,56,202,0.15)]"
                     inputMode="numeric"
                     autoComplete="one-time-code"
                     maxLength={6}

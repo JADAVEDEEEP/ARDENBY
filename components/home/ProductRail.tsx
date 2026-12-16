@@ -17,6 +17,8 @@ interface ProductRailProps {
   error?: string;
   onRetry?: () => void;
   href?: string;
+  /** Phones (below 768px): show the products as an endless marquee instead of the swipe row. */
+  mobileMarquee?: boolean;
 }
 
 export function ProductSkeletonCard() {
@@ -40,7 +42,42 @@ const ITEM =
   'w-[46%] shrink-0 md:w-[calc((100%-32px)/3)] lg:w-[calc((100%-48px)/4)] min-[1600px]:w-[calc((100%-64px)/5)]';
 
 /** Full-width horizontal carousel: scroll-snap, swipe/drag on touch, round arrows from tablet up, dots below. */
-export function ProductRail({ id, title, products, loading, error, onRetry, href }: ProductRailProps) {
+/**
+ * Phones: the products drawn twice in a row that slides left forever (CSS .kv-mh-marquee in globals.css), with
+ * rounded cards (.kv-na-round). Hover, focus or touch pauses it. The second copy is hidden from screen readers
+ * and the keyboard. Reduced motion: no slide, a normal swipe row with one copy.
+ */
+function MobileMarquee({ title, products }: { title: string; products: Product[] }) {
+  const [held, setHeld] = useState(false);
+  // About 4.5 seconds per card keeps the slide calm whatever the number of products.
+  const duration = `${Math.max(12, products.length * 4.5)}s`;
+  return (
+    <div
+      className="kv-mh-marquee kv-na-round overflow-hidden py-1 md:hidden"
+      data-held={held}
+      onPointerDown={() => setHeld(true)}
+      onPointerUp={() => setHeld(false)}
+      onPointerCancel={() => setHeld(false)}
+      onPointerLeave={() => setHeld(false)}
+    >
+      <ul className="kv-mh-marquee-track flex w-max" style={{ animationDuration: duration }} aria-label={title}>
+        {[0, 1].map((copy) =>
+          products.map((product) => (
+            <li
+              key={`${copy}-${product.id}`}
+              className={copy === 1 ? 'kv-mh-marquee-dup w-[188px] shrink-0 pl-2' : 'w-[188px] shrink-0 pl-2'}
+              {...(copy === 1 ? { 'aria-hidden': true, inert: '' } : {})}
+            >
+              <ProductCard product={product} variant="arrival" />
+            </li>
+          )),
+        )}
+      </ul>
+    </div>
+  );
+}
+
+export function ProductRail({ id, title, products, loading, error, onRetry, href, mobileMarquee = false }: ProductRailProps) {
   const track = useRef<HTMLUListElement>(null);
   const [canPrev, setCanPrev] = useState(false);
   const [canNext, setCanNext] = useState(false);
@@ -96,7 +133,14 @@ export function ProductRail({ id, title, products, loading, error, onRetry, href
           )}
         </div>
       ) : (
-        <div className="relative" role="region" aria-roledescription="carousel" aria-label={title}>
+        <>
+        {mobileMarquee && !loading && products.length > 1 && <MobileMarquee title={title} products={products} />}
+        <div
+          className={mobileMarquee && !loading && products.length > 1 ? 'relative hidden md:block' : 'relative'}
+          role="region"
+          aria-roledescription="carousel"
+          aria-label={title}
+        >
           <button
             type="button"
             aria-label="Previous products"
@@ -149,6 +193,7 @@ export function ProductRail({ id, title, products, loading, error, onRetry, href
             </div>
           )}
         </div>
+        </>
       )}
     </section>
   );

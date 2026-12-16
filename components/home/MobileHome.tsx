@@ -187,6 +187,81 @@ function HeroCard() {
 
 const openAccount = () => window.dispatchEvent(new Event('kovenik:open-account'));
 
+/** How many best sellers the moving row holds (three show at a time). */
+const BEST_SELLER_COUNT = 8;
+/** How long the highlight stays on each best seller before moving to the next. */
+const LIGHT_STEP_MS = 1000;
+
+/**
+ * Best sellers as an endless marquee: the list is drawn twice and slides left forever (CSS, .kv-mh-marquee in
+ * globals.css), while a highlight lights the cards up one by one. Hovering or focusing a card lights it and
+ * pauses the row; touching pauses it too. Reduced motion: no slide, no moving highlight, a normal swipe row.
+ */
+function BestSellerMarquee({ products }: { products: Product[] }) {
+  const [lit, setLit] = useState(0);
+  const [held, setHeld] = useState(false);
+
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || products.length < 2) return;
+    const id = window.setInterval(() => {
+      if (!document.hidden) setLit((i) => (i + 1) % products.length);
+    }, LIGHT_STEP_MS);
+    return () => window.clearInterval(id);
+  }, [products.length]);
+
+  // About 4.5 seconds per card keeps the slide calm whatever the number of cards.
+  const duration = `${Math.max(12, products.length * 4.5)}s`;
+
+  return (
+    <div
+      className="kv-mh-marquee -mx-5 overflow-hidden py-3"
+      data-held={held}
+      onPointerDown={() => setHeld(true)}
+      onPointerUp={() => setHeld(false)}
+      onPointerCancel={() => setHeld(false)}
+      onPointerLeave={() => setHeld(false)}
+    >
+      <ul className="kv-mh-marquee-track flex w-max" style={{ animationDuration: duration }} aria-label="Best sellers">
+        {[0, 1].map((copy) =>
+          products.map((p, i) => {
+            const tone = CARD_TONES[i % CARD_TONES.length];
+            const dup = copy === 1;
+            return (
+              <li key={`${copy}-${p.id}`} className={cn('w-[122px] shrink-0 pl-2.5', dup && 'kv-mh-marquee-dup')} aria-hidden={dup || undefined}>
+                <Link
+                  href={`/product/${p.slug}`}
+                  tabIndex={dup ? -1 : undefined}
+                  data-lit={i === lit}
+                  className={cn('kv-mh-bs flex h-full min-w-0 flex-col overflow-hidden rounded-[20px] mh-r20', tone.card)}
+                >
+                  <div className="px-1.5 pt-1.5">
+                    <div className={cn('relative h-[104px] overflow-hidden rounded-[15px] mh-r15', tone.photo)}>
+                      <SafeImage
+                        src={p.images?.[0] || PRODUCT_FALLBACK_IMAGE}
+                        fallback={PRODUCT_FALLBACK_IMAGE}
+                        alt={dup ? '' : p.name}
+                        fill
+                        sizes="112px"
+                        className="object-cover"
+                      />
+                    </div>
+                  </div>
+                  <div className="px-2.5 pb-2.5 pt-1.5">
+                    <p className="truncate text-[11px] font-semibold leading-tight">{p.name}</p>
+                    <p className="mt-0.5 text-[22px] leading-none" style={DISPLAY}>
+                      {formatINR(p.price)}
+                    </p>
+                  </div>
+                </Link>
+              </li>
+            );
+          }),
+        )}
+      </ul>
+    </div>
+  );
+}
+
 type MobileHomeProps = { products: Product[]; loading: boolean };
 
 /** Phone home top: the greeting (signed-in only, 5 seconds), the rotating banner card and three best sellers. */
@@ -194,7 +269,7 @@ export function MobileHome({ products, loading }: MobileHomeProps) {
   const firstName = useFirstName();
   const bestSellers = useMemo(() => {
     const flagged = products.filter((p) => p.bestSeller);
-    return (flagged.length >= 3 ? flagged : [...flagged, ...products.filter((p) => !p.bestSeller)]).slice(0, 3);
+    return (flagged.length >= 3 ? flagged : [...flagged, ...products.filter((p) => !p.bestSeller)]).slice(0, BEST_SELLER_COUNT);
   }, [products]);
   // Time-of-day greeting is set after mount so server and client HTML match.
   const [greeting, setGreeting] = useState('Good Afternoon!');
@@ -271,41 +346,17 @@ export function MobileHome({ products, loading }: MobileHomeProps) {
               See all ›
             </Link>
           </div>
-          <div className="grid grid-cols-3 gap-2.5">
-            {loading && bestSellers.length === 0
-              ? CARD_TONES.map((tone, i) => (
-                  <div key={i} className={cn('h-[168px] animate-pulse rounded-[20px] mh-r20', tone.card)} />
-                ))
-              : bestSellers.map((p, i) => {
-                  const tone = CARD_TONES[i % CARD_TONES.length];
-                  return (
-                    <Link
-                      key={p.id}
-                      href={`/product/${p.slug}`}
-                      className={cn('flex min-w-0 flex-col overflow-hidden rounded-[20px] mh-r20 transition-transform active:scale-[0.98]', tone.card)}
-                    >
-                      <div className="px-1.5 pt-1.5">
-                        <div className={cn('relative h-[104px] overflow-hidden rounded-[15px] mh-r15', tone.photo)}>
-                          <SafeImage
-                            src={p.images?.[0] || PRODUCT_FALLBACK_IMAGE}
-                            fallback={PRODUCT_FALLBACK_IMAGE}
-                            alt={p.name}
-                            fill
-                            sizes="140px"
-                            className="object-cover"
-                          />
-                        </div>
-                      </div>
-                      <div className="px-2.5 pb-2.5 pt-1.5">
-                        <p className="truncate text-[11px] font-semibold leading-tight">{p.name}</p>
-                        <p className="mt-0.5 text-[22px] leading-none" style={DISPLAY}>
-                          {formatINR(p.price)}
-                        </p>
-                      </div>
-                    </Link>
-                  );
-                })}
-          </div>
+          {loading && bestSellers.length === 0 ? (
+            <ul className="-mx-5 flex gap-2.5 overflow-hidden px-5 py-3">
+              {CARD_TONES.map((tone, i) => (
+                <li key={i} className="w-[112px] shrink-0">
+                  <div className={cn('h-[168px] animate-pulse rounded-[20px] mh-r20', tone.card)} />
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <BestSellerMarquee products={bestSellers} />
+          )}
         </div>
       </div>
     </section>

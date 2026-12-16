@@ -115,7 +115,7 @@ const labelCls =
 const primaryBtn =
   "bg-[#4338CA] text-white shadow-sm hover:bg-[#2E2699]";
 const panelCls =
-  "rounded-xl border border-[#E3E5EE] bg-[#FFFFFF] shadow-[0_8px_24px_rgba(0,0,0,0.25)]";
+  "rounded-xl border border-[#E3E5EE] bg-[#FFFFFF] shadow-[0_1px_2px_rgba(16,24,40,0.05)]";
 const selectCls =
   "h-11 w-full cursor-pointer appearance-none rounded-lg border border-[#E3E5EE] bg-[#FFFFFF] pl-3.5 pr-9 text-[15px] text-[#11162B] outline-none transition duration-200  hover:border-[#4338CA]/55 focus:border-[#4338CA] focus:ring-4 focus:ring-[#4338CA]/15";
 

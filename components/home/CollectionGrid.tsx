@@ -3,18 +3,31 @@ import Link from 'next/link';
 
 import type { Product } from '@/types';
 
+import { jakarta } from '@/components/layout/jakarta-font';
 import { hasPlainBackground } from '@/lib/new-collection';
+import { cn } from '@/lib/utils';
+
+import { bebas } from './mobile-home-fonts';
 
 import { SectionHeader } from './ui/SectionHeader';
 
+/** Phone collection cards (2026-12-15). The image is filled in at render from the live catalogue. */
 const COLLECTIONS = [
-  { slug: 'apex-edition', label: 'Apex Edition', href: '/shop?category=apex-edition' },
-  { slug: 'epic-thread', label: 'Epic Thread', href: '/shop?category=epic-thread' },
-  { slug: 'ardenby-premium', label: 'Kovenik Premium', href: '/shop?category=ardenby-premium' },
-  { slug: 'the-print-club', label: 'The Print Club', href: '/shop?category=the-print-club' },
-  { slug: 'top-wear', label: 'Top Wear', href: '/shop?category=top-wear' },
-  { slug: 'bottom-wear', label: 'Bottom Wear', href: '/shop?category=bottom-wear' },
+  { name: 'Apex Edition', slug: 'apex-edition', number: '01', colour: '#E3262B' },
+  { name: 'Epic Thread', slug: 'epic-thread', number: '02', colour: '#3A2A22' },
+  { name: 'Kovenik Premium', slug: 'ardenby-premium', number: '03', colour: '#14301F' },
+  { name: 'The Print Club', slug: 'the-print-club', number: '04', colour: '#2A1A3A' },
+  { name: 'Top Wear', slug: 'top-wear', number: '05', colour: '#4A1418' },
+  { name: 'Bottom Wear', slug: 'bottom-wear', number: '06', colour: '#222222' },
 ] as const;
+
+function ArrowIcon() {
+  return (
+    <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2.25" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M7 17 17 7M9 7h8v8" />
+    </svg>
+  );
+}
 
 /** Desktop: every collection, three to a row. */
 const DESKTOP_COLLECTIONS = [
@@ -68,42 +81,50 @@ export function CollectionGrid({ products }: { products: Product[] }) {
     return spare[idx];
   };
 
+  const cards = COLLECTIONS.map((c, i) => ({
+    ...c,
+    image: covers[i] ?? ownPhoto(c.slug) ?? pickSpare(),
+  }));
+
   return (
     <>
-    <section aria-labelledby="home-collections" className="bg-kv-bg py-8 md:hidden">
-      <SectionHeader id="home-collections" title="Collections" align="left" className="kv-gutter" />
+    {/* Phones: "Shop by collections" cards. Styles live in the .kv-mc block at the end of globals.css. */}
+    <section aria-labelledby="home-collections" className={cn(bebas.variable, jakarta.variable, 'kv-mc bg-white px-4 py-8 text-[#0B0B0B] md:hidden')}>
+      <div className="mb-5 flex items-end justify-between gap-3">
+        <div>
+          <p className="kv-mc-eyebrow">Shop by</p>
+          <h2 id="home-collections" className="kv-mc-title">Collections</h2>
+        </div>
+        <Link href="/shop" className="kv-mc-viewall">
+          View all <span aria-hidden="true">→</span>
+        </Link>
+      </div>
 
-      {/* 3 x 2 tiles with hairline gaps, name centred over the photo. One row of six from desktop. */}
-      <ul className="grid w-full grid-cols-3 gap-[2px] md:grid-cols-6">
-        {COLLECTIONS.map((c, i) => {
-          const photo = covers[i] ?? ownPhoto(c.slug) ?? pickSpare();
-          return (
-            <li key={c.slug}>
-              <Link href={c.href} className="group block focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-kv-ink">
-                <div className="relative aspect-[3/4] overflow-hidden bg-kv-img">
-                  {photo && (
-                    <Image
-                      src={photo}
-                      alt={`${c.label} collection`}
-                      fill
-                      loading="lazy"
-                      sizes="(min-width: 768px) 16vw, 33vw"
-                      className="object-cover object-[50%_12%] transition duration-500 ease-out motion-reduce:transition-none [@media(hover:hover)]:group-hover:scale-[1.04]"
-                    />
-                  )}
-                  <div aria-hidden="true" className="absolute inset-0 bg-black/45" />
-                  <p className="absolute inset-0 flex flex-wrap content-center items-center justify-center gap-x-1 px-1 text-center kv-condensed text-[16px] leading-tight tracking-[0.06em] text-white [text-shadow:2px_2px_0_#0A0A0A] sm:text-[18px]">
-                    {c.label.split(' ').map((word, w, all) => (
-                      <span key={w} className={all.length > 1 && w === all.length - 1 ? 'underline decoration-ds-signal decoration-[3px] underline-offset-4' : undefined}>
-                        {word}
-                      </span>
-                    ))}
-                  </p>
-                </div>
-              </Link>
-            </li>
-          );
-        })}
+      <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+        <li className="col-span-full">
+          <Link href="/shop" className="kv-mc-card kv-mc-all">
+            <span aria-hidden="true" className="kv-mc-num">All</span>
+            <span className="kv-mc-name">Shop everything</span>
+            <span aria-hidden="true" className="kv-mc-arrow kv-mc-arrow-dark"><ArrowIcon /></span>
+          </Link>
+        </li>
+        {cards.map((c) => (
+          <li key={c.slug}>
+            <Link href={`/shop?category=${c.slug}`} className="kv-mc-card" style={{ backgroundColor: c.colour }}>
+              {c.image && (
+                <>
+                  <Image src={c.image} alt="" fill loading="lazy" sizes="(min-width: 640px) 33vw, 50vw" className="object-cover object-[50%_12%]" />
+                  <span aria-hidden="true" className="absolute inset-0 bg-black/45" />
+                </>
+              )}
+              <span aria-hidden="true" className="kv-mc-num">{c.number}</span>
+              <span aria-hidden="true" className="kv-mc-arrow"><ArrowIcon /></span>
+              <span className="kv-mc-name">
+                <span className="kv-mc-accent">{c.name.split(' ')[0]}</span> {c.name.split(' ').slice(1).join(' ')}
+              </span>
+            </Link>
+          </li>
+        ))}
       </ul>
     </section>
 

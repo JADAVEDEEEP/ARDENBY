@@ -827,21 +827,6 @@ textarea.kv-input { padding-top: var(--s-3); padding-bottom: var(--s-3); resize:
 .kvl-skeleton { background: var(--ivory-2); animation: kvl-pulse 1.4s ease-in-out infinite; }
 @media (prefers-reduced-motion: reduce) { .kvl-skeleton { animation: none; } }
 
-/* Admin products page (.kv-scope) still maps light utility classes onto a dark scheme. */
-.kv-scope [class*="bg-white"], .kv-scope [class*="bg-[#FFFFFF]"], .kv-scope [class*="bg-[#FFFFFF]"],
-.kv-scope [class*="bg-[#F7F7F7]"], .kv-scope [class*="bg-[#F7F7F7]"], .kv-scope [class*="bg-neutral-"],
-.kv-scope [class*="bg-neutral-50"], .kv-scope [class*="bg-neutral-100"] { background: linear-gradient(180deg,#1f2126,#17181c) !important; }
-.kv-scope [class*="border-[#E5E5E5]"], .kv-scope [class*="border-[#E5E5E5]"], .kv-scope [class*="border-[#E5E5E5]"],
-.kv-scope [class*="border-neutral-"], .kv-scope [class*="border-neutral-"], .kv-scope .border { border-color:#33363D !important; }
-.kv-scope [class*="text-[#111111]"], .kv-scope [class*="text-neutral-9"], .kv-scope [class*="text-black"] { color:#fff !important; }
-.kv-scope [class*="text-[#6D6D6D]"], .kv-scope [class*="text-[#555555]"], .kv-scope [class*="text-[#696969]"],
-.kv-scope [class*="text-neutral-4"], .kv-scope [class*="text-neutral-5"], .kv-scope [class*="text-neutral-6"] { color:#C6C9CF !important; }
-.kv-scope [class*="text-[#8B8B8B]"] { color:#E53935 !important; }
-.kv-scope button[class*="bg-[#111111]"], .kv-scope button[class*="bg-[#1A1A1A]"], .kv-scope a[class*="bg-[#111111]"] {
-  background: linear-gradient(180deg,#fff,#E5E5E5) !important; color:#0A0A0A !important; }
-.kv-scope input, .kv-scope textarea, .kv-scope select { background:#121316 !important; color:#fff !important; border-color:#42454C !important; }
-.kv-scope input::placeholder, .kv-scope textarea::placeholder { color:#9296A0 !important; }
-
 /* Login-required wishlist dialog: short fade/rise on open (skipped for reduced motion). */
 @keyframes kv-modal-fade { from { opacity: 0; } to { opacity: 1; } }
 @keyframes kv-modal-rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
@@ -1364,3 +1349,70 @@ a:hover > .kv-nav-link::after, a:focus-visible > .kv-nav-link::after {
 .kv-mh .mh-r6 { border-radius: 6px !important; }
 /* Doubled class beats the global .rounded-full[class*="h-1"][class*="w-1"] rule (h-11 w-11 icon buttons). */
 .kv-mh .mh-pill.mh-pill.mh-pill, .kv-mh.mh-pill { border-radius: 9999px !important; }
+
+/* Phone "Shop by collections" cards (components/home/CollectionGrid.tsx, 2026-12-15). Scoped to .kv-mc so the
+   site-wide square corners and heading styles above stay as they are everywhere else. */
+.kv-mc { font-family: var(--font-mh-body), var(--font-inter), system-ui, sans-serif; }
+.kv-mc-eyebrow { color: #C81E24; font-size: 11px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; line-height: 1; margin-bottom: 6px; }
+.kv-site .kv-mc h2.kv-mc-title {
+  font-family: var(--font-mh-display), Impact, "Arial Narrow", sans-serif !important;
+  font-weight: 400 !important; font-size: 40px !important; line-height: .95 !important;
+  letter-spacing: .01em !important; text-transform: uppercase !important; color: #6B6B6B !important; /* same grey as the "New arrivals" title (requested 2026-12-15) */
+}
+.kv-mc-viewall { display: inline-flex; align-items: center; gap: 4px; min-height: 44px; padding: 0 2px; color: #C81E24; font-size: 15px; font-weight: 600; white-space: nowrap; }
+.kv-mc-viewall:hover { text-decoration: underline; text-underline-offset: 3px; }
+.kv-mc .kv-mc-card {
+  position: relative; isolation: isolate; display: flex; flex-direction: column; justify-content: flex-end;
+  height: 190px; min-height: 44px; padding: 16px; overflow: hidden; color: #FFFFFF;
+  border-radius: 20px !important; -webkit-tap-highlight-color: transparent;
+  transition: transform 160ms cubic-bezier(.2, 0, 0, 1);
+}
+.kv-mc .kv-mc-card:active { transform: scale(.98); }
+.kv-mc .kv-mc-card:focus-visible { outline: 3px solid #0B0B0B; outline-offset: 3px; }
+.kv-mc .kv-mc-all { height: 120px; background: #F1EFEA; color: #0B0B0B; }
+.kv-mc .kv-mc-num {
+  position: absolute; top: 12px; left: 16px; z-index: 1;
+  font-family: var(--font-mh-display), Impact, "Arial Narrow", sans-serif; font-size: 56px; line-height: 1;
+  text-transform: uppercase; opacity: .25;
+}
+.kv-mc .kv-mc-all .kv-mc-num { top: 8px; }
+.kv-mc .kv-mc-name {
+  position: relative; z-index: 1; max-width: 100%;
+  font-family: var(--font-mh-display), Impact, "Arial Narrow", sans-serif; font-size: 28px; line-height: .95;
+  letter-spacing: .01em; text-transform: uppercase; overflow-wrap: anywhere;
+}
+.kv-mc .kv-mc-arrow {
+  position: absolute; top: 16px; right: 16px; z-index: 1; display: grid; place-items: center;
+  width: 40px; height: 40px; background: #FFFFFF; color: #0B0B0B; border-radius: 9999px !important;
+}
+.kv-mc .kv-mc-all .kv-mc-arrow { top: 50%; transform: translateY(-50%); }
+.kv-mc .kv-mc-arrow-dark { background: #0B0B0B; color: #FFFFFF; }
+@media (prefers-reduced-motion: reduce) { .kv-mc .kv-mc-card { transition: none; } .kv-mc .kv-mc-card:active { transform: none; } }
+/* First word of each collection name in red, rest white (requested 2026-12-15). Brighter than #E3262B so it reads on the dark photo overlay. */
+.kv-mc .kv-mc-accent { color: #FF3B3F; }
+
+/* Phone Best Sellers marquee (components/home/MobileHome.tsx, 2026-12-15): endless slide + one-by-one highlight. */
+@keyframes kv-mh-marquee { to { transform: translateX(-50%); } }
+.kv-mh-marquee-track { padding-right: 0; animation: kv-mh-marquee 22s linear infinite; will-change: transform; }
+.kv-mh-marquee:hover .kv-mh-marquee-track,
+.kv-mh-marquee:focus-within .kv-mh-marquee-track,
+.kv-mh-marquee[data-held="true"] .kv-mh-marquee-track { animation-play-state: paused; }
+.kv-mh .kv-mh-bs {
+  transition: transform 380ms cubic-bezier(.2, 0, 0, 1), box-shadow 380ms ease, filter 380ms ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.kv-mh .kv-mh-bs[data-lit="true"], .kv-mh .kv-mh-bs:hover, .kv-mh .kv-mh-bs:focus-visible {
+  transform: translateY(-4px) scale(1.04);
+  filter: brightness(1.08);
+  box-shadow: 0 0 0 2px #E10600, 0 10px 22px rgba(225, 6, 0, .35);
+}
+.kv-mh .kv-mh-bs:focus-visible { outline: 2px solid #0B0B0B; outline-offset: 3px; }
+.kv-mh .kv-mh-bs:active { transform: scale(.98); }
+@media (prefers-reduced-motion: reduce) {
+  .kv-mh-marquee { overflow-x: auto; }
+  .kv-mh-marquee-track { animation: none; }
+  .kv-mh-marquee-dup { display: none; }
+  .kv-mh .kv-mh-bs { transition: none; }
+}
+/* Phone New Arrivals marquee (components/home/ProductRail.tsx): rounded photo corners (beats the global square-corner rule). */
+.kv-na-round article > div:first-child { border-radius: 16px !important; }

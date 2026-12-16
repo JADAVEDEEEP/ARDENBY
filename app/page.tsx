@@ -42,6 +42,7 @@ export default function HomePage() {
           loading={loading}
           error={error}
           onRetry={retry}
+          mobileMarquee
         />
         <CollectionGrid products={products} />
         <ExploreCategory products={products} loading={loading} error={error} onRetry={retry} />
