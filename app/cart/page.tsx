@@ -27,7 +27,7 @@ import { useCartStore } from '@/store/cart-store';
 import { useDeliveryWindow } from '@/hooks/use-delivery-window';
 import { useMemberCartItems } from '@/hooks/use-member-pricing';
 import { MemberBadge } from '@/components/membership/member-badge';
-import { useCartCoupon } from '@/features/cart/use-cart-coupon';
+import { MEMBER_COUPON_MESSAGE, useCartCoupon } from '@/features/cart/use-cart-coupon';
 import { useStockAvailability } from '@/features/cart/use-stock-availability';
 import { useHomeProducts } from '@/hooks/use-home-products';
 import {
@@ -413,7 +413,10 @@ function CouponPanel({
     <div className="border-t border-[#E5E5E5] pt-6">
       <p className="text-sm font-semibold text-[#0A0A0A]">Promotion code</p>
 
-      {couponCode ? (
+      {coupon.blockedForMember ? (
+        // Active members already get their member price; coupons do not stack on it.
+        <p className="mt-2 text-[13px] text-[#6B6B6B]">{MEMBER_COUPON_MESSAGE}</p>
+      ) : couponCode ? (
         // Applied: a removable chip replaces the input.
         <div className="mt-4">
           <div
@@ -663,7 +666,7 @@ export default function CartPage() {
   const hasOutOfStock = safeItems.some((i) => (maxFor(i) ?? 1) <= 0);
   const rawSubtotal = calculateCartPricing(safeItems).subtotal;
 
-  const coupon = useCartCoupon(rawSubtotal);
+  const coupon = useCartCoupon(rawSubtotal, Boolean(memberCart.member));
   const pricing = calculateCartPricing(safeItems, coupon.pricingCoupon, { freeShipping: memberCart.freeShipping });
   const { subtotal, productSavings, discount, shipping, gst, total, totalSavings, taxIncluded } = pricing;
   const bagTotalMrp = subtotal + productSavings;

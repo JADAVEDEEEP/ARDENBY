@@ -67,7 +67,14 @@ function writeStoredCoupon(value: StoredCoupon | null) {
   }
 }
 
-export function useCartCoupon(subtotal: number) {
+/** Shown instead of the coupon field to active members (the server enforces the same rule). */
+export const MEMBER_COUPON_MESSAGE = "Coupons can't be combined with membership discount.";
+
+/**
+ * `isMember`: the customer has an active membership. Members cannot use a coupon, so the hook
+ * then applies none, refuses new ones and drops one left on the bag from before they joined.
+ */
+export function useCartCoupon(subtotal: number, isMember = false) {
   const couponCode = useCartStore((s) => s.couponCode);
   const applyCoupon = useCartStore((s) => s.applyCoupon);
   const removeCouponFromStore = useCartStore((s) => s.removeCoupon);
@@ -102,6 +109,10 @@ export function useCartCoupon(subtotal: number) {
       const code = rawCode.replace(/[\s-]+/g, '').toUpperCase();
       if (inFlight.current) return false;
 
+      if (isMember) {
+        setError(MEMBER_COUPON_MESSAGE);
+        return false;
+      }
       if (!code) {
         setError('Please enter a coupon code.');
         return false;
@@ -169,7 +180,7 @@ export function useCartCoupon(subtotal: number) {
         setApplying(false);
       }
     },
-    [applyCoupon, couponCode, subtotal]
+    [applyCoupon, couponCode, isMember, subtotal]
   );
 
   const remove = useCallback(() => {
@@ -179,12 +190,19 @@ export function useCartCoupon(subtotal: number) {
     setError('');
   }, [removeCouponFromStore]);
 
+  // A coupon applied before the customer joined would make the server refuse the order: drop it.
+  useEffect(() => {
+    if (isMember && couponCode) remove();
+  }, [isMember, couponCode, remove]);
+
   const clearError = useCallback(() => setError(''), []);
 
   return {
-    couponCode,
+    couponCode: isMember ? null : couponCode,
+    /** True for active members: show MEMBER_COUPON_MESSAGE instead of the coupon field. */
+    blockedForMember: isMember,
     /** Argument for calculateCartPricing(items, coupon). */
-    pricingCoupon: couponCode ? rule ?? legacyDiscount : null,
+    pricingCoupon: couponCode && !isMember ? rule ?? legacyDiscount : null,
     rule,
     applying,
     error,

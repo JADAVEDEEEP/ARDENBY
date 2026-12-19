@@ -149,7 +149,8 @@ export function calculateCartPricing(
   const codFeePaise = options.cod && subtotalPaise > 0 ? toPaise(COD_FEE) : 0;
   const codFeeTaxPaise = mode === 'exclusive' ? Math.round((codFeePaise * COD_FEE_GST_PCT) / 100) : 0;
   const addedTaxPaise = mode === 'exclusive' ? taxPaise : 0;
-  const totalPaise = netPaise + addedTaxPaise + shippingPaise + codFeePaise + codFeeTaxPaise;
+  // Never below zero, whatever the discounts (same rule as the server).
+  const totalPaise = Math.max(0, netPaise + addedTaxPaise + shippingPaise + codFeePaise + codFeeTaxPaise);
 
   return {
     gstMode: mode,

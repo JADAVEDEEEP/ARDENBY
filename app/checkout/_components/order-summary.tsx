@@ -6,6 +6,7 @@ import { Check, ChevronDown, Headset, Loader2, Lock, RotateCcw, ShieldCheck, Sho
 import { formatINR } from '@/lib/format';
 import type { CartItem } from '@/types';
 import { cdnImage } from '@/lib/cdn-image';
+import { MEMBER_COUPON_MESSAGE } from '@/features/cart/use-cart-coupon';
 
 export type SummaryPricing = {
   /** Sum of MRP x qty. */
@@ -38,6 +39,8 @@ export type PromoControls = {
   apply: (code: string) => Promise<boolean>;
   remove: () => void;
   clearError: () => void;
+  /** Active member: coupons cannot be combined with the membership discount. */
+  blockedForMember?: boolean;
 };
 
 const itemKey = (i: CartItem) => `${i.productId}-${i.size}-${i.color}`;
@@ -48,6 +51,15 @@ function PromoField({ promo }: { promo: PromoControls }) {
   const submit = async () => {
     if (await promo.apply(code)) setCode('');
   };
+
+  if (promo.blockedForMember) {
+    return (
+      <div>
+        <span className="ck-field-label">Promo code</span>
+        <p className="ck-total-note">{MEMBER_COUPON_MESSAGE}</p>
+      </div>
+    );
+  }
 
   if (promo.couponCode) {
     return (

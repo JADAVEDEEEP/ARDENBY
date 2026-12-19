@@ -129,7 +129,7 @@ function CheckoutPageView() {
   // Coupon state is shared with the cart drawer / cart page (same validate
   // endpoint, server sync and localStorage record).
   const rawSubtotal = items.reduce((sum, i) => sum + i.price * i.quantity, 0);
-  const coupon = useCartCoupon(rawSubtotal);
+  const coupon = useCartCoupon(rawSubtotal, Boolean(memberCart.member));
 
   const [placed, setPlaced] = useState(false);
   const [phase, setPhase] = useState<Phase>('idle');
