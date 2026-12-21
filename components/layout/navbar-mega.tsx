@@ -360,14 +360,14 @@ export function NavbarMega({ links, isActive, collectionsActive }: NavbarMegaPro
   }, [pinned, close]);
 
   const TRIGGER =
-    'group/nav kv-condensed relative flex h-full items-center gap-1 whitespace-nowrap text-[18px] tracking-[0.06em] text-[#0A0A0A] min-[1100px]:text-[20px] xl:text-[22px] 2xl:text-[24px]';
+    'group/nav kv-condensed relative flex h-full items-center gap-1 whitespace-nowrap !font-[800] text-[18px] tracking-[0.06em] text-[#0A0A0A] min-[1100px]:text-[20px] xl:text-[22px] 2xl:text-[24px]';
 
   /** Red underline that grows from the left on hover / focus; held open for the current page and the open panel. */
   const underline = (on: boolean) => (
     <span
       aria-hidden="true"
       className={cn(
-        'absolute inset-x-0 bottom-0 h-[3px] origin-right scale-x-0 bg-ds-signal transition-transform duration-300 ease-out group-hover/nav:origin-left group-hover/nav:scale-x-100 group-focus-visible/nav:origin-left group-focus-visible/nav:scale-x-100 motion-reduce:transition-none',
+        'absolute inset-x-0 bottom-3 h-[3px] origin-right scale-x-0 bg-ds-signal transition-transform duration-300 ease-out group-hover/nav:origin-left group-hover/nav:scale-x-100 group-focus-visible/nav:origin-left group-focus-visible/nav:scale-x-100 motion-reduce:transition-none',
         on && 'origin-left scale-x-100'
       )}
     />
@@ -400,7 +400,7 @@ export function NavbarMega({ links, isActive, collectionsActive }: NavbarMegaPro
                   className={TRIGGER}
                 >
                   Collections
-                  <ChevronDown className={cn('h-5 w-5 transition-transform duration-200', isOpen && 'rotate-180')} aria-hidden="true" />
+                  <ChevronDown className={cn('h-4 w-4 transition-transform duration-200', isOpen && 'rotate-180')} strokeWidth={1.6} aria-hidden="true" />
                   {underline(collectionsActive || isOpen)}
                 </button>
               </li>
@@ -426,7 +426,7 @@ export function NavbarMega({ links, isActive, collectionsActive }: NavbarMegaPro
                 className={TRIGGER}
               >
                 {link.label}
-                {panelKey && <ChevronDown className={cn('h-5 w-5 transition-transform duration-200', isOpen && 'rotate-180')} aria-hidden="true" />}
+                {panelKey && <ChevronDown className={cn('h-4 w-4 transition-transform duration-200', isOpen && 'rotate-180')} strokeWidth={1.6} aria-hidden="true" />}
                 {underline(active || isOpen)}
               </Link>
             </li>
@@ -443,8 +443,8 @@ export function NavbarMega({ links, isActive, collectionsActive }: NavbarMegaPro
             aria-hidden={!isOpen}
             onMouseEnter={cancelClose}
             className={cn(
-              'absolute inset-x-0 top-full z-50 border-t-[3px] border-kv-gold bg-kv-bg text-kv-ink shadow-[0_18px_40px_rgba(0,0,0,0.18)] transition duration-300 ease-out motion-reduce:transition-none',
-              isOpen ? 'visible translate-y-0 opacity-100' : 'invisible pointer-events-none -translate-y-2 opacity-0'
+              'absolute inset-x-0 top-full -z-10 border-t border-kv-line bg-kv-bg text-kv-ink shadow-[0_10px_24px_rgba(10,10,10,0.08)] transition-[opacity,transform,visibility] ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none',
+              isOpen ? 'visible translate-y-0 opacity-100 duration-300' : 'invisible pointer-events-none -translate-y-3 opacity-0 duration-200'
             )}
           >
             {visited.has(key) && <Panel id={key} panel={PANELS[key]} onNavigate={close} products={products} loading={loading} />}

@@ -439,6 +439,13 @@ export function NavbarMobileDrawer({
               </Accordion>
             </div>
 
+            {/* Sale: same row height as the accordions above, in red */}
+            <h3 className="border-b border-kv-line">
+              <Link href="/shop?sale=1" onClick={close} className="flex min-h-[56px] items-center px-6 text-[20px] font-bold text-ds-signal">
+                Sale
+              </Link>
+            </h3>
+
             {/* g) quick links */}
             <ul className="mt-2">
               {QUICK_LINKS.map((l) => (

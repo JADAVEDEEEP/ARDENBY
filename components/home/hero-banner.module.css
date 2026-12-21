@@ -1,0 +1,152 @@
+/* Home hero banners: one theme per photo, shared by the desktop carousel and the phone / tablet card.
+   Sizes: phones (photo on top, words below), 640px+ (words beside the models), 1024px+ (full desktop hero). */
+
+/* ---------- Themes: colours taken from each photo ---------- */
+.stage {
+  --ink: #fff;
+  --sub: #e4e5e7;
+  --btn: #fff;
+  --btn-ink: #111;
+  --btn-hover: #e6e6e6;
+  --bg: 20 20 22; /* scrim and backdrop, as channels */
+  color: var(--ink);
+  background-color: rgb(var(--bg));
+}
+
+/* New Collection: cool concrete, crimson cargos. */
+.slate { --bg: 27 31 36; --btn: #a3141f; --btn-ink: #fff; --btn-hover: #86101a; }
+/* Exclusive Offers: warm studio grey, cream cargos, red hoodie. */
+.studio {
+  --bg: 38 34 32; --ink: #f6efe5; --sub: #e9dfd2; --btn: #f6efe5; --btn-ink: #1a1614; --btn-hover: #e2d6c6;
+}
+/* Best Sellers: track top with white piping and an extended wordmark. */
+.varsity {
+  --bg: 25 24 24; --btn: #9e0f1a; --btn-ink: #fff; --btn-hover: #800b14;
+}
+/* Limited Time Sale: graphite wall, hard light, red hoodie. */
+.graphite { --bg: 26 24 23; --btn: #c4141f; --btn-ink: #fff; --btn-hover: #a30f19; }
+/* Premium Streetwear: dark studio wall like the others, statue prints, white button. */
+.gallery { --bg: 32 30 30; }
+
+/* ---------- Layers and cross-fade ---------- */
+.slide { position: absolute; inset: 0; z-index: 0; opacity: 0; visibility: hidden; }
+/* The outgoing banner stays put underneath until the new one has covered it, so the fade never dips to black. */
+.slide[data-state='previous'] { z-index: 1; opacity: 1; visibility: visible; }
+.slide[data-state='active'] { z-index: 2; opacity: 1; visibility: visible; animation: fade 700ms ease both; }
+.slide[data-state='active'][data-still='true'] { animation: none; }
+@keyframes fade { from { opacity: 0; } }
+
+.frame { position: absolute; inset: 0; overflow: hidden; }
+.photo { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: 100% 0; }
+.right .photo { object-position: 0 0; }
+.slide[data-state='active'] .photo { transform-origin: 75% 20%; animation: settle 1600ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+.right[data-state='active'] .photo { transform-origin: 25% 20%; }
+@keyframes settle { from { transform: scale(1.035); } }
+
+.scrim { position: absolute; inset: 0; pointer-events: none; }
+
+/* ---------- Words ---------- */
+.badge {
+  margin-bottom: 14px; padding: 6px 10px; background: var(--btn); color: var(--btn-ink);
+  font-size: 12px; font-weight: 700; line-height: 1; letter-spacing: 0.08em; text-transform: uppercase;
+}
+.copy { position: absolute; z-index: 1; display: flex; flex-direction: column; align-items: flex-start; }
+/* A light line, one wide bold word, then a light caps line. */
+.title, .subtitle { font-family: var(--font-mh-body), var(--font-inter), system-ui, sans-serif; }
+.title { text-transform: uppercase; }
+.lead, .main { display: block; width: fit-content; white-space: nowrap; }
+.lead { font-size: var(--lead); font-weight: 400; line-height: 1.15; }
+.main { font-size: var(--title); font-weight: 800; line-height: 1.08; letter-spacing: -0.01em; transform: scaleX(1.2); transform-origin: 0 50%; }
+.subtitle { color: var(--sub); font-weight: 400; line-height: 1.35; }
+.button {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px; white-space: nowrap;
+  background: var(--btn); color: var(--btn-ink); font-weight: 700;
+  transition: background-color 200ms ease, transform 160ms ease;
+}
+.button svg { transition: transform 200ms ease; }
+@media (hover: hover) {
+  a:hover .button, a.button:hover { background: var(--btn-hover); }
+  a:hover .button svg, a.button:hover svg { transform: translateX(4px); }
+}
+a.button:active { transform: scale(0.97); }
+
+.slide[data-state='active'] .copy > * { animation: rise 620ms cubic-bezier(0.22, 1, 0.36, 1) 140ms both; }
+.slide[data-state='active'] .copy > :nth-child(2) { animation-delay: 200ms; }
+.slide[data-state='active'] .copy > :nth-child(3) { animation-delay: 260ms; }
+.slide[data-state='active'] .copy > :nth-child(4) { animation-delay: 320ms; }
+.slide[data-state='previous'] .copy { opacity: 0; transition: opacity 180ms ease; }
+@keyframes rise { from { opacity: 0; transform: translateY(18px); } }
+
+/* ---------- Arrows: phones swipe instead, so these start at 640px ---------- */
+.arrow {
+  position: absolute; z-index: 3; top: 50%; display: none; width: 44px; height: 44px; margin-top: -22px;
+  align-items: center; justify-content: center; color: #fff; filter: drop-shadow(0 1px 3px rgb(0 0 0 / 0.45));
+  transition: transform 200ms ease;
+}
+.prev { left: 10px; }
+.next { right: 10px; }
+.arrow:hover { transform: scale(1.18); }
+.arrow:focus-visible { outline: 2px solid currentColor; outline-offset: -4px; }
+@media (min-width: 640px) { .arrow { display: flex; } }
+
+/* ---------- Dots: on the page's white, under the banner ---------- */
+.indicators { display: flex; align-items: center; justify-content: center; height: 40px; }
+.indicator { display: flex; align-items: center; justify-content: center; height: 100%; padding: 0 7px; }
+.dot { display: block; width: 10px; height: 10px; border-radius: 9999px !important; background: #d9d9d9; transition: background-color 200ms ease; }
+.indicator:hover .dot { background: #b3b3b3; }
+.indicator[aria-current] .dot { background: var(--ds-signal); }
+.indicator:focus-visible { outline: 2px solid #0a0a0a; outline-offset: -4px; }
+
+/* ---------- Phones: photo on top, words on the photo's own backdrop colour ---------- */
+/* Height follows the screen, so the Best Sellers photos below stay above the bottom nav. */
+.card { position: relative; width: 100%; height: clamp(330px, calc(100svh - 460px), calc((100vw - 40px) * 1.27)); }
+.card .copy { inset: auto 18px 18px; --title: min(9vw, 50px); --lead: min(4.4vw, 22px); }
+.card .frame { inset: 0 0 auto; aspect-ratio: 1; }
+.card .scrim { background: linear-gradient(to bottom, rgb(var(--bg) / 0) 34%, rgb(var(--bg) / 0.8) 55%, rgb(var(--bg) / 0.94) 66%, rgb(var(--bg)) 76%); }
+.card .badge { margin-bottom: 10px; padding: 5px 8px; font-size: 11px; }
+.card .subtitle { margin-top: 8px; font-size: min(3.1vw, 15px); text-transform: uppercase; }
+.card .button { margin-top: 14px; height: 44px; padding: 0 20px; font-size: 14px; }
+
+/* ---------- 640px and up: the wide photo, words beside the models ---------- */
+@media (min-width: 640px) {
+  .card { height: auto; aspect-ratio: 2 / 1; }
+  .card .frame { inset: 0; aspect-ratio: auto; }
+  .card .copy { inset: 0 auto 0 72px; justify-content: center; --title: 5.2vw; --lead: 2.3vw; }
+  .card .right .copy { left: 56%; }
+  .card .right .main { font-size: 4.4vw; }
+  .card .subtitle { max-width: 20em; margin-top: 14px; font-size: clamp(12px, 1.6vw, 16px); }
+  .card .varsity .subtitle { max-width: 15em; }
+  .card .button { margin-top: 18px; }
+
+  .card .scrim, .hero .scrim {
+    background:
+      linear-gradient(to top, rgb(var(--bg) / 0.5), rgb(var(--bg) / 0) 22%),
+      linear-gradient(90deg, rgb(var(--bg) / 0.92), rgb(var(--bg) / 0.72) 26%, rgb(var(--bg) / 0.28) 44%, rgb(var(--bg) / 0) 58%);
+  }
+  .card .right .scrim, .hero .right .scrim {
+    background: linear-gradient(270deg, rgb(var(--bg) / 0.8), rgb(var(--bg) / 0.55) 34%, rgb(var(--bg) / 0) 56%);
+  }
+}
+
+/* ---------- Desktop: fills the screen under the bar and header (--kv-top, measured in HeroCarousel) ---------- */
+.hero { position: relative; width: 100%; height: calc(100svh - var(--kv-top)); min-height: 420px; max-height: calc(50vw + 40px); overflow: hidden; }
+/* The last 40px are the white strip with the dots. */
+.hero .slide { bottom: 40px; }
+.hero .arrow { top: calc(50% - 20px); }
+.hero .indicators { position: absolute; inset: auto 0 0; }
+.hero .copy { inset: 0 auto 0 clamp(72px, 7vw, 136px); justify-content: center; --title: min(5.6vw, 14svh, 112px); --lead: min(2.25vw, 5.6svh, 44px); }
+.hero .right .copy { left: 55%; }
+.hero .right .main { font-size: calc(var(--title) * 0.84); }
+.hero .subtitle { margin-top: clamp(20px, 5svh, 48px); font-size: clamp(15px, 1.6vw, 30px); text-transform: uppercase; }
+.hero .varsity .subtitle { max-width: 15em; }
+.hero .button {
+  margin-top: clamp(18px, 3.4svh, 34px); min-height: clamp(48px, 3.8vw, 58px); padding: 0 clamp(24px, 2.2vw, 36px);
+  font-size: clamp(14px, 1.05vw, 16px);
+}
+.hero .prev { left: clamp(10px, 1.4vw, 28px); }
+.hero .next { right: clamp(10px, 1.4vw, 28px); }
+
+@media (prefers-reduced-motion: reduce) {
+  .slide[data-state], .slide[data-state] .photo, .slide[data-state] .copy > * { animation: none; }
+  .slide[data-state] .copy, .button, .button svg, .dot, .arrow { transition: none; }
+}

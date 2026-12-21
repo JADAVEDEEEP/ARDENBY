@@ -31,7 +31,7 @@ export default function HomePage() {
         <div className="hidden lg:block">
           <HeroCarousel />
         </div>
-        {/* Trust badges strip: desktop only (removed from the phone home on request, 2026-12-14). */}
+        {/* Trust strip under the hero: desktop only. */}
         <div className="hidden lg:block">
           <USPStrip />
         </div>

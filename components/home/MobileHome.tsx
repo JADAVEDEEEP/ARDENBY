@@ -1,8 +1,7 @@
 'use client';
 
-import { useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 
-import Image from 'next/image';
 import Link from 'next/link';
 
 import { ArrowRight, Bell } from 'lucide-react';
@@ -14,7 +13,9 @@ import { formatINR } from '@/lib/format';
 import { cn } from '@/lib/utils';
 import type { Product } from '@/types';
 
-import { withHeroArt } from './hero-banner-assets';
+import styles from './hero-banner.module.css';
+import { withHeroArt, type HeroBanner } from './hero-banner-assets';
+import { HeroArrows, HeroCopy, HeroIndicators, HeroPicture } from './HeroBannerParts';
 import { PRODUCT_FALLBACK_IMAGE } from './home-assets';
 import { jakarta } from '@/components/layout/jakarta-font';
 
@@ -75,112 +76,88 @@ function useFirstName() {
 /** Same timing as the desktop hero carousel (HeroCarousel.tsx SLIDE_MS). */
 const HERO_SLIDE_MS = 3000;
 
-type HeroSlide = { id: string; image: string; focus: string; title: string; subtitle: string; href: string };
-
 /** Shown until the banner API answers, or if it has no live banners. */
-const HERO_FALLBACK: HeroSlide = {
-  id: 'fallback',
-  image: '/images/hero-new/exclusive-offers.jpg',
-  focus: '30%',
+const HERO_FALLBACK: HeroBanner = {
+  ...withHeroArt({ id: 'fallback', name: 'Exclusive Offers', imageUrl: '', mobileImageUrl: null, linkUrl: '/shop?sale=1', sortOrder: 0 }),
   title: 'Up to 50% OFF',
   subtitle: 'Limited time offer',
-  href: '/shop?sale=1',
 };
 
-/** Hero card: the live banners (same list and order as the desktop carousel), cross-fading every 3 seconds. */
+const SWIPE_PX = 40;
+
+/** Hero card: the live banners (same list, order and themes as the desktop carousel), cross-fading every 3 seconds. */
 function HeroCard() {
   const { banners } = useBanners();
-  const slides = useMemo<HeroSlide[]>(() => {
-    const live = banners.map(withHeroArt).map((b) => ({
-      id: b.id,
-      image: b.mobileImageUrl || b.imageUrl,
-      focus: b.focus ?? '50%',
-      title: b.title || b.name,
-      subtitle: b.subtitle || '',
-      href: isSafeBannerLink(b.linkUrl) && b.linkUrl.startsWith('/') ? b.linkUrl : '/shop',
-    }));
-    return live.length ? live : [HERO_FALLBACK];
-  }, [banners]);
+  const slides = useMemo<HeroBanner[]>(() => (banners.length ? banners.map(withHeroArt) : [HERO_FALLBACK]), [banners]);
 
-  const [index, setIndex] = useState(0);
-  const [paused, setPaused] = useState(false);
+  const [{ index, previous }, setPosition] = useState<{ index: number; previous: number | null }>({ index: 0, previous: null });
+  const [focused, setFocused] = useState(false);
+  const [hovered, setHovered] = useState(false);
+  const paused = focused || hovered;
+  const touchX = useRef<number | null>(null);
   const count = slides.length;
   const active = index % count;
+
+  const goTo = useCallback((to: number) => {
+    setPosition((p) => (p.index === to ? p : { index: to, previous: p.index }));
+  }, []);
 
   useEffect(() => {
     if (count < 2 || paused) return;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const timer = window.setInterval(() => setIndex((i) => (i + 1) % count), HERO_SLIDE_MS);
-    return () => window.clearInterval(timer);
-  }, [count, paused]);
-
-  const slide = slides[active];
+    const timer = window.setTimeout(() => goTo((active + 1) % count), HERO_SLIDE_MS);
+    return () => window.clearTimeout(timer);
+  }, [count, active, paused, goTo]);
 
   return (
     <div
       role="region"
       aria-roledescription="carousel"
       aria-label="Offers"
-      onFocus={() => setPaused(true)}
-      onBlur={() => setPaused(false)}
-      className="relative h-[184px] overflow-hidden rounded-[20px] mh-r20 bg-[#0B0B0B] shadow-[0_12px_28px_rgba(11,11,11,0.18)]"
+      // Keyboard focus holds the banner; a tap on an indicator does not.
+      onFocus={(e) => setFocused(e.target.matches(':focus-visible'))}
+      onBlur={() => setFocused(false)}
+      // Mouse only: a touch must not leave the carousel stuck on pause.
+      onPointerEnter={(e) => e.pointerType === 'mouse' && setHovered(true)}
+      onPointerLeave={() => setHovered(false)}
+      onTouchStart={(e) => (touchX.current = e.touches[0].clientX)}
+      onTouchEnd={(e) => {
+        const dx = touchX.current === null ? 0 : e.changedTouches[0].clientX - touchX.current;
+        touchX.current = null;
+        if (count > 1 && Math.abs(dx) >= SWIPE_PX) goTo((active + (dx < 0 ? 1 : count - 1)) % count);
+      }}
+      className="touch-pan-y"
     >
-      <div className="absolute inset-y-0 left-[28%] right-0">
-        {slides.map((s, i) => (
-          <Image
-            key={s.id}
-            src={s.image}
-            alt=""
-            fill
-            priority={i === 0}
-            loading={i === 0 ? undefined : 'eager'}
-            sizes="(max-width: 1024px) 72vw, 1px"
-            className="object-cover transition-opacity duration-700 ease-out"
-            style={{ objectPosition: `${s.focus} 50%`, opacity: i === active ? 1 : 0 }}
-          />
+      <div className={cn(styles.card, 'overflow-hidden rounded-[20px] mh-r20 shadow-[0_6px_16px_rgba(11,11,11,0.14)]')}>
+        {slides.map((banner, i) => (
+          <div
+            key={banner.id}
+            aria-hidden={i !== active}
+            data-state={i === active ? 'active' : i === previous ? 'previous' : 'idle'}
+            data-still={previous === null}
+            className={cn(styles.slide, styles.stage, styles[banner.theme ?? ''], banner.side === 'right' && styles.right)}
+          >
+            <div className={styles.frame}>
+              <HeroPicture banner={banner} layout="compact" alt="" />
+            </div>
+            <div aria-hidden="true" className={styles.scrim} />
+            <HeroCopy banner={banner.title ? banner : { ...banner, title: banner.name }}>
+              <Link
+                href={isSafeBannerLink(banner.linkUrl) && banner.linkUrl.startsWith('/') ? banner.linkUrl : '/shop'}
+                tabIndex={i === active ? undefined : -1}
+                className={cn(styles.button, 'rounded-full mh-pill')}
+              >
+                Shop Now
+                <ArrowRight aria-hidden="true" className="h-4 w-4" strokeWidth={2.4} />
+              </Link>
+            </HeroCopy>
+          </div>
         ))}
-      </div>
-      <div
-        aria-hidden="true"
-        className="absolute inset-0"
-        style={{ background: 'linear-gradient(90deg, #0B0B0B 30%, rgba(11,11,11,0.6) 55%, rgba(11,11,11,0) 80%)' }}
-      />
-      <div key={slide.id} className="relative flex h-full flex-col items-start justify-center px-[18px] py-4" aria-live="polite">
-        <p className="max-w-[200px] text-[36px] leading-[0.92] text-white" style={DISPLAY}>
-          {slide.title}
-        </p>
-        {slide.subtitle && (
-          <p className="mt-1.5 line-clamp-2 max-w-[180px] text-[11px] font-medium leading-snug text-[#CFCFCF]">{slide.subtitle}</p>
+        {count > 1 && (
+          <HeroArrows onPrev={() => goTo((active + count - 1) % count)} onNext={() => goTo((active + 1) % count)} />
         )}
-        <Link
-          href={slide.href}
-          className="mt-3 inline-flex h-9 items-center gap-1.5 rounded-full mh-pill bg-[#E10600] px-4 text-[13px] font-bold text-white transition-transform active:scale-[0.97]"
-        >
-          Shop Now
-          <ArrowRight className="h-3.5 w-3.5" strokeWidth={2.4} />
-        </Link>
       </div>
-      {count > 1 && (
-        <div className="absolute bottom-2 right-3 flex items-center">
-          {slides.map((s, i) => (
-            <button
-              key={s.id}
-              type="button"
-              onClick={() => setIndex(i)}
-              aria-label={`Show banner ${i + 1} of ${count}`}
-              aria-current={i === active ? 'true' : undefined}
-              className="flex h-6 items-center px-[3px]"
-            >
-              <span
-                className={cn(
-                  'block h-1 rounded-full mh-pill transition-all duration-300',
-                  i === active ? 'w-[18px] bg-white' : 'w-1 bg-white/45'
-                )}
-              />
-            </button>
-          ))}
-        </div>
-      )}
+      {count > 1 && <HeroIndicators banners={slides} current={active} onSelect={goTo} />}
     </div>
   );
 }
@@ -242,6 +219,8 @@ function BestSellerMarquee({ products }: { products: Product[] }) {
                         alt={dup ? '' : p.name}
                         fill
                         sizes="112px"
+                        // The row moves by itself, so photos must be ready before their card slides in.
+                        loading="eager"
                         className="object-cover"
                       />
                     </div>
@@ -289,13 +268,13 @@ export function MobileHome({ products, loading }: MobileHomeProps) {
       className={cn(bebas.variable, jakarta.variable, 'kv-mh bg-white px-5 pb-5 pt-4 text-[#0B0B0B] lg:hidden')}
       style={{ fontFamily: 'var(--font-mh-body)' }}
     >
-      <div className="mx-auto flex max-w-[480px] flex-col gap-4">
+      <div className="mx-auto flex max-w-[480px] flex-col gap-4 sm:max-w-none">
         <h1 className="sr-only">KOVENIK</h1>
         {/* Greeting row: signed-in customers only, shown for 5 seconds after the page opens, then it folds away. */}
         {firstName && (
           <div
             aria-hidden={!greetingOpen}
-            className="grid transition-[grid-template-rows,opacity,margin] duration-500 ease-out"
+            className="mx-auto grid w-full max-w-[480px] transition-[grid-template-rows,opacity,margin] duration-500 ease-out"
             style={{
               gridTemplateRows: greetingOpen ? '1fr' : '0fr',
               opacity: greetingOpen ? 1 : 0,
@@ -337,7 +316,7 @@ export function MobileHome({ products, loading }: MobileHomeProps) {
         <HeroCard />
 
         {/* Best sellers */}
-        <div className="mt-1.5 flex flex-col gap-3">
+        <div className="mx-auto mt-1.5 flex w-full max-w-[480px] flex-col gap-3">
           <div className="flex items-baseline justify-between">
             <h2 className="text-[26px] font-normal leading-none" style={DISPLAY}>
               Best Sellers

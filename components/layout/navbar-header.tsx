@@ -37,7 +37,7 @@ const desktopLinks = PRIMARY_LINKS.filter((l) => DESKTOP_NAV_KEYS.includes(l.key
 const ICON_BTN =
   'relative flex h-11 w-11 shrink-0 items-center justify-center text-[#0A0A0A] transition-colors duration-200 hover:text-ds-signal focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-[#0A0A0A]';
 const BADGE =
-  'absolute right-0.5 top-1 flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-kv-gold px-1 text-[11px] font-bold leading-none text-white ring-2 ring-white';
+  'kv-round absolute right-0.5 top-1 flex h-4 min-w-[16px] items-center justify-center rounded-full bg-kv-gold px-1 text-[10px] font-bold leading-none text-white';
 
 /* Reports ?category= / ?collection=. Isolated in a Suspense boundary so
  * useSearchParams never forces the rest of the app into client rendering. */
@@ -104,7 +104,7 @@ export function NavbarHeader({
     <form
       onSubmit={handleSearchSubmit}
       role="search"
-      className="flex h-11 w-full items-center gap-2 border border-[#6B6B6B] bg-white px-4 transition-colors duration-200 hover:border-[#0A0A0A] focus-within:border-[#0A0A0A] focus-within:shadow-[0_0_0_1px_#0a0a0a]"
+      className="kv-round flex h-11 w-full items-center gap-2 border border-[#6B6B6B] bg-white pl-5 pr-1.5 transition-[border-color,box-shadow] duration-200 hover:border-[#0A0A0A] focus-within:border-[#0A0A0A] focus-within:shadow-[0_2px_10px_rgba(10,10,10,0.16)] lg:h-10"
     >
       <input
         id={`site-search-${idSuffix}`}
@@ -114,10 +114,10 @@ export function NavbarHeader({
         placeholder="Search products…"
         aria-label="Search KOVENIK"
         autoComplete="off"
-        className="h-10 min-w-0 flex-1 bg-transparent text-[16px] text-[#0A0A0A] outline-none focus-visible:!outline-none focus-visible:!shadow-none placeholder:text-[#6B6B6B]"
+        className="h-9 min-w-0 flex-1 bg-transparent text-[16px] text-[#0A0A0A] outline-none focus-visible:!outline-none focus-visible:!shadow-none placeholder:text-[#6B6B6B]"
       />
-      <button type="submit" aria-label="Search" className="flex h-10 w-10 items-center justify-center text-[#0A0A0A] hover:text-ds-signal focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#0A0A0A]">
-        <Search className="h-[18px] w-[18px]" strokeWidth={1.8} />
+      <button type="submit" aria-label="Search" className="kv-round flex h-9 w-9 shrink-0 items-center justify-center text-[#0A0A0A] hover:text-ds-signal focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#0A0A0A]">
+        <Search className="h-[18px] w-[18px]" strokeWidth={1.4} />
       </button>
     </form>
   );
@@ -126,7 +126,7 @@ export function NavbarHeader({
     <>
       {withAccount && (
         <button type="button" onClick={handleOpenProfile} aria-label={user ? 'My profile' : 'Login'} className={ICON_BTN}>
-          <User className="h-[22px] w-[22px]" strokeWidth={1.6} />
+          <User className="h-[22px] w-[22px]" strokeWidth={1.4} />
         </button>
       )}
       <Link
@@ -134,7 +134,7 @@ export function NavbarHeader({
         aria-label={mounted && wishlistCount > 0 ? `Wishlist, ${wishlistCount} ${wishlistCount === 1 ? 'item' : 'items'}` : 'Wishlist'}
         className={ICON_BTN}
       >
-        <Heart className="h-[22px] w-[22px]" strokeWidth={1.6} />
+        <Heart className="h-[22px] w-[22px]" strokeWidth={1.4} />
         {mounted && wishlistCount > 0 && <span aria-hidden="true" className={BADGE}>{wishlistCount > 99 ? '99+' : wishlistCount}</span>}
       </Link>
       <button
@@ -147,7 +147,7 @@ export function NavbarHeader({
         aria-haspopup="dialog"
         className={ICON_BTN}
       >
-        <ShoppingCart key={cartBump} className={cartBump > 0 ? 'kv-cart-bounce h-[22px] w-[22px]' : 'h-[22px] w-[22px]'} strokeWidth={1.6} />
+        <ShoppingCart key={cartBump} className={cartBump > 0 ? 'kv-cart-bounce h-[22px] w-[22px]' : 'h-[22px] w-[22px]'} strokeWidth={1.4} />
         {mounted && cartCount > 0 && <span aria-hidden="true" className={BADGE}>{cartCount > 99 ? '99+' : cartCount}</span>}
       </button>
     </>
@@ -155,7 +155,7 @@ export function NavbarHeader({
 
   const hamburger = (
     <button type="button" onClick={() => setMobileOpen(true)} aria-label="Open menu" className={ICON_BTN}>
-      <Menu className="h-6 w-6" strokeWidth={1.8} />
+      <Menu className="h-6 w-6" strokeWidth={1.4} />
     </button>
   );
 
@@ -180,7 +180,7 @@ export function NavbarHeader({
       <header data-scrolled={scrolled} className="kv-flat kv-header sticky top-0 z-[100] w-full max-w-[100vw] bg-white text-[#0A0A0A]">
         {/* ===================== DESKTOP ===================== */}
         <div className="hidden lg:block">
-          <div className="kv-gutter grid h-[80px] w-full grid-cols-[1fr_auto_1fr] items-center">
+          <div className="kv-gutter grid h-[68px] w-full grid-cols-[1fr_auto_1fr] items-center">
             <div className="flex h-full items-center gap-1 min-[1100px]:gap-2 xl:gap-6">
               {hamburger}
               <NavbarMega
@@ -206,7 +206,7 @@ export function NavbarHeader({
 
         {/* ===================== MOBILE / TABLET ===================== */}
         <div className="lg:hidden">
-          <div className="grid h-[72px] grid-cols-[1fr_auto_1fr] items-center px-3">
+          <div className="grid h-[68px] grid-cols-[1fr_auto_1fr] items-center px-3">
             <div className="flex items-center gap-1">
               {hamburger}
               <button
@@ -216,7 +216,7 @@ export function NavbarHeader({
                 aria-expanded={searchOpen}
                 className={ICON_BTN}
               >
-                <Search className="h-[22px] w-[22px]" strokeWidth={1.6} />
+                <Search className="h-[22px] w-[22px]" strokeWidth={1.4} />
               </button>
             </div>
             <div className="justify-self-center">{logo(42)}</div>
