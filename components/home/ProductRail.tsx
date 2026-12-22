@@ -41,7 +41,7 @@ export function ProductSkeletonCard() {
 const ITEM =
   'w-[46%] shrink-0 md:w-[calc((100%-32px)/3)] lg:w-[calc((100%-48px)/4)] min-[1600px]:w-[calc((100%-64px)/5)]';
 
-/** Full-width horizontal carousel: scroll-snap, swipe/drag on touch, round arrows from tablet up, dots below. */
+/** Full-width horizontal carousel: scroll-snap, swipe on touch, bare chevrons from tablet up, slides by itself one card at a time. */
 /**
  * Phones: the products drawn twice in a row that slides left forever (CSS .kv-mh-marquee in globals.css), with
  * rounded cards (.kv-na-round). Hover, focus or touch pauses it. The second copy is hidden from screen readers
@@ -77,45 +77,88 @@ function MobileMarquee({ title, products }: { title: string; products: Product[]
   );
 }
 
+/** Desktop and tablet: moves one slide (4 cards) every AUTO_MS; hover, focus or a hidden tab pauses it. */
+const AUTO_MS = 4000;
+
 export function ProductRail({ id, title, products, loading, error, onRetry, href, mobileMarquee = false }: ProductRailProps) {
   const track = useRef<HTMLUListElement>(null);
-  const [canPrev, setCanPrev] = useState(false);
-  const [canNext, setCanNext] = useState(false);
-  const [page, setPage] = useState(0);
-  const [pages, setPages] = useState(1);
+  const [paused, setPaused] = useState(false);
 
-  const update = useCallback(() => {
+  /** One card plus the gap, read from the layout so it follows the 3/4/5-across breakpoints. */
+  const step = useCallback(() => {
     const el = track.current;
-    if (!el) return;
-    setCanPrev(el.scrollLeft > 4);
-    setCanNext(el.scrollLeft + el.clientWidth < el.scrollWidth - 4);
-    const count = Math.max(1, Math.ceil((el.scrollWidth - 4) / el.clientWidth));
-    setPages(count);
-    const max = el.scrollWidth - el.clientWidth;
-    // Last dot is active when scrolled to the end, so it is reachable even when the last page is partial.
-    setPage(max <= 0 ? 0 : el.scrollLeft >= max - 4 ? count - 1 : Math.min(count - 1, Math.round(el.scrollLeft / el.clientWidth)));
+    const first = el?.children[0] as HTMLElement | undefined;
+    const second = el?.children[1] as HTMLElement | undefined;
+    if (!el || !first) return 0;
+    return second ? second.offsetLeft - first.offsetLeft : first.offsetWidth;
   }, []);
 
+  /** When the user last pressed an arrow, so the timer does not move the row again straight after. */
+  const lastClick = useRef(0);
+
+  /**
+   * Moves one slide: the 4 cards on screen (3 on tablets, 5 on wide screens) are swapped for the next 4.
+   * Positions are worked out from card numbers, so a click during a slide never lands between cards.
+   * The last slide stops at the final card; one more click goes back to the start, and back from the start
+   * goes to the last slide.
+   */
+  /** Where the row is heading (scrollLeft in px). A click during a slide works from this, not from mid-slide. */
+  const target = useRef<number | null>(null);
+
+  const move = useCallback(
+    (dir: 1 | -1) => {
+      const el = track.current;
+      const size = step();
+      if (!el || size <= 0) return;
+      const max = el.scrollWidth - el.clientWidth;
+      if (max <= 4) return;
+      const from = target.current ?? el.scrollLeft;
+      const perSlide = Math.max(1, Math.round((el.clientWidth + 16) / size));
+      const atEnd = from >= max - 4;
+      const atStart = from <= 4;
+      const current = Math.round(from / size);
+      let left: number;
+      if (dir === 1) left = atEnd ? 0 : Math.min((current + perSlide) * size, max);
+      else left = atStart ? max : Math.max(0, (atEnd ? Math.ceil(max / size) - perSlide : current - perSlide) * size);
+      target.current = left;
+      el.scrollTo({ left, behavior: 'smooth' });
+    },
+    [step],
+  );
+
+  // Once a slide ends (or the user swipes), the real position is the truth again.
   useEffect(() => {
-    update();
     const el = track.current;
     if (!el) return;
-    const ro = new ResizeObserver(update);
-    ro.observe(el);
-    return () => ro.disconnect();
-  }, [update, products, loading]);
+    let idle = 0;
+    const settle = () => {
+      window.clearTimeout(idle);
+      idle = window.setTimeout(() => {
+        target.current = null;
+      }, 150);
+    };
+    el.addEventListener('scroll', settle, { passive: true });
+    return () => {
+      el.removeEventListener('scroll', settle);
+      window.clearTimeout(idle);
+    };
+  }, [loading]);
 
-  const scrollToPage = (index: number) => {
-    const el = track.current;
-    if (!el) return;
-    el.scrollTo({ left: index * el.clientWidth, behavior: 'smooth' });
+  const press = (dir: 1 | -1) => {
+    lastClick.current = Date.now();
+    move(dir);
   };
 
-  const scrollByPage = (dir: 1 | -1) => {
-    const el = track.current;
-    if (!el) return;
-    el.scrollBy({ left: dir * el.clientWidth, behavior: 'smooth' });
-  };
+  useEffect(() => {
+    if (loading || paused || products.length < 2) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const timer = window.setInterval(() => {
+      if (document.visibilityState !== 'visible') return;
+      if (Date.now() - lastClick.current < AUTO_MS) return;
+      move(1);
+    }, AUTO_MS);
+    return () => window.clearInterval(timer);
+  }, [loading, paused, products.length, move]);
 
   if (!loading && !error && products.length === 0) return null;
 
@@ -140,30 +183,31 @@ export function ProductRail({ id, title, products, loading, error, onRetry, href
           role="region"
           aria-roledescription="carousel"
           aria-label={title}
+          onMouseEnter={() => setPaused(true)}
+          onMouseLeave={() => setPaused(false)}
+          onFocus={(e) => { if (e.target.matches(':focus-visible')) setPaused(true); }}
+          onBlur={() => setPaused(false)}
         >
           <button
             type="button"
             aria-label="Previous products"
-            onClick={() => scrollByPage(-1)}
-            disabled={!canPrev}
-            className="kv-arrow left-2 top-[calc(50%-48px)] -translate-y-1/2"
+            onClick={() => press(-1)}
+            className="kv-rail-chev left-3 top-[calc(50%-48px)]"
           >
-            <ChevronLeft className="h-5 w-5" strokeWidth={2} aria-hidden="true" />
+            <ChevronLeft className="h-9 w-9" strokeWidth={2.25} aria-hidden="true" />
           </button>
           <button
             type="button"
             aria-label="Next products"
-            onClick={() => scrollByPage(1)}
-            disabled={!canNext}
-            className="kv-arrow right-2 top-[calc(50%-48px)] -translate-y-1/2"
+            onClick={() => press(1)}
+            className="kv-rail-chev right-3 top-[calc(50%-48px)]"
           >
-            <ChevronRight className="h-5 w-5" strokeWidth={2} aria-hidden="true" />
+            <ChevronRight className="h-9 w-9" strokeWidth={2.25} aria-hidden="true" />
           </button>
 
           <ul
             ref={track}
-            onScroll={update}
-            className="kv-rail flex gap-2 overflow-x-auto px-2 pb-1 [scroll-padding-inline:8px] md:gap-4 md:px-[clamp(16px,3vw,48px)] md:!pl-0 md:[scroll-padding-inline-end:clamp(16px,3vw,48px)]"
+            className="kv-rail flex gap-2 overflow-x-auto px-2 pb-1 [scroll-padding-inline:8px] md:gap-4 md:px-0 md:[scroll-padding-inline:0px]"
           >
             {loading
               ? Array.from({ length: 4 }).map((_, i) => (
@@ -178,20 +222,6 @@ export function ProductRail({ id, title, products, loading, error, onRetry, href
                 ))}
           </ul>
 
-          {!loading && pages > 1 && (
-            <div className="kv-dots" role="group" aria-label={`${title} pages`}>
-              {Array.from({ length: pages }).map((_, i) => (
-                <button
-                  key={i}
-                  type="button"
-                  className="kv-dot"
-                  aria-label={`Show page ${i + 1} of ${pages}`}
-                  aria-current={i === page}
-                  onClick={() => scrollToPage(i)}
-                />
-              ))}
-            </div>
-          )}
         </div>
         </>
       )}

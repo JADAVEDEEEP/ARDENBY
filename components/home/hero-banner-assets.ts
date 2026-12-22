@@ -19,7 +19,7 @@ const LOCAL: Record<string, Entry> = {
   'exclusive-offers': { side: 'left', theme: 'studio', badge: 'Flat 10% off', title: 'Exclusive Offers', subtitle: 'Special offers. Free shipping for members.', buttonText: 'Shop the offers' },
   'best-sellers': { side: 'left', theme: 'varsity', badge: 'Most loved', title: 'Best Sellers', subtitle: 'Pieces everyone keeps coming back for.', buttonText: 'Shop best sellers' },
   'limited-time-sale': { side: 'left', theme: 'graphite', badge: 'Grab it now', title: 'Limited Time Sale', subtitle: 'Grab your favourites before they are gone.', buttonText: 'Shop the sale' },
-  'premium-streetwear': { side: 'right', theme: 'gallery', badge: 'Premium edit', title: 'Premium Streetwear', subtitle: 'Elevated essentials. KOVENIK Premium.', buttonText: 'Explore Premium' },
+  'premium-streetwear': { side: 'left', theme: 'gallery', badge: 'Premium edit', title: 'Premium Streetwear', subtitle: 'Elevated essentials. KOVENIK Premium.', buttonText: 'Explore Premium' },
 };
 
 const slugify = (name: string) => name.trim().toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');

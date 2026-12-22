@@ -1416,3 +1416,18 @@ a:hover > .kv-nav-link::after, a:focus-visible > .kv-nav-link::after {
 }
 /* Phone New Arrivals marquee (components/home/ProductRail.tsx): rounded photo corners (beats the global square-corner rule). */
 .kv-na-round article > div:first-child { border-radius: 16px !important; }
+
+/* New arrivals rail: bare white chevrons on the photos, both sides, always shown (the rail wraps around). */
+.kv-rail-chev {
+  /* Centred with a negative margin, not transform: the site-wide button press style resets transform,
+     which made the arrow jump down while it was held. */
+  display: none; position: absolute; z-index: 20; margin-top: -32px;
+  width: 44px; height: 64px; align-items: center; justify-content: center;
+  background: transparent; color: #fff; border: 0;
+  filter: drop-shadow(0 0 2px rgba(0, 0, 0, 0.9)) drop-shadow(0 2px 8px rgba(0, 0, 0, 0.6));
+  transition: opacity var(--dur, 200ms) ease;
+}
+.kv-rail-chev:hover { opacity: 0.8; }
+.kv-rail-chev:active { transform: none !important; scale: 1 !important; }
+.kv-rail-chev:focus-visible { outline: 2px solid #fff; outline-offset: -2px; }
+@media (min-width: 768px) { .kv-rail-chev { display: flex; } }
