@@ -241,6 +241,48 @@ function BestSellerMarquee({ products }: { products: Product[] }) {
   );
 }
 
+/** Shop-by-type cards under the hero: real KOVENIK models cut out of their product photos
+ *  (public/images/home-strip, made 2026-12-22 from kvk_102 / polo_101 / vip_101 / tt_101). */
+const STRIP = [
+  { label: 'T-Shirts', href: '/search?q=t-shirt', image: '/images/home-strip/tees.webp', inside: false },
+  { label: 'Polos', href: '/search?q=polo', image: '/images/home-strip/polos.webp', inside: false },
+  { label: 'Premium', href: '/shop?category=ardenby-premium', image: '/images/home-strip/premium.webp', inside: false },
+  { label: 'Trousers', href: '/shop?category=bottom-wear', image: '/images/home-strip/trousers.webp', inside: true },
+] as const;
+
+function CollectionStrip() {
+  return (
+    <nav aria-label="Shop by type">
+      <ul className="grid grid-cols-4 gap-2 pt-3">
+        {STRIP.map((c) => (
+          <li key={c.label} className="min-w-0">
+            <Link href={c.href} className="group relative block aspect-[3/4] w-full">
+              {/* Coloured card sits low; the model stands on it and his head rises above its top edge. */}
+              <span
+                aria-hidden
+                className="absolute inset-x-0 bottom-0 top-[18%] overflow-hidden rounded-[12px] mh-r12"
+                style={{ background: 'linear-gradient(180deg, #E10600 0%, #F47A6E 45%, #FDECEA 100%)' }}
+              />
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={c.image}
+                alt=""
+                loading="eager"
+                decoding="async"
+                className={`absolute bottom-[18px] left-1/2 ${c.inside ? 'h-[63%]' : 'h-[94%]'} w-auto max-w-[118%] -translate-x-1/2 object-contain object-bottom transition-transform duration-300 group-hover:-translate-y-0.5`}
+              />
+              <span className="absolute inset-x-0 bottom-0 flex h-[22px] items-center justify-center rounded-b-[12px] mh-rb12 bg-white px-1 shadow-[0_-1px_0_rgba(11,11,11,0.06)]">
+                <span className="truncate text-[9px] font-bold uppercase tracking-[0.06em] text-[#0B0B0B]">{c.label}</span>
+              </span>
+              <span className="pointer-events-none absolute inset-x-0 bottom-0 top-[18%] rounded-[12px] mh-r12 ring-1 ring-inset ring-black/5" aria-hidden />
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  );
+}
+
 type MobileHomeProps = { products: Product[]; loading: boolean };
 
 /** Phone home top: the greeting (signed-in only, 5 seconds), the rotating banner card and three best sellers. */
@@ -315,12 +357,12 @@ export function MobileHome({ products, loading }: MobileHomeProps) {
 
         <HeroCard />
 
+        <CollectionStrip />
+
         {/* Best sellers */}
         <div className="mx-auto mt-1.5 flex w-full max-w-[480px] flex-col gap-3">
-          <div className="flex items-baseline justify-between">
-            <h2 className="text-[26px] font-normal leading-none" style={DISPLAY}>
-              Best Sellers
-            </h2>
+          <div className="flex items-end justify-between">
+            <h2 className="kv-section-title min-w-0 text-left">Best Sellers</h2>
             <Link href="/shop?collection=bestSeller" className="text-[13px] font-semibold text-[#6E6E6E] hover:text-[#E10600]">
               See all ›
             </Link>

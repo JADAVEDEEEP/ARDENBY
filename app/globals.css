@@ -1346,6 +1346,8 @@ a:hover > .kv-nav-link::after, a:focus-visible > .kv-nav-link::after {
 .kv-site .kv-mh h2 { font-size: 26px !important; }
 .kv-mh .mh-r20 { border-radius: 20px !important; }
 .kv-mh .mh-r15 { border-radius: 15px !important; }
+.kv-mh .mh-r12 { border-radius: 12px !important; }
+.kv-mh .mh-rb12 { border-radius: 0 0 12px 12px !important; }
 .kv-mh .mh-r6 { border-radius: 6px !important; }
 /* Doubled class beats the global .rounded-full[class*="h-1"][class*="w-1"] rule (h-11 w-11 icon buttons). */
 .kv-mh .mh-pill.mh-pill.mh-pill, .kv-mh.mh-pill { border-radius: 9999px !important; }
@@ -1431,3 +1433,39 @@ a:hover > .kv-nav-link::after, a:focus-visible > .kv-nav-link::after {
 .kv-rail-chev:active { transform: none !important; scale: 1 !important; }
 .kv-rail-chev:focus-visible { outline: 2px solid #fff; outline-offset: -2px; }
 @media (min-width: 768px) { .kv-rail-chev { display: flex; } }
+
+/* =========================================================
+   MY ACCOUNT restyle (2026-12-22): warm beige cards, red-tint active nav,
+   dashed coupon code, swipeable wishlist on phones. Scoped to .kv-acct only.
+   ========================================================= */
+.kv-acct { --acct-beige: #F4EFE7; --acct-line: #E6DED2; --acct-ink: #0F0F10; }
+.kv-acct .kv-inner,
+.kv-acct .acct-beige { background: var(--acct-beige); border: 1px solid var(--acct-line); border-radius: 8px !important; }
+.kv-acct .acct-white { background: #fff; border: 1px solid var(--acct-line); border-radius: 8px !important; }
+.kv-acct .kv-metal { border-color: var(--acct-line); border-radius: 8px !important; box-shadow: none; }
+.kv-acct .kv-card-face { border-radius: 8px !important; box-shadow: 0 18px 40px rgba(15, 15, 16, 0.22); }
+.kv-acct .kv-wordmark { -webkit-text-stroke: 1.5px #ECE5DA; }
+.kv-acct .kv-pill { border-color: var(--acct-line); border-radius: 6px !important; }
+.kv-acct .kv-disc { border-color: var(--acct-line); border-radius: 6px !important; }
+.kv-acct .acct-lift { transition: transform var(--dur) var(--ease), box-shadow var(--dur) var(--ease), border-color var(--dur) var(--ease); }
+@media (hover: hover) {
+  .kv-acct .acct-lift:hover { transform: translateY(-3px); border-color: var(--acct-ink); box-shadow: 0 12px 26px rgba(15, 15, 16, 0.08); }
+  .kv-acct .acct-row:hover { background: rgba(255, 255, 255, 0.65); }
+  .kv-acct .acct-zoom:hover img { transform: scale(1.04); }
+}
+.kv-acct .acct-zoom img { transition: transform 400ms var(--ease); }
+.kv-acct .acct-nav-active { background: rgba(217, 43, 20, 0.1); color: var(--acct-ink); }
+.kv-acct .acct-nav-item { border-radius: 6px !important; }
+.kv-acct .acct-code { border: 2px dashed var(--acct-ink); background: #fff; border-radius: 4px !important; }
+.kv-acct .acct-btn-ink { background: var(--acct-ink) !important; border-color: var(--acct-ink) !important; color: #fff !important; border-radius: 4px !important; }
+.kv-acct .kv-status { min-height: 28px; font-size: 13px; padding: 0 10px; border-radius: 4px !important; }
+.kv-acct .kv-btn-ghost, .kv-acct .kv-btn-primary { border-radius: 4px !important; }
+.kv-acct .acct-thumb > * { border-radius: 4px !important; }
+/* Phones: wishlist preview swipes sideways, cards snap. */
+.kv-acct .acct-swipe { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; scroll-padding-inline: 0; overscroll-behavior-x: contain; }
+.kv-acct .acct-swipe::-webkit-scrollbar { display: none; }
+.kv-acct .acct-swipe > li { flex: 0 0 44%; min-width: 0; scroll-snap-align: start; }
+@media (min-width: 640px) {
+  .kv-acct .acct-swipe { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; overflow: visible; }
+  .kv-acct .acct-swipe > li:nth-child(n + 4) { display: none; }
+}

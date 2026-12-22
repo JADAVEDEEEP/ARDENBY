@@ -3,15 +3,12 @@ import Link from 'next/link';
 
 import type { Product } from '@/types';
 
-import { jakarta } from '@/components/layout/jakarta-font';
 import { hasPlainBackground } from '@/lib/new-collection';
-import { cn } from '@/lib/utils';
 
-import { bebas } from './mobile-home-fonts';
 
 import { SectionHeader } from './ui/SectionHeader';
 
-/** Phone collection cards (2026-12-15). The image is filled in at render from the live catalogue. */
+/** Collection list used to size the cover pick (the phone cards were replaced by the strip under the hero, 2026-12-22). */
 const COLLECTIONS = [
   { name: 'Apex Edition', slug: 'apex-edition', number: '01', colour: '#E3262B' },
   { name: 'Epic Thread', slug: 'epic-thread', number: '02', colour: '#3A2A22' },
@@ -20,14 +17,6 @@ const COLLECTIONS = [
   { name: 'Top Wear', slug: 'top-wear', number: '05', colour: '#4A1418' },
   { name: 'Bottom Wear', slug: 'bottom-wear', number: '06', colour: '#222222' },
 ] as const;
-
-function ArrowIcon() {
-  return (
-    <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2.25" strokeLinecap="round" strokeLinejoin="round">
-      <path d="M7 17 17 7M9 7h8v8" />
-    </svg>
-  );
-}
 
 /** Desktop: every collection, three to a row. */
 const DESKTOP_COLLECTIONS = [
@@ -81,53 +70,8 @@ export function CollectionGrid({ products }: { products: Product[] }) {
     return spare[idx];
   };
 
-  const cards = COLLECTIONS.map((c, i) => ({
-    ...c,
-    image: covers[i] ?? ownPhoto(c.slug) ?? pickSpare(),
-  }));
-
   return (
     <>
-    {/* Phones: "Shop by collections" cards. Styles live in the .kv-mc block at the end of globals.css. */}
-    <section aria-labelledby="home-collections" className={cn(bebas.variable, jakarta.variable, 'kv-mc bg-white px-4 py-8 text-[#0B0B0B] md:hidden')}>
-      <div className="mb-5 flex items-end justify-between gap-3">
-        <div>
-          <p className="kv-mc-eyebrow">Shop by</p>
-          <h2 id="home-collections" className="kv-mc-title">Collections</h2>
-        </div>
-        <Link href="/shop" className="kv-mc-viewall">
-          View all <span aria-hidden="true">→</span>
-        </Link>
-      </div>
-
-      <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3">
-        <li className="col-span-full">
-          <Link href="/shop" className="kv-mc-card kv-mc-all">
-            <span aria-hidden="true" className="kv-mc-num">All</span>
-            <span className="kv-mc-name">Shop everything</span>
-            <span aria-hidden="true" className="kv-mc-arrow kv-mc-arrow-dark"><ArrowIcon /></span>
-          </Link>
-        </li>
-        {cards.map((c) => (
-          <li key={c.slug}>
-            <Link href={`/shop?category=${c.slug}`} className="kv-mc-card" style={{ backgroundColor: c.colour }}>
-              {c.image && (
-                <>
-                  <Image src={c.image} alt="" fill loading="lazy" sizes="(min-width: 640px) 33vw, 50vw" className="object-cover object-[50%_12%]" />
-                  <span aria-hidden="true" className="absolute inset-0 bg-black/45" />
-                </>
-              )}
-              <span aria-hidden="true" className="kv-mc-num">{c.number}</span>
-              <span aria-hidden="true" className="kv-mc-arrow"><ArrowIcon /></span>
-              <span className="kv-mc-name">
-                <span className="kv-mc-accent">{c.name.split(' ')[0]}</span> {c.name.split(' ').slice(1).join(' ')}
-              </span>
-            </Link>
-          </li>
-        ))}
-      </ul>
-    </section>
-
       <section aria-labelledby="home-collections-d" className="hidden bg-kv-bg py-12 md:block">
         <div className="mx-auto w-full max-w-[1100px] px-6">
           <SectionHeader id="home-collections-d" title="Collections" />

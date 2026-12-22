@@ -141,8 +141,8 @@ function ProfilePageView() {
             type="button"
             onClick={() => handleSectionChange(item.id)}
             aria-current={active ? 'page' : undefined}
-            className={`relative flex min-h-[48px] w-full items-center gap-4 rounded-md px-4 text-left text-[16px] transition ${
-              active ? 'bg-[#E5E5E5] font-bold text-[#0A0A0A]' : 'font-medium text-[#6B6B6B] hover:bg-[#E5E5E5]'
+            className={`acct-nav-item relative flex min-h-[48px] w-full items-center gap-4 px-4 text-left text-[16px] transition-colors duration-200 ${
+              active ? 'acct-nav-active font-bold' : 'font-medium text-[#3A3A3A] hover:bg-[#F4EFE7] hover:text-[#0A0A0A]'
             }`}
           >
             {active && <span className="absolute inset-y-0 left-0 w-[3px] bg-ds-signal" aria-hidden />}
@@ -154,7 +154,7 @@ function ProfilePageView() {
                   {count}
                 </span>
               ) : (
-                <span className="text-[15px] font-medium text-[#6B6B6B]">{count}</span>
+                <span className="flex h-6 min-w-6 items-center justify-center rounded-full border border-[#E6DED2] bg-white px-2 text-[13px] font-semibold text-[#0A0A0A]">{count}</span>
               ))}
           </button>
         );
@@ -164,20 +164,20 @@ function ProfilePageView() {
 
   return (
     <>
-      <main className="kv-page min-h-screen overflow-x-clip pb-16 pt-6 text-[#0A0A0A] lg:pt-8">
+      <main className="kv-page kv-acct min-h-screen overflow-x-clip pb-16 pt-6 text-[#0A0A0A] lg:pt-8">
         <div className="mx-auto max-w-[1280px] px-4 lg:px-8">
           {isOverview ? (
             <>
               {/* ================= BANNER (DESKTOP) ================= */}
-              <div className="kv-metal hidden min-h-[280px] overflow-hidden lg:block">
+              <div className="kv-metal hidden min-h-[240px] overflow-hidden lg:block">
                 <span
-                  className="kv-wordmark absolute -bottom-5 right-[-20px] text-[240px]"
+                  className="kv-wordmark absolute -bottom-8 right-[-20px] text-[260px]"
                   style={SERIF_STYLE}
                   aria-hidden
                 >
                   KOVENIK
                 </span>
-                <div className="relative grid min-h-[280px] grid-cols-[1fr_auto] items-center gap-8 px-12 py-8">
+                <div className="relative grid min-h-[240px] grid-cols-[1fr_auto] items-center gap-8 px-10 py-8">
                   <div className="min-w-0">
                     <p className="text-[16px] font-bold text-ds-signal">My Account</p>
                     <h1 className="kv-display mt-2 text-[44px] xl:text-[52px]">Welcome back, {profile.displayName}</h1>
@@ -191,7 +191,7 @@ function ProfilePageView() {
               </div>
 
               {/* ================= WELCOME CARD (MOBILE) ================= */}
-              <div className="rounded bg-[#0A0A0A] p-6 text-white lg:hidden">
+              <div className="relative overflow-hidden rounded-lg bg-[#0F0F10] p-6 text-white lg:hidden">
                 <div className="flex items-start justify-between gap-4">
                   <p className="text-[15px] text-[#E5E5E5]">Welcome back</p>
                   {isMember && <span className="text-[13px] font-bold tracking-[0.08em] text-ds-signal">INNER CIRCLE</span>}
@@ -217,7 +217,7 @@ function ProfilePageView() {
             </>
           ) : (
             /* ================= COMPACT STRIP ================= */
-            <div className="hidden border-b border-[#E5E5E5] pb-6 lg:block">
+            <div className="hidden border-b border-[#E6DED2] pb-6 lg:block">
               <nav aria-label="Breadcrumb" className="text-[15px] text-[#6B6B6B]">
                 <button type="button" onClick={() => profile.router.push('/')} className="hover:text-[#0A0A0A]">
                   Home
@@ -247,7 +247,7 @@ function ProfilePageView() {
               aria-expanded={menuOpen}
               aria-controls="account-menu"
               onClick={() => setMenuOpen((v) => !v)}
-              className="flex min-h-[56px] w-full items-center justify-between rounded-md border border-[#E5E5E5] bg-[#E5E5E5] px-4 text-left"
+              className="acct-beige flex min-h-[56px] w-full items-center justify-between px-4 text-left transition-colors hover:border-[#0F0F10]"
             >
               <span className="min-w-0">
                 <span className="block text-[13px] text-[#6B6B6B]">My Account</span>
@@ -258,7 +258,7 @@ function ProfilePageView() {
               </span>
             </button>
             {menuOpen && (
-              <div id="account-menu" className="mt-2 rounded-md border border-[#E5E5E5] bg-white p-2">
+              <div id="account-menu" className="acct-white mt-2 p-2 shadow-[0_12px_26px_rgba(15,15,16,0.08)]">
                 {nav}
                 <div className="my-2 h-px bg-[#E5E5E5]" />
                 <button
@@ -276,8 +276,8 @@ function ProfilePageView() {
           <div className="mt-6 grid grid-cols-1 items-start gap-8 lg:mt-8 lg:grid-cols-[280px_minmax(0,1fr)]">
             {/* SIDEBAR (desktop only) */}
             <aside className="hidden space-y-6 lg:sticky lg:top-24 lg:block">
-              <div className="rounded-md border border-[#E5E5E5] bg-white p-4">
-                <div className="flex items-center gap-4 border-b border-[#E5E5E5] px-1 pb-4">
+              <div className="acct-white p-4">
+                <div className="flex items-center gap-4 border-b border-[#E6DED2] px-1 pb-4">
                   <span
                     className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border-2 border-ds-signal bg-white text-[18px] font-bold text-[#0A0A0A]"
                     style={SERIF_STYLE}
@@ -292,19 +292,19 @@ function ProfilePageView() {
 
                 <div className="mt-4">{nav}</div>
 
-                <div className="my-4 h-px bg-[#E5E5E5]" />
+                <div className="my-4 h-px bg-[#E6DED2]" />
 
                 <button
                   type="button"
                   onClick={profile.logout}
-                  className="flex min-h-[48px] w-full items-center gap-4 rounded-md px-4 text-[16px] font-semibold text-ds-signal transition hover:bg-[#E5E5E5]"
+                  className="acct-nav-item flex min-h-[48px] w-full items-center gap-4 px-4 text-[16px] font-semibold text-ds-signal transition-colors hover:bg-[rgba(217,43,20,0.08)]"
                 >
                   <LogOut className="h-[18px] w-[18px]" strokeWidth={1.7} />
                   Log out
                 </button>
               </div>
 
-              <div className="rounded-md border border-[#E5E5E5] bg-[#E5E5E5] p-6">
+              <div className="acct-beige p-6">
                 <p className="kv-display text-[22px]">Need a hand?</p>
                 <p className="mt-2 text-[15px] leading-6 text-[#6B6B6B]">
                   Sizing, returns or delivery — reach our team any time.

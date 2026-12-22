@@ -117,14 +117,14 @@ export function OverviewSection({ profile }: { profile: ProfileState }) {
             key={s.title}
             type="button"
             onClick={() => go(s.section)}
-            className="kv-inner group flex min-h-[44px] w-full min-w-0 flex-col p-4 text-left transition hover:border-[#0A0A0A] lg:p-6"
+            className="kv-inner acct-lift group flex min-h-[44px] w-full min-w-0 flex-col p-4 text-left lg:p-5"
           >
             <span className="flex items-center justify-between">
               <IconDisc icon={s.icon} size={40} />
-              <ArrowRight className="h-4 w-4 text-[#6B6B6B] transition group-hover:translate-x-0.5" aria-hidden />
+              <ArrowRight className="h-4 w-4 text-[#6B6B6B] transition-transform duration-200 group-hover:translate-x-1 group-hover:text-[#0A0A0A]" aria-hidden />
             </span>
             <span
-              className={`kv-display mt-4 text-[40px] tabular-nums lg:text-[48px] ${s.accent ? '!text-ds-signal' : ''}`}
+              className={`kv-display mt-3 text-[40px] tabular-nums lg:text-[44px] ${s.accent ? '!text-ds-signal' : ''}`}
             >
               {s.value}
             </span>
@@ -150,7 +150,7 @@ export function OverviewSection({ profile }: { profile: ProfileState }) {
           />
 
           {orders.length === 0 ? (
-            <div className="mt-6 flex flex-col items-center rounded-md bg-[#E5E5E5] px-6 py-8 text-center">
+            <div className="mt-6 flex flex-col items-center rounded-md bg-white px-6 py-8 text-center">
               <IconDisc icon={Package} size={56} />
               <p className="kv-h mt-4 text-[20px] font-bold text-[#0A0A0A]">No orders yet</p>
               <p className="mt-1 text-[16px] text-[#6B6B6B]">Your wardrobe journey starts here.</p>
@@ -159,7 +159,7 @@ export function OverviewSection({ profile }: { profile: ProfileState }) {
               </button>
             </div>
           ) : (
-            <ul className="mt-6 divide-y divide-[#E5E5E5] border-y border-[#E5E5E5]">
+            <ul className="mt-5 divide-y divide-[#E6DED2] border-y border-[#E6DED2]">
               {recent.map((order) => {
                 const detail = details[order.id];
                 const first = detail?.items?.[0];
@@ -169,9 +169,9 @@ export function OverviewSection({ profile }: { profile: ProfileState }) {
                     <button
                       type="button"
                       onClick={() => openOrder(order.id)}
-                      className="flex w-full min-h-[76px] items-center gap-4 py-4 text-left"
+                      className="acct-row group flex w-full min-h-[76px] items-center gap-4 py-3 text-left transition-colors sm:px-2"
                     >
-                      <Thumb src={first?.product_image} alt={first?.product_name} size={56} />
+                      <span className="acct-thumb shrink-0"><Thumb src={first?.product_image} alt={first?.product_name} size={56} /></span>
                       <span className="min-w-0 flex-1">
                         <span className="block truncate text-[16px] font-bold text-[#0A0A0A]">#{order.order_number}</span>
                         <span className="block truncate text-[15px] text-[#6B6B6B]">
@@ -184,7 +184,7 @@ export function OverviewSection({ profile }: { profile: ProfileState }) {
                         </span>
                         <OrderStatusChip status={order.status} />
                       </span>
-                      <ChevronRight className="hidden h-4 w-4 shrink-0 text-[#6B6B6B] sm:block" aria-hidden />
+                      <ChevronRight className="hidden h-4 w-4 shrink-0 text-[#6B6B6B] transition-transform duration-200 group-hover:translate-x-1 sm:block" aria-hidden />
                     </button>
                   </li>
                 );
@@ -206,20 +206,20 @@ export function OverviewSection({ profile }: { profile: ProfileState }) {
             }
           />
           {wishlist.length === 0 ? (
-            <div className="mt-6 flex flex-col items-center rounded-md bg-[#E5E5E5] px-6 py-8 text-center">
+            <div className="mt-6 flex flex-col items-center rounded-md bg-white px-6 py-8 text-center">
               <IconDisc icon={Heart} size={56} />
               <p className="kv-h mt-4 text-[20px] font-bold text-[#0A0A0A]">Nothing saved yet</p>
               <p className="mt-1 text-[16px] text-[#6B6B6B]">Save pieces you love and they will appear here.</p>
             </div>
           ) : (
-            <ul className="mt-6 grid grid-cols-3 gap-4">
-              {wishlist.slice(0, 3).map((item) => {
+            <ul className="acct-swipe mt-5" aria-label="Saved pieces, swipe for more">
+              {wishlist.slice(0, 8).map((item) => {
                 const image = item.primary_image?.trim() || item.image_url?.trim() || item.product_image?.trim() || null;
                 const name = item.product_name || item.name || 'Product';
                 return (
                   <li key={item.product_id} className="min-w-0">
-                    <button type="button" onClick={() => openProduct(item)} className="group block w-full text-left">
-                      <span className="flex aspect-[4/5] items-center justify-center overflow-hidden rounded-md border border-[#E5E5E5] bg-[#E5E5E5]">
+                    <button type="button" onClick={() => openProduct(item)} className="acct-zoom group block w-full text-left">
+                      <span className="flex aspect-[4/5] items-center justify-center overflow-hidden rounded-md border border-[#E6DED2] bg-white">
                         {image ? (
                           // eslint-disable-next-line @next/next/no-img-element
                           <img src={image} alt={name} referrerPolicy="no-referrer" className="h-full w-full object-cover" />
@@ -231,7 +231,7 @@ export function OverviewSection({ profile }: { profile: ProfileState }) {
                         {name}
                       </span>
                       {item.price !== undefined && item.price !== null && (
-                        <span className="mt-1 block text-[15px] tabular-nums text-[#6B6B6B]">{profile.money(item.price)}</span>
+                        <span className="mt-1 block text-[15px] font-semibold tabular-nums text-[#0A0A0A]">{profile.money(item.price)}</span>
                       )}
                     </button>
                   </li>
@@ -244,21 +244,21 @@ export function OverviewSection({ profile }: { profile: ProfileState }) {
 
       {/* ---------- offer + personal details ---------- */}
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)] lg:gap-8">
-        <section aria-label="Your offer" className="kv-inner flex min-w-0 overflow-hidden">
+        <section aria-label="Your offer" className="kv-inner flex min-w-0 flex-col overflow-hidden sm:flex-row">
           {coupon ? (
             <>
-              <div className="min-w-0 flex-1 p-6 sm:p-6">
+              <div className="min-w-0 flex-1 p-5 sm:p-6">
                 <p className="text-[16px] font-bold text-ds-signal">Your offer</p>
-                <p className="kv-display mt-1 text-[44px] leading-none sm:text-[52px]">{discountText} off</p>
+                <p className="kv-display mt-1 text-[40px] leading-none sm:text-[52px]">{discountText} off</p>
                 <p className="mt-4 text-[15px] leading-6 text-[#6B6B6B]">
                   {Number(coupon.min_order) > 0 && <>On orders above ₹{Number(coupon.min_order).toLocaleString('en-IN')}</>}
                   {Number(coupon.min_order) > 0 && coupon.expiry && ' · '}
                   {coupon.expiry && fmtDate(coupon.expiry, true) && <>Valid till {fmtDate(coupon.expiry, true)}</>}
                 </p>
               </div>
-              <div className="flex w-[132px] shrink-0 flex-col items-center justify-center gap-4 border-l-2 border-dashed border-[#6B6B6B] p-4 sm:w-[160px]">
-                <span className="break-all text-center text-[15px] font-bold tracking-[0.06em] text-[#0A0A0A]">{coupon.code}</span>
-                <button type="button" onClick={copyCode} className="kv-btn-primary kv-btn-sm !px-3">
+              <div className="flex w-full shrink-0 flex-row items-stretch gap-3 border-t-2 border-dashed border-[#C9BFB0] p-4 sm:w-[184px] sm:flex-col sm:justify-center sm:border-l-2 sm:border-t-0">
+                <span className="acct-code flex min-w-0 flex-1 items-center justify-center whitespace-nowrap px-3 py-2 sm:flex-none text-center text-[15px] font-bold tracking-[0.06em] text-[#0A0A0A]">{coupon.code}</span>
+                <button type="button" onClick={copyCode} aria-live="polite" className="kv-btn-primary acct-btn-ink kv-btn-sm shrink-0 !px-4">
                   {copied ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />}
                   {copied ? 'Copied' : 'Copy code'}
                 </button>
