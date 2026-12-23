@@ -63,6 +63,13 @@ export async function GET(req: NextRequest, { params }: { params: { path: string
       'Content-Type': upstream.headers.get('content-type') || 'application/json',
       // Only successful answers are kept; errors are never cached.
       'Cache-Control': upstream.ok ? CACHE_HEADER : 'no-store',
+      // Vercel's own CDN header: honoured by its edge even when Next.js rewrites Cache-Control.
+      ...(upstream.ok
+        ? {
+            'CDN-Cache-Control': 'public, s-maxage=60, stale-while-revalidate=86400',
+            'Vercel-CDN-Cache-Control': 'public, s-maxage=60, stale-while-revalidate=86400',
+          }
+        : {}),
     },
   });
 }
