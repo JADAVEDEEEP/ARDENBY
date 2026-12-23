@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { gsap } from 'gsap';
 import { useEffect, useId, useRef, useState } from 'react';
 
+import { useProductMemberPrice } from '@/components/membership/member-price-tag';
 import { cdnImage } from '@/lib/cdn-image';
 import { discountPercent, formatINR } from '@/lib/format';
 import type { SpotlightItem } from './SpotlightStage';
@@ -154,11 +155,15 @@ export default function ShopTheLook({ items, eyebrow }: { items: SpotlightItem[]
     };
   }, [active, calm]);
 
-  if (!n) return null;
-  const it = items[active];
-  const price = Number(it.product.price);
+  const it = items[active] ?? items[0];
+  const price = Number(it?.product.price ?? 0);
+  // Drops get the member discount too: the pill shows the member price, the actual price sits beside it struck through.
+  const memberInfo = useProductMemberPrice(it?.product.id ?? '', price);
+  if (!n || !it) return null;
+  const shown = memberInfo ? Math.round(memberInfo.memberPrice) : price;
   const mrp = Number(it.product.mrp);
-  const off = mrp > price ? discountPercent(mrp, price) : 0;
+  const was = memberInfo ? price : mrp > price ? mrp : 0;
+  const off = was > shown ? discountPercent(was, shown) : 0;
 
   return (
     <section
@@ -221,13 +226,12 @@ export default function ShopTheLook({ items, eyebrow }: { items: SpotlightItem[]
             {it.product.name}
           </Link>
           <div className={s.price}>
-            {/* Drops are members-only, so their price is the member price (the server gives drops no further discount). */}
             <span className={s.memberPill}>
-              Member Price <strong>{formatINR(price)}</strong>
+              Member Price <strong>{formatINR(shown)}</strong>
             </span>
             {off > 0 && (
               <>
-                <s className={s.mrp}>{formatINR(mrp)}</s>
+                <s className={s.mrp}>{formatINR(was)}</s>
                 <span className={s.off}>{off}% off</span>
               </>
             )}
