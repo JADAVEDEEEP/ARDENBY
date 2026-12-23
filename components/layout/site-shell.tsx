@@ -41,7 +41,7 @@ export function SiteShell({
 
         {!isProduct && <Footer />}
         {/* Same black as the footer, so the bottom nav never covers the payment icons and no light strip shows. */}
-        {showBottomNav && !isProduct && <div aria-hidden="true" className="h-14 bg-[#111111] lg:hidden" />}
+        {showBottomNav && !isProduct && <div aria-hidden="true" className="h-14 bg-[#0E0E0E] lg:hidden" />}
         {showBottomNav && <MobileBottomNav pathname={pathname} />}
       </div>
     </>

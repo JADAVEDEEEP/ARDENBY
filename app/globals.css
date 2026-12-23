@@ -1480,3 +1480,17 @@ a:hover > .kv-nav-link::after, a:focus-visible > .kv-nav-link::after {
   .kv-acct .acct-swipe { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; overflow: visible; }
   .kv-acct .acct-swipe > li:nth-child(n + 4) { display: none; }
 }
+
+/* Footer (2026-12-23): near-black #0E0E0E, red #D5001C used only as accent (button, stars, icons, underline, full stop).
+   Hovers: links go white, connect cells fill dark red #A30016. */
+.kv-footer { background: #0E0E0E !important; color: #FFFFFF; }
+.kv-footer .kv-footer-link, .kv-footer ul a, .kv-footer nav a { color: rgba(255, 255, 255, 0.62) !important; }
+.kv-footer .kv-footer-link:hover, .kv-footer ul a:hover, .kv-footer nav a:hover { color: #FFFFFF !important; }
+.kv-footer .kv-nav-link::after { background: #D5001C; }
+.kv-footer .kv-footer-cell { color: #FFFFFF; }
+.kv-footer .kv-footer-cell svg { color: #D5001C; }
+.kv-footer .kv-footer-cell:hover { background: #A30016 !important; color: #FFFFFF !important; }
+.kv-footer .kv-footer-cell:hover svg { color: #FFFFFF; }
+.kv-footer .kv-footer-cta::before { background: #A30016 !important; }
+.kv-footer .kv-footer-cta:hover { border-color: #A30016 !important; }
+.kv-footer-outline { -webkit-text-stroke-color: rgba(255, 255, 255, 0.55); }

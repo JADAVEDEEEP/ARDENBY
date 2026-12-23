@@ -8,7 +8,6 @@ import { Spotlight } from '@/components/home/Spotlight';
 import { HeroCarousel } from '@/components/home/HeroCarousel';
 import { MobileHome } from '@/components/home/MobileHome';
 import { MembershipBanner } from '@/components/home/MembershipBanner';
-import { Newsletter } from '@/components/home/Newsletter';
 import { ProductRail } from '@/components/home/ProductRail';
 import { USPStrip } from '@/components/home/USPStrip';
 import { useHomeProducts } from '@/hooks/use-home-products';
@@ -50,7 +49,6 @@ export default function HomePage() {
         <CollectionGrid products={products} />
         <ExploreCategory products={products} loading={loading} error={error} onRetry={retry} />
         <MembershipBanner />
-        <Newsletter />
       </div>
     </>
   );
