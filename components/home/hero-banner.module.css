@@ -47,7 +47,7 @@
 
 /* ---------- Words ---------- */
 .badge {
-  margin-bottom: 14px; padding: 6px 10px; background: var(--btn); color: var(--btn-ink);
+  margin-bottom: 12px; padding: 6px 10px; background: var(--btn); color: var(--btn-ink);
   font-size: 12px; font-weight: 700; line-height: 1; letter-spacing: 0.08em; text-transform: uppercase;
 }
 .copy { position: absolute; z-index: 1; display: flex; flex-direction: column; align-items: flex-start; }
@@ -89,23 +89,29 @@ a.button:active { transform: scale(0.97); }
 .arrow:focus-visible { outline: 2px solid currentColor; outline-offset: -4px; }
 @media (min-width: 640px) { .arrow { display: flex; } }
 
-/* ---------- Dots: on the page's white, under the banner ---------- */
-.indicators { display: flex; align-items: center; justify-content: center; height: 40px; }
-.indicator { display: flex; align-items: center; justify-content: center; height: 100%; padding: 0 7px; }
-.dot { display: block; width: 10px; height: 10px; border-radius: 9999px !important; background: #d9d9d9; transition: background-color 200ms ease; }
-.indicator:hover .dot { background: #b3b3b3; }
+/* ---------- Dots: inside the banner, bottom centre ---------- */
+.indicators {
+  position: absolute; z-index: 3; left: 50%; bottom: 10px; transform: translateX(-50%);
+  display: flex; align-items: center; justify-content: center; height: 28px;
+}
+.indicator { display: flex; align-items: center; justify-content: center; height: 100%; padding: 0 6px; }
+.dot {
+  display: block; width: 9px; height: 9px; border-radius: 9999px !important; background: rgb(255 255 255 / 0.55);
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.35); transition: background-color 200ms ease;
+}
+.indicator:hover .dot { background: rgb(255 255 255 / 0.85); }
 .indicator[aria-current] .dot { background: var(--ds-signal); }
-.indicator:focus-visible { outline: 2px solid #0a0a0a; outline-offset: -4px; }
+.indicator:focus-visible { outline: 2px solid #fff; outline-offset: -4px; }
 
 /* ---------- Phones: photo on top, words on the photo's own backdrop colour ---------- */
 /* Height follows the screen, so the Best Sellers photos below stay above the bottom nav. */
 .card { position: relative; width: 100%; height: clamp(330px, calc(100svh - 460px), calc((100vw - 40px) * 1.27)); }
-.card .copy { inset: auto 18px 18px; --title: min(9vw, 50px); --lead: min(4.4vw, 22px); }
+.card .copy { inset: auto 18px 44px; --title: min(9vw, 50px); --lead: min(4.4vw, 22px); }
 .card .frame { inset: 0 0 auto; aspect-ratio: 1; }
 .card .scrim { background: linear-gradient(to bottom, rgb(var(--bg) / 0) 34%, rgb(var(--bg) / 0.8) 55%, rgb(var(--bg) / 0.94) 66%, rgb(var(--bg)) 76%); }
-.card .badge { margin-bottom: 10px; padding: 5px 8px; font-size: 11px; }
+.card .badge { margin-bottom: 8px; padding: 5px 8px; font-size: 11px; }
 .card .subtitle { margin-top: 8px; font-size: min(3.1vw, 15px); text-transform: uppercase; }
-.card .button { margin-top: 14px; height: 44px; padding: 0 20px; font-size: 14px; }
+.card .button { margin-top: 12px; height: 44px; padding: 0 20px; font-size: 14px; }
 
 /* ---------- 640px and up: the wide photo, words beside the models ---------- */
 @media (min-width: 640px) {
@@ -114,9 +120,10 @@ a.button:active { transform: scale(0.97); }
   .card .copy { inset: 0 auto 0 72px; justify-content: center; --title: 5.2vw; --lead: 2.3vw; }
   .card .right .copy { left: 56%; }
   .card .right .main { font-size: 4.4vw; }
-  .card .subtitle { max-width: 20em; margin-top: 14px; font-size: clamp(12px, 1.6vw, 16px); }
+  .card .subtitle { max-width: 20em; margin-top: 10px; font-size: clamp(12px, 1.6vw, 16px); }
   .card .varsity .subtitle { max-width: 15em; }
-  .card .button { margin-top: 18px; }
+  .card .button { margin-top: 16px; }
+  .card .indicators { bottom: 8px; }
 
   .card .scrim, .hero .scrim {
     background:
@@ -129,18 +136,16 @@ a.button:active { transform: scale(0.97); }
 }
 
 /* ---------- Desktop: fills the screen under the bar and header (--kv-top, measured in HeroCarousel) ---------- */
-.hero { position: relative; width: 100%; height: calc(100svh - var(--kv-top)); min-height: 420px; max-height: calc(50vw + 40px); overflow: hidden; }
-/* The last 40px are the white strip with the dots. */
-.hero .slide { bottom: 40px; }
-.hero .arrow { top: calc(50% - 20px); }
-.hero .indicators { position: absolute; inset: auto 0 0; }
+.hero { position: relative; width: 100%; height: calc(100svh - var(--kv-top)); min-height: 420px; max-height: 50vw; overflow: hidden; }
+.hero .indicators { bottom: clamp(12px, 2.6svh, 24px); }
 .hero .copy { inset: 0 auto 0 clamp(72px, 7vw, 136px); justify-content: center; --title: min(5.6vw, 14svh, 112px); --lead: min(2.25vw, 5.6svh, 44px); }
 .hero .right .copy { left: 55%; }
 .hero .right .main { font-size: calc(var(--title) * 0.84); }
-.hero .subtitle { margin-top: clamp(20px, 5svh, 48px); font-size: clamp(15px, 1.6vw, 30px); text-transform: uppercase; }
+.hero .badge { margin-bottom: clamp(12px, 1.8svh, 16px); }
+.hero .subtitle { margin-top: clamp(12px, 2.4svh, 22px); font-size: clamp(15px, 1.6vw, 30px); text-transform: uppercase; }
 .hero .varsity .subtitle { max-width: 15em; }
 .hero .button {
-  margin-top: clamp(18px, 3.4svh, 34px); min-height: clamp(48px, 3.8vw, 58px); padding: 0 clamp(24px, 2.2vw, 36px);
+  margin-top: clamp(20px, 3.2svh, 30px); min-height: clamp(48px, 3.8vw, 58px); padding: 0 clamp(24px, 2.2vw, 36px);
   font-size: clamp(14px, 1.05vw, 16px);
 }
 .hero .prev { left: clamp(10px, 1.4vw, 28px); }

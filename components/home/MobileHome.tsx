@@ -156,8 +156,8 @@ function HeroCard() {
         {count > 1 && (
           <HeroArrows onPrev={() => goTo((active + count - 1) % count)} onNext={() => goTo((active + 1) % count)} />
         )}
+        {count > 1 && <HeroIndicators banners={slides} current={active} onSelect={goTo} />}
       </div>
-      {count > 1 && <HeroIndicators banners={slides} current={active} onSelect={goTo} />}
     </div>
   );
 }

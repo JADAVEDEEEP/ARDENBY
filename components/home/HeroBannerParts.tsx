@@ -74,7 +74,7 @@ export function HeroArrows({ onPrev, onNext }: { onPrev: () => void; onNext: () 
 
 type IndicatorProps = { banners: HeroBanner[]; current: number; onSelect: (index: number) => void };
 
-/** Round dots on the white strip under the banner. */
+/** Round dots inside the banner, bottom centre. */
 export function HeroIndicators({ banners, current, onSelect }: IndicatorProps) {
   return (
     <div className={styles.indicators} role="group" aria-label="Choose banner">

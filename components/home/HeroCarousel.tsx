@@ -138,7 +138,7 @@ export function HeroCarousel() {
     return (
       <section aria-label="Featured collection" className={cn(styles.hero, 'bg-white')}>
         <h1 className="sr-only">KOVENIK: art you can wear</h1>
-        <div className="absolute inset-x-0 bottom-10 top-0 animate-pulse bg-[#1b1f24] motion-reduce:animate-none" role="status" aria-label="Loading banners">
+        <div className="absolute inset-0 animate-pulse bg-[#1b1f24] motion-reduce:animate-none" role="status" aria-label="Loading banners">
           <span className="sr-only">Loading banners</span>
         </div>
       </section>
