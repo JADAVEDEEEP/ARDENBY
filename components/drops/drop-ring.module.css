@@ -1,0 +1,339 @@
+/* Members-only Featured Drops ring. Brand colours only (ink, white, greys, signal red).
+   Per-frame changes are transform and opacity only (set from DropRing.tsx). */
+
+.ringWrap {
+  position: relative;
+  width: 100%;
+}
+
+.viewport {
+  position: relative;
+  width: 100%;
+  perspective-origin: 50% 38%;
+  touch-action: pan-y; /* vertical page scroll keeps working; horizontal drags turn the ring */
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: grab;
+  outline: none;
+  overflow: hidden;
+}
+.viewport:active {
+  cursor: grabbing;
+}
+.viewport:focus-visible {
+  box-shadow: inset 0 0 0 2px var(--ds-signal);
+  border-radius: 4px;
+}
+
+/* Soft studio floor under the ring, like a seamless backdrop. */
+.floor {
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  bottom: 96px;
+  height: 70px;
+  background: radial-gradient(50% 50% at 50% 50%, rgba(15, 15, 16, 0.16), rgba(15, 15, 16, 0) 70%);
+  pointer-events: none;
+}
+
+.stage {
+  position: absolute;
+  inset: 24px 0 0;
+  transform-style: preserve-3d;
+  /* The stage is a plane at z = 0: it must not catch clicks meant for the cards behind it. */
+  pointer-events: none;
+}
+
+.slot {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform-origin: 50% 50%;
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+  pointer-events: auto;
+}
+
+.card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 6px;
+  background: #ffffff;
+  box-shadow: 0 14px 30px -18px rgba(15, 15, 16, 0.45);
+}
+.cardFront {
+  box-shadow: 0 26px 46px -22px rgba(15, 15, 16, 0.55), 0 0 0 1px rgba(15, 15, 16, 0.06);
+}
+.slot:not(.slotFront) .card {
+  cursor: pointer;
+}
+.slotFront .card {
+  cursor: pointer;
+}
+
+.media {
+  position: relative;
+  aspect-ratio: 3 / 4;
+  background: var(--ds-concrete);
+}
+.img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+.noImage {
+  display: flex;
+  height: 100%;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--ds-font-display);
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  color: var(--ds-stone);
+}
+
+/* Dims the cards further back (opacity driven by --dim from the animation loop). */
+.shade {
+  position: absolute;
+  inset: 0;
+  background: #0f0f10;
+  opacity: var(--dim, 0);
+  pointer-events: none;
+}
+
+.caption {
+  margin-top: 14px;
+  text-align: center;
+  pointer-events: none;
+}
+.slotFront .caption {
+  pointer-events: auto;
+}
+
+.dropTitle {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ds-signal);
+}
+.name {
+  margin-top: 4px;
+  font-family: var(--ds-font-display);
+  font-weight: 800;
+  font-stretch: var(--ds-stretch-display);
+  text-transform: uppercase;
+  font-size: 20px;
+  line-height: 1.05;
+  color: var(--ds-ink);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.price {
+  margin-top: 4px;
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--ds-ink);
+  font-variant-numeric: tabular-nums;
+}
+.mrp {
+  font-weight: 500;
+  color: var(--ds-stone);
+}
+.view {
+  margin-top: 10px;
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  padding: 0 28px;
+  border-radius: 4px;
+  background: var(--ds-ink);
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  transition: background-color 0.2s var(--ds-ease), transform 0.2s var(--ds-ease);
+}
+.view:hover {
+  background: var(--ds-signal);
+}
+.view:active {
+  transform: scale(0.97);
+}
+.view:focus-visible {
+  outline: 2px solid var(--ds-signal);
+  outline-offset: 3px;
+}
+
+.controls {
+  margin-top: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+}
+.arrow {
+  display: inline-flex;
+  width: 44px;
+  height: 44px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  border: 1px solid var(--ds-line);
+  background: #ffffff;
+  color: var(--ds-ink);
+  transition: border-color 0.2s var(--ds-ease), transform 0.2s var(--ds-ease);
+}
+.arrow:hover {
+  border-color: var(--ds-ink);
+}
+.arrow:active {
+  transform: scale(0.94);
+}
+.arrow:focus-visible {
+  outline: 2px solid var(--ds-signal);
+  outline-offset: 2px;
+}
+.counter {
+  min-width: 72px;
+  text-align: center;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--ds-ink);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------------------------------------------------------------- fewer than 4 */
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 28px;
+  padding: 8px 0;
+}
+.rowItem {
+  width: min(300px, 78vw);
+}
+.rowItem .caption {
+  pointer-events: auto;
+}
+.rowLink {
+  display: block;
+  border-radius: 6px;
+  transition: transform 0.3s var(--ds-ease);
+}
+.rowLink:hover {
+  transform: translateY(-4px);
+}
+.rowLink:focus-visible {
+  outline: 2px solid var(--ds-signal);
+  outline-offset: 3px;
+}
+
+/* ---------------------------------------------------------------- loading / empty */
+.skeleton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  height: 420px;
+}
+.skelCard {
+  width: 150px;
+  aspect-ratio: 3 / 4;
+  border-radius: 6px;
+  background: var(--ds-concrete);
+  opacity: 0.6;
+  animation: pulse 1.4s ease-in-out infinite;
+}
+.skelFront {
+  width: 210px;
+  opacity: 1;
+}
+@keyframes pulse {
+  50% {
+    opacity: 0.35;
+  }
+}
+
+.empty {
+  margin: 0 auto;
+  max-width: 420px;
+  padding: 56px 16px;
+  text-align: center;
+}
+.emptyTitle {
+  font-family: var(--ds-font-display);
+  font-weight: 800;
+  font-stretch: var(--ds-stretch-display);
+  text-transform: uppercase;
+  font-size: 28px;
+  color: var(--ds-ink);
+}
+.emptyBody {
+  margin-top: 8px;
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--ds-stone);
+}
+.emptyLink {
+  margin-top: 20px;
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  padding: 0 24px;
+  border: 1px solid var(--ds-ink);
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ds-ink);
+}
+.emptyLink:hover {
+  background: var(--ds-ink);
+  color: #ffffff;
+}
+
+@media (max-width: 639px) {
+  .name {
+    font-size: 16px;
+  }
+  .caption {
+    margin-top: 10px;
+  }
+  .view {
+    min-height: 40px;
+    padding: 0 20px;
+  }
+  .skeleton {
+    height: 320px;
+  }
+  .skelCard {
+    width: 90px;
+  }
+  .skelFront {
+    width: 140px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skelCard {
+    animation: none;
+  }
+  .rowLink,
+  .view,
+  .arrow {
+    transition: none;
+  }
+}

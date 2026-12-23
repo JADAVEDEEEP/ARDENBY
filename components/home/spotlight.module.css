@@ -1,0 +1,240 @@
+/* Spotlight: pinned scroll scene. Red, white, grey and black only. Loaded with its own chunk. */
+
+.root {
+  --fd-red: #d5001c;
+  --fd-grey: #e6e6e8;
+  --fd-top: 0px;
+  --fd-bottom: calc(56px + env(safe-area-inset-bottom)); /* phone/tablet bottom nav */
+  /* Card width: fits the pinned screen's height and the screen width. 3:4 photo inside a white frame. */
+  --fd-card-w: min(calc((100svh - var(--fd-top) - var(--fd-bottom)) * 0.62), 84vw, 560px);
+  --fd-y: 41%; /* where the card and the box sit, from the top of the pinned screen */
+  --fd-img-h: calc((100svh - var(--fd-top) - var(--fd-bottom)) * 0.6); /* tallest the cut-out may be */
+  position: relative;
+  height: 300vh;
+  height: 300svh;
+  background: var(--fd-grey);
+}
+@media (min-width: 1024px) {
+  .root { --fd-bottom: 0px; }
+}
+@media (min-width: 1200px) {
+  .root { --fd-card-w: min(calc((100svh - var(--fd-top)) * 0.72), 600px); --fd-y: 50%; --fd-img-h: calc((100svh - var(--fd-top)) * 0.86); }
+}
+
+.stage {
+  position: sticky;
+  top: var(--fd-top);
+  height: calc(100svh - var(--fd-top) - var(--fd-bottom));
+  overflow: hidden;
+  background: var(--fd-grey);
+  color: #0a0a0a;
+}
+
+/* Big grey word behind the card. Oswald is already loaded site-wide for the hero. */
+.big {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-family: var(--font-hero), Impact, 'Arial Narrow', sans-serif;
+  font-weight: 700;
+  font-size: 25vw;
+  line-height: 1;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  color: #cfcfd3;
+  text-shadow: 0 0.03em 0.05em #9a9aa0;
+  opacity: 0;
+  will-change: transform, opacity;
+  user-select: none;
+}
+
+.floor {
+  position: absolute;
+  left: 50%;
+  top: calc(var(--fd-y) + var(--fd-img-h) / 2 - 2.5svh);
+  width: calc(var(--fd-card-w) * 1.2);
+  height: 5svh;
+  margin-left: calc(var(--fd-card-w) * -0.6);
+  background: radial-gradient(closest-side, rgb(0 0 0 / 0.35), rgb(0 0 0 / 0));
+  opacity: 0;
+}
+
+/* The card. Translate/scale/rotate come from the scroll script. */
+.card {
+  position: absolute;
+  left: 50%;
+  top: var(--fd-y);
+  width: var(--fd-card-w);
+  perspective: 1400px;
+  transform: translate3d(-50%, -50%, 0) scale(0.36);
+  will-change: transform;
+}
+.turn {
+  position: relative;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+/* No frame: the photo is a transparent cut-out, shown whole on the grey stage. */
+.face {
+  position: relative;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.face img {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  /* Tall full-body cut-outs: fit the pinned screen's height, whole figure visible. */
+  max-height: var(--fd-img-h);
+  margin-inline: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 24px 28px rgb(0 0 0 / 0.28));
+}
+.back {
+  position: absolute;
+  inset: 0;
+  transform: rotateY(180deg);
+}
+.shine {
+  display: none; /* a light band would show as a box around a cut-out */
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(105deg, rgb(255 255 255 / 0) 30%, rgb(255 255 255 / 0.5) 50%, rgb(255 255 255 / 0) 70%);
+  mix-blend-mode: soft-light;
+  opacity: 0;
+}
+
+/* The black box: two halves that meet in the middle, each showing half the logo. */
+.half {
+  position: absolute;
+  left: 50%;
+  width: min(80vw, 620px);
+  height: min(22svh, 180px);
+  margin-left: calc(min(80vw, 620px) / -2);
+  overflow: hidden;
+  background: #000;
+  will-change: transform;
+}
+.half img {
+  position: absolute;
+  left: 50%;
+  width: 88%;
+  height: auto;
+  transform: translateX(-50%);
+  max-width: none;
+  user-select: none;
+}
+/* Box centre sits on the card centre. Lid = top half, base = bottom half. */
+.lid { bottom: calc(100% - var(--fd-y)); border-bottom: 1px solid #333; }
+.base { top: var(--fd-y); }
+/* The logo is centred on the seam, so each half shows its own half of it. */
+.lid img { bottom: 0; transform: translate(-50%, 50%); }
+.base img { top: 0; transform: translate(-50%, -50%); }
+
+/* Product details. Phones/tablets: centred at the bottom. Wide screens: left side. */
+.info {
+  position: absolute;
+  left: 50%;
+  bottom: 16px;
+  width: min(92vw, 520px);
+  margin-left: calc(min(92vw, 520px) / -2);
+  text-align: center;
+  opacity: 0;
+  visibility: hidden;
+  z-index: 2;
+}
+.eyebrow {
+  margin: 0 0 6px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--fd-red);
+}
+.name {
+  margin: 0;
+  font-family: var(--font-hero), Impact, 'Arial Narrow', sans-serif;
+  font-weight: 700;
+  font-size: clamp(22px, 5.6vw, 30px);
+  line-height: 1;
+  text-transform: uppercase;
+  color: #0a0a0a;
+}
+.price {
+  display: flex;
+  justify-content: center;
+  align-items: baseline;
+  gap: 10px;
+  margin: 8px 0 12px;
+  font-size: 18px;
+  font-weight: 700;
+}
+.mrp { font-size: 15px; font-weight: 400; color: #555; }
+.cta { min-height: 44px; padding-inline: 28px; }
+
+@media (min-width: 1200px) {
+  .info {
+    left: clamp(16px, 3vw, 48px);
+    bottom: 64px;
+    width: 340px;
+    margin-left: 0;
+    text-align: left;
+  }
+  .name { font-size: clamp(44px, 4.2vw, 72px); }
+  .price { justify-content: flex-start; font-size: 20px; }
+}
+
+.hint {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(var(--fd-y) + min(22svh, 180px) + 20px);
+  text-align: center;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #3c3c40;
+}
+
+.track {
+  position: absolute;
+  right: clamp(16px, 3vw, 48px);
+  top: 20px;
+  width: 120px;
+  height: 3px;
+  background: rgb(0 0 0 / 0.12);
+}
+.track b {
+  display: block;
+  height: 100%;
+  background: var(--fd-red);
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+}
+
+/* Reduced motion: no pin, no box, nothing moves. Card above the details. */
+.calm { height: auto; }
+.calm .stage {
+  position: relative;
+  top: 0;
+  height: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  padding: 64px 16px;
+}
+.calm .big { opacity: 1; font-size: 26vw; }
+.calm .card,
+.calm .info { position: relative; left: auto; top: auto; bottom: auto; margin: 0; transform: none; opacity: 1; visibility: visible; }
+.calm .info { text-align: center; }
+.calm .price { justify-content: center; }
+.calm .half,
+.calm .floor,
+.calm .hint,
+.calm .track,
+.calm .shine { display: none; }

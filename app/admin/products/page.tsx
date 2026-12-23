@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { apiUrl } from "@/lib/api-url";
+import { FeaturedDropsPanel } from "./featured-drops-panel";
 import {
   Plus,
   Pencil,
@@ -28,6 +29,7 @@ import {
   Tag,
   Layers3,
   MoreVertical,
+  Crown,
   ArrowLeft,
   ArrowRight,
   UploadCloud,
@@ -138,6 +140,11 @@ export default function AdminProductsPage() {
   const [modal, setModal] = useState(false);
 
   const [toasts, setToasts] = useState<Toast[]>([]);
+
+  // "Products" (the normal shop catalogue) or "Featured Drops" (members-only, own form + API).
+  const [view, setView] = useState<"products" | "drops">("products");
+  const [dropCreate, setDropCreate] = useState(false);
+  const [dropCount, setDropCount] = useState<number | null>(null);
 
   const token =
     typeof window !== "undefined"
@@ -991,15 +998,67 @@ export default function AdminProductsPage() {
           </p>
         </div>
 
-        <button
-          type="button"
-          onClick={openAdd}
-          className={`flex h-11 w-full items-center justify-center gap-2 rounded-lg px-5 text-[15px] font-semibold outline-none transition active:scale-[.98] focus-visible:ring-2 focus-visible:ring-[#4338CA] sm:w-auto ${primaryBtn}`}
-        >
-          <Plus className="h-4 w-4" />
-          Add Product
-        </button>
+        <div className="flex w-full flex-col gap-2 sm:w-auto sm:flex-row">
+          <button
+            type="button"
+            onClick={() => {
+              setView("products");
+              openAdd();
+            }}
+            className={`flex h-11 w-full items-center justify-center gap-2 rounded-lg px-5 text-[15px] font-semibold outline-none transition active:scale-[.98] focus-visible:ring-2 focus-visible:ring-[#4338CA] sm:w-auto ${primaryBtn}`}
+          >
+            <Plus className="h-4 w-4" />
+            Add Product
+          </button>
+          <button
+            type="button"
+            onClick={() => {
+              setView("drops");
+              setDropCreate(true);
+            }}
+            className="flex h-11 w-full items-center justify-center gap-2 rounded-lg bg-[#11162B] px-5 text-[15px] font-semibold text-white outline-none transition hover:bg-black active:scale-[.98] focus-visible:ring-2 focus-visible:ring-[#4338CA] sm:w-auto"
+          >
+            <Crown className="h-4 w-4" />
+            Add Featured Drop
+          </button>
+        </div>
       </div>
+
+      {/* PRODUCTS / FEATURED DROPS TABS */}
+      <div role="tablist" aria-label="Catalogue" className="mt-5 flex gap-1 border-b border-[#E3E5EE]">
+        {([
+          ["products", "Products", null],
+          ["drops", "Featured Drops", dropCount],
+        ] as const).map(([key, text, count]) => (
+          <button
+            key={key}
+            type="button"
+            role="tab"
+            aria-selected={view === key}
+            onClick={() => setView(key)}
+            className={`-mb-px flex h-11 items-center gap-2 border-b-2 px-4 text-[15px] font-semibold transition ${
+              view === key ? "border-[#4338CA] text-[#11162B]" : "border-transparent text-[#5A6075] hover:text-[#11162B]"
+            }`}
+          >
+            {key === "drops" && <Crown className="h-4 w-4" aria-hidden="true" />}
+            {text}
+            {count !== null && (
+              <span className="rounded-full bg-[#F5F6FA] px-2 py-0.5 text-[12px] tabular-nums text-[#5A6075]">{count}</span>
+            )}
+          </button>
+        ))}
+      </div>
+
+      {view === "drops" && (
+        <FeaturedDropsPanel
+          openCreate={dropCreate}
+          onCreateHandled={() => setDropCreate(false)}
+          onToast={pushToast}
+          onCount={setDropCount}
+        />
+      )}
+
+      <div hidden={view !== "products"}>
 
       {/* STAT CARDS */}
       <section className="mt-5 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
@@ -1794,6 +1853,8 @@ export default function AdminProductsPage() {
           </aside>
         </>
       )}
+
+      </div>
 
       {/* ADD / EDIT MODAL */}
       {modal && (

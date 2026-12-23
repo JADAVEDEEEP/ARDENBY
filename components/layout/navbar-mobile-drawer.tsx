@@ -14,6 +14,7 @@ import { inCategory } from '@/components/shop/shop-filters';
 import { useCategories } from '@/hooks/use-categories';
 import type { StoreCategory } from '@/hooks/use-categories';
 import { useHomeProducts } from '@/hooks/use-home-products';
+import { useIsMember } from '@/hooks/use-is-member';
 import { prioritizeNewCollection } from '@/lib/new-collection';
 import { cn } from '@/lib/utils';
 
@@ -129,6 +130,7 @@ export function NavbarMobileDrawer({
   const [page, setPage] = useState(0);
   const [pages, setPages] = useState(1);
   const { products } = useHomeProducts();
+  const isMember = useIsMember();
   // The Plus Size tab appears once a Plus Size product exists.
   const plusSize = useMemo(() => inCategory(products, 'plus-size').length > 0, [products]);
   const tabs = useMemo(() => TABS.filter((t) => t.key !== 'plus' || plusSize), [plusSize]);
@@ -445,6 +447,15 @@ export function NavbarMobileDrawer({
                 Sale
               </Link>
             </h3>
+
+            {/* Members-only Featured Drops (active members only; the API refuses everyone else) */}
+            {isMember && (
+              <h3 className="border-b border-kv-line">
+                <Link href="/drops" onClick={close} className="flex min-h-[56px] items-center px-6 text-[20px] font-bold text-kv-ink">
+                  Members&apos; Drops
+                </Link>
+              </h3>
+            )}
 
             {/* g) quick links */}
             <ul className="mt-2">

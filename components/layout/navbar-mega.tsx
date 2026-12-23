@@ -18,6 +18,7 @@ import type { Product } from '@/types';
 
 import { CATEGORY_LINKS, COLLECTION_LINKS } from './navbar-links';
 import { topNavItems } from './navbar-data';
+import { useIsMember } from '@/hooks/use-is-member';
 
 type PanelKey = 'new' | 'best' | 'collections';
 type NavLink = { label: string; href: string; key: string };
@@ -300,6 +301,7 @@ export function NavbarMega({ links, isActive, collectionsActive }: NavbarMegaPro
   const navRef = useRef<HTMLElement>(null);
   const timer = useRef<number | null>(null);
   const { products, loading } = useHomeProducts();
+  const isMember = useIsMember();
 
   const cancelClose = () => {
     if (timer.current !== null) window.clearTimeout(timer.current);
@@ -432,6 +434,15 @@ export function NavbarMega({ links, isActive, collectionsActive }: NavbarMegaPro
             </li>
           );
         })}
+        {/* Members-only Featured Drops: shown to active members only (the API refuses everyone else). */}
+        {isMember && (
+          <li className="h-full" onMouseEnter={close} onFocus={close}>
+            <Link href="/drops" onClick={close} className={cn(TRIGGER, '!text-ds-signal')}>
+              Drops
+              {underline(false)}
+            </Link>
+          </li>
+        )}
       </ul>
 
       {(Object.keys(PANELS) as PanelKey[]).map((key) => {
