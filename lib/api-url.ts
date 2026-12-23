@@ -24,3 +24,21 @@ export function apiUrl(path: string) {
 
   return `${API_URL}${normalizedPath}`;
 }
+
+/**
+ * Public, no-login catalogue GETs (products, categories, banners, membership plans/preview prices).
+ * On the live site these go through the site's own CDN cache (/api/cdn/..., see app/api/cdn) so they
+ * answer from near the shopper instead of the far-away backend. Locally they hit the backend as before.
+ */
+export function catalogUrl(path: string) {
+  const normalizedPath = path.startsWith('/') ? path : `/${path}`;
+  const useCdn =
+    !isLocalBrowser &&
+    process.env.NODE_ENV === 'production' &&
+    process.env.NEXT_PUBLIC_DISABLE_CDN_CACHE !== '1' &&
+    normalizedPath.startsWith('/api/');
+  // Server-side calls need an absolute URL, so the CDN path is for the browser only.
+  return useCdn && typeof window !== 'undefined'
+    ? `/api/cdn/${normalizedPath.slice('/api/'.length)}`
+    : apiUrl(normalizedPath);
+}

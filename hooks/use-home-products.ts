@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useState } from 'react';
 
-import { apiUrl } from '@/lib/api-url';
+import { catalogUrl } from '@/lib/api-url';
 import { products as staticProducts } from '@/lib/data';
 import {
   normalizeApiProduct,
@@ -45,7 +45,7 @@ function fetchLiveProducts(): Promise<Product[]> {
   if (cached && Date.now() - cached.at < CACHE_MS) return cached.promise;
 
   const promise = (async () => {
-    const response = await fetch(apiUrl('/api/products?page=1&limit=100'));
+    const response = await fetch(catalogUrl('/api/products?page=1&limit=100'));
 
     if (!response.ok) {
       throw new Error(`Products API failed with status ${response.status}`);

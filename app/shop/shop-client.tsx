@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 
-import { apiUrl } from '@/lib/api-url';
+import { catalogUrl } from '@/lib/api-url';
 import { formatINR } from '@/lib/format';
 import { getStockQty } from '@/lib/featured-drop';
 import { FilterSidebar } from '@/components/shop/FilterSidebar';
@@ -154,7 +154,7 @@ export function ShopClient() {
 
     async function loadCategories() {
       try {
-        const response = await fetch(apiUrl('/api/categories'), {
+        const response = await fetch(catalogUrl('/api/categories'), {
           signal: controller.signal,
         });
         if (!response.ok) {
@@ -193,7 +193,7 @@ export function ShopClient() {
       setIsLoading(true);
       try {
         const params = new URLSearchParams({ page: '1', limit: '1000' });
-        const response = await fetch(apiUrl(`/api/products?${params.toString()}`));
+        const response = await fetch(catalogUrl(`/api/products?${params.toString()}`));
         if (!response.ok) throw new Error('Failed to load products');
 
         const data = await response.json();
@@ -381,7 +381,7 @@ export function ShopClient() {
       otherwise returns null when the product isn't on the server. */
   const fetchFresh = async (p: any, strict = false): Promise<any | null> => {
     try {
-      const res = await fetch(apiUrl(`/api/products/${encodeURIComponent(p.slug)}`), { cache: 'no-store' });
+      const res = await fetch(catalogUrl(`/api/products/${encodeURIComponent(p.slug)}`), { cache: 'no-store' });
       if (!res.ok) {
         const err: any = new Error(`HTTP ${res.status}`);
         err.status = res.status;

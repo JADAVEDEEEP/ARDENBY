@@ -1,4 +1,4 @@
-import { apiUrl } from '@/lib/api-url';
+import { catalogUrl } from '@/lib/api-url';
 
 /** A banner exactly as the public API returns it (live banners only). */
 export interface PublicBanner {
@@ -54,7 +54,7 @@ export function fetchPublicBanners(signal?: AbortSignal): Promise<PublicBanner[]
 }
 
 async function loadPublicBanners(): Promise<PublicBanner[]> {
-  const response = await fetch(apiUrl('/api/banners'));
+  const response = await fetch(catalogUrl('/api/banners'));
   if (!response.ok) throw new Error(`Banners API failed with status ${response.status}`);
 
   const data: unknown = await response.json();

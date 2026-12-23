@@ -7,7 +7,7 @@ import { toast } from 'sonner';
 import { useWishlistStore } from '@/store/wishlist-store';
 import { useCartStore } from '@/store/cart-store';
 import { CustomerAuthGate } from '@/components/auth/customer-auth-gate';
-import { apiUrl } from '@/lib/api-url';
+import { catalogUrl } from '@/lib/api-url';
 import { normalizeApiProduct } from '@/lib/home-products';
 import type { ApiProduct } from '@/lib/home-products';
 
@@ -100,7 +100,7 @@ function WishlistPageView() {
       if (!item.slug || requested.current.has(item.productId)) return;
       requested.current.add(item.productId);
 
-      fetch(apiUrl(`/api/products/${encodeURIComponent(item.slug)}`), { cache: 'no-store' })
+      fetch(catalogUrl(`/api/products/${encodeURIComponent(item.slug)}`), { cache: 'no-store' })
         .then((res) => (res.ok ? res.json() : Promise.reject(new Error(`HTTP ${res.status}`))))
         .then((data) => {
           const raw: ApiProduct | undefined = data?.product ?? data?.data?.product;

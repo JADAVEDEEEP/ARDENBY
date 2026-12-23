@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { ProductCard } from '@/components/product/product-card';
-import { apiUrl } from '@/lib/api-url';
+import { catalogUrl } from '@/lib/api-url';
 import { normalizeApiProduct } from '@/lib/home-products';
 import type { ApiProduct } from '@/lib/home-products';
 import type { Product } from '@/types';
@@ -14,7 +14,7 @@ async function searchProducts(query: string): Promise<{ products: Product[]; fai
     const params = new URLSearchParams({ page: '1', limit: '60' });
     if (query) params.set('search', query);
 
-    const response = await fetch(apiUrl(`/api/products?${params.toString()}`), {
+    const response = await fetch(catalogUrl(`/api/products?${params.toString()}`), {
       cache: 'no-store',
     });
 

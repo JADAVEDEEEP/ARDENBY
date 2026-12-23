@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react';
 
-import { apiUrl } from '@/lib/api-url';
+import { catalogUrl } from '@/lib/api-url';
 
 export type StoreCategory = { slug: string; name: string; description?: string | null };
 
@@ -14,7 +14,7 @@ function fetchCategories(): Promise<StoreCategory[]> {
   if (cached && Date.now() - cached.at < CACHE_MS) return cached.promise;
 
   const promise = (async () => {
-    const response = await fetch(apiUrl('/api/categories'));
+    const response = await fetch(catalogUrl('/api/categories'));
     if (!response.ok) throw new Error(`Categories API failed with status ${response.status}`);
     const data: any = await response.json();
     const list: unknown = Array.isArray(data)

@@ -1,4 +1,4 @@
-import { apiUrl } from '@/lib/api-url';
+import { catalogUrl } from '@/lib/api-url';
 import { customerRequest } from '@/lib/customer-api';
 
 /** A membership plan as the public API returns it. Everything comes from the database. */
@@ -77,7 +77,7 @@ export interface MemberPreviewPricing {
 
 /** Active plans for the /membership page. Throws if the server cannot be reached. */
 export async function fetchMembershipPlans(signal?: AbortSignal): Promise<MembershipPlan[]> {
-  const response = await fetch(apiUrl('/api/membership/plans'), { cache: 'no-store', signal });
+  const response = await fetch(catalogUrl('/api/membership/plans'), { cache: 'no-store', signal });
   if (!response.ok) throw new Error(`Membership API failed with status ${response.status}`);
   const data = (await response.json()) as { plans?: MembershipPlan[] };
   return Array.isArray(data.plans) ? data.plans : [];
@@ -89,7 +89,7 @@ export const fetchMemberPricing = () =>
   customerRequest<{ success: true; member: MemberPricing['member']; prices: Record<string, number> }>('/api/membership/my-pricing');
 
 export async function fetchPreviewPricing(): Promise<MemberPreviewPricing> {
-  const response = await fetch(apiUrl('/api/membership/preview-pricing'), { cache: 'no-store' });
+  const response = await fetch(catalogUrl('/api/membership/preview-pricing'), { cache: 'no-store' });
   if (!response.ok) throw new Error(`Membership preview failed with status ${response.status}`);
   const data = (await response.json()) as Partial<MemberPreviewPricing>;
   return { plan: data.plan ?? null, prices: data.prices ?? {} };

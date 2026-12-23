@@ -24,7 +24,7 @@ import {
   Star,
   X,
 } from 'lucide-react';
-import { apiUrl } from '@/lib/api-url';
+import { apiUrl, catalogUrl } from '@/lib/api-url';
 import { formatINR, discountPercent } from '@/lib/format';
 import { CouponOfferLine, MemberPriceTag, PdpPriceBlock } from '@/components/membership/member-price-tag';
 import { useWishlistStore } from '@/store/wishlist-store';
@@ -126,7 +126,7 @@ const cleanDescription = (value: string) =>
     .trim();
 
 async function fetchProductBySlug(slug: string): Promise<ProductData | null> {
-  const response = await fetch(apiUrl(`/api/products/${encodeURIComponent(slug)}`), { cache: 'no-store' });
+  const response = await fetch(catalogUrl(`/api/products/${encodeURIComponent(slug)}`), { cache: 'no-store' });
   if (!response.ok) return null;
   const data = await response.json();
   const backendProduct = data?.product ?? data?.data ?? data;
