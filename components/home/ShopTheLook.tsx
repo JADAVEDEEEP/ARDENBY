@@ -1,0 +1,259 @@
+'use client';
+
+import Link from 'next/link';
+import { gsap } from 'gsap';
+import { useEffect, useId, useRef, useState } from 'react';
+
+import { cdnImage } from '@/lib/cdn-image';
+import { discountPercent, formatINR } from '@/lib/format';
+import type { SpotlightItem } from './SpotlightStage';
+
+import s from './shop-the-look.module.css';
+
+/**
+ * Shop the Look (homepage, members only): a full-screen pinned runway of full-body cut-outs.
+ * Scrolling in opens a shutter, then each further stretch of scroll turns the runway to the next model.
+ * Every model fits the screen height. Only transform and opacity animate; no blur, no shadow.
+ * Reduced motion: no pin, no shutter; tapping a side model brings it to the centre.
+ */
+
+const SHUTTER_SVH = 40; // scroll spent opening the shutter
+const PER_MODEL_SVH = 55; // scroll spent per model change
+
+const clamp = (v: number) => Math.min(1, Math.max(0, v));
+const wrap = (d: number, n: number) => ((((d + n / 2) % n) + n) % n) - n / 2;
+
+export default function ShopTheLook({ items, eyebrow }: { items: SpotlightItem[]; eyebrow: string }) {
+  const n = items.length;
+  const titleId = useId();
+  const root = useRef<HTMLElement>(null);
+  const view = useRef<HTMLDivElement>(null);
+  const top = useRef<HTMLDivElement>(null);
+  const bottom = useRef<HTMLDivElement>(null);
+  const slots = useRef<(HTMLAnchorElement | null)[]>([]);
+  const info = useRef<HTMLDivElement>(null);
+  const posRef = useRef(0);
+  const goRef = useRef<(i: number) => void>(() => {});
+  const [active, setActive] = useState(0);
+  const [calm, setCalm] = useState(false);
+
+  useEffect(() => {
+    setCalm(window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  }, []);
+
+  const scrollSvh = SHUTTER_SVH + Math.max(0, n - 1) * PER_MODEL_SVH;
+
+  useEffect(() => {
+    const el = root.current;
+    const v = view.current;
+    if (!el || !v || !n) return;
+    let radius = 260;
+    let phone = false;
+    let shown = -1;
+    const step = (Math.PI * 2) / Math.max(n, 1);
+
+    const layout = (pos: number) => {
+      posRef.current = pos;
+      slots.current.forEach((slot, i) => {
+        if (!slot) return;
+        // The ring: every model stands on one circle; the one at the front faces the visitor.
+        const a = (n > 1 ? wrap(i - pos, n) : 0) * step;
+        const c = Math.cos(a);
+        const x = Math.sin(a) * radius;
+        const z = (c - 1) * radius;
+        // Front model 80% (phone) / 85% (desktop) of the height, back ones half size, so the ring reads clearly.
+        const scale = phone ? 0.42 + 0.38 * ((c + 1) / 2) : 0.5 + 0.35 * ((c + 1) / 2);
+        slot.style.transform = `translate3d(calc(-50% + ${x}px),0,${z}px) scale(${scale})`;
+        // Models going round the back fade out and come back in on the other side. No blur.
+        // Models going round the back fade out and come back in on the other side. No blur.
+        slot.style.opacity = String(n > 1 ? clamp((c + 0.35) / 0.5) : 1);
+        slot.style.zIndex = String(Math.round((c + 1) * 100));
+      });
+      const a = ((Math.round(pos) % n) + n) % n;
+      if (a !== shown) {
+        shown = a;
+        setActive(a);
+      }
+    };
+
+    const measure = () => {
+      const w = v.offsetWidth;
+      const h = v.offsetHeight;
+      const modelW = h * 0.62; // cut-outs are about 2:3, the figure a little narrower
+      phone = w < 640;
+      radius = phone ? w * 0.4 : Math.min(w * 0.46, modelW * 2.4); // wide ring, models spaced apart
+      layout(posRef.current);
+    };
+    const ro = new ResizeObserver(measure);
+    ro.observe(v);
+    measure();
+
+    if (calm) {
+      // No pin: a tap on a side model brings it to the centre at once.
+      goRef.current = (i) => layout(Math.round(posRef.current) + Math.round(wrap(i - posRef.current, n)));
+      return () => ro.disconnect();
+    }
+
+    const shutterEnd = SHUTTER_SVH / scrollSvh;
+    const progress = () => {
+      const r = el.getBoundingClientRect();
+      const range = el.offsetHeight - window.innerHeight;
+      return range > 0 ? clamp(-r.top / range) : 0;
+    };
+    const paint = (p: number) => {
+      const o = clamp(p / shutterEnd);
+      const e = 1 - Math.pow(1 - o, 3);
+      if (top.current) top.current.style.transform = `translate3d(0,${-e * 101}%,0)`;
+      if (bottom.current) bottom.current.style.transform = `translate3d(0,${e * 101}%,0)`;
+      layout(n > 1 ? clamp((p - shutterEnd) / (1 - shutterEnd)) * (n - 1) : 0);
+    };
+
+    // A side model tapped: scroll the page to where that model is at the centre.
+    goRef.current = (i) => {
+      const range = el.offsetHeight - window.innerHeight;
+      const target = Math.round(posRef.current) + Math.round(wrap(i - posRef.current, n));
+      const idx = Math.max(0, Math.min(n - 1, target));
+      const p = shutterEnd + (n > 1 ? idx / (n - 1) : 0) * (1 - shutterEnd);
+      window.scrollTo({ top: window.scrollY + el.getBoundingClientRect().top + p * range, behavior: 'smooth' });
+    };
+
+    let p = -1;
+    let running = false;
+    const tick = () => {
+      const t = progress();
+      if (p < 0) p = t;
+      p += (t - p) * 0.14;
+      if (Math.abs(t - p) < 0.0004) p = t;
+      paint(p);
+    };
+    const io = new IntersectionObserver(([en]) => {
+      if (en.isIntersecting && !running) {
+        running = true;
+        gsap.ticker.add(tick);
+      } else if (!en.isIntersecting && running) {
+        running = false;
+        gsap.ticker.remove(tick);
+      }
+    });
+    io.observe(el);
+    paint(progress());
+
+    return () => {
+      ro.disconnect();
+      io.disconnect();
+      gsap.ticker.remove(tick);
+    };
+  }, [n, calm, scrollSvh]);
+
+  // Product details slide in each time a new model reaches the centre.
+  useEffect(() => {
+    if (!info.current || calm) return;
+    const t = gsap.fromTo(info.current, { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.45, ease: 'power2.out' });
+    return () => {
+      t.kill();
+    };
+  }, [active, calm]);
+
+  if (!n) return null;
+  const it = items[active];
+  const price = Number(it.product.price);
+  const mrp = Number(it.product.mrp);
+  const off = mrp > price ? discountPercent(mrp, price) : 0;
+
+  return (
+    <section
+      ref={root}
+      className={calm ? `${s.root} ${s.calm}` : s.root}
+      style={calm ? undefined : { height: `calc(100svh + ${scrollSvh}svh)` }}
+      aria-labelledby={titleId}
+      aria-roledescription="carousel"
+    >
+      <div className={s.stage}>
+        <header className={s.head}>
+          <p className={s.eyebrow}>{eyebrow}</p>
+          <h2 id={titleId} className={s.title}>
+            Shop the Look
+          </h2>
+        </header>
+
+        <div ref={view} className={s.view}>
+          {items.map((m, i) => (
+            <Link
+              key={m.product.id}
+              ref={(el) => {
+                slots.current[i] = el;
+              }}
+              href={m.href}
+              className={s.slot}
+              data-active={i === active ? '' : undefined}
+              tabIndex={-1}
+              aria-hidden={i !== active}
+              draggable={false}
+              onClick={(e) => {
+                // A side model comes to the centre first; the centre model opens its product.
+                if (i !== active) {
+                  e.preventDefault();
+                  goRef.current(i);
+                }
+              }}
+            >
+              {/* Plain img: the CDN URL already asks for the right size and format. */}
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={cdnImage(m.product.images[0], 900)}
+                srcSet={`${cdnImage(m.product.images[0], 600)} 600w, ${cdnImage(m.product.images[0], 900)} 900w, ${cdnImage(m.product.images[0], 1200)} 1200w`}
+                sizes="(min-width: 768px) 520px, 70vw"
+                alt={m.product.name}
+                width={900}
+                height={1200}
+                decoding="async"
+                draggable={false}
+              />
+            </Link>
+          ))}
+        </div>
+
+        <div ref={info} className={s.info} aria-live="polite">
+          <p className={s.count}>
+            {String(active + 1).padStart(2, '0')} <span>/ {String(n).padStart(2, '0')}</span>
+          </p>
+          <Link href={it.href} className={s.name}>
+            {it.product.name}
+          </Link>
+          <div className={s.price}>
+            {/* Drops are members-only, so their price is the member price (the server gives drops no further discount). */}
+            <span className={s.memberPill}>
+              Member Price <strong>{formatINR(price)}</strong>
+            </span>
+            {off > 0 && (
+              <>
+                <s className={s.mrp}>{formatINR(mrp)}</s>
+                <span className={s.off}>{off}% off</span>
+              </>
+            )}
+          </div>
+          <div className={s.actions}>
+            <Link href={it.href} className={`kv-btn-primary ${s.cta}`}>
+              Shop now
+            </Link>
+            <Link href={it.href} className={s.details}>
+              View details
+            </Link>
+          </div>
+        </div>
+
+        {!calm && (
+          <>
+            <div ref={top} className={`${s.shutter} ${s.shutterTop}`} aria-hidden="true">
+              <span className={s.shutterWord}>Shop the</span>
+            </div>
+            <div ref={bottom} className={`${s.shutter} ${s.shutterBottom}`} aria-hidden="true">
+              <span className={s.shutterWord}>Look</span>
+              <span className={s.shutterHint}>Scroll to open</span>
+            </div>
+          </>
+        )}
+      </div>
+    </section>
+  );
+}

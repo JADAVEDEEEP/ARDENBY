@@ -4,7 +4,6 @@ import { useMemo } from 'react';
 
 import { CollectionGrid } from '@/components/home/CollectionGrid';
 import { ExploreCategory } from '@/components/home/ExploreCategory';
-import { MembersDropsSection } from '@/components/drops/MembersDropsSection';
 import { Spotlight } from '@/components/home/Spotlight';
 import { HeroCarousel } from '@/components/home/HeroCarousel';
 import { MobileHome } from '@/components/home/MobileHome';
@@ -46,10 +45,8 @@ export default function HomePage() {
           onRetry={retry}
           mobileMarquee
         />
-        {/* Members-only Featured Drops ring: renders nothing for guests and non-members. */}
-        <MembersDropsSection />
-        {/* Pinned scroll scene for one product; its code loads only when the visitor scrolls near it. */}
-        <Spotlight products={products} />
+        {/* Featured Drop, members only: the scroll-to-open shutter scene with the first live drop. Nothing for guests or non-members. */}
+        <Spotlight />
         <CollectionGrid products={products} />
         <ExploreCategory products={products} loading={loading} error={error} onRetry={retry} />
         <MembershipBanner />

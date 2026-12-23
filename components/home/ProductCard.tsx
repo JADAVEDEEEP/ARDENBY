@@ -120,13 +120,13 @@ export const ProductCard = memo(function ProductCard({ product, variant = 'grid'
             </ul>
           )}
 
-          {/* Slides up on hover (always shown on touch). Size has to be picked first, so it opens the product page. */}
+          {/* Slides up on hover (tablet/desktop only: on phones it covered the photo). Size has to be picked first, so it opens the product page. */}
           <Link
             href={`/product/${product.slug}`}
             tabIndex={-1}
             aria-hidden="true"
             data-touch="show"
-            className="kv-quick kv-condensed absolute inset-x-0 bottom-0 z-[6] flex h-10 items-center justify-center bg-[#0A0A0A] text-[15px] tracking-[0.08em] text-white transition-colors hover:bg-ds-signal md:h-11 md:text-[16px]"
+            className="kv-quick kv-condensed absolute inset-x-0 bottom-0 z-[6] hidden h-10 md:flex items-center justify-center bg-[#0A0A0A] text-[15px] tracking-[0.08em] text-white transition-colors hover:bg-ds-signal md:h-11 md:text-[16px]"
           >
             Choose size
           </Link>

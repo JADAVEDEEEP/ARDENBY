@@ -50,15 +50,25 @@ function Face({ url, alt, back, children }: { url: string; alt: string; back?: b
   );
 }
 
-export default function SpotlightStage({ product }: { product: Product }) {
+export type SpotlightItem = { product: Product; href: string };
+
+export default function SpotlightStage({
+  items,
+  eyebrow = 'Spotlight',
+}: {
+  items: SpotlightItem[];
+  eyebrow?: string;
+}) {
   const root = useRef<HTMLElement>(null);
   const [calm, setCalm] = useState(false);
+  const [frontIdx, setFrontIdx] = useState(0);
 
-  const front = product.images[0];
-  const back = product.backImage && product.backImage !== front ? product.backImage : undefined;
+  const count = items.length;
+  const { product, href } = items[Math.min(frontIdx, count - 1)];
   const titleId = 'home-spotlight';
-  const href = `/product/${product.slug}`;
   const onSale = product.mrp > product.price;
+  // More drops, more scroll: about half a screen per drop on top of the opening.
+  const scrollScreens = count > 1 ? 2 + count * 0.5 : 3;
 
   // Reduced motion: read once, and follow the setting if it changes.
   useEffect(() => {
@@ -95,8 +105,18 @@ export default function SpotlightStage({ product }: { product: Product }) {
     const lid = q('lid');
     const base = q('base');
     const card = q('card');
-    const turn = q('turn');
-    const shine = el.querySelector<HTMLElement>('[data-fd="shine"]');
+    const slots = Array.from(el.querySelectorAll<HTMLElement>('[data-fd="slot"]'));
+    const n = slots.length;
+    const step = (Math.PI * 2) / Math.max(n, 1);
+    let radius = 0;
+    let shown = -1;
+    const measure = () => {
+      const stage = el.firstElementChild as HTMLElement;
+      const itemW = stage.offsetHeight * 0.6 * (2 / 3); // cut-outs are 2:3
+      radius = n > 1 ? Math.min(stage.offsetWidth * 0.36, itemW * 2.3) : 0;
+    };
+    measure();
+    window.addEventListener('resize', measure);
     const big = q('big');
     const floor = el.querySelector<HTMLElement>('[data-fd="floor"]');
     const info = q('info');
@@ -128,14 +148,32 @@ export default function SpotlightStage({ product }: { product: Product }) {
       big.style.opacity = String(seg(v, 0.05, 0.2));
       big.style.transform = `translate3d(${(0.5 - v) * 8}vw,0,0)`;
 
-      const r = seg(v, 0.32, 0.95);
-      const ry = back ? r * 180 : Math.sin(r * Math.PI * 2) * 16;
-      turn.style.transform = `rotateY(${ry}deg)`;
-      // A soft light band that slides across as the card turns: makes the tilt read as a real surface.
-      const sweep = back ? Math.sin((ry * Math.PI) / 180) : ry / 16;
-      if (shine) {
-        shine.style.transform = `translate3d(${sweep * 60}%,0,0)`;
-        shine.style.opacity = String(Math.abs(sweep) * 0.55);
+      // The ring: cards come out stacked, spread into a circle, then scrolling turns it through every drop.
+      const spread = seg(v, 0.14, 0.3);
+      const theta = -seg(v, 0.32, 0.97) * (n - 1) * step;
+      const R = radius * spread;
+      let best = 0;
+      let bestCos = -2;
+      slots.forEach((slot, i) => {
+        const a = i * step + theta;
+        const c = Math.cos(a);
+        const x = Math.sin(a) * R;
+        const z = (c - 1) * R * 0.3; // shallow ring: back models stay close and big
+        const y = -(1 - c) * R * 0.03;
+        const k = 1.3 + 0.2 * Math.max(c, 0); // big, close models; the front one a touch bigger
+        slot.style.transform = `translate3d(calc(-50% + ${x}px),${y}px,${z}px) scale(${k})`;
+        // Models going round the back fade into the grey and slide back in as the ring turns. No blur.
+        slot.style.opacity = String(n > 1 ? clamp((c + 0.25) / 0.45) : 1);
+        slot.style.zIndex = String(Math.round((c + 1) * 100));
+        if (c > bestCos) {
+          bestCos = c;
+          best = i;
+        }
+      });
+      if (best !== shown) {
+        shown = best;
+        slots.forEach((slot, i) => slot.toggleAttribute('data-front', i === best));
+        setFrontIdx(best);
       }
 
       const show = seg(v, 0.24, 0.32);
@@ -167,25 +205,31 @@ export default function SpotlightStage({ product }: { product: Product }) {
     io.observe(el);
     return () => {
       io.disconnect();
+      window.removeEventListener('resize', measure);
       running = false;
       cancelAnimationFrame(raf);
     };
-  }, [calm, back]);
+  }, [calm, count]);
 
   return (
-    <section ref={root} aria-labelledby={titleId} className={calm ? `${s.root} ${s.calm}` : s.root}>
+    <section
+      ref={root}
+      aria-labelledby={titleId}
+      className={calm ? `${s.root} ${s.calm}` : s.root}
+      style={calm ? undefined : { height: `${scrollScreens * 100}svh` }}
+    >
       <div className={s.stage}>
         <div className={s.big} data-fd="big" aria-hidden="true">
           KOVENIK
         </div>
-        <div className={s.floor} data-fd="floor" aria-hidden="true" />
 
         <div className={s.card} data-fd="card">
-          <div className={s.turn} data-fd="turn">
-            <Face url={front} alt={back ? `${product.name}, front` : product.name}>
-              <div className={s.shine} data-fd="shine" aria-hidden="true" />
-            </Face>
-            {back && <Face url={back} alt={`${product.name}, back`} back />}
+          <div className={s.ring}>
+            {items.map((it, i) => (
+              <Link key={it.product.id} href={it.href} className={s.slot} data-fd="slot" tabIndex={-1} aria-hidden={i !== frontIdx}>
+                <Face url={it.product.images[0]} alt={it.product.name} />
+              </Link>
+            ))}
           </div>
         </div>
 
@@ -199,7 +243,7 @@ export default function SpotlightStage({ product }: { product: Product }) {
         </div>
 
         <div className={s.info} data-fd="info">
-          <p className={s.eyebrow}>Spotlight</p>
+          <p className={s.eyebrow}>{eyebrow}</p>
           <h2 id={titleId} className={s.name}>
             {product.name}
           </h2>

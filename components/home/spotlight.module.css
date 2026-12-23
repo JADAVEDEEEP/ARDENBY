@@ -90,7 +90,6 @@
   max-height: var(--fd-img-h);
   margin-inline: auto;
   object-fit: contain;
-  filter: drop-shadow(0 24px 28px rgb(0 0 0 / 0.28));
 }
 .back {
   position: absolute;
@@ -238,3 +237,24 @@
 .calm .hint,
 .calm .track,
 .calm .shine { display: none; }
+
+/* Ring of drops inside the card: slots are placed by the scroll script around one centre. */
+.ring {
+  position: relative;
+  height: var(--fd-img-h);
+  transform-style: preserve-3d;
+}
+.slot {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  transform: translate3d(-50%, 0, 0);
+  transform-origin: 50% 0; /* scale grows down, heads stay clear of the header */
+  will-change: transform, opacity;
+  pointer-events: none;
+}
+.slot[data-front] { pointer-events: auto; }
+.slot .face img { max-height: var(--fd-img-h); }
+.calm .ring { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; height: auto; }
+.calm .slot { position: relative; left: auto; transform: none; opacity: 1; pointer-events: auto; }
+.calm .slot .face img { max-height: 40svh; }

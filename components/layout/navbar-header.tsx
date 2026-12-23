@@ -65,7 +65,6 @@ export function NavbarHeader({
   closeCart,
 }: NavbarHeaderProps) {
   const pathname = usePathname() ?? '';
-  const [searchOpen, setSearchOpen] = useState(false);
   const [category, setCategory] = useState<string | null>(null);
   const [collection, setCollection] = useState<string | null>(null);
   const [sort, setSort] = useState<string | null>(null);
@@ -206,26 +205,16 @@ export function NavbarHeader({
 
         {/* ===================== MOBILE / TABLET ===================== */}
         <div className="lg:hidden">
-          <div className="grid h-[68px] grid-cols-[1fr_auto_1fr] items-center px-3">
-            <div className="flex items-center gap-1">
+          {/* Phones/tablets: menu and logo on the left, icons on the right. Search lives inside the menu. */}
+          <div className="flex h-[68px] items-center justify-between px-3">
+            <div className="flex min-w-0 items-center gap-1">
               {hamburger}
-              <button
-                type="button"
-                onClick={() => setSearchOpen((o) => !o)}
-                aria-label="Search"
-                aria-expanded={searchOpen}
-                className={ICON_BTN}
-              >
-                <Search className="h-[22px] w-[22px]" strokeWidth={1.4} />
-              </button>
+              {logo(42)}
             </div>
-            <div className="justify-self-center">{logo(42)}</div>
-            <div className="flex items-center gap-1 justify-self-end">
+            <div className="flex items-center gap-1">
               {iconButtons(false)}
             </div>
           </div>
-
-          {searchOpen && <div className="px-4 pb-3">{searchForm('m')}</div>}
         </div>
       </header>
     </>

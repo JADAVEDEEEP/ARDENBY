@@ -103,7 +103,8 @@ export function WishlistCard({
 
   const hasDiscount = item.mrp > item.price;
   const off = hasDiscount ? Math.round(((item.mrp - item.price) / item.mrp) * 100) : 0;
-  const href = `/product/${item.slug}`;
+  // Featured Drop slugs end in -drop-<id>; those pages live under /drops.
+  const href = /-drop-[a-z0-9]{8}$/.test(item.slug) ? `/drops/${item.slug}` : `/product/${item.slug}`;
 
   const sizes = product ? sizesOf(product) : [];
   const soldOut = product ? isOutOfStock(product) : false;

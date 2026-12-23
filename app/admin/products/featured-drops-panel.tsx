@@ -133,12 +133,18 @@ export function FeaturedDropsPanel({
   onCreateHandled,
   onToast,
   onCount,
+  reloadKey = 0,
+  onEditFull,
 }: {
   /** true when the page's "Add Featured Drop" button was pressed (works even before this panel mounted). */
   openCreate: boolean;
   onCreateHandled: () => void;
   onToast: (type: "success" | "error", message: string) => void;
   onCount?: (count: number) => void;
+  /** Bump to reload the list (after the full product form saved a drop). */
+  reloadKey?: number;
+  /** Edit in the full product form instead of the short drop form. */
+  onEditFull?: (drop: AdminDrop) => void;
 }) {
   const [drops, setDrops] = useState<AdminDrop[]>([]);
   const [loading, setLoading] = useState(true);
@@ -175,7 +181,7 @@ export function FeaturedDropsPanel({
 
   useEffect(() => {
     load();
-  }, [load]);
+  }, [load, reloadKey]);
 
   // The page's "Add Featured Drop" button.
   useEffect(() => {
@@ -369,6 +375,7 @@ export function FeaturedDropsPanel({
                     aria-label={`Edit ${drop.name}`}
                     disabled={busy}
                     onClick={() => {
+                      if (onEditFull) return onEditFull(drop);
                       setEditing(drop);
                       setFormOpen(true);
                     }}

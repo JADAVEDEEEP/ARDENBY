@@ -3,21 +3,41 @@
 import dynamic from 'next/dynamic';
 import { useEffect, useMemo, useRef, useState } from 'react';
 
+import { useDrops } from '@/components/drops/use-drops';
+import { useIsMember } from '@/hooks/use-is-member';
+import { dropImage, type Drop } from '@/lib/drops-api';
 import type { Product } from '@/types';
 
 /**
- * Spotlight (homepage, right after New Arrivals).
- * This shell is tiny on purpose: the pinned scroll scene (SpotlightStage + its CSS) is a separate chunk
- * that is only downloaded once the visitor scrolls within ~60% of a screen of this spot, so the first screen
- * loads exactly as before.
+ * Spotlight (homepage): the pinned "scroll to open" scene, MEMBERS ONLY.
+ * It features the first live Featured Drop from /api/drops. Guests, non-members and expired members get
+ * nothing at all (no section, no request for drop data, no scene code downloaded). Hidden too when no drop is live.
  */
-const SpotlightStage = dynamic(() => import('./SpotlightStage'), { ssr: false });
+const ShopTheLook = dynamic(() => import('./ShopTheLook'), { ssr: false });
 
-/** The product this section features, matched by name in the live product feed. */
-const FEATURED_NAME = /dragon guardian oversized t-?shirt/i;
+/** The scene was built for a shop product; give it the drop in that shape. */
+function asProduct(drop: Drop): Product {
+  const sorted = [...drop.images].sort((a, b) => Number(b.is_primary) - Number(a.is_primary) || a.sort_order - b.sort_order);
+  const front = dropImage(drop);
+  return {
+    id: drop.id,
+    slug: drop.slug,
+    name: drop.name,
+    price: Number(drop.price),
+    mrp: Number(drop.mrp),
+    images: sorted.map((i) => i.image_url),
+    backImage: sorted.find((i) => i.image_url !== front)?.image_url,
+  } as unknown as Product;
+}
 
-export function Spotlight({ products }: { products: Product[] }) {
-  const product = useMemo(() => products.find((p) => FEATURED_NAME.test(p.name)), [products]);
+export function Spotlight() {
+  const isMember = useIsMember();
+  const { state } = useDrops(isMember);
+  const drops = isMember && state.status === 'ready' ? state.drops : undefined;
+  const items = useMemo(
+    () => (drops ?? []).filter((d) => dropImage(d)).map((d) => ({ product: asProduct(d), href: `/drops/${d.slug}` })),
+    [drops],
+  );
   const spot = useRef<HTMLDivElement>(null);
   const [near, setNear] = useState(false);
 
@@ -39,10 +59,17 @@ export function Spotlight({ products }: { products: Product[] }) {
     );
     io.observe(el);
     return () => io.disconnect();
-  }, [near, product]);
+  }, [near, items.length]);
 
-  // Product not in the feed (or feed still loading): the section simply is not there.
-  if (!product) return null;
+  if (!items.length) return null;
 
-  return <div ref={spot}>{near ? <SpotlightStage product={product} /> : <div aria-hidden="true" style={{ height: '1px' }} />}</div>;
+  return (
+    <div ref={spot}>
+      {near ? (
+        <ShopTheLook items={items} eyebrow="Featured Drop · Members only" />
+      ) : (
+        <div aria-hidden="true" style={{ height: '1px' }} />
+      )}
+    </div>
+  );
 }

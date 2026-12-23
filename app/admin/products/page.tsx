@@ -107,6 +107,10 @@ const emptyForm = {
   trending: false,
   limited_edition: false,
   variants: [] as Variant[],
+  // "normal" = shop product; "drop" = members-only Featured Drop (same fields, never in the shop).
+  product_type: "normal" as "normal" | "drop",
+  drop_title: "Featured Drop",
+  drop_status: "live" as "draft" | "live" | "ended",
 };
 
 /* shared UI tokens (presentation only) — KOVENIK black / white / red */
@@ -231,15 +235,17 @@ export default function AdminProductsPage() {
     loadCategories();
   }, []);
 
-  const openAdd = () => {
+  const [dropReload, setDropReload] = useState(0);
+
+  const openAdd = (type: "normal" | "drop" = "normal") => {
     setPreviewProduct(null);
     setEditingId(null);
-    setForm(emptyForm);
+    setForm({ ...emptyForm, product_type: type });
     setFiles([]);
     setModal(true);
   };
 
-  const openEdit = (product: Product) => {
+  const openEdit = (product: Product, drop?: { title: string; status: "draft" | "live" | "ended" }) => {
     setPreviewProduct(null);
     setEditingId(product.id);
 
@@ -272,6 +278,9 @@ export default function AdminProductsPage() {
           inventory: Number(v.inventory || 0),
           sku: v.sku || "",
         })) || [],
+      product_type: drop ? "drop" : "normal",
+      drop_title: drop?.title || "Featured Drop",
+      drop_status: drop?.status || "live",
     });
 
     setFiles([]);
@@ -344,6 +353,12 @@ export default function AdminProductsPage() {
       payload.append("trending", String(form.trending));
       payload.append("limited_edition", String(form.limited_edition));
 
+      if (form.product_type === "drop") {
+        payload.append("product_type", "drop");
+        payload.append("dropTitle", form.drop_title.trim() || "Featured Drop");
+        payload.append("dropStatus", form.drop_status);
+      }
+
       payload.append(
         "variants",
         JSON.stringify(
@@ -386,6 +401,7 @@ export default function AdminProductsPage() {
       setModal(false);
       setFiles([]);
       loadProducts();
+      if (form.product_type === "drop") setDropReload((n) => n + 1);
     } catch (error: any) {
       pushToast("error", error.message);
     } finally {
@@ -1014,7 +1030,7 @@ export default function AdminProductsPage() {
             type="button"
             onClick={() => {
               setView("drops");
-              setDropCreate(true);
+              openAdd("drop");
             }}
             className="flex h-11 w-full items-center justify-center gap-2 rounded-lg bg-[#11162B] px-5 text-[15px] font-semibold text-white outline-none transition hover:bg-black active:scale-[.98] focus-visible:ring-2 focus-visible:ring-[#4338CA] sm:w-auto"
           >
@@ -1055,6 +1071,10 @@ export default function AdminProductsPage() {
           onCreateHandled={() => setDropCreate(false)}
           onToast={pushToast}
           onCount={setDropCount}
+          reloadKey={dropReload}
+          onEditFull={(d) =>
+            openEdit(d as unknown as Product, { title: d.drop_title, status: d.drop_status as "draft" | "live" | "ended" })
+          }
         />
       )}
 
@@ -1863,7 +1883,9 @@ export default function AdminProductsPage() {
             {/* header */}
             <header className="kvm-header">
               <div className="kvm-header-text">
-                <span className="kvm-eyebrow">{editingId ? "Edit product" : "New product"}</span>
+                <span className="kvm-eyebrow">
+                  {form.product_type === "drop" ? (editingId ? "Edit Featured Drop" : "New Featured Drop") : editingId ? "Edit product" : "New product"}
+                </span>
                 <h2 className="kvm-title">{form.name.trim() || (editingId ? "Untitled product" : "Add New Product")}</h2>
                 <p className="kvm-sub">
                   {editingId ? "Update this product in your store" : "Create a new product for your store"}
@@ -1912,9 +1934,60 @@ export default function AdminProductsPage() {
               <div className="kvm-body" ref={modalBodyRef} onScroll={onModalScroll}>
                 {/* 1. BASIC */}
                 <FormSection id="kv-basic" n={1} title="Basic information" desc="Name, category and how the product is described.">
+                  <div className="kvm-field" style={{ marginBottom: 16 }}>
+                    <label className="kvm-label">Product type</label>
+                    <div className="kvm-grid kvm-grid-2">
+                      {([
+                        ["normal", "Normal product", "Sold in the shop, search and collections."],
+                        ["drop", "Featured Drop", "Members only. Never in the shop or search."],
+                      ] as const).map(([key, title, note]) => (
+                        <button
+                          key={key}
+                          type="button"
+                          disabled={Boolean(editingId) && form.product_type !== key}
+                          aria-pressed={form.product_type === key}
+                          onClick={() => !editingId && setForm({ ...form, product_type: key })}
+                          className="rounded-xl border px-4 py-3 text-left transition disabled:cursor-not-allowed disabled:opacity-40"
+                          style={{
+                            borderColor: form.product_type === key ? "#4338CA" : "#E3E5EE",
+                            background: form.product_type === key ? "rgba(67,56,202,.06)" : "#FFFFFF",
+                          }}
+                        >
+                          <span className="flex items-center gap-2 text-[15px] font-semibold text-[#11162B]">
+                            {key === "drop" && <Crown className="h-4 w-4" aria-hidden="true" />}
+                            {title}
+                          </span>
+                          <span className="mt-0.5 block text-[12.5px] text-[#5A6075]">{note}</span>
+                        </button>
+                      ))}
+                    </div>
+                    {editingId && <p className="mt-1.5 text-[12.5px] text-[#5A6075]">The type cannot be changed after the product is created.</p>}
+                  </div>
+
+                  {form.product_type === "drop" && (
+                    <div className="kvm-grid kvm-grid-2" style={{ marginBottom: 16 }}>
+                      <Field label="Drop title" value={form.drop_title} onChange={(v) => setForm({ ...form, drop_title: v })} />
+                      <div className="kvm-field">
+                        <label className="kvm-label">Drop status</label>
+                        <select
+                          value={form.drop_status}
+                          onChange={(e) => setForm({ ...form, drop_status: e.target.value as "draft" | "live" | "ended" })}
+                          className="kvm-input kvm-select"
+                        >
+                          <option value="live">Live (members see it)</option>
+                          <option value="draft">Draft (hidden)</option>
+                          <option value="ended">Ended</option>
+                        </select>
+                      </div>
+                    </div>
+                  )}
+
                   <div className="kvm-grid kvm-grid-2">
                     <Field label="Product name" value={form.name} onChange={(v) => setForm({ ...form, name: v })} />
 
+                    {form.product_type === "drop" ? (
+                      <Field label="Category label (shown on the page)" value={form.category_label} onChange={(v) => setForm({ ...form, category_label: v })} />
+                    ) : (
                     <div className="kvm-field">
                       <label className="kvm-label">Category</label>
                       <select
@@ -1937,6 +2010,7 @@ export default function AdminProductsPage() {
                         ))}
                       </select>
                     </div>
+                    )}
 
                     <Field label="Fit" value={form.fit} onChange={(v) => setForm({ ...form, fit: v })} />
                     <Field label="Fabric" value={form.fabric} onChange={(v) => setForm({ ...form, fabric: v })} />

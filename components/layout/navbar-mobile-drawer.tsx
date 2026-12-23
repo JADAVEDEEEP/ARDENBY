@@ -6,7 +6,7 @@ import type { FormEvent, KeyboardEvent as ReactKeyboardEvent, ReactNode } from '
 import Link from 'next/link';
 
 import { AnimatePresence, motion } from 'framer-motion';
-import { ChevronDown, User, X } from 'lucide-react';
+import { ChevronDown, Search, User, X } from 'lucide-react';
 
 import { SafeImage } from '@/components/home/ui/SafeImage';
 import { categoryImage, PRODUCT_FALLBACK_IMAGE } from '@/components/home/home-assets';
@@ -14,7 +14,6 @@ import { inCategory } from '@/components/shop/shop-filters';
 import { useCategories } from '@/hooks/use-categories';
 import type { StoreCategory } from '@/hooks/use-categories';
 import { useHomeProducts } from '@/hooks/use-home-products';
-import { useIsMember } from '@/hooks/use-is-member';
 import { prioritizeNewCollection } from '@/lib/new-collection';
 import { cn } from '@/lib/utils';
 
@@ -121,6 +120,9 @@ export function NavbarMobileDrawer({
   wishlistCount,
   handleOpenProfile,
   user,
+  handleSearchSubmit,
+  searchQuery,
+  setSearchQuery,
 }: NavbarMobileDrawerProps) {
   const [tab, setTab] = useState<TabKey>('top');
   const [categoriesOpen, setCategoriesOpen] = useState(true);
@@ -130,7 +132,6 @@ export function NavbarMobileDrawer({
   const [page, setPage] = useState(0);
   const [pages, setPages] = useState(1);
   const { products } = useHomeProducts();
-  const isMember = useIsMember();
   // The Plus Size tab appears once a Plus Size product exists.
   const plusSize = useMemo(() => inCategory(products, 'plus-size').length > 0, [products]);
   const tabs = useMemo(() => TABS.filter((t) => t.key !== 'plus' || plusSize), [plusSize]);
@@ -291,6 +292,28 @@ export function NavbarMobileDrawer({
               </button>
             </div>
 
+            {/* Search (phones: moved here from the header) */}
+            <form
+              role="search"
+              onSubmit={(e) => {
+                handleSearchSubmit(e);
+                close();
+              }}
+              className="mx-4 mb-4 flex h-11 items-center gap-2 border-[1.5px] border-[#0A0A0A] pl-3 pr-1 lg:hidden"
+            >
+              <input
+                type="search"
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                placeholder="Search products…"
+                aria-label="Search KOVENIK"
+                className="min-w-0 flex-1 bg-transparent text-[15px] text-[#0A0A0A] outline-none placeholder:text-[#6B6B6B]"
+              />
+              <button type="submit" aria-label="Search" className="flex h-9 w-9 shrink-0 items-center justify-center text-[#0A0A0A] hover:text-ds-signal">
+                <Search className="h-[18px] w-[18px]" strokeWidth={1.6} />
+              </button>
+            </form>
+
             {/* b) offer strip */}
             <p className="kv-condensed bg-kv-gold px-4 py-3 text-center text-[17px] leading-5 tracking-[0.04em] text-white">
               Get 10% off your first order — join the inner circle
@@ -447,15 +470,6 @@ export function NavbarMobileDrawer({
                 Sale
               </Link>
             </h3>
-
-            {/* Members-only Featured Drops (active members only; the API refuses everyone else) */}
-            {isMember && (
-              <h3 className="border-b border-kv-line">
-                <Link href="/drops" onClick={close} className="flex min-h-[56px] items-center px-6 text-[20px] font-bold text-kv-ink">
-                  Members&apos; Drops
-                </Link>
-              </h3>
-            )}
 
             {/* g) quick links */}
             <ul className="mt-2">

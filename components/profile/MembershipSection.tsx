@@ -109,6 +109,10 @@ export function MembershipSection() {
                 <span>{b.description}</span>
               </li>
             ))}
+            <li className="flex gap-2">
+              <Check className="mt-1 h-4 w-4 shrink-0 text-[#1B7A43]" strokeWidth={2.4} aria-hidden />
+              <span>Featured Drop access</span>
+            </li>
           </ul>
 
           {queued && (
