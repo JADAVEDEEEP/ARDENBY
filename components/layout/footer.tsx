@@ -17,17 +17,19 @@ import { SOCIAL_LINKS } from "./social-links";
 /* "Spot us on" strip: always exactly 4 cells. Real social profiles first (only the ones configured in env),
    then the ways to reach us, so the row never has empty or dead cells. */
 type SpotItem = { label: string; href: string; icon: ReactNode; external?: boolean };
-const phoneDigits = (BUSINESS.supportPhone || "").replace(/\D/g, "");
+/* Support WhatsApp: from env, else the store's own number, so the tile is there on every deploy. */
+const phoneDigits = (BUSINESS.supportPhone || "8460246281").replace(/\D/g, "");
 const whatsapp = phoneDigits.length === 10 ? `91${phoneDigits}` : phoneDigits.length >= 11 ? phoneDigits : "";
 const ICON = "h-4 w-4 shrink-0 md:h-5 md:w-5";
 const SPOT_US: SpotItem[] = [
   ...SOCIAL_LINKS.map((s) => ({ label: s.label, href: s.href, icon: s.icon, external: true })),
-  ...(whatsapp
-    ? [{ label: "WhatsApp", href: `https://wa.me/${whatsapp}`, icon: <MessageCircle className={ICON} strokeWidth={1.8} />, external: true }]
-    : []),
   { label: "Email us", href: `mailto:${BUSINESS.supportEmail}`, icon: <Mail className={ICON} strokeWidth={1.8} /> },
   { label: "Contact", href: "/contact", icon: <Headphones className={ICON} strokeWidth={1.8} /> },
   { label: "Track order", href: "/orders", icon: <Package className={ICON} strokeWidth={1.8} /> },
+  // WhatsApp sits next to Track order (bottom-right cell on phones).
+  ...(whatsapp
+    ? [{ label: "WhatsApp", href: `https://wa.me/${whatsapp}`, icon: <MessageCircle className={ICON} strokeWidth={1.8} />, external: true }]
+    : []),
 ].slice(0, 4);
 
 // Only the brand line and real collection names: no claims (shipping speed, origin) that are not confirmed.
