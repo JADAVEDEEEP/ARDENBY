@@ -29,13 +29,14 @@ const CHIP = 'inline-flex h-9 shrink-0 items-center justify-center rounded-md bo
 const SMALL_CHIP = 'inline-flex h-7 shrink-0 items-center justify-center rounded-md border border-[#E5E5E5] bg-white px-1.5';
 
 /** Full-colour brand logo, 20-24px tall, on a white chip with a 1px #E5E5E5 border. */
-export function LogoChip({ name, tall = false, small = false }: { name: LogoName; tall?: boolean; small?: boolean }) {
+/** `bare`: no white chip or border, just the logo (used on the dark footer). */
+export function LogoChip({ name, tall = false, small = false, bare = false }: { name: LogoName; tall?: boolean; small?: boolean; bare?: boolean }) {
   const { alt, ratio } = LOGOS[name];
   const h = small ? 14 : tall ? 24 : 20;
   const w = Math.min(64, Math.round(h * ratio));
   const height = Math.round(w / ratio);
   return (
-    <span className={small ? SMALL_CHIP : CHIP}>
+    <span className={bare ? 'inline-flex h-6 shrink-0 items-center' : small ? SMALL_CHIP : CHIP}>
       <Image
         src={`/payment-icons/${name}.svg`}
         alt={alt}

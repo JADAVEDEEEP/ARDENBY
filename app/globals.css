@@ -1407,17 +1407,25 @@ a:hover > .kv-nav-link::after, a:focus-visible > .kv-nav-link::after {
 /* Phone Best Sellers marquee (components/home/MobileHome.tsx, 2026-12-15): endless slide + one-by-one highlight. */
 @keyframes kv-mh-marquee { to { transform: translateX(-50%); } }
 .kv-mh-marquee-track { padding-right: 0; animation: kv-mh-marquee 22s linear infinite; will-change: transform; }
-.kv-mh-marquee:hover .kv-mh-marquee-track,
-.kv-mh-marquee:focus-within .kv-mh-marquee-track,
+/* Pause while held or keyboard-focused. Hover pauses only with a real mouse: on phones :hover and focus stick
+   after a tap, which left the row stopped for good. */
+.kv-mh-marquee:has(:focus-visible) .kv-mh-marquee-track,
 .kv-mh-marquee[data-held="true"] .kv-mh-marquee-track { animation-play-state: paused; }
+@media (hover: hover) and (pointer: fine) {
+  .kv-mh-marquee:hover .kv-mh-marquee-track { animation-play-state: paused; }
+}
 .kv-mh .kv-mh-bs {
   transition: transform 380ms cubic-bezier(.2, 0, 0, 1), box-shadow 380ms ease, filter 380ms ease;
   -webkit-tap-highlight-color: transparent;
 }
-.kv-mh .kv-mh-bs[data-lit="true"], .kv-mh .kv-mh-bs:hover, .kv-mh .kv-mh-bs:focus-visible {
-  transform: translateY(-4px) scale(1.04);
-  filter: brightness(1.08);
-  box-shadow: 0 0 0 2px #E10600, 0 10px 22px rgba(225, 6, 0, .35);
+/* Best seller cards (app-tile look, 2026-12-24): rounded soft photo, heart in a white cut-out corner, round price
+   pill and colour dots. These beat the global square-corner rule. No coloured glow: the lit card just lifts. */
+.kv-mh .kv-bs-photo, .kv-mh .kv-bs-skel { border-radius: 18px !important; }
+.kv-mh .kv-bs-heart { border-radius: 0 0 0 14px !important; }
+.kv-mh .kv-bs-pill, .kv-mh .kv-bs-dot { border-radius: 9999px !important; }
+.kv-mh .kv-mh-bs[data-lit="true"], .kv-mh .kv-mh-bs:focus-visible { transform: translateY(-3px); }
+@media (hover: hover) and (pointer: fine) {
+  .kv-mh .kv-mh-bs:hover { transform: translateY(-3px); }
 }
 .kv-mh .kv-mh-bs:focus-visible { outline: 2px solid #0B0B0B; outline-offset: 3px; }
 .kv-mh .kv-mh-bs:active { transform: scale(.98); }
@@ -1427,8 +1435,9 @@ a:hover > .kv-nav-link::after, a:focus-visible > .kv-nav-link::after {
   .kv-mh-marquee-dup { display: none; }
   .kv-mh .kv-mh-bs { transition: none; }
 }
-/* Phone New Arrivals marquee (components/home/ProductRail.tsx): rounded photo corners (beats the global square-corner rule). */
-.kv-na-round article > div:first-child { border-radius: 16px !important; }
+/* Phone New Arrivals marquee (components/home/ProductRail.tsx): zero radius on everything in the cards
+   (photo, heart chip, price pill), requested 2026-12-24. */
+.kv-na-round, .kv-na-round *, .kv-na-round *::before, .kv-na-round *::after { border-radius: 0 !important; }
 
 /* New arrivals rail: bare white chevrons on the photos, both sides, always shown (the rail wraps around). */
 .kv-rail-chev {
@@ -1444,6 +1453,7 @@ a:hover > .kv-nav-link::after, a:focus-visible > .kv-nav-link::after {
 .kv-rail-chev:active { transform: none !important; scale: 1 !important; }
 .kv-rail-chev:focus-visible { outline: 2px solid #fff; outline-offset: -2px; }
 @media (min-width: 768px) { .kv-rail-chev { display: flex; } }
+
 
 /* =========================================================
    MY ACCOUNT restyle (2026-12-22): warm beige cards, red-tint active nav,

@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { ProductCard } from '@/components/product/product-card';
+import { ProductCard } from '@/components/home/ProductCard';
 import { catalogUrl } from '@/lib/api-url';
 import { normalizeApiProduct } from '@/lib/home-products';
 import type { ApiProduct } from '@/lib/home-products';
@@ -61,9 +61,9 @@ export default async function SearchPage({ searchParams }: { searchParams: { q?:
         )}
 
         {results.length ? (
-          <div className="mt-8 grid grid-cols-2 gap-4 lg:grid-cols-4 lg:gap-6">
+          <div className="mt-6 grid grid-cols-2 gap-x-3 gap-y-6 sm:gap-x-4 lg:grid-cols-4 lg:gap-6">
             {results.map((product, index) => (
-              <ProductCard key={product.id} product={product} index={index} />
+              <ProductCard key={product.id} product={product} variant="catalog" priority={index < 4} />
             ))}
           </div>
         ) : (

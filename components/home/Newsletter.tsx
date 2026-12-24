@@ -18,12 +18,12 @@ export function Newsletter() {
 
   return (
     <section aria-labelledby="home-newsletter" className="w-full text-white">
-      <div className="grid w-full items-center gap-7 md:grid-cols-2 md:gap-[clamp(32px,5vw,88px)]">
+      <div className="grid w-full items-center gap-5 md:grid-cols-2 md:gap-7 md:gap-[clamp(32px,5vw,88px)]">
         <div
           role="heading"
           aria-level={2}
           id="home-newsletter"
-          className="kv-condensed text-center text-[clamp(44px,13vw,64px)] uppercase leading-[0.9] tracking-[0.01em] text-white md:text-left md:text-[clamp(56px,5.6vw,88px)]"
+          className="kv-condensed text-left text-[clamp(38px,12.5vw,58px)] uppercase leading-[0.92] tracking-[0.01em] text-white md:text-left md:text-[clamp(56px,5.6vw,88px)]"
         >
           Join the
           <br />
@@ -34,7 +34,7 @@ export function Newsletter() {
           <label htmlFor="newsletter-email" className="sr-only">
             Email address
           </label>
-          <div className="flex w-full items-center gap-2 border border-white bg-white p-1.5 outline outline-2 outline-offset-2 outline-transparent transition-[outline-color] duration-150 focus-within:outline-white/60">
+          <div className="flex w-full items-center gap-2 border border-white bg-white p-1 max-md:!rounded-[10px] md:p-1.5 outline outline-2 outline-offset-2 outline-transparent transition-[outline-color] duration-150 focus-within:outline-white/60">
             <input
               id="newsletter-email"
               type="email"
@@ -47,7 +47,7 @@ export function Newsletter() {
               maxLength={254}
               aria-invalid={hasError}
               aria-describedby="newsletter-feedback newsletter-consent"
-              className="h-[48px] w-full min-w-0 flex-1 rounded-none border-0 bg-transparent px-3 text-[16px] text-[#0A0A0A] outline-none placeholder:text-[#8A8A8A] disabled:cursor-not-allowed disabled:opacity-60 md:h-[52px]"
+              className="h-[42px] w-full min-w-0 flex-1 rounded-none border-0 bg-transparent px-3 text-[16px] text-[#0A0A0A] outline-none placeholder:text-[#8A8A8A] disabled:cursor-not-allowed disabled:opacity-60 md:h-[52px]"
             />
             {/* Honeypot: invisible to people and screen readers; bots fill it in. */}
             <div aria-hidden="true" className="absolute left-[-9999px] h-0 w-0 overflow-hidden">
@@ -65,7 +65,7 @@ export function Newsletter() {
             <button
               type="submit"
               disabled={loading}
-              className="group inline-flex h-[48px] shrink-0 items-center justify-center gap-2 rounded-none bg-[#D5001C] px-5 text-[13px] font-bold uppercase tracking-[0.1em] text-white transition-colors duration-150 hover:bg-[#A30016] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white disabled:cursor-not-allowed disabled:opacity-60 md:h-[52px] md:px-7 md:text-[14px]"
+              className="group inline-flex h-[38px] shrink-0 items-center justify-center gap-1.5 rounded-none bg-[#D5001C] px-4 text-[12px] max-md:!rounded-[8px] md:h-[48px] md:gap-2 md:px-5 md:text-[13px] font-bold uppercase tracking-[0.1em] text-white transition-colors duration-150 hover:bg-[#A30016] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white disabled:cursor-not-allowed disabled:opacity-60 md:h-[52px] md:px-7 md:text-[14px]"
             >
               {loading && <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />}
               {loading ? 'Joining' : 'Subscribe'}
@@ -83,7 +83,7 @@ export function Newsletter() {
               </p>
             )}
           </div>
-          <p id="newsletter-consent" className="mt-3 text-center text-[12px] leading-5 !text-white/55 md:text-left">
+          <p id="newsletter-consent" className="mt-3 text-left text-[12px] leading-5 !text-white/55 md:text-left">
             {NEWSLETTER_CONSENT_TEXT}{' '}
             <Link
               href="/privacy"

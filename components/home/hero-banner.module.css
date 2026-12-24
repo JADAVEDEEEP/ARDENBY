@@ -103,15 +103,20 @@ a.button:active { transform: scale(0.97); }
 .indicator[aria-current] .dot { background: var(--ds-signal); }
 .indicator:focus-visible { outline: 2px solid #fff; outline-offset: -4px; }
 
-/* ---------- Phones: photo on top, words on the photo's own backdrop colour ---------- */
-/* Height follows the screen, so the Best Sellers photos below stay above the bottom nav. */
-.card { position: relative; width: 100%; height: clamp(330px, calc(100svh - 460px), calc((100vw - 40px) * 1.27)); }
-.card .copy { inset: auto 18px 44px; --title: min(9vw, 50px); --lead: min(4.4vw, 22px); }
-.card .frame { inset: 0 0 auto; aspect-ratio: 1; }
-.card .scrim { background: linear-gradient(to bottom, rgb(var(--bg) / 0) 34%, rgb(var(--bg) / 0.8) 55%, rgb(var(--bg) / 0.94) 66%, rgb(var(--bg)) 76%); }
-.card .badge { margin-bottom: 8px; padding: 5px 8px; font-size: 11px; }
-.card .subtitle { margin-top: 8px; font-size: min(3.1vw, 15px); text-transform: uppercase; }
-.card .button { margin-top: 12px; height: 44px; padding: 0 20px; font-size: 14px; }
+/* ---------- Phones: two columns, words left on the backdrop colour, model right ---------- */
+.card { position: relative; width: 100%; }
+@media (max-width: 639.98px) {
+.card { height: clamp(230px, 64vw, 300px); }
+.card .frame { inset: 0 0 0 38%; }
+.card .frame .photo { object-fit: cover; object-position: 50% 12%; }
+.card .scrim { background: linear-gradient(90deg, rgb(var(--bg)) 36%, rgb(var(--bg) / 0.85) 44%, rgb(var(--bg) / 0.25) 60%, rgb(var(--bg) / 0) 72%); }
+.card .copy { inset: 0 auto 0 16px; width: 54%; justify-content: center; padding-bottom: 22px; --title: min(6vw, 30px); --lead: min(3.4vw, 17px); }
+.card .main { transform: scaleX(1.12); }
+.card .badge { margin-bottom: 8px; padding: 4px 7px; font-size: 10px; }
+.card .subtitle { margin-top: 6px; font-size: min(2.7vw, 13px); line-height: 1.3; text-transform: uppercase; white-space: normal; }
+.card .button { margin-top: 12px; height: 38px; padding: 0 16px; font-size: 13px; gap: 8px; }
+.card .indicators { bottom: 4px; }
+}
 
 /* ---------- 640px and up: the wide photo, words beside the models ---------- */
 @media (min-width: 640px) {

@@ -4,12 +4,12 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 
 import Link from 'next/link';
 
-import { ArrowRight, Bell } from 'lucide-react';
+import { ArrowRight, Bell, Heart } from 'lucide-react';
 
 import { useBanners } from '@/hooks/use-banners';
 import { apiUrl } from '@/lib/api-url';
 import { isSafeBannerLink, type PublicBanner } from '@/lib/banner-api';
-import { formatINR } from '@/lib/format';
+import { discountPercent, formatINR } from '@/lib/format';
 import { cn } from '@/lib/utils';
 import type { Product } from '@/types';
 
@@ -19,6 +19,10 @@ import { HeroArrows, HeroCopy, HeroIndicators, HeroPicture } from './HeroBannerP
 import { PRODUCT_FALLBACK_IMAGE } from './home-assets';
 import { jakarta } from '@/components/layout/jakarta-font';
 
+import { CardPrice } from '@/components/membership/member-price-tag';
+import { WishlistLoginModal } from '@/components/product/product-card';
+import { useWishlistToggle } from '@/hooks/use-wishlist-toggle';
+
 import { bebas } from './mobile-home-fonts';
 import { SafeImage } from './ui/SafeImage';
 
@@ -27,13 +31,6 @@ import { SafeImage } from './ui/SafeImage';
  * Small grey text uses #6E6E6E: #8A8A8A on white is under 4.5:1. */
 
 const DISPLAY = { fontFamily: 'var(--font-mh-display)', letterSpacing: '0.02em' } as const;
-
-/** Card surfaces for the three best sellers, in order. */
-const CARD_TONES = [
-  { card: 'bg-[#F2F2F2] text-[#0B0B0B] shadow-[0_6px_16px_rgba(11,11,11,0.06)]', photo: 'bg-white' },
-  { card: 'bg-[#E10600] text-white shadow-[0_8px_18px_rgba(225,6,0,0.25)]', photo: 'bg-white/90' },
-  { card: 'bg-[#0B0B0B] text-white shadow-[0_8px_18px_rgba(11,11,11,0.2)]', photo: 'bg-[#1C1C1C]' },
-];
 
 function greetingFor(hour: number) {
   if (hour < 12) return 'Good Morning!';
@@ -169,80 +166,87 @@ function HeroCard({ initialBanners }: { initialBanners: PublicBanner[] | null })
 
 const openAccount = () => window.dispatchEvent(new Event('kovenik:open-account'));
 
-/** How many best sellers the moving row holds (three show at a time). */
+/** How many best sellers are fetched for the phone home. */
 const BEST_SELLER_COUNT = 8;
-/** How long the highlight stays on each best seller before moving to the next. */
-const LIGHT_STEP_MS = 1000;
+/** Fit wording, as on the shop cards. */
+const FIT_LABEL: Record<string, string> = { Oversized: 'Oversized fit', Regular: 'Regular fit', Relaxed: 'Relaxed fit' };
+
+/** Best sellers shown in the phone grid: two rows of two. */
+const BEST_SELLER_GRID = 4;
 
 /**
- * Best sellers as an endless marquee: the list is drawn twice and slides left forever (CSS, .kv-mh-marquee in
- * globals.css), while a highlight lights the cards up one by one. Hovering or focusing a card lights it and
- * pauses the row; touching pauses it too. Reduced motion: no slide, no moving highlight, a normal swipe row.
+ * One best seller card, laid out like an app product tile: a rounded photo that fills the card's full width,
+ * a black price pill on its lower left, a heart in a white cut-out corner, the name on two lines, then the
+ * KOVENIK MEMBER price (shield + price) and the colour dots. Photo and name link to the product; the heart is its
+ * own button beside those links, never inside one.
  */
-function BestSellerMarquee({ products }: { products: Product[] }) {
-  const [lit, setLit] = useState(0);
-  const [held, setHeld] = useState(false);
-
-  useEffect(() => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || products.length < 2) return;
-    const id = window.setInterval(() => {
-      if (!document.hidden) setLit((i) => (i + 1) % products.length);
-    }, LIGHT_STEP_MS);
-    return () => window.clearInterval(id);
-  }, [products.length]);
-
-  // About 4.5 seconds per card keeps the slide calm whatever the number of cards.
-  const duration = `${Math.max(12, products.length * 4.5)}s`;
+function BestSellerCard({ product }: { product: Product }) {
+  const { isWishlisted, toggle, loginModalOpen, closeLoginModal } = useWishlistToggle(product);
+  const href = `/product/${product.slug}`;
+  const price = Number(product.price) || 0;
+  const mrp = Number(product.mrp) || 0;
+  const discount = mrp > price && price > 0 ? discountPercent(mrp, price) : 0;
+  const meta = [product.categoryLabel, FIT_LABEL[product.fit]].filter(Boolean).join(' · ');
 
   return (
-    <div
-      className="kv-mh-marquee -mx-5 overflow-hidden py-3"
-      data-held={held}
-      onPointerDown={() => setHeld(true)}
-      onPointerUp={() => setHeld(false)}
-      onPointerCancel={() => setHeld(false)}
-      onPointerLeave={() => setHeld(false)}
-    >
-      <ul className="kv-mh-marquee-track flex w-max" style={{ animationDuration: duration }} aria-label="Best sellers">
-        {[0, 1].map((copy) =>
-          products.map((p, i) => {
-            const tone = CARD_TONES[i % CARD_TONES.length];
-            const dup = copy === 1;
-            return (
-              <li key={`${copy}-${p.id}`} className={cn('w-[122px] shrink-0 pl-2.5', dup && 'kv-mh-marquee-dup')} aria-hidden={dup || undefined}>
-                <Link
-                  href={`/product/${p.slug}`}
-                  tabIndex={dup ? -1 : undefined}
-                  data-lit={i === lit}
-                  className={cn('kv-mh-bs flex h-full min-w-0 flex-col overflow-hidden rounded-[20px] mh-r20', tone.card)}
-                >
-                  <div className="px-1.5 pt-1.5">
-                    <div className={cn('relative h-[104px] overflow-hidden rounded-[15px] mh-r15', tone.photo)}>
-                      <SafeImage
-                        src={p.images?.[0] || PRODUCT_FALLBACK_IMAGE}
-                        fallback={PRODUCT_FALLBACK_IMAGE}
-                        alt={dup ? '' : p.name}
-                        fill
-                        sizes="112px"
-                        // The row moves by itself, so photos must be ready before their card slides in.
-                        loading="eager"
-                        className="object-cover"
-                      />
-                    </div>
-                  </div>
-                  <div className="px-2.5 pb-2.5 pt-1.5">
-                    <p className="truncate text-[11px] font-semibold leading-tight">{p.name}</p>
-                    <p className="mt-0.5 text-[22px] leading-none" style={DISPLAY}>
-                      {formatINR(p.price)}
-                    </p>
-                  </div>
-                </Link>
-              </li>
-            );
-          }),
-        )}
-      </ul>
-    </div>
+    <article className="kv-mh-bs flex h-full min-w-0 flex-col text-[#0B0B0B]">
+      {/* 3:4 matches the product photos, so cover fills the full width with next to no crop. */}
+      <div className="kv-bs-photo relative aspect-[3/4] w-full overflow-hidden bg-[#F1F1F1]">
+        <Link href={href} aria-label={product.name} className="absolute inset-0 block">
+          <SafeImage
+            src={product.images?.[0] || PRODUCT_FALLBACK_IMAGE}
+            fallback={PRODUCT_FALLBACK_IMAGE}
+            alt={product.name}
+            fill
+            sizes="50vw"
+            draggable={false}
+            className="object-cover object-top"
+          />
+        </Link>
+        <button
+          type="button"
+          onClick={toggle}
+          aria-label={isWishlisted ? `Remove ${product.name} from wishlist` : `Add ${product.name} to wishlist`}
+          aria-pressed={isWishlisted}
+          className="kv-bs-heart absolute right-0 top-0 z-10 flex h-9 w-9 items-center justify-center bg-white"
+        >
+          <Heart
+            className={cn('h-[18px] w-[18px]', isWishlisted ? 'fill-[#E10600] text-[#E10600]' : 'text-[#0B0B0B]')}
+            strokeWidth={1.8}
+          />
+        </button>
+        <span className="kv-bs-pill pointer-events-none absolute bottom-2 left-2 bg-[#0B0B0B] px-2.5 py-1 text-[12px] font-bold leading-none text-white tabular-nums">
+          {formatINR(product.price)}
+        </span>
+      </div>
+
+      {/* Text block copied from the shop card (ProductCard, catalog variant): bold name over a hairline, type and
+          fit, then the member price pill with the struck-out MRP. */}
+      <div className="flex flex-1 flex-col pt-3">
+        <Link href={href} tabIndex={-1} className="block border-b border-kv-line pb-2">
+          <h3 title={product.name} className="kv-card-title line-clamp-1 text-[14px] font-bold leading-[1.35] text-kv-ink">
+            {product.name}
+          </h3>
+        </Link>
+        {meta && <p className="mt-2 line-clamp-1 text-[13px] leading-5 text-kv-sub">{meta}</p>}
+        <CardPrice productId={product.id} price={price} mrp={mrp} discount={discount} pill className="mt-2" />
+      </div>
+
+      <WishlistLoginModal open={loginModalOpen} onClose={closeLoginModal} product={{ name: product.name, image: product.images?.[0] }} />
+    </article>
+  );
+}
+
+/** Best sellers as a still two-column grid (no marquee). "See all" above it opens the full list. */
+function BestSellerGrid({ products }: { products: Product[] }) {
+  return (
+    <ul className="grid grid-cols-2 gap-x-3 gap-y-5 pt-1" aria-label="Best sellers">
+      {products.slice(0, BEST_SELLER_GRID).map((p) => (
+        <li key={p.id} className="min-w-0">
+          <BestSellerCard product={p} />
+        </li>
+      ))}
+    </ul>
   );
 }
 
@@ -373,15 +377,17 @@ export function MobileHome({ products, loading, initialBanners = null }: MobileH
             </Link>
           </div>
           {loading && bestSellers.length === 0 ? (
-            <ul className="-mx-5 flex gap-2.5 overflow-hidden px-5 py-3">
-              {CARD_TONES.map((tone, i) => (
-                <li key={i} className="w-[112px] shrink-0">
-                  <div className={cn('h-[168px] animate-pulse rounded-[20px] mh-r20', tone.card)} />
+            <ul className="grid grid-cols-2 gap-x-3 gap-y-5 pt-1" aria-hidden="true">
+              {[0, 1, 2, 3].map((i) => (
+                <li key={i} className="min-w-0">
+                  <div className="kv-bs-skel aspect-[3/4] w-full animate-pulse bg-[#F1F1F1]" />
+                  <div className="mt-2 h-3 w-4/5 animate-pulse bg-[#F1F1F1]" />
+                  <div className="mt-1.5 h-3 w-1/2 animate-pulse bg-[#F1F1F1]" />
                 </li>
               ))}
             </ul>
           ) : (
-            <BestSellerMarquee products={bestSellers} />
+            <BestSellerGrid products={bestSellers} />
           )}
         </div>
       </div>

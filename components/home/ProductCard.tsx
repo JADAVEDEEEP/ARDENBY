@@ -111,7 +111,8 @@ export const ProductCard = memo(function ProductCard({ product, variant = 'grid'
           </button>
 
           {badges.length > 0 && (
-            <ul className="pointer-events-none absolute left-2 top-2 z-[5] flex max-w-[calc(100%-64px)] flex-wrap gap-1">
+            // Phones: no tags on New Arrivals / Shop by Category photos, they covered the model (requested 2026-12-24).
+            <ul className={cn('pointer-events-none absolute left-2 top-2 z-[5] max-w-[calc(100%-64px)] flex-wrap gap-1', arrival ? 'hidden md:flex' : 'flex')}>
               {badges.map((b) => (
                 <li key={b.label} className="kv-tag" data-tone={b.sale ? 'red' : undefined}>
                   {b.label}
