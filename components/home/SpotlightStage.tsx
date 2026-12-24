@@ -235,11 +235,11 @@ export default function SpotlightStage({
 
         <div className={`${s.half} ${s.base}`} data-fd="base" aria-hidden="true">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/kovenik-wordmark.png" alt="" draggable={false} />
+          <img src="/kovenik-wordmark-982w.webp" alt="" width={982} height={288} decoding="async" draggable={false} />
         </div>
         <div className={`${s.half} ${s.lid}`} data-fd="lid" aria-hidden="true">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/kovenik-wordmark.png" alt="" draggable={false} />
+          <img src="/kovenik-wordmark-982w.webp" alt="" width={982} height={288} decoding="async" draggable={false} />
         </div>
 
         <div className={s.info} data-fd="info">

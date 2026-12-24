@@ -291,7 +291,7 @@ export function CardPrice({
         <span className="inline-flex min-w-0 items-center gap-1 whitespace-nowrap rounded-[4px] border border-[rgba(213,0,28,0.18)] bg-[linear-gradient(90deg,rgba(213,0,28,0.12),rgba(255,184,77,0.22))] px-1.5 py-[3px] text-[11px] font-medium leading-4 text-kv-ink md:px-2 md:text-[13px]">
           Member Price <strong className="font-bold tabular-nums">{rupees(info.memberPrice)}</strong>
         </span>
-        <span className="whitespace-nowrap text-[11px] leading-4 text-kv-ink line-through opacity-40 md:text-[13px]">{rupees(price)}</span>
+        <span className="whitespace-nowrap text-[11px] leading-4 text-kv-ink line-through opacity-60 md:text-[13px]">{rupees(price)}</span>
       </div>
     );
   }

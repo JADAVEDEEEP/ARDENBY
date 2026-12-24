@@ -82,19 +82,27 @@ function fetchLiveProducts(): Promise<Product[]> {
 /** Product feed for the storefront. Only database products are ever returned:
  *  they are the only ones that can be added to a cart and bought.
  *  `staticHomeProducts` is exposed ONLY as decorative imagery for category tiles. */
-export function useHomeProducts() {
+export function useHomeProducts(initial: Product[] | null = null) {
   const staticHomeProducts = useMemo(
     () => staticProducts.map((p) => normalizeStaticProduct(p)),
     []
   );
 
-  const [products, setProducts] = useState<Product[]>([]);
-  const [loading, setLoading] = useState(true);
+  // Products read on the server (home page) paint in the first HTML; no browser request is needed then.
+  const [products, setProducts] = useState<Product[]>(() => initial ?? []);
+  const [loading, setLoading] = useState(() => !initial);
   const [error, setError] = useState('');
   const [attempt, setAttempt] = useState(0);
 
   useEffect(() => {
     let cancelled = false;
+
+    if (attempt === 0 && initial && initial.length > 0) {
+      // Share them with the other parts of the page (nav menu) and keep the device snapshot fresh.
+      if (!cached || Date.now() - cached.at >= CACHE_MS) cached = { at: Date.now(), promise: Promise.resolve(initial) };
+      writeSnapshot(initial);
+      return;
+    }
 
     const snapshot = attempt === 0 ? readSnapshot() : null;
     if (snapshot) {
@@ -127,6 +135,7 @@ export function useHomeProducts() {
     return () => {
       cancelled = true;
     };
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- initial is only the first paint
   }, [attempt]);
 
   const retry = useCallback(() => setAttempt((n) => n + 1), []);

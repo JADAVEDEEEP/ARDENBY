@@ -8,7 +8,7 @@ import { ArrowRight, Bell } from 'lucide-react';
 
 import { useBanners } from '@/hooks/use-banners';
 import { apiUrl } from '@/lib/api-url';
-import { isSafeBannerLink } from '@/lib/banner-api';
+import { isSafeBannerLink, type PublicBanner } from '@/lib/banner-api';
 import { formatINR } from '@/lib/format';
 import { cn } from '@/lib/utils';
 import type { Product } from '@/types';
@@ -86,8 +86,8 @@ const HERO_FALLBACK: HeroBanner = {
 const SWIPE_PX = 40;
 
 /** Hero card: the live banners (same list, order and themes as the desktop carousel), cross-fading every 3 seconds. */
-function HeroCard() {
-  const { banners } = useBanners();
+function HeroCard({ initialBanners }: { initialBanners: PublicBanner[] | null }) {
+  const { banners } = useBanners(initialBanners);
   const slides = useMemo<HeroBanner[]>(() => (banners.length ? banners.map(withHeroArt) : [HERO_FALLBACK]), [banners]);
 
   const [{ index, previous }, setPosition] = useState<{ index: number; previous: number | null }>({ index: 0, previous: null });
@@ -97,6 +97,11 @@ function HeroCard() {
   const touchX = useRef<number | null>(null);
   const count = slides.length;
   const active = index % count;
+  // Photos are fetched as they are needed: the one on screen and the next one, not all five up front.
+  const [wanted, setWanted] = useState<Set<number>>(() => new Set([0, 1]));
+  useEffect(() => {
+    setWanted((w) => (w.has(active) && w.has((active + 1) % count) ? w : new Set(Array.from(w).concat([active, (active + 1) % count]))));
+  }, [active, count]);
 
   const goTo = useCallback((to: number) => {
     setPosition((p) => (p.index === to ? p : { index: to, previous: p.index }));
@@ -138,7 +143,7 @@ function HeroCard() {
             className={cn(styles.slide, styles.stage, styles[banner.theme ?? ''], banner.side === 'right' && styles.right)}
           >
             <div className={styles.frame}>
-              <HeroPicture banner={banner} layout="compact" alt="" />
+              {wanted.has(i) && <HeroPicture banner={banner} layout="compact" alt="" priority={i === 0} />}
             </div>
             <div aria-hidden="true" className={styles.scrim} />
             <HeroCopy banner={banner.title ? banner : { ...banner, title: banner.name }}>
@@ -283,10 +288,10 @@ function CollectionStrip() {
   );
 }
 
-type MobileHomeProps = { products: Product[]; loading: boolean };
+type MobileHomeProps = { products: Product[]; loading: boolean; initialBanners?: PublicBanner[] | null };
 
 /** Phone home top: the greeting (signed-in only, 5 seconds), the rotating banner card and three best sellers. */
-export function MobileHome({ products, loading }: MobileHomeProps) {
+export function MobileHome({ products, loading, initialBanners = null }: MobileHomeProps) {
   const firstName = useFirstName();
   const bestSellers = useMemo(() => {
     const flagged = products.filter((p) => p.bestSeller);
@@ -355,7 +360,7 @@ export function MobileHome({ products, loading }: MobileHomeProps) {
           </div>
         )}
 
-        <HeroCard />
+        <HeroCard initialBanners={initialBanners} />
 
         <CollectionStrip />
 

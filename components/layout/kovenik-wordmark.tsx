@@ -6,6 +6,9 @@
  */
 const HEIGHTS = { sm: 44, md: 56, lg: 72 } as const;
 
+/** [width, height] of the WebP copies in /public. */
+const WEBP = [[164, 48], [245, 72], [327, 96], [491, 144], [655, 192], [982, 288]] as const;
+
 export function KovenikWordmark({
   size = 'md',
   height,
@@ -17,15 +20,18 @@ export function KovenikWordmark({
   className?: string;
 }) {
   const h = Math.min(height ?? HEIGHTS[size], 800);
-  // Pre-scaled copies (Lanczos) at 1x/2x/3x for the header sizes, so the artwork stays crisp on normal and retina screens.
-  const sharp = h === 44 || h === 56 || h === 64 || h === 76;
+  const w = Math.round((h * 1200) / 352);
+  // Pre-scaled WebP copies (Lanczos, 5-36 KB instead of the 99 KB master PNG); the browser picks the one that
+  // matches this height on the screen's pixel density, so the artwork stays crisp on normal and retina screens.
   return (
     // Plain <img> on purpose: next/image would re-encode and resize the artwork.
     // eslint-disable-next-line @next/next/no-img-element
     <img
-      src={sharp ? `/kovenik-wordmark-h${h}.png` : '/kovenik-wordmark.png'}
-      srcSet={sharp ? `/kovenik-wordmark-h${h}.png 1x, /kovenik-wordmark-h${h * 2}.png 2x, /kovenik-wordmark-h${h * 3}.png 3x` : undefined}
+      src={h * 2 <= 288 ? `/kovenik-wordmark-${WEBP.find(([, wh]) => wh >= h * 2)![0]}w.webp` : '/kovenik-wordmark.png'}
+      srcSet={h <= 288 ? WEBP.map(([ww]) => `/kovenik-wordmark-${ww}w.webp ${ww}w`).join(', ') + ', /kovenik-wordmark.png 1200w' : undefined}
+      sizes={`${w}px`}
       alt="KOVENIK"
+      width={w}
       height={h}
       style={{ height: h, width: 'auto', maxWidth: 'none' }}
       className={className ? `block ${className}` : 'block'}

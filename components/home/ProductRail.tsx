@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 
+import { useMediaQuery } from '@/hooks/use-media-query';
 import type { Product } from '@/types';
 
 import { ProductCard } from './ProductCard';
@@ -47,7 +48,7 @@ const ITEM =
  * rounded cards (.kv-na-round). Hover, focus or touch pauses it. The second copy is hidden from screen readers
  * and the keyboard. Reduced motion: no slide, a normal swipe row with one copy.
  */
-function MobileMarquee({ title, products }: { title: string; products: Product[] }) {
+function MobileMarquee({ title, products, full }: { title: string; products: Product[]; full: boolean }) {
   const [held, setHeld] = useState(false);
   // About 4.5 seconds per card keeps the slide calm whatever the number of products.
   const duration = `${Math.max(12, products.length * 4.5)}s`;
@@ -61,8 +62,9 @@ function MobileMarquee({ title, products }: { title: string; products: Product[]
       onPointerLeave={() => setHeld(false)}
     >
       <ul className="kv-mh-marquee-track flex w-max" style={{ animationDuration: duration }} aria-label={title}>
-        {[0, 1].map((copy) =>
-          products.map((product) => (
+        {/* Server HTML holds the first cards once; the rest and the second copy are added after mount. */}
+        {(full ? [0, 1] : [0]).map((copy) =>
+          (full ? products : products.slice(0, FIRST_PAINT)).map((product) => (
             <li
               key={`${copy}-${product.id}`}
               className={copy === 1 ? 'kv-mh-marquee-dup w-[188px] shrink-0 pl-2' : 'w-[188px] shrink-0 pl-2'}
@@ -80,9 +82,15 @@ function MobileMarquee({ title, products }: { title: string; products: Product[]
 /** Desktop and tablet: moves one slide (4 cards) every AUTO_MS; hover, focus or a hidden tab pauses it. */
 const AUTO_MS = 4000;
 
+/** Cards in the server HTML (enough to fill the widest screen); the rest are drawn after mount. */
+const FIRST_PAINT = 6;
+
 export function ProductRail({ id, title, products, loading, error, onRetry, href, mobileMarquee = false }: ProductRailProps) {
   const track = useRef<HTMLUListElement>(null);
   const [paused, setPaused] = useState(false);
+  // Phones get the marquee, wider screens the swipe row: only the one on screen is drawn once the size is known.
+  const phone = useMediaQuery('(max-width: 767px)');
+  const known = phone !== null;
 
   /** One card plus the gap, read from the layout so it follows the 3/4/5-across breakpoints. */
   const step = useCallback(() => {
@@ -142,7 +150,7 @@ export function ProductRail({ id, title, products, loading, error, onRetry, href
       el.removeEventListener('scroll', settle);
       window.clearTimeout(idle);
     };
-  }, [loading]);
+  }, [loading, phone]);
 
   const press = (dir: 1 | -1) => {
     lastClick.current = Date.now();
@@ -177,7 +185,10 @@ export function ProductRail({ id, title, products, loading, error, onRetry, href
         </div>
       ) : (
         <>
-        {mobileMarquee && !loading && products.length > 1 && <MobileMarquee title={title} products={products} />}
+        {mobileMarquee && !loading && products.length > 1 && phone !== false && (
+          <MobileMarquee title={title} products={products} full={known} />
+        )}
+        {!(mobileMarquee && !loading && products.length > 1 && phone === true) && (
         <div
           className={mobileMarquee && !loading && products.length > 1 ? 'relative hidden md:block' : 'relative'}
           role="region"
@@ -215,7 +226,7 @@ export function ProductRail({ id, title, products, loading, error, onRetry, href
                     <ProductSkeletonCard />
                   </li>
                 ))
-              : products.map((product) => (
+              : (known ? products : products.slice(0, FIRST_PAINT + 2)).map((product) => (
                   <li key={product.id} className={ITEM}>
                     <ProductCard product={product} variant="arrival" />
                   </li>
@@ -223,6 +234,7 @@ export function ProductRail({ id, title, products, loading, error, onRetry, href
           </ul>
 
         </div>
+        )}
         </>
       )}
     </section>

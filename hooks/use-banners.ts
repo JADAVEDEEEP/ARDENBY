@@ -15,8 +15,11 @@ interface BannersState {
 }
 
 /** Banners for the homepage hero slider, straight from the public banner API. */
-export function useBanners() {
-  const [state, setState] = useState<BannersState>({ banners: [], loading: true, error: false });
+export function useBanners(initial: PublicBanner[] | null = null) {
+  // Banners read on the server paint straight away; the browser only refreshes them later.
+  const [state, setState] = useState<BannersState>(() =>
+    initial ? { banners: initial, loading: false, error: false } : { banners: [], loading: true, error: false }
+  );
   const [attempt, setAttempt] = useState(0);
 
   useEffect(() => {
@@ -35,7 +38,7 @@ export function useBanners() {
     };
 
     setState((prev) => (prev.error ? { banners: [], loading: true, error: false } : prev));
-    void load(true);
+    if (!(attempt === 0 && initial)) void load(true);
     const timer = window.setInterval(() => void load(false), REFRESH_MS);
 
     return () => {
@@ -43,6 +46,7 @@ export function useBanners() {
       controller.abort();
       window.clearInterval(timer);
     };
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- initial is only the first paint
   }, [attempt]);
 
   const retry = useCallback(() => setAttempt((n) => n + 1), []);

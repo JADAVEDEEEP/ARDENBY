@@ -12,9 +12,17 @@ import styles from './hero-banner.module.css';
 /** The desktop and phone heroes are both in the page and one is hidden; the hidden one gets this instead of a photo. */
 const BLANK = 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==';
 
-type PictureProps = { banner: HeroBanner; layout: 'desktop' | 'compact'; alt: string; onLoad?: () => void; onError?: () => void };
+type PictureProps = {
+  banner: HeroBanner;
+  layout: 'desktop' | 'compact';
+  alt: string;
+  /** The first slide: fetched first, ahead of everything else (it is the page's largest paint). */
+  priority?: boolean;
+  onLoad?: () => void;
+  onError?: () => void;
+};
 
-export function HeroPicture({ banner, layout, alt, onLoad, onError }: PictureProps) {
+export function HeroPicture({ banner, layout, alt, priority = false, onLoad, onError }: PictureProps) {
   const wide = imageLoader({ src: banner.imageUrl, width: 1920 });
   const phone = banner.mobileImageUrl ? imageLoader({ src: banner.mobileImageUrl, width: 1080 }) : wide;
   return (
@@ -31,7 +39,8 @@ export function HeroPicture({ banner, layout, alt, onLoad, onError }: PicturePro
       <img
         src={layout === 'desktop' ? wide : phone}
         alt={alt}
-        decoding="async"
+        decoding={priority ? 'sync' : 'async'}
+        {...(priority ? { fetchpriority: 'high' } : {})}
         draggable={false}
         onLoad={onLoad}
         onError={onError}

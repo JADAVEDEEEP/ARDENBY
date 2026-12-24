@@ -78,9 +78,9 @@ function useChromeHeight() {
   }, []);
 }
 
-export function HeroCarousel() {
+export function HeroCarousel({ initialBanners = null }: { initialBanners?: PublicBanner[] | null } = {}) {
   useChromeHeight();
-  const { banners, loading, error, retry } = useBanners();
+  const { banners, loading, error, retry } = useBanners(initialBanners);
   const [{ index, previous }, setPosition] = useState<{ index: number; previous: number | null }>({ index: 0, previous: null });
   const [tabHidden, setTabHidden] = useState(false);
   const [hovered, setHovered] = useState(false);
@@ -209,6 +209,7 @@ export function HeroCarousel() {
                     banner={banner}
                     layout="desktop"
                     alt={banner.name}
+                    priority={i === 0}
                     onLoad={() => setWarm(true)}
                     onError={() => setFailed((prevSet) => new Set(prevSet).add(banner.id))}
                   />

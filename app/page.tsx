@@ -1,55 +1,10 @@
-'use client';
+import { HomeClient } from '@/components/home/HomeClient';
+import { getServerBanners, getServerHomeProducts } from '@/lib/server-catalog';
 
-import { useMemo } from 'react';
+// Cached HTML, rebuilt in the background at most once a minute (same freshness as the catalogue CDN cache).
+export const revalidate = 60;
 
-import { CollectionGrid } from '@/components/home/CollectionGrid';
-import { ExploreCategory } from '@/components/home/ExploreCategory';
-import { Spotlight } from '@/components/home/Spotlight';
-import { HeroCarousel } from '@/components/home/HeroCarousel';
-import { MobileHome } from '@/components/home/MobileHome';
-import { MembershipBanner } from '@/components/home/MembershipBanner';
-import { ProductRail } from '@/components/home/ProductRail';
-import { USPStrip } from '@/components/home/USPStrip';
-import { useHomeProducts } from '@/hooks/use-home-products';
-import { isNewCollection, prioritizeNewCollection } from '@/lib/new-collection';
-
-
-export default function HomePage() {
-  const { products: feed, loading, error, retry } = useHomeProducts();
-
-  // The 34 imported catalogue products lead every product section (see lib/new-collection.ts); the older
-  // products stay in the list after them, so sections that look for a specific collection still find them.
-  const products = useMemo(() => prioritizeNewCollection(feed), [feed]);
-  // New Arrivals shows exactly the 34, read live from the API.
-  const newArrivals = useMemo(() => products.filter(isNewCollection), [products]);
-
-  return (
-    <>
-      <div className="kv-flat w-full overflow-x-clip bg-kv-bg">
-        {/* Phones and tablets: app-style home top. Desktop keeps the hero carousel. */}
-        <MobileHome products={products} loading={loading} />
-        <div className="hidden lg:block">
-          <HeroCarousel />
-        </div>
-        {/* Trust strip under the hero: desktop only. */}
-        <div className="hidden lg:block">
-          <USPStrip />
-        </div>
-        <ProductRail
-          id="home-new-arrivals"
-          title="New arrivals"
-          products={newArrivals}
-          loading={loading}
-          error={error}
-          onRetry={retry}
-          mobileMarquee
-        />
-        {/* Featured Drop, members only: the scroll-to-open shutter scene with the first live drop. Nothing for guests or non-members. */}
-        <Spotlight />
-        <CollectionGrid products={products} />
-        <ExploreCategory products={products} loading={loading} error={error} onRetry={retry} />
-        <MembershipBanner />
-      </div>
-    </>
-  );
+export default async function HomePage() {
+  const [banners, products] = await Promise.all([getServerBanners(), getServerHomeProducts()]);
+  return <HomeClient initialBanners={banners} initialProducts={products} />;
 }
