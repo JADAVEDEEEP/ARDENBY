@@ -27,13 +27,14 @@ type Action = {
 };
 type AgentState = {
   configured: boolean;
+  brain?: 'ai' | 'basic';
   status: 'idle' | 'working' | 'waiting';
   auto: boolean;
   log: Entry[];
   pending: { id: string; actions: Action[] } | null;
 };
 
-const EXAMPLES = ['Pura site test karo', 'Aaj ke orders dikhao', 'Kaunsa stock khatam ho raha hai?', 'Is hafte ki sale batao'];
+const EXAMPLES = ['Pura site test karo', 'Aaj ke orders dikhao', 'Kaunsa stock khatam ho raha hai?', 'Is hafte ki sale batao', 'Help'];
 
 // The only formatting the agent uses is **bold**; everything is rendered as text, never as HTML.
 function RichText({ text }: { text: string }) {
@@ -226,7 +227,8 @@ export default function AgentPage() {
     if (listening) return recognition.current?.stop();
     const w = window as any;
     const rec = new (w.SpeechRecognition || w.webkitSpeechRecognition)();
-    rec.lang = 'hi-IN';
+    // Free mode reads commands in English letters; the AI also reads Hindi script.
+    rec.lang = state?.brain === 'ai' ? 'hi-IN' : 'en-IN';
     rec.interimResults = false;
     rec.onresult = (e: any) => setText((old) => `${old} ${e.results[0][0].transcript}`.trim());
     rec.onerror = (e: any) => {
