@@ -1,21 +1,21 @@
-import { GREETING, SLEEP_AFTER_MS, isSleep, isWake, withoutWake } from './voice-words';
+import { GREETING, SLEEP_AFTER_MS, isInterruption, isSleep, isWake, withoutWake } from './voice-words';
 
 // The voice session: microphone, speech recognition, speech and the rules between them. No React here.
-// It only listens when it should: never while it speaks, thinks, or is muted.
+// It only listens when it should: never while it thinks or is muted. While it speaks it hears nothing but
+// "stop", so its own "haan ya nahi" can never be taken for an answer.
 
 export type VoicePhase = 'off' | 'starting' | 'asleep' | 'waking' | 'listening' | 'thinking' | 'speaking';
-export type VoiceState = { phase: VoicePhase; muted: boolean; transcript: string; error: string };
-export const VOICE_OFF: VoiceState = { phase: 'off', muted: false, transcript: '', error: '' };
+export type VoiceProblem = 'blocked' | 'no-mic' | 'unsupported' | 'no-service';
+/** `silent`: the browser wants one click on the page before it lets the assistant speak. */
+export type VoiceState = { phase: VoicePhase; muted: boolean; silent: boolean; transcript: string; error: VoiceProblem | '' };
+export const VOICE_OFF: VoiceState = { phase: 'off', muted: false, silent: false, transcript: '', error: '' };
 
 const WAKE_MS = 1200;
 const END_OF_COMMAND_MS = 900;
 // The last bit of the assistant's own voice must be gone from the room before listening again.
 const EARS_DELAY_MS = 300;
 
-const UNSUPPORTED = 'This browser cannot do voice. Use Chrome or Edge, or type below.';
-const BLOCKED = 'The microphone is blocked. Allow it in the browser’s site settings, or type below.';
-const NO_MIC = 'No microphone was found. Connect one, or type below.';
-const NO_SERVICE = 'The browser’s speech service cannot be reached. Check the internet, or type below.';
+const isPhone = () => /Android|iPhone|iPad/i.test(navigator.userAgent);
 
 // A calm British butler voice from the ones the browser already has. Chrome, then Edge, then Windows.
 const BUTLER = [/^Google UK English Male$/i, /\b(Ryan|Thomas)\b/i, /\b(George|Daniel|Arthur)\b/i];
@@ -48,15 +48,26 @@ export class VoiceEngine {
 
   // ---- what the page calls ---------------------------------------------------------------------
 
-  /** Must be called from a click: browsers only then allow the microphone and sound. */
-  async start() {
+  /** Starts by itself when the microphone was already allowed for this site. Otherwise a click is needed. */
+  async startIfAllowed() {
+    try {
+      const { state } = await navigator.permissions.query({ name: 'microphone' as PermissionName });
+      if (state === 'granted') await this.start(true);
+    } catch {
+      // Not every browser can tell: the orb then asks for one tap.
+    }
+  }
+
+  /** From a click, or `quietly` when the microphone was already allowed. */
+  async start(quietly = false) {
     if (this.state.phase !== 'off') return;
     const w = window as any;
     if (!(w.SpeechRecognition || w.webkitSpeechRecognition) || !w.speechSynthesis || !navigator.mediaDevices?.getUserMedia) {
-      this.set({ error: UNSUPPORTED });
+      this.set({ error: 'unsupported' });
       return;
     }
     const session = (this.session += 1);
+    this.quietly = quietly;
     this.set({ ...VOICE_OFF, phase: 'starting' });
     // An empty sentence inside the click unlocks speech for later; asking for the voices loads them.
     window.speechSynthesis.getVoices();
@@ -68,6 +79,7 @@ export class VoiceEngine {
 
   /** Everything off: recognition, microphone, sound and timers. */
   stop = () => this.shutDown('');
+  private quietly = false;
 
   setMuted(muted: boolean) {
     if (this.state.phase === 'off' || this.state.phase === 'starting' || muted === this.state.muted) return;
@@ -80,6 +92,12 @@ export class VoiceEngine {
 
   /** Tapping the orb: stops speech, or wakes the assistant. */
   tap() {
+    if (this.state.phase === 'off') return void this.start();
+    if (this.state.silent) {
+      window.speechSynthesis.speak(new SpeechSynthesisUtterance(''));
+      void this.audio?.resume();
+      this.set({ silent: false });
+    }
     if (this.state.phase === 'speaking') this.listen();
     else if (this.state.phase === 'asleep') this.wake();
   }
@@ -89,10 +107,13 @@ export class VoiceEngine {
     if (this.awake()) this.enter('thinking');
   }
 
-  /** Speaks, then listens for the next command. Does nothing while asleep or off. */
-  say(text: string) {
-    if (!this.awake()) return;
-    if (!text) return this.listen();
+  /** Speaks, then listens for the next command. Says nothing while asleep or off. */
+  say(text: string, then?: () => void) {
+    if (!this.awake()) return then?.();
+    if (!text) {
+      this.listen();
+      return then?.();
+    }
     this.hush();
     this.enter('speaking');
     const synth = window.speechSynthesis;
@@ -102,10 +123,15 @@ export class VoiceEngine {
     if (butler) u.pitch = 0.85;
     u.lang = voice?.lang || 'en-IN';
     const done = () => {
-      if (this.utterance === u) this.listen();
+      if (this.utterance !== u) return;
+      this.listen();
+      then?.();
     };
     u.onend = done;
-    u.onerror = done;
+    u.onerror = (e) => {
+      if (this.utterance === u && e?.error === 'not-allowed') this.set({ silent: true });
+      done();
+    };
     this.utterance = u;
     synth.speak(u);
     // Chrome sometimes never reports the end of a sentence.
@@ -114,7 +140,7 @@ export class VoiceEngine {
 
   /** 0 to 1: how loud the microphone is now. */
   getLevel = () => {
-    if (this.meter && this.samples) {
+    if (this.meter && this.samples && this.audio?.state === 'running') {
       this.meter.getFloatTimeDomainData(this.samples);
       let sum = 0;
       for (let i = 0; i < this.samples.length; i += 1) sum += this.samples[i] * this.samples[i];
@@ -141,6 +167,8 @@ export class VoiceEngine {
   private enter(phase: VoicePhase) {
     this.final = this.interim = '';
     ['speech', 'silence', 'command', 'wake'].forEach((name) => clearTimeout(this.timers[name]));
+    // What was heard before or during its own speech is thrown away.
+    if (phase === 'speaking' || this.state.phase === 'speaking') this.dropEars();
     this.set({ phase, transcript: phase === 'thinking' ? this.state.transcript : '' });
     if (phase === 'listening') this.countSilence();
     this.updateEars();
@@ -165,7 +193,7 @@ export class VoiceEngine {
     this.after('silence', SLEEP_AFTER_MS, () => this.enter('asleep'));
   }
 
-  private shutDown(error: string) {
+  private shutDown(error: VoiceState['error']) {
     if (this.state.phase === 'off') return;
     this.session += 1;
     Object.values(this.timers).forEach((t) => clearTimeout(t));
@@ -177,7 +205,7 @@ export class VoiceEngine {
   }
 
   private async openMic(session: number) {
-    const phone = /Android|iPhone|iPad/i.test(navigator.userAgent);
+    const phone = isPhone();
     try {
       const stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } });
       if (session !== this.session || (this.state.muted && this.state.phase !== 'starting')) {
@@ -191,7 +219,7 @@ export class VoiceEngine {
       }
       this.closeMic();
       this.stream = stream;
-      stream.getAudioTracks()[0]?.addEventListener('ended', () => this.stream === stream && this.shutDown(NO_MIC));
+      stream.getAudioTracks()[0]?.addEventListener('ended', () => this.stream === stream && this.shutDown('no-mic'));
       try {
         this.audio = new AudioContext();
         void this.audio.resume();
@@ -204,7 +232,7 @@ export class VoiceEngine {
       }
       return true;
     } catch (e: any) {
-      if (session === this.session) this.shutDown(e?.name === 'NotFoundError' ? NO_MIC : BLOCKED);
+      if (session === this.session) this.shutDown(e?.name === 'NotFoundError' ? 'no-mic' : 'blocked');
       return false;
     }
   }
@@ -217,15 +245,18 @@ export class VoiceEngine {
     this.audio = null;
   }
 
+  private dropEars() {
+    clearTimeout(this.timers.ears);
+    const r = this.recogniser;
+    this.recogniser = null;
+    r?.abort();
+  }
+
   private updateEars() {
-    const wanted = () => !this.state.muted && (this.state.phase === 'asleep' || this.state.phase === 'listening');
-    if (!wanted()) {
-      clearTimeout(this.timers.ears);
-      const r = this.recogniser;
-      this.recogniser = null;
-      r?.abort();
-      return;
-    }
+    // A phone beeps every time it starts to listen, so there only a tap stops the speech.
+    const wanted = () =>
+      !this.state.muted && (this.state.phase === 'asleep' || this.state.phase === 'listening' || (this.state.phase === 'speaking' && !isPhone()));
+    if (!wanted()) return this.dropEars();
     if (this.recogniser) return;
     this.after('ears', EARS_DELAY_MS * 2 ** Math.min(this.quickEnds, 4), () => wanted() && !this.recogniser && this.openEars());
   }
@@ -246,8 +277,9 @@ export class VoiceEngine {
       this.hear(e);
     });
     r.onerror = mine((e) => {
-      if (e.error === 'not-allowed' || e.error === 'service-not-allowed') this.shutDown(BLOCKED);
-      else if (e.error === 'audio-capture') this.shutDown(NO_MIC);
+      // Started without a click and refused: that needs the click, it is not a blocked microphone.
+      if (e.error === 'not-allowed' || e.error === 'service-not-allowed') this.shutDown(this.quietly ? '' : 'blocked');
+      else if (e.error === 'audio-capture') this.shutDown('no-mic');
       // "no-speech", "aborted" and short network drops: onend follows and starts it again.
     });
     // Chrome ends recognition by itself every minute or so, and after silence.
@@ -259,7 +291,7 @@ export class VoiceEngine {
         this.finishSoon();
       }
       this.quickEnds = Date.now() - opened < 1000 ? this.quickEnds + 1 : 0;
-      if (this.quickEnds > 6) this.shutDown(NO_SERVICE);
+      if (this.quickEnds > 6) this.shutDown('no-service');
       else this.updateEars();
     });
     this.recogniser = r;
@@ -268,7 +300,7 @@ export class VoiceEngine {
     } catch {
       this.recogniser = null;
       this.quickEnds += 1;
-      if (this.quickEnds > 6) this.shutDown(NO_SERVICE);
+      if (this.quickEnds > 6) this.shutDown('no-service');
       else this.updateEars();
     }
   }
@@ -280,6 +312,10 @@ export class VoiceEngine {
       const text = e.results[i][0].transcript;
       if (e.results[i].isFinal) final += ` ${text}`;
       else interim += ` ${text}`;
+    }
+    if (this.state.phase === 'speaking') {
+      if (isInterruption(`${final} ${interim}`)) this.listen();
+      return;
     }
     if (this.state.phase === 'asleep') {
       if (isWake(`${final} ${interim}`)) this.wake();

@@ -9,7 +9,7 @@ require(path.join(root, 'node_modules', 'sucrase', 'register'));
 const words = require(path.join(root, 'components', 'admin', 'agent', 'voice-words.ts'));
 const { VoiceEngine } = require(path.join(root, 'components', 'admin', 'agent', 'voice-engine.ts'));
 
-const card = (danger, title = 'Change Black Hoodie') => ({ id: 'x', actions: [{ title, rows: [{ label: 'Price', from: '₹1,299', to: '₹1,499' }], note: null, danger }] });
+const card = (danger, title = 'Change Black Hoodie') => ({ id: 'x', actions: [{ title, rows: [{ label: 'Price', from: '₹1,299', to: '₹1,499' }], note: null, danger, confirm: danger ? 'confirm delete Black Hoodie' : null }] });
 
 test('wake phrases work with near spellings, and ordinary talk does not wake it', () => {
   for (const t of ['Hello Jarvis', 'hey jarvis', 'Jarvis, wake up!', 'hello jarwis', 'hey javis', 'service wake up', 'jarvis wakeup', 'um okay hello jarvish', 'हेलो जार्विस', 'जार्विस वेक अप']) assert.ok(words.isWake(t), t);
@@ -20,15 +20,30 @@ test('wake phrases work with near spellings, and ordinary talk does not wake it'
   assert.ok(!words.isSleep('sleep tshirt dikhao'));
 });
 
-test('danger actions cannot be approved by voice, only refused', () => {
-  for (const yes of ['haan', 'Yes', 'haan ji', 'kar do', 'okay', 'हाँ']) {
-    assert.equal(words.voiceReply(yes, card(false)), 'yes', yes);
-    assert.equal(words.voiceReply(yes, card(true)), 'needs-button', yes);
-    assert.equal(words.voiceReply(yes, { id: 'x', actions: [...card(false).actions, ...card(true).actions] }), 'needs-button');
-  }
-  for (const no of ['nahi', 'No', 'नहीं']) assert.equal(words.voiceReply(no, card(true)), 'no', no);
-  assert.equal(words.voiceReply('haan', null), 'message');
-  assert.equal(words.voiceReply('haan products dikhao', card(false)), 'message');
+test('the page does its own commands, and everything else goes to the agent', () => {
+  for (const [said, command] of [
+    ['Auto on', 'auto-on'], ['auto mode band karo', 'auto-off'], ['new chat', 'new-chat'], ['nayi chat shuru karo', 'new-chat'], ['scroll down', 'down'], ['neeche jao', 'down'], ['upar karo', 'up'],
+    ['show more', 'more'], ['aur dikhao', 'more'], ['go back', 'back'], ['wapas jao', 'back'], ['repeat', 'repeat'], ['dobara bolo', 'repeat'], ['dobara suno', 'again'], ['stop speaking', 'quiet'], ['chup', 'quiet'], ['Mute.', 'mute'], ['mic band karo', 'mute'], ['stop voice', 'stop-voice'],
+  ]) assert.equal(words.localCommand(said), command, said);
+  for (const said of ['haan', 'nahi', 'help', 'banner band karo', 'stock dikhao', 'open number 2', 'orders dikhao', 'confirm delete black hoodie', 'scroll tshirt ka price 999 karo', 'number 2 ka stock 5 karo']) assert.equal(words.localCommand(said), null, said);
+});
+
+test('"nahi, maine kaha ..." replaces what was heard', () => {
+  assert.equal(words.corrected('Nahi, maine kaha Black Hoodie dikhao'), 'Black Hoodie dikhao');
+  assert.equal(words.corrected('no I said orders dikhao'), 'orders dikhao');
+  assert.equal(words.corrected('maine bola price 1499 karo'), 'price 1499 karo');
+  for (const t of ['nahi', 'haan', 'black hoodie dikhao']) assert.equal(words.corrected(t), t);
+});
+
+test('three hints that fit what is on the screen', () => {
+  const at = (log, pending = null) => words.hintsFor({ log, pending });
+  const shown = (c) => [{ id: '1', type: 'you', text: 'x' }, { id: '2', type: 'step', text: 'y', card: c }, { id: '3', type: 'agent', text: '**2** hain.' }];
+  assert.equal(at([]).length, 3);
+  assert.equal(at([], card(true))[0], 'confirm delete Black Hoodie');
+  assert.deepEqual(at([], card(false)).slice(0, 2), ['Haan', 'Nahi']);
+  assert.match(at(shown({ type: 'list', title: 'Coupons', rows: [] }))[1], /Number 1/);
+  assert.match(at(shown({ type: 'orders', orders: [{}, {}] }))[0], /packed/);
+  assert.equal(at([{ id: '1', type: 'agent', text: 'Kaunsa product? 1 se 3 tak number bolo.' }])[2], 'Rehne do');
 });
 
 test('speech is one or two sentences without lists, order numbers or customer names', () => {
@@ -40,20 +55,20 @@ test('speech is one or two sentences without lists, order numbers or customer na
   assert.ok(words.speakable('bahut lamba jawab '.repeat(40)).length <= 181);
   assert.equal(words.speakable('Ek. Do. Teen.'), 'Ek. Do.');
   const order = words.spokenReply({ log, pending: card(false, 'Order ARD-7-AB (Asha Patel, ₹500)') });
-  assert.ok(!/ARD|Asha/.test(order), order);
+  assert.ok(!/ARD|Asha/.test(order) && /D 7 A B/.test(order), order);
   const cancel = words.spokenReply({ log, pending: card(true, 'Cancel order ARD-7-AB (Asha Patel)') });
-  assert.ok(!/ARD|Asha/.test(cancel) && /button/.test(cancel), cancel);
-  assert.equal(words.spokenReply({ log, pending: card(false) }), 'Change Black Hoodie, Price 1499 rupaye. Haan ya nahi?');
+  assert.ok(!/ARD|Asha/.test(cancel) && /confirm/.test(cancel) && /button/.test(cancel), cancel);
+  assert.equal(words.spokenReply({ log, pending: card(false) }), 'Change Black Hoodie, Price 1499 rupaye, sahi hai? Haan ya nahi?');
   const both = card(false);
   both.actions[0].rows.push({ label: 'MRP', from: '₹1,299', to: '₹1,499' });
-  assert.equal(words.spokenReply({ log, pending: both }), 'Change Black Hoodie, Price 1499 rupaye, MRP 1499 rupaye. Haan ya nahi?');
+  assert.equal(words.spokenReply({ log, pending: both }), 'Change Black Hoodie, Price 1499 rupaye, MRP 1499 rupaye, sahi hai? Haan ya nahi?');
   const unclear = [...log, { id: '2', type: 'agent', text: 'Samajh nahi aaya, isliye kuch nahi kiya.' }];
   assert.match(words.spokenReply({ log: unclear, pending: both }), /^Samajh nahi aaya\. Change Black Hoodie/);
 });
 
 // ---- the engine with simulated browser parts ------------------------------------------------------
 
-const browser = (t, { mic = 'ok' } = {}) => {
+const browser = (t, { mic = 'ok', allowed = 'granted' } = {}) => {
   t.mock.timers.enable({ apis: ['setTimeout', 'Date'] });
   const world = { open: null, opened: 0, spoken: [], tracks: [], cancelled: 0 };
   class Recognition {
@@ -74,7 +89,7 @@ const browser = (t, { mic = 'ok' } = {}) => {
   put('window', win);
   put('SpeechSynthesisUtterance', class { constructor(text) { this.text = text; } });
   put('AudioContext', undefined);
-  put('navigator', { userAgent: 'Chrome', mediaDevices: { getUserMedia: async () => {
+  put('navigator', { userAgent: 'Chrome', permissions: { query: async () => ({ state: allowed }) }, mediaDevices: { getUserMedia: async () => {
     if (mic !== 'ok') throw Object.assign(new Error(mic), { name: mic });
     const track = { live: true, stop() { this.live = false; }, addEventListener() {} };
     world.tracks.push(track);
@@ -184,12 +199,79 @@ test('mute, stop and leaving the page release the microphone', async (t) => {
   assert.equal(b.world.open, null, 'nothing restarts after leaving');
 });
 
-test('a blocked microphone and a browser without speech are explained in one line', async (t) => {
+test('a blocked microphone and a browser without speech are told apart', async (t) => {
   const b = browser(t, { mic: 'NotAllowedError' });
   await b.engine.start();
   assert.equal(b.state.phase, 'off');
-  assert.match(b.state.error, /blocked.*type below/);
+  assert.equal(b.state.error, 'blocked');
   delete b.win.SpeechRecognition;
   await b.engine.start();
-  assert.match(b.state.error, /cannot do voice.*type below/);
+  assert.equal(b.state.error, 'unsupported');
+});
+
+test('starts by itself only where the microphone was already allowed', async (t) => {
+  const b = browser(t, { allowed: 'prompt' });
+  await b.engine.startIfAllowed();
+  assert.equal(b.state, undefined, 'nothing happens before the tap');
+  b.engine.tap();
+  await new Promise((ok) => setImmediate(ok));
+  assert.equal(b.state.phase, 'asleep');
+  b.engine.stop();
+});
+
+test('a quiet start that the browser refuses asks for a tap, not for settings', async (t) => {
+  const b = browser(t);
+  await b.engine.startIfAllowed();
+  assert.equal(b.state.phase, 'asleep');
+  b.wait(400);
+  b.world.open.onerror({ error: 'not-allowed' });
+  assert.deepEqual([b.state.phase, b.state.error], ['off', '']);
+});
+
+test('while it speaks only "stop" is heard, so its own voice can never say yes', async (t) => {
+  const b = browser(t);
+  await b.wake();
+  b.engine.say('Price 1499 rupaye, sahi hai? Haan ya nahi?');
+  for (const own of ['Price 1499 rupaye sahi hai', 'haan', 'haan ya nahi']) b.hear(own);
+  b.wait(1000);
+  assert.deepEqual([b.commands.length, b.state.phase], [0, 'speaking']);
+  b.hear('haan ya nahi stop');
+  assert.equal(b.state.phase, 'listening');
+  b.wait(1500);
+  assert.equal(b.commands.length, 0, 'nothing heard during the speech is kept');
+  b.hear('haan');
+  b.wait(900);
+  assert.deepEqual(b.commands, ['haan']);
+  b.engine.stop();
+});
+
+test('speech the browser blocks is shown, and one tap allows it', async (t) => {
+  const b = browser(t);
+  await b.engine.startIfAllowed();
+  b.hear('hello jarvis');
+  b.wait(1200);
+  b.world.spoken.at(-1).onerror({ error: 'not-allowed' });
+  assert.deepEqual([b.state.phase, b.state.silent], ['listening', true]);
+  b.engine.tap();
+  assert.equal(b.state.silent, false);
+  b.engine.stop();
+});
+
+test('a page is opened only after its sentence was spoken', async (t) => {
+  const b = browser(t);
+  await b.wake();
+  let opened = 0;
+  b.engine.say('Orders page khol raha hoon.', () => (opened += 1));
+  assert.equal(opened, 0);
+  b.finishSpeaking();
+  b.wait(20_000);
+  assert.equal(opened, 1);
+  b.engine.stop();
+});
+
+test('the page has no text box, Send button or checkbox', () => {
+  const fs = require('fs');
+  const page = fs.readFileSync(path.join(root, 'app', 'admin', 'agent', 'page.tsx'), 'utf8');
+  const parts = fs.readdirSync(path.join(root, 'components', 'admin', 'agent')).filter((f) => f.endsWith('.tsx')).map((f) => fs.readFileSync(path.join(root, 'components', 'admin', 'agent', f), 'utf8'));
+  for (const file of [page, ...parts]) assert.ok(!/<(textarea|input|form|select|details)\b/.test(file));
 });

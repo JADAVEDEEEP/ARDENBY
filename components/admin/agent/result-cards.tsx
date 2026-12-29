@@ -4,11 +4,14 @@ import { useState } from 'react';
 import Image from 'next/image';
 import { Shirt } from 'lucide-react';
 
-import { StatusPill, btnOutline } from '@/components/admin/ui';
+import { StatusPill } from '@/components/admin/ui';
 import { cn } from '@/lib/utils';
-import type { OrderItem, ProductItem, ResultCard, SalesData } from './types';
+import type { ListRow, OrderItem, ProductItem, ResultCard, SalesData } from './types';
 
-const FIRST = 12;
+/** How many rows a card starts with, and how many each "show more" adds. */
+export const STEP = 12;
+export const cardLength = (card: ResultCard) =>
+  card.type === 'products' ? card.products.length : card.type === 'orders' ? card.orders.length : card.type === 'list' ? card.rows.length : 0;
 const LOW_STOCK = 3;
 const SIZE_ORDER = ['XXS', 'XS', 'S', 'M', 'L', 'XL', 'XXL', '2XL', 'XXXL', '3XL', '4XL', '5XL'];
 
@@ -31,15 +34,23 @@ export function Photo({ src, alt, sizes, className }: { src: string | null | und
   );
 }
 
-function useMore<T>(rows: T[]) {
-  const [count, setCount] = useState(FIRST);
-  const left = rows.length - count;
-  const button = left > 0 && (
-    <button type="button" className={cn(btnOutline, 'mt-4 min-h-[44px] w-full sm:w-auto')} onClick={() => setCount((c) => c + FIRST)}>
-      Show more ({left})
-    </button>
+function More({ shown, of }: { shown: number; of: number }) {
+  if (shown >= of) return null;
+  return (
+    <p className="mt-3 text-[14px] text-[#5A6075]">
+      Showing {shown} of {of}. Say “show more”.
+    </p>
   );
-  return { shown: rows.slice(0, count), button };
+}
+
+// The number to say: "number 2 ka price 1499 karo".
+function RowNumber({ n }: { n: number }) {
+  return (
+    <span className="flex h-8 min-w-[32px] shrink-0 items-center justify-center rounded-lg bg-[#11162B] px-1.5 text-[16px] font-bold tabular-nums text-white">
+      <span className="sr-only">Number </span>
+      {n}
+    </span>
+  );
 }
 
 function Sizes({ sizes }: { sizes: ProductItem['sizes'] }) {
@@ -70,45 +81,38 @@ function Sizes({ sizes }: { sizes: ProductItem['sizes'] }) {
   );
 }
 
-function Products({ products, numbered, onPick }: { products: ProductItem[]; numbered?: boolean; onPick: (name: string, number?: number) => void }) {
-  const { shown, button } = useMore(products);
+function Products({ products, numbered, limit }: { products: ProductItem[]; numbered?: boolean; limit: number }) {
   return (
     <>
       <ul className="grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-4 xl:grid-cols-4">
-        {shown.map((p, i) => (
-          <li key={p.slug} className="relative min-w-0">
+        {products.slice(0, limit).map((p, i) => (
+          <li key={p.slug} className="relative flex min-w-0 flex-col overflow-hidden rounded-xl border border-[#E3E5EE] bg-white">
             {numbered && (
-              <span className="pointer-events-none absolute left-2 top-2 z-10 flex h-11 min-w-[44px] items-center justify-center rounded-lg bg-[#11162B] px-2 text-[22px] font-bold tabular-nums text-white">
+              <span className="absolute left-2 top-2 z-10 flex h-11 min-w-[44px] items-center justify-center rounded-lg bg-[#11162B] px-2 text-[22px] font-bold tabular-nums text-white">
                 <span className="sr-only">Number </span>
                 {i + 1}
               </span>
             )}
-            <button
-              type="button"
-              onClick={() => onPick(p.name, numbered ? i + 1 : undefined)}
-              className="flex h-full w-full flex-col overflow-hidden rounded-xl border border-[#E3E5EE] bg-white text-left outline-none transition-colors hover:border-[#5A6075] focus-visible:ring-2 focus-visible:ring-[#4338CA]"
-            >
-              <Photo src={p.image} alt={p.name} sizes="(min-width: 1280px) 240px, (min-width: 768px) 30vw, 45vw" className="aspect-[4/5] w-full" />
-              <span className="flex flex-1 flex-col gap-2 p-3">
-                <span className="line-clamp-2 break-words text-[15px] font-semibold leading-snug text-[#11162B]">{p.name}</span>
-                <span className="flex flex-wrap items-baseline gap-x-2 tabular-nums">
-                  <strong className="text-[16px] text-[#11162B]">{rupees(p.price)}</strong>
-                  {p.mrp > p.price && (
-                    <s className="text-[14px] text-[#5A6075]">
-                      <span className="sr-only">MRP </span>
-                      {rupees(p.mrp)}
-                    </s>
-                  )}
-                </span>
-                <span className="mt-auto">
-                  <Sizes sizes={p.sizes} />
-                </span>
-              </span>
-            </button>
+            <Photo src={p.image} alt={p.name} sizes="(min-width: 1280px) 240px, (min-width: 768px) 30vw, 45vw" className="aspect-[4/5] w-full" />
+            <div className="flex flex-1 flex-col gap-2 p-3">
+              <p className="line-clamp-2 break-words text-[15px] font-semibold leading-snug text-[#11162B]">{p.name}</p>
+              <p className="flex flex-wrap items-baseline gap-x-2 tabular-nums">
+                <strong className="text-[16px] text-[#11162B]">{rupees(p.price)}</strong>
+                {p.mrp > p.price && (
+                  <s className="text-[14px] text-[#5A6075]">
+                    <span className="sr-only">MRP </span>
+                    {rupees(p.mrp)}
+                  </s>
+                )}
+              </p>
+              <div className="mt-auto">
+                <Sizes sizes={p.sizes} />
+              </div>
+            </div>
           </li>
         ))}
       </ul>
-      {button}
+      <More shown={Math.min(limit, products.length)} of={products.length} />
     </>
   );
 }
@@ -117,14 +121,14 @@ const ORDER_TONE: Record<string, 'success' | 'warning' | 'error' | 'neutral' | '
   Delivered: 'success', Processing: 'warning', Confirmed: 'accent', Packed: 'accent', Shipped: 'accent', Cancelled: 'error',
 };
 
-function Orders({ orders }: { orders: OrderItem[] }) {
-  const { shown, button } = useMore(orders);
+function Orders({ orders, limit }: { orders: OrderItem[]; limit: number }) {
   return (
     <>
       <ul className="divide-y divide-[#E3E5EE] rounded-xl border border-[#E3E5EE] bg-white">
-        {shown.map((o, i) => (
+        {orders.slice(0, limit).map((o, i) => (
           <li key={o.orderNumber || i} className="flex items-start justify-between gap-3 px-4 py-3 sm:items-center">
-            <div className="min-w-0 text-[14px] text-[#5A6075]">
+            {orders.length > 1 && <RowNumber n={i + 1} />}
+            <div className="min-w-0 flex-1 text-[14px] text-[#5A6075]">
               <p className="break-all text-[15px] font-semibold text-[#11162B]">{o.orderNumber}</p>
               <p className="break-words">
                 {[o.customer, `${o.items} item${o.items === 1 ? '' : 's'}`, o.placedAt && day(o.placedAt)].filter(Boolean).join(', ')}
@@ -142,7 +146,7 @@ function Orders({ orders }: { orders: OrderItem[] }) {
           </li>
         ))}
       </ul>
-      {button}
+      <More shown={Math.min(limit, orders.length)} of={orders.length} />
     </>
   );
 }
@@ -198,8 +202,39 @@ function Sales({ data }: { data: SalesData }) {
   );
 }
 
-export function ResultCards({ card, onPick }: { card: ResultCard; onPick: (name: string, number?: number) => void }) {
-  if (card.type === 'products') return <Products products={card.products} numbered={card.numbered} onPick={onPick} />;
-  if (card.type === 'orders') return <Orders orders={card.orders} />;
+function Rows({ title, rows, numbered, limit }: { title: string; rows: ListRow[]; numbered: boolean; limit: number }) {
+  return (
+    <>
+      <h3 className="mb-2 text-[15px] font-semibold text-[#11162B]">{title}</h3>
+      <ul className="divide-y divide-[#E3E5EE] rounded-xl border border-[#E3E5EE] bg-white">
+        {rows.slice(0, limit).map((row, i) => (
+          <li key={i} className="flex items-start gap-3 px-4 py-3">
+            {numbered && <RowNumber n={i + 1} />}
+            {row.image && (
+              <Photo src={row.image} alt={row.title} sizes={row.wide ? '128px' : '56px'} className={cn('shrink-0 rounded-md', row.wide ? 'h-14 w-24 sm:h-[72px] sm:w-32' : 'h-[70px] w-14')} />
+            )}
+            <div className="min-w-0 flex-1 text-[14px] text-[#5A6075]">
+              <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
+                <p className="min-w-0 break-words text-[15px] font-semibold text-[#11162B]">{row.title}</p>
+                {row.status && <StatusPill tone={row.tone}>{row.status}</StatusPill>}
+              </div>
+              {row.lines.map((line, j) => (
+                <p key={j} className="mt-0.5 break-words">
+                  {line}
+                </p>
+              ))}
+            </div>
+          </li>
+        ))}
+      </ul>
+      <More shown={Math.min(limit, rows.length)} of={rows.length} />
+    </>
+  );
+}
+
+export function ResultCards({ card, limit }: { card: ResultCard; limit: number }) {
+  if (card.type === 'products') return <Products products={card.products} numbered={card.numbered} limit={limit} />;
+  if (card.type === 'orders') return <Orders orders={card.orders} limit={limit} />;
+  if (card.type === 'list') return <Rows title={card.title} rows={card.rows} numbered={card.numbered} limit={limit} />;
   return <Sales data={card} />;
 }

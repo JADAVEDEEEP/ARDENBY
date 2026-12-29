@@ -1,4 +1,4 @@
-import type { AgentState, Entry } from './types';
+import type { Action, AgentState, Entry } from './types';
 
 // What the voice mode understands and what it may say aloud. Plain functions, no browser needed.
 
@@ -18,12 +18,6 @@ const HEARD_AS: Record<string, string[]> = {
 const JARVIS_LIKE = /^j[ae]+r*[vw]+[ie]*(s+h?|z)$/;
 
 const SLEEP_WORDS = ['so jao', 'sojao', 'so jaao', 'so ja', 'soja', 'sleep', 'go to sleep', 'sleep now', 'सो जाओ', 'सो जा', 'स्लीप'];
-const YES_WORDS = [
-  'haan', 'han', 'haa', 'ha', 'haan ji', 'ha ji', 'han ji', 'yes', 'yes do it', 'yes please', 'ok', 'okay', 'haan karo', 'ha karo', 'han karo', 'haan kar do', 'kar do',
-  'हां', 'हाँ', 'हा', 'जी हां', 'जी हाँ', 'हां जी', 'हाँ जी', 'हां करो', 'हाँ करो', 'कर दो', 'यस', 'ओके',
-];
-const NO_WORDS = ['nahi', 'nahin', 'nahi ji', 'nai', 'na', 'no', 'no no', 'mat karo', 'nahi karo', 'rehne do', 'cancel', 'नहीं', 'नही', 'ना', 'नो', 'मत करो', 'रहने दो'];
-
 const clean = (text: string) =>
   text.normalize('NFC').toLowerCase().replace(/[^\p{L}\p{M}\p{N}\s]/gu, ' ').replace(/\bwakeup\b/g, 'wake up').replace(/\s+/g, ' ').trim();
 
@@ -52,16 +46,59 @@ export const isSleep = (text: string) => {
   return SLEEP_WORDS.some((w) => said === w || (said.endsWith(` ${w}`) && sounds(said.slice(0, -w.length - 1), 'jarvis')) || (said.startsWith(`${w} `) && sounds(said.slice(w.length + 1), 'jarvis')));
 };
 
-/**
- * What a spoken sentence means while a Yes / No card may be open. A dangerous card (delete, cancel an
- * order) can be refused by voice but never approved: that needs a click. The server refuses it too.
- */
-export const voiceReply = (text: string, pending: AgentState['pending']): 'message' | 'yes' | 'no' | 'needs-button' => {
-  const said = clean(text);
-  if (!pending) return 'message';
-  if (NO_WORDS.includes(said)) return 'no';
-  if (!YES_WORDS.includes(said)) return 'message';
-  return pending.actions.some((a) => a.danger) ? 'needs-button' : 'yes';
+// ---- what the page does itself, without asking the agent --------------------------------------------
+
+export type LocalCommand = 'auto-on' | 'auto-off' | 'new-chat' | 'down' | 'up' | 'more' | 'back' | 'repeat' | 'again' | 'quiet' | 'mute' | 'stop-voice';
+const DO = '(?: (?:karo|kar do|kardo|kar|do|jao|please))*';
+const LOCAL: [RegExp, LocalCommand][] = [
+  [`auto(?: mode)?(?: ko)? (?:on|chalu|start)${DO}`, 'auto-on'],
+  [`auto(?: mode)?(?: ko)? (?:off|of|band|stop)${DO}`, 'auto-off'],
+  [`(?:new|nayi|naya|nai) chat(?: shuru| start)?${DO}|chat (?:clear|saaf|reset)${DO}`, 'new-chat'],
+  [`(?:page )?scroll down|(?:aur |thoda )?(?:neeche|niche)(?: scroll)?${DO}|scroll${DO}`, 'down'],
+  [`(?:page )?scroll up|(?:aur |thoda )?(?:upar|uper|oopar)(?: scroll)?${DO}`, 'up'],
+  ['(?:show|load) more|(?:aur|or|zyada|jyada|baki|baaki) (?:dikhao|dikha do|dikhaiye|batao)', 'more'],
+  [`go back|(?:wapas|vapas|peeche|piche)${DO}`, 'back'],
+  ['repeat|repeat (?:karo|that|again)|(?:dobara|phir se|fir se|wapas|ek baar aur) (?:bolo|batao|boliye)|kya (?:kaha|bola)|say again', 'repeat'],
+  ['(?:dobara|phir se|fir se) (?:suno|sunna|suniye)|galat suna|listen again', 'again'],
+  ['stop(?: speaking| talking)?|chup(?: ho jao| raho| karo)?|bas(?: karo)?|ruko|quiet|shut up|bolna band karo', 'quiet'],
+  ['mute(?: karo| kar do)?|(?:mic|mike|microphone) (?:band|off|mute)(?: karo| kar do)?', 'mute'],
+  ['(?:stop|end) voice|voice (?:band|off|stop)(?: karo| kar do)?', 'stop-voice'],
+].map(([re, name]) => [new RegExp(`^(?:jarvis )?(?:${re})$`), name as LocalCommand]);
+export const localCommand = (text: string): LocalCommand | null => LOCAL.find(([re]) => re.test(clean(text)))?.[1] ?? null;
+
+/** "Nahi, maine kaha black hoodie dikhao": only the corrected part counts. */
+const CORRECTION = /^(?:(?:nahi|nahin|nai|no|are|arre|galat)[\s,.]+)*(?:maine|mene|main ne|mane|i)\s+(?:kaha|kha|bola|said)(?:\s+(?:tha|thi|ki|ke|that))*[\s,:]+(.+)$/i;
+export const corrected = (text: string) => text.trim().match(CORRECTION)?.[1].trim() || text;
+
+/** Said while the assistant is talking. Its own voice is heard too, so only the last words count. */
+export const isInterruption = (text: string) => /(?:^| )(?:stop|stop speaking|stop talking|chup|chup ho jao|chup karo|ruko|quiet|चुप|रुको|स्टॉप)$/.test(clean(text));
+
+// ---- hints ------------------------------------------------------------------------------------------
+
+const LIST_HINTS: Record<string, string[]> = {
+  Coupons: ['Coupon banao', 'Number 1 band karo', 'Number 1 ki expiry 31 March karo'],
+  Banners: ['Number 1 band karo', 'Number 1 ka link shop karo', 'Banners page kholo'],
+  'Featured Drops': ['Number 1 live karo', 'Number 1 ka price 999 karo', 'Number 1 ko 2 number par lao'],
+  Reviews: ['Number 1 hide karo', '1 star reviews dikhao', 'Show more'],
+  Returns: ['Number 1 approve karo', 'Number 1 mil gaya', 'Returns page kholo'],
+  Categories: ['Category Jackets banao', 'Number 1 ka naam badlo', 'Categories page kholo'],
+  'Store settings': ['Announcement badlo', 'Support email badlo', 'Return window 7 din karo'],
+};
+/** Three things that can be said right now. */
+export const hintsFor = (state: AgentState): string[] => {
+  if (state.pending) {
+    const phrase = state.pending.actions.length === 1 && state.pending.actions[0].confirm;
+    return phrase ? [phrase, 'Nahi', 'Repeat'] : state.pending.actions.some((a) => a.danger) ? ['Nahi', 'Repeat', 'Help'] : ['Haan', 'Nahi', 'Nahi, maine kaha …'];
+  }
+  const last = state.log[state.log.length - 1];
+  if (last?.type === 'agent' && /^Kaunsa/.test(last.text)) return ['Number 1', 'Doosra wala', 'Rehne do'];
+  if (last?.type === 'agent' && /\b(bolo|kitna|kitne)\b/i.test(last.text.split('\n')[0]) && !/^Mujhe aise/.test(last.text)) return ['Rehne do', 'Repeat', 'Dobara suno'];
+  const card = [...state.log].reverse().find((e) => e.card || e.type === 'you')?.card;
+  if (card?.type === 'products') return card.products.length > 1 ? ['Number 1 ka price 1499 karo', 'Number 2 kholo', 'Show more'] : ['Iska price 1499 karo', 'Iska sab size ka stock 20 karo', 'Iska description badlo'];
+  if (card?.type === 'orders') return ['Number 1 ko packed karo', 'Number 1 cancel karo', 'COD orders dikhao'];
+  if (card?.type === 'list') return LIST_HINTS[card.title] ?? ['Go back', 'Help', 'New chat'];
+  if (card?.type === 'sales') return ['Aaj ki sale batao', 'Aaj ke orders dikhao', 'Analytics page kholo'];
+  return ['Aaj ke orders dikhao', 'Kaunsa stock khatam ho raha hai', 'Help'];
 };
 
 // ---- speaking ------------------------------------------------------------------------------------
@@ -92,24 +129,31 @@ export const speakable = (text: string, log: Entry[] = []) => {
   return said.length > 180 ? `${said.slice(0, 180).replace(/\s+\S*$/, '')}.` : said;
 };
 
+const spell = (code: string) => code.split('').join(' ');
+const lastFour = (title: string) => spell((title.match(ORDER_NUMBER)?.[0] ?? '').replace(/[^A-Za-z0-9]/g, '').slice(-4).toUpperCase());
+
+/** What a Yes / No card would do, said aloud. Prices and stock are read back; long texts stay on the card. */
+const spokenAction = ({ title, rows, confirm }: Action) => {
+  if (/^cancel order/i.test(title)) return `Order ${lastFour(title)} cancel karna hai`;
+  if (/^order /i.test(title)) return `Order ${lastFour(title)} ka status ${rows[0]?.to ?? ''} karna hai`;
+  if (ORDER_NUMBER.test(title)) return `${title.split(':')[0]}, return`;
+  const name = title.replace(/\([^)]*\)/g, '').replace(/:/g, '').replace(/\bcoupon (\S+)/i, (_, code: string) => `coupon ${spell(code)}`).trim();
+  if (confirm) return name;
+  return [name, ...rows.filter((r) => r.to && r.to.length < 24 && !ORDER_NUMBER.test(r.to)).slice(0, 4).map((r) => `${r.label} ${r.to}`)].join(', ');
+};
+
 /** The short spoken version of what the page now shows. */
 export const spokenReply = (state: AgentState) => {
   if (state.pending) {
     const { actions } = state.pending;
     const [first] = actions;
-    const danger = actions.some((a) => a.danger);
-    let what = 'Ek badlav taiyar hai';
-    if (actions.length > 1) what = `${actions.length} badlav taiyar hain`;
-    else if (/^cancel order/i.test(first.title)) what = 'Order cancel karna hai';
-    else if (/^order /i.test(first.title)) what = `Order ka status ${first.rows[0]?.to ?? ''} karna hai`;
-    else if (/^(change|stock:|delete) /i.test(first.title)) {
-      // Every new price and stock is read back; long texts are only on the card.
-      const values = first.rows.filter((r) => r.to && r.to.length < 24).slice(0, 4).map((r) => `${r.label} ${r.to}`);
-      what = [first.title.replace(/[():]/g, ''), ...values].join(', ');
-    }
     const last = state.log[state.log.length - 1];
-    const again = last?.type === 'agent' && last.text.startsWith('Samajh nahi aaya') ? 'Samajh nahi aaya. ' : '';
-    return money(`${again}${what}. ${danger ? 'Iske liye screen par button dabana hoga.' : 'Haan ya nahi?'}`);
+    const again = last?.type === 'agent' && /^(Samajh nahi aaya|Kuch nahi kiya)/.test(last.text) ? `${last.text.split(/[.,]/)[0]}. ` : '';
+    const what = actions.length > 1 ? `${actions.length} badlav taiyar hain` : spokenAction(first);
+    const names = customerNames(state.log);
+    const safe = names.some((n) => what.toLowerCase().includes(n)) ? 'Ek badlav taiyar hai' : what;
+    if (!actions.some((a) => a.danger)) return money(`${again}${safe}, sahi hai? Haan ya nahi?`);
+    return money(`${again}${safe}. ${actions.length === 1 && first.confirm ? `Pakka karne ke liye bolo, ${first.confirm}. Ya button dabao.` : 'Iske liye screen par button dabao.'}`);
   }
   const last = [...state.log].reverse().find((e) => e.type === 'agent' || e.type === 'error');
   return last ? speakable(last.text, state.log) : '';

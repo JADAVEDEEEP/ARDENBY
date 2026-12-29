@@ -23,7 +23,7 @@ export function Approval({ actions, busy, onDecide }: { actions: Action[]; busy:
                   <div key={j} className="flex flex-wrap gap-x-3">
                     <dt className="w-28 shrink-0 text-[#5A6075] sm:w-32">{row.label}</dt>
                     <dd className="min-w-0 break-words text-[#11162B]">
-                      {row.from !== undefined && (row.to !== undefined ? <span className="text-[#5A6075]">{row.from} → </span> : row.from)}
+                      {row.from !== undefined && (row.to !== undefined ? <span className="text-[#5A6075]">{row.from || 'Not set'} → </span> : row.from)}
                       {row.to !== undefined && <strong>{row.to}</strong>}
                     </dd>
                   </div>
@@ -36,7 +36,22 @@ export function Approval({ actions, busy, onDecide }: { actions: Action[]; busy:
           </div>
         ))}
       </div>
-      <div className="mt-5 flex gap-3">
+      <p className="mt-4 text-[15px] text-[#11162B]">
+        {danger ? (
+          actions.length === 1 && actions[0].confirm ? (
+            <>
+              Say <strong>“{actions[0].confirm}”</strong> or press the button.
+            </>
+          ) : (
+            'Press the button. This cannot be approved by voice.'
+          )
+        ) : (
+          <>
+            Say <strong>“haan”</strong> or <strong>“nahi”</strong>.
+          </>
+        )}
+      </p>
+      <div className="mt-4 flex gap-3">
         <button type="button" disabled={busy} onClick={() => onDecide(true)} className={cn(danger ? btnDanger : btnPrimary, 'min-h-[44px] flex-1 sm:flex-none')}>
           Yes, do it
         </button>

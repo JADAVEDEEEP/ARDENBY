@@ -1,20 +1,20 @@
 'use client';
 
-import { FormEvent, useCallback, useEffect, useRef, useState } from 'react';
-import { Loader2, Mic, MicOff, RotateCcw, Send, Square } from 'lucide-react';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { useRouter } from 'next/navigation';
+import { Loader2, Mic, MicOff, Square } from 'lucide-react';
 
-import { Notice, Spinner, btnOutline, btnPrimary } from '@/components/admin/ui';
+import { Notice, Spinner } from '@/components/admin/ui';
 import { AdminApiError } from '@/components/admin/admin-auth';
 import { Approval } from '@/components/admin/agent/approval';
 import { LogEntry } from '@/components/admin/agent/log-entry';
-import { Stage, stagePrimary, stageQuiet } from '@/components/admin/agent/stage';
+import { MicHelp } from '@/components/admin/agent/mic-help';
+import { STEP, cardLength } from '@/components/admin/agent/result-cards';
+import { Stage, stageQuiet } from '@/components/admin/agent/stage';
 import type { AgentState, Entry, OrbState } from '@/components/admin/agent/types';
 import { useVoice } from '@/components/admin/agent/use-voice';
-import { spokenReply, voiceReply } from '@/components/admin/agent/voice-words';
+import { corrected, hintsFor, localCommand, spokenReply, type LocalCommand } from '@/components/admin/agent/voice-words';
 import { opsRequest } from '@/lib/admin-ops-api';
-import { cn } from '@/lib/utils';
-
-const EXAMPLES = ['Pura site test karo', 'Aaj ke orders dikhao', 'Kaunsa stock khatam ho raha hai?', 'Is hafte ki sale batao', 'Help'];
 
 // What the orb shows for a moment when a task ends: red for a problem, white for a finished change.
 const outcome = (log: Entry[]): 'success' | 'error' | null => {
@@ -24,32 +24,44 @@ const outcome = (log: Entry[]): 'success' | 'error' | null => {
 };
 
 const VOICE_LINE = {
+  off: 'Tap once to start',
   starting: 'Allow the microphone when the browser asks',
   asleep: 'Say “Hello Jarvis”',
   waking: 'Waking up',
   listening: 'Listening',
   thinking: 'Working on it',
-  speaking: 'Tap the orb to stop',
+  speaking: 'Say “stop” or tap the orb to stop',
 };
 
 export default function AgentPage() {
+  const router = useRouter();
   const [state, setState] = useState<AgentState | null>(null);
-  const [text, setText] = useState('');
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
   const [flash, setFlash] = useState<'success' | 'error' | null>(null);
+  // How many rows of a card are open, by log entry ("show more").
+  const [limits, setLimits] = useState<Record<string, number>>({});
   const chat = useRef<HTMLDivElement>(null);
-  const input = useRef<HTMLTextAreaElement>(null);
+  const spoken = useRef('');
+  const looking = useRef(0); // how many results back "go back" has gone
 
   const onVoice = (said: string) => {
-    const pending = state?.pending ?? null;
-    const reply = voiceReply(said, pending);
-    if (reply === 'needs-button') voice.engine.say('Ye awaaz se nahi hoga. Screen par button dabao.');
-    else if (reply === 'message') void act('/message', { message: said.slice(0, 2000), via: 'voice' });
-    else void act('/decision', { id: pending!.id, approve: reply === 'yes', via: 'voice' });
+    const meant = corrected(said);
+    const local = meant === said ? localCommand(said) : null;
+    if (local) void run(local);
+    else void act('/message', { message: meant.slice(0, 2000), via: 'voice' });
   };
   // Free mode reads commands in English letters; the AI also reads Hindi script.
   const voice = useVoice(state?.brain === 'ai' ? 'hi-IN' : 'en-IN', onVoice);
+  const { engine } = voice;
+
+  const speak = useCallback(
+    (text: string, then?: () => void) => {
+      spoken.current = text;
+      engine.say(text, then);
+    },
+    [engine]
+  );
 
   const call = useCallback(async (path: string, body?: unknown) => {
     const next = await opsRequest<AgentState>(
@@ -66,7 +78,8 @@ export default function AgentPage() {
   const act = async (path: string, body: unknown) => {
     const task = path === '/message' || path === '/decision';
     setBusy(true);
-    if (task) voice.engine.think();
+    looking.current = 0;
+    if (task) engine.think();
     try {
       awaiting.current = task;
       await call(path, body);
@@ -75,7 +88,7 @@ export default function AgentPage() {
       const message = e instanceof Error ? e.message : 'Something went wrong. Try again.';
       setError(message);
       awaiting.current = false;
-      if (task) voice.engine.say(`Nahi hua. ${message}`);
+      speak(`Nahi hua. ${message}`);
       // The card or status on screen may be out of date: show what the server has now.
       if (e instanceof AdminApiError && e.status === 409) await call('').catch(() => {});
       return false;
@@ -84,9 +97,50 @@ export default function AgentPage() {
     }
   };
 
+  // What the page does by itself. An empty sentence means: say nothing, keep listening.
+  const run = async (command: LocalCommand) => {
+    const scroll = (by: number) => {
+      window.scrollBy({ top: by * window.innerHeight * 0.6, behavior: 'smooth' });
+      engine.say('');
+    };
+    if (command === 'auto-on' || command === 'auto-off') {
+      const auto = command === 'auto-on';
+      if (await act('/auto', { auto })) speak(auto ? 'Auto mode on. Stock, confirmed aur packed ab bina pooche honge.' : 'Auto mode off. Ab har badlav se pehle poochunga.');
+    } else if (command === 'new-chat') {
+      if (await act('/reset', {})) speak('Nayi chat shuru. Boliye.');
+    } else if (command === 'down') scroll(1);
+    else if (command === 'up') scroll(-1);
+    else if (command === 'more') {
+      const entry = [...(state?.log ?? [])].reverse().find((e) => e.card);
+      const now = entry ? limits[entry.id] ?? STEP : 0;
+      if (!entry?.card || cardLength(entry.card) <= now) return speak('Aur kuch nahi hai.');
+      setLimits({ ...limits, [entry.id]: now + STEP });
+      engine.say('');
+    } else if (command === 'back') {
+      const items = chat.current?.querySelectorAll('[data-you]');
+      const target = items?.[items.length - 2 - looking.current];
+      if (!target) return speak('Isse pehle kuch nahi hai.');
+      looking.current += 1;
+      target.scrollIntoView({ block: 'start', behavior: 'smooth' });
+      engine.say('');
+    } else if (command === 'repeat') speak(spoken.current || 'Abhi kuch nahi bola.');
+    else if (command === 'again') engine.say('Dobara boliye.');
+    else if (command === 'quiet') engine.say('');
+    else if (command === 'mute') {
+      engine.say('');
+      engine.setMuted(true);
+    } else engine.stop();
+  };
+
   useEffect(() => {
     call('').catch((e) => setError(e instanceof Error ? e.message : 'Could not open the agent.'));
   }, [call]);
+
+  // Listens for "Hello Jarvis" by itself where the microphone is already allowed.
+  const ready = Boolean(state?.configured);
+  useEffect(() => {
+    if (ready) void engine.startIfAllowed();
+  }, [ready, engine]);
 
   // Live progress while the agent works.
   const working = state?.status === 'working';
@@ -98,7 +152,6 @@ export default function AgentPage() {
     return () => clearInterval(timer);
   }, [working, call]);
 
-  const { engine } = voice;
   const wasWorking = useRef(false);
   useEffect(() => {
     if (!state) return;
@@ -106,9 +159,10 @@ export default function AgentPage() {
     wasWorking.current = working;
     if (awaiting.current && !working) {
       awaiting.current = false;
-      engine.say(spokenReply(state));
+      const page = state.log[state.log.length - 1]?.open;
+      speak(spokenReply(state), page && /^\/(admin|superadmin)(\/|$)/.test(page) ? () => router.push(page) : undefined);
     }
-  }, [state, working, engine]);
+  }, [state, working, speak, router]);
   useEffect(() => {
     if (!flash) return;
     const timer = setTimeout(() => setFlash(null), 1100);
@@ -124,39 +178,27 @@ export default function AgentPage() {
     if (pendingId) chat.current?.querySelector('[data-pending]')?.scrollIntoView({ block: 'nearest' });
   }, [count, pendingId]);
 
-  const send = async (message: string) => {
-    const clean = message.trim();
-    if (!clean || busy || working) return;
-    if (await act('/message', { message: clean })) setText('');
-  };
-
-  // A numbered card answers "Kaunsa product?". Any other card starts a command the owner finishes.
-  const pick = (name: string, number?: number) => {
-    if (number) return void send(`number ${number}`);
-    setText(`${name} `);
-    requestAnimationFrame(() => {
-      input.current?.focus();
-      input.current?.setSelectionRange(name.length + 1, name.length + 1);
-    });
-  };
-
   if (!state) return error ? <Notice tone="error">{error}</Notice> : <Spinner label="Opening agent" />;
 
-  const off = !state.configured;
+  if (!state.configured) {
+    return <Notice tone="warning">The agent is off. Add ANTHROPIC_API_KEY to the backend settings on Render, then reload this page.</Notice>;
+  }
 
-  const speaking = voice.phase === 'speaking';
-  const talking = voice.phase !== 'off' && voice.phase !== 'starting';
-  const orb: OrbState = flash ?? (working ? 'thinking' : voice.phase === 'off' || voice.phase === 'starting' ? 'asleep' : voice.phase);
+  const { phase } = voice;
+  const running = phase !== 'off' && phase !== 'starting';
+  const orb: OrbState = flash ?? (working ? 'thinking' : running ? (phase as OrbState) : 'asleep');
   const compact = count > 0;
-  const line =
-    voice.error ||
-    (voice.muted && 'Muted. Unmute to talk.') ||
-    (voice.transcript && `“${voice.transcript}”`) ||
-    (voice.phase !== 'off' && VOICE_LINE[voice.phase]) ||
-    (working && VOICE_LINE.thinking) ||
-    (state.pending && 'Waiting for your Yes or No') ||
-    (compact && 'Ready') ||
-    'Tell it what to do. It runs the shop and tests the site.';
+  const heard = Boolean(voice.transcript);
+  const caption = voice.error
+    ? 'Voice is off'
+    : voice.muted
+      ? 'Muted. Unmute to talk.'
+      : heard
+        ? `“${voice.transcript}”`
+        : voice.silent
+          ? 'Tap the orb once so I can speak'
+          : VOICE_LINE[phase];
+  const orbLabel = phase === 'off' ? 'Tap once to start' : phase === 'speaking' ? 'Stop speaking' : phase === 'asleep' ? 'Wake up' : voice.silent ? 'Turn sound on' : undefined;
 
   return (
     <div className="mx-auto max-w-5xl">
@@ -164,59 +206,36 @@ export default function AgentPage() {
         compact={compact}
         state={orb}
         getLevel={engine.getLevel}
-        title="AI Agent"
-        line={line}
-        mic={talking ? (voice.muted ? 'off' : 'on') : undefined}
-        onOrb={speaking || voice.phase === 'asleep' ? () => engine.tap() : undefined}
-        orbLabel={speaking ? 'Stop speaking' : voice.phase === 'asleep' ? 'Wake up' : undefined}
-        controls={
-          talking ? (
-            <>
-              <button type="button" className={cn(stageQuiet, compact && 'px-0 sm:px-4')} onClick={() => engine.setMuted(!voice.muted)} aria-label={voice.muted ? 'Unmute' : 'Mute'}>
-                {voice.muted ? <MicOff className="h-5 w-5" /> : <Mic className="h-5 w-5" />}
-                <span className={compact ? 'hidden sm:inline' : undefined}>{voice.muted ? 'Unmute' : 'Mute'}</span>
-              </button>
-              <button type="button" className={cn(stageQuiet, compact && 'px-0 sm:px-4')} onClick={engine.stop} aria-label="Stop voice">
-                <Square className="h-4 w-4 fill-current" />
-                <span className={compact ? 'hidden sm:inline' : undefined}>Stop voice</span>
-              </button>
-            </>
-          ) : (
-            <button type="button" className={stagePrimary} disabled={voice.phase === 'starting'} onClick={() => void engine.start()}>
-              <Mic className="h-5 w-5" />
-              Start voice
+        caption={caption}
+        heard={heard}
+        mic={running ? (voice.muted ? 'off' : 'on') : undefined}
+        auto={state.auto}
+        onOrb={orbLabel ? () => engine.tap() : undefined}
+        orbLabel={orbLabel}
+        left={
+          running && (
+            <button type="button" className={stageQuiet} onClick={() => engine.setMuted(!voice.muted)}>
+              {voice.muted ? <MicOff className="hidden h-5 w-5 sm:block" /> : <Mic className="hidden h-5 w-5 sm:block" />}
+              {voice.muted ? 'Unmute' : 'Mute'}
             </button>
           )
         }
-        corner={
-          count > 0 && (
-            <button type="button" aria-label="New chat" className={stageQuiet} disabled={busy || working} onClick={() => act('/reset', {})}>
-              <RotateCcw className="h-4 w-4" />
-              <span className="hidden sm:inline">New chat</span>
+        right={
+          running && (
+            <button type="button" className={stageQuiet} onClick={engine.stop}>
+              <Square className="hidden h-4 w-4 fill-current sm:block" />
+              Stop voice
             </button>
           )
         }
       />
 
-      {off && (
-        <Notice tone="warning" className="mt-5">
-          The agent is off. Add ANTHROPIC_API_KEY to the backend settings on Render, then reload this page.
-        </Notice>
-      )}
+      {voice.error && <MicHelp problem={voice.error} onRetry={() => void engine.start()} />}
 
       <div ref={chat} className="mt-6 space-y-5" aria-live="polite">
-        {count === 0 && !off && (
-          <div className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-2 sm:mx-0 sm:flex-wrap sm:justify-center sm:px-0">
-            {EXAMPLES.map((example) => (
-              <button key={example} type="button" className={cn(btnOutline, 'min-h-[44px] shrink-0')} disabled={busy} onClick={() => send(example)}>
-                {example}
-              </button>
-            ))}
-          </div>
-        )}
         {state.log.map((entry) => (
-          <div key={entry.id} data-you={entry.type === 'you' || undefined} className="scroll-mt-[160px]">
-            <LogEntry entry={entry} onPick={pick} />
+          <div key={entry.id} data-you={entry.type === 'you' || undefined} className="scroll-mt-[250px]">
+            <LogEntry entry={entry} limit={limits[entry.id] ?? STEP} />
           </div>
         ))}
         {working && !state.log.some((e) => e.status === 'running') && (
@@ -226,54 +245,23 @@ export default function AgentPage() {
           </p>
         )}
         {state.pending && (
-          <div data-pending className="scroll-mb-[240px] scroll-mt-[160px]">
+          <div data-pending className="scroll-mb-[110px] scroll-mt-[250px]">
             <Approval actions={state.pending.actions} busy={busy} onDecide={(approve) => act('/decision', { id: state.pending!.id, approve })} />
           </div>
         )}
         {error && <Notice tone="error">{error}</Notice>}
-      </div>
-
-      <div className="h-10" aria-hidden="true" />
-
-      <div className="sticky bottom-[76px] z-30 rounded-xl border border-[#E3E5EE] bg-white p-3 shadow-[0_8px_24px_rgba(16,24,40,0.10)] md:bottom-4">
-        <form
-          className="flex items-end gap-2"
-          onSubmit={(e: FormEvent) => {
-            e.preventDefault();
-            void send(text);
-          }}
-        >
-          <textarea
-            ref={input}
-            aria-label="Message to the agent"
-            value={text}
-            maxLength={2000}
-            rows={1}
-            disabled={off}
-            placeholder="Kya karna hai?"
-            onChange={(e) => setText(e.target.value)}
-            onKeyDown={(e) => {
-              if (e.key === 'Enter' && !e.shiftKey && !e.nativeEvent.isComposing) {
-                e.preventDefault();
-                void send(text);
-              }
-            }}
-            className="max-h-32 min-h-[44px] min-w-0 flex-1 resize-none rounded-lg bg-white px-2 py-2.5 text-[16px] text-[#11162B] outline-none [field-sizing:content] placeholder:text-[#5A6075] focus-visible:ring-2 focus-visible:ring-[#4338CA]/40 disabled:cursor-not-allowed"
-          />
-          <button type="submit" aria-label="Send" disabled={off || busy || working || !text.trim()} className={cn(btnPrimary, 'h-11 w-11 shrink-0 !px-0')}>
-            <Send className="h-5 w-5" />
-          </button>
-        </form>
-        <label className="mt-2 flex min-h-[44px] cursor-pointer items-center gap-2.5 px-2 text-[14px] text-[#5A6075]">
-          <input
-            type="checkbox"
-            checked={state.auto}
-            disabled={off || busy}
-            onChange={(e) => act('/auto', { auto: e.target.checked })}
-            className="h-4 w-4 accent-[#4338CA]"
-          />
-          Auto: stock, Confirmed and Packed without asking
-        </label>
+        {!working && !voice.error && (
+          <div className={compact ? 'pt-1' : 'text-center'}>
+            <h2 className="text-[14px] font-semibold text-[#5A6075]">Try saying</h2>
+            <ul className="mt-1.5 space-y-1 text-[16px] text-[#11162B]">
+              {hintsFor(state).map((hint) => (
+                <li key={hint} className="break-words">
+                  “{hint}”
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
       </div>
     </div>
   );

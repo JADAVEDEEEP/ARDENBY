@@ -1,6 +1,6 @@
 'use client';
 
-import { Check, ChevronDown, Loader2, X } from 'lucide-react';
+import { Check, Loader2, X } from 'lucide-react';
 
 import { Notice } from '@/components/admin/ui';
 import { cn } from '@/lib/utils';
@@ -20,30 +20,27 @@ function RichText({ text }: { text: string }) {
 
 function Checks({ entry }: { entry: Entry }) {
   const checks = entry.checks ?? [];
-  // Problems first: they are what needs doing.
-  const order = { fail: 0, skipped: 1, pass: 2 };
-  const sorted = [...checks].sort((a, b) => order[a.status] - order[b.status]);
+  // Only the problems are listed; what passed is a number.
+  const sorted = [...checks.filter((c) => c.status === 'fail'), ...checks.filter((c) => c.status === 'skipped')];
   if (!checks.length) return null;
   return (
-    <details className="group mt-2" open={checks.some((c) => c.status === 'fail') || undefined}>
-      <summary className="flex min-h-[44px] cursor-pointer list-none items-center gap-2 text-[14px] font-semibold text-[#11162B]">
+    <div className="mt-2">
+      <p className="text-[14px] font-semibold text-[#11162B]">
         {entry.report
           ? `${entry.report.passed} pass, ${entry.report.failed} fail, ${entry.report.skipped} skipped`
           : `${checks.length} checks done`}
-        <ChevronDown className="h-4 w-4 transition-transform group-open:rotate-180" />
-      </summary>
-      <ul className="divide-y divide-[#E3E5EE] rounded-lg border border-[#E3E5EE] bg-white">
+      </p>
+      {sorted.length > 0 && <ul className="mt-2 divide-y divide-[#E3E5EE] rounded-lg border border-[#E3E5EE] bg-white">
         {sorted.map((c, i) => (
           <li key={i} className="flex gap-3 px-3 py-2 text-[14px]">
             <span
               className={cn(
                 'w-14 shrink-0 font-semibold',
-                c.status === 'pass' && 'text-[#17603F]',
                 c.status === 'fail' && 'text-[#9A2C1F]',
                 c.status === 'skipped' && 'text-[#7A4F00]'
               )}
             >
-              {c.status === 'pass' ? 'Pass' : c.status === 'fail' ? 'Fail' : 'Skipped'}
+              {c.status === 'fail' ? 'Fail' : 'Skipped'}
             </span>
             <span className="min-w-0 break-words text-[#11162B]">
               {c.area}: {c.name}
@@ -51,12 +48,12 @@ function Checks({ entry }: { entry: Entry }) {
             </span>
           </li>
         ))}
-      </ul>
-    </details>
+      </ul>}
+    </div>
   );
 }
 
-export function LogEntry({ entry, onPick }: { entry: Entry; onPick: (name: string, number?: number) => void }) {
+export function LogEntry({ entry, limit }: { entry: Entry; limit: number }) {
   if (entry.type === 'you') {
     return (
       <div className="ml-auto w-fit max-w-[85%] rounded-xl bg-[#4338CA] px-4 py-3 text-[15px] text-white">
@@ -89,7 +86,7 @@ export function LogEntry({ entry, onPick }: { entry: Entry; onPick: (name: strin
       <Checks entry={entry} />
       {entry.card && (
         <div className="mt-3">
-          <ResultCards card={entry.card} onPick={onPick} />
+          <ResultCards card={entry.card} limit={limit} />
         </div>
       )}
     </div>

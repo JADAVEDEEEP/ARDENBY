@@ -10,69 +10,74 @@ import type { OrbState } from './types';
 const Orb = dynamic(() => import('./orb'), { ssr: false, loading: () => <StaticOrb state="asleep" /> });
 
 /**
- * The dark stage. Tall while the page is empty; once there is a conversation it becomes a slim bar that
- * stays under the admin header. The orb is the same element in both, so it never reloads.
+ * The dark stage with the orb in the middle: the page's main control. Tall while there is nothing to
+ * show; with results it is smaller and stays under the admin header. The orb is the same element in
+ * both, so it never reloads.
  */
 export function Stage({
-  compact, state, getLevel, title, line, mic, onOrb, orbLabel, controls, corner,
+  compact, state, getLevel, caption, heard, mic, auto, onOrb, orbLabel, left, right,
 }: {
   compact: boolean;
   state: OrbState;
   getLevel: () => number;
-  title: string;
-  line: string;
+  /** What the assistant hears right now, or what to do next. */
+  caption: string;
+  heard: boolean;
   /** Shown whenever voice mode is running, so it is always clear if the microphone is on. */
   mic?: 'on' | 'off';
+  auto: boolean;
   /** What tapping the orb does right now; without it the orb is only a picture. */
   onOrb?: () => void;
   orbLabel?: string;
-  controls: ReactNode;
-  corner?: ReactNode;
+  left?: ReactNode;
+  right?: ReactNode;
 }) {
   return (
     <section
       aria-label="AI Agent"
       className={cn(
-        'bg-[#070708] text-white',
-        compact
-          ? 'sticky top-16 z-30 -mx-4 flex flex-wrap items-center gap-x-3 px-3 py-2 sm:-mx-6 sm:px-6 md:top-[72px] md:mx-0 md:px-4'
-          : 'relative flex flex-col items-center px-5 pb-6 pt-3 text-center sm:pb-8 sm:pt-6'
+        'bg-[#070708] px-4 text-center text-white',
+        compact ? 'sticky top-16 z-30 -mx-4 pb-3 pt-2 sm:-mx-6 md:top-[72px] md:mx-0' : 'pb-8 pt-4 sm:pb-10 sm:pt-6'
       )}
     >
-      <button
-        type="button"
-        onClick={onOrb}
-        disabled={!onOrb}
-        aria-label={orbLabel || 'AI Agent'}
-        className={cn(
-          'shrink-0 rounded-full outline-none focus-visible:ring-2 focus-visible:ring-white disabled:cursor-default',
-          compact ? 'h-14 w-14' : 'h-[210px] w-[210px] sm:h-[340px] sm:w-[340px]'
-        )}
-      >
-        <Orb state={state} getLevel={getLevel} />
-      </button>
-      <div className={cn('min-w-0', compact ? 'flex-1' : 'mt-1 w-full max-w-xl')}>
-        <h1 className={cn('!text-white', compact ? 'sr-only' : 'text-[32px] font-bold leading-tight sm:text-[40px]')}>{title}</h1>
-        {mic && (
-          <p className={cn('flex items-center gap-2 text-[14px] font-semibold', !compact && 'mt-2 justify-center')}>
-            <span className={cn('h-2.5 w-2.5 rounded-full', mic === 'on' ? 'bg-[#FF1F3D]' : 'border border-white')} aria-hidden="true" />
-            {mic === 'on' ? 'Mic on' : 'Mic off'}
-          </p>
-        )}
-        <p
-          role="status"
-          className={cn('break-words text-[#C9C9CE]', compact ? 'line-clamp-1 text-[14px] leading-snug sm:text-[15px]' : cn('min-h-[28px] text-[16px]', mic ? 'mt-1' : 'mt-2'))}
+      <h1 className="sr-only">AI Agent</h1>
+      <div className={cn('grid items-center justify-items-center', compact ? 'grid-cols-[1fr_auto_1fr] gap-4' : 'grid-cols-2 gap-x-3')}>
+        <button
+          type="button"
+          onClick={onOrb}
+          disabled={!onOrb}
+          aria-label={orbLabel || 'AI Agent'}
+          className={cn(
+            'rounded-full outline-none focus-visible:ring-2 focus-visible:ring-white disabled:cursor-default',
+            compact ? 'col-start-2 row-start-1 h-24 w-24' : 'col-span-2 h-[260px] w-[260px] sm:h-[360px] sm:w-[360px]'
+          )}
         >
-          {line}
-        </p>
+          <Orb state={state} getLevel={getLevel} />
+        </button>
+        {left && <div className={compact ? 'col-start-1 row-start-1 justify-self-end' : 'order-2 mt-6 justify-self-end'}>{left}</div>}
+        {right && <div className={compact ? 'col-start-3 row-start-1 justify-self-start' : 'order-2 mt-6 justify-self-start'}>{right}</div>}
+        <div className={cn('w-full max-w-2xl', compact ? 'col-span-3' : 'col-span-2 order-1')}>
+          {(mic || auto) && (
+            <p className="flex items-center justify-center gap-2 text-[14px] font-semibold">
+              {mic && <span className={cn('h-2.5 w-2.5 rounded-full', mic === 'on' ? 'bg-[#FF1F3D]' : 'border border-white')} aria-hidden="true" />}
+              {[mic && (mic === 'on' ? 'Mic on' : 'Mic off'), auto && 'Auto on'].filter(Boolean).join(', ')}
+            </p>
+          )}
+          <p
+            role="status"
+            className={cn(
+              'mt-1 text-balance break-words',
+              heard || !compact ? 'text-white' : 'text-[#C9C9CE]',
+              compact ? 'line-clamp-2 text-[16px] leading-snug' : 'min-h-[34px] text-[22px] font-semibold leading-snug sm:text-[26px]'
+            )}
+          >
+            {caption}
+          </p>
+        </div>
       </div>
-      <div className={cn('flex flex-wrap items-center gap-2', compact ? 'shrink-0' : 'mt-3 justify-center')}>{controls}</div>
-      {corner && <div className={compact ? 'shrink-0' : 'absolute right-3 top-3'}>{corner}</div>}
     </section>
   );
 }
 
-export const stageButton =
-  'inline-flex min-h-[44px] min-w-[44px] items-center justify-center gap-2 rounded-lg px-4 text-[15px] font-semibold outline-none transition-colors focus-visible:ring-2 focus-visible:ring-white disabled:cursor-not-allowed disabled:opacity-50';
-export const stagePrimary = cn(stageButton, 'bg-[#D5001C] text-white hover:bg-[#B00017]');
-export const stageQuiet = cn(stageButton, 'border border-white/30 text-white hover:border-white');
+export const stageQuiet =
+  'inline-flex min-h-[44px] min-w-[44px] items-center justify-center gap-2 rounded-lg border border-white/30 px-3 text-[15px] font-semibold text-white outline-none transition-colors hover:border-white focus-visible:ring-2 focus-visible:ring-white sm:px-4';

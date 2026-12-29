@@ -28,9 +28,19 @@ export type SalesData = {
   topProducts: { name: string; image: string | null; units: number; revenue: number }[];
   alerts: string[];
 };
+/** Coupons, banners, drops, reviews, returns, categories and settings all look like this. */
+export type ListRow = {
+  title: string;
+  status: string;
+  tone: 'success' | 'warning' | 'error' | 'neutral' | 'accent';
+  image: string | null;
+  wide: boolean;
+  lines: string[];
+};
 export type ResultCard =
   | { type: 'products'; total: number; numbered?: boolean; products: ProductItem[] }
   | { type: 'orders'; total: number; orders: OrderItem[] }
+  | { type: 'list'; title: string; total: number; numbered: boolean; rows: ListRow[] }
   | ({ type: 'sales' } & SalesData);
 
 export type Entry = {
@@ -43,6 +53,8 @@ export type Entry = {
   checks?: SiteCheck[];
   report?: { passed: number; failed: number; skipped: number };
   card?: ResultCard;
+  /** The admin page to go to once this answer was spoken. */
+  open?: string;
 };
 export type Action = {
   title: string;
@@ -50,6 +62,8 @@ export type Action = {
   note: string | null;
   danger: boolean;
   image?: string | null;
+  /** What has to be said instead of a plain yes, for a delete or a cancelled order. */
+  confirm?: string | null;
 };
 export type AgentState = {
   configured: boolean;
