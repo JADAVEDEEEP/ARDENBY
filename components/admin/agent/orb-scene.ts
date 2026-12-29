@@ -55,7 +55,7 @@ export function createOrbScene(host: HTMLElement, getLevel: () => number, onLost
 
   const uniforms = {
     uTime: { value: 0 }, uRadius: { value: 0.84 }, uNoise: { value: 0.03 }, uLevel: { value: 0 }, uPulse: { value: 0 }, uScatter: { value: 0 },
-    uSwirl: { value: 0 }, uBright: { value: 0 }, uFlash: { value: 0 }, uRedden: { value: 0 }, uPoint: { value: 1 },
+    uSwirl: { value: 0 }, uBright: { value: 0.3 }, uFlash: { value: 0 }, uRedden: { value: 0 }, uPoint: { value: 1 },
     uRed: { value: new Color('#ff1f3d') }, uDeep: { value: new Color('#8b0014') },
   };
 
@@ -80,7 +80,7 @@ export function createOrbScene(host: HTMLElement, getLevel: () => number, onLost
   const dotMaterial = new ShaderMaterial({
     uniforms, transparent: true, depthWrite: false, blending: AdditiveBlending,
     vertexShader: `
-      attribute float aSeed; uniform float uPoint; varying float vSeed; varying float vFront;
+      attribute float aSeed; uniform float uPoint; varying float vSeed; varying float vFront; varying float vEdge;
       ${MOVE}
       void main() {
         vec3 p = place(position, aSeed);
@@ -88,10 +88,12 @@ export function createOrbScene(host: HTMLElement, getLevel: () => number, onLost
         vSeed = aSeed;
         vFront = smoothstep(-5.5, -3.5, mv.z);
         gl_Position = projectionMatrix * mv;
+        // Fade out before the edge of the canvas, so a burst never looks cut off.
+        vEdge = 1.0 - smoothstep(0.62, 0.98, length(gl_Position.xy / gl_Position.w));
         gl_PointSize = max(1.0, uPoint * (0.7 + aSeed * 1.1) * (0.55 + vFront * 0.75));
       }`,
     fragmentShader: `
-      uniform vec3 uRed; uniform float uBright, uFlash, uRedden, uLevel, uScatter; varying float vSeed; varying float vFront;
+      uniform vec3 uRed; uniform float uBright, uFlash, uRedden, uLevel, uScatter; varying float vSeed; varying float vFront; varying float vEdge;
       void main() {
         float d = length(gl_PointCoord - 0.5);
         float dot = smoothstep(0.5, 0.18, d);
@@ -99,7 +101,7 @@ export function createOrbScene(host: HTMLElement, getLevel: () => number, onLost
         vec3 grey = mix(vec3(0.5), vec3(1.0), fract(vSeed * 7.0));
         vec3 c = mix(mix(grey, uRed, isRed), vec3(1.0), uFlash);
         float a = dot * (0.14 + vFront * 0.86) * uBright * (1.0 - uScatter * 0.35) + dot * uFlash * 0.4;
-        gl_FragColor = vec4(c, a);
+        gl_FragColor = vec4(c, a * vEdge);
       }`,
   });
   group.add(new Points(dots, dotMaterial));
@@ -174,7 +176,7 @@ export function createOrbScene(host: HTMLElement, getLevel: () => number, onLost
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
     camera.updateProjectionMatrix();
-    uniforms.uPoint.value = Math.max(1.1, (h / 320) * 4.6) * renderer.getPixelRatio();
+    uniforms.uPoint.value = Math.max(1.9, (h / 320) * 4.6) * renderer.getPixelRatio();
     // Thousands of dots and lines in a thumbnail blur into a blob, so the small orb draws every 4th dot only.
     const small = h < 120;
     dots.setIndex(small ? every4th : null);

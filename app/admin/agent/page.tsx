@@ -1,14 +1,16 @@
 'use client';
 
 import { FormEvent, useCallback, useEffect, useRef, useState } from 'react';
-import { Loader2, Mic, RotateCcw, Send } from 'lucide-react';
+import { Loader2, Mic, MicOff, RotateCcw, Send, Square } from 'lucide-react';
 
 import { Notice, Spinner, btnOutline, btnPrimary } from '@/components/admin/ui';
 import { AdminApiError } from '@/components/admin/admin-auth';
 import { Approval } from '@/components/admin/agent/approval';
 import { LogEntry } from '@/components/admin/agent/log-entry';
-import { Stage, stageQuiet } from '@/components/admin/agent/stage';
+import { Stage, stagePrimary, stageQuiet } from '@/components/admin/agent/stage';
 import type { AgentState, Entry, OrbState } from '@/components/admin/agent/types';
+import { useVoice } from '@/components/admin/agent/use-voice';
+import { spokenReply, voiceReply } from '@/components/admin/agent/voice-words';
 import { opsRequest } from '@/lib/admin-ops-api';
 import { cn } from '@/lib/utils';
 
@@ -20,19 +22,34 @@ const outcome = (log: Entry[]): 'success' | 'error' | null => {
   if (turn.some((e) => e.type === 'error' || e.status === 'failed')) return 'error';
   return turn.some((e) => e.type === 'decision' && e.approved) ? 'success' : null;
 };
-const silent = () => 0;
+
+const VOICE_LINE = {
+  starting: 'Allow the microphone when the browser asks',
+  asleep: 'Say “Hello Jarvis”',
+  waking: 'Waking up',
+  listening: 'Listening',
+  thinking: 'Working on it',
+  speaking: 'Tap the orb to stop',
+};
 
 export default function AgentPage() {
   const [state, setState] = useState<AgentState | null>(null);
   const [text, setText] = useState('');
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
-  const [listening, setListening] = useState(false);
-  const [canListen, setCanListen] = useState(false);
-  const recognition = useRef<any>(null);
   const [flash, setFlash] = useState<'success' | 'error' | null>(null);
   const chat = useRef<HTMLDivElement>(null);
   const input = useRef<HTMLTextAreaElement>(null);
+
+  const onVoice = (said: string) => {
+    const pending = state?.pending ?? null;
+    const reply = voiceReply(said, pending);
+    if (reply === 'needs-button') voice.engine.say('Ye awaaz se nahi hoga. Screen par button dabao.');
+    else if (reply === 'message') void act('/message', { message: said.slice(0, 2000), via: 'voice' });
+    else void act('/decision', { id: pending!.id, approve: reply === 'yes', via: 'voice' });
+  };
+  // Free mode reads commands in English letters; the AI also reads Hindi script.
+  const voice = useVoice(state?.brain === 'ai' ? 'hi-IN' : 'en-IN', onVoice);
 
   const call = useCallback(async (path: string, body?: unknown) => {
     const next = await opsRequest<AgentState>(
@@ -43,13 +60,22 @@ export default function AgentPage() {
     setError('');
   }, []);
 
+  // Set when a task was sent, so its result is spoken once (only when the voice is awake).
+  const awaiting = useRef(false);
+
   const act = async (path: string, body: unknown) => {
+    const task = path === '/message' || path === '/decision';
     setBusy(true);
+    if (task) voice.engine.think();
     try {
+      awaiting.current = task;
       await call(path, body);
       return true;
     } catch (e) {
-      setError(e instanceof Error ? e.message : 'Something went wrong. Try again.');
+      const message = e instanceof Error ? e.message : 'Something went wrong. Try again.';
+      setError(message);
+      awaiting.current = false;
+      if (task) voice.engine.say(`Nahi hua. ${message}`);
       // The card or status on screen may be out of date: show what the server has now.
       if (e instanceof AdminApiError && e.status === 409) await call('').catch(() => {});
       return false;
@@ -60,9 +86,6 @@ export default function AgentPage() {
 
   useEffect(() => {
     call('').catch((e) => setError(e instanceof Error ? e.message : 'Could not open the agent.'));
-    const w = window as any;
-    setCanListen(Boolean(w.SpeechRecognition || w.webkitSpeechRecognition));
-    return () => recognition.current?.abort?.();
   }, [call]);
 
   // Live progress while the agent works.
@@ -75,12 +98,17 @@ export default function AgentPage() {
     return () => clearInterval(timer);
   }, [working, call]);
 
+  const { engine } = voice;
   const wasWorking = useRef(false);
   useEffect(() => {
     if (!state) return;
     if (wasWorking.current && !working) setFlash(outcome(state.log));
     wasWorking.current = working;
-  }, [state, working]);
+    if (awaiting.current && !working) {
+      awaiting.current = false;
+      engine.say(spokenReply(state));
+    }
+  }, [state, working, engine]);
   useEffect(() => {
     if (!flash) return;
     const timer = setTimeout(() => setFlash(null), 1100);
@@ -111,38 +139,54 @@ export default function AgentPage() {
     });
   };
 
-  const toggleMic = () => {
-    if (listening) return recognition.current?.stop();
-    const w = window as any;
-    const rec = new (w.SpeechRecognition || w.webkitSpeechRecognition)();
-    // Free mode reads commands in English letters; the AI also reads Hindi script.
-    rec.lang = state?.brain === 'ai' ? 'hi-IN' : 'en-IN';
-    rec.interimResults = false;
-    rec.onresult = (e: any) => setText((old) => `${old} ${e.results[0][0].transcript}`.trim());
-    rec.onerror = (e: any) => {
-      if (e.error !== 'no-speech' && e.error !== 'aborted') setError('The microphone did not work. Allow it in the browser, or type instead.');
-    };
-    rec.onend = () => setListening(false);
-    recognition.current = rec;
-    rec.start();
-    setListening(true);
-  };
-
   if (!state) return error ? <Notice tone="error">{error}</Notice> : <Spinner label="Opening agent" />;
 
   const off = !state.configured;
 
-  const orb: OrbState = flash ?? (working ? 'thinking' : 'asleep');
+  const speaking = voice.phase === 'speaking';
+  const talking = voice.phase !== 'off' && voice.phase !== 'starting';
+  const orb: OrbState = flash ?? (working ? 'thinking' : voice.phase === 'off' || voice.phase === 'starting' ? 'asleep' : voice.phase);
+  const compact = count > 0;
+  const line =
+    voice.error ||
+    (voice.muted && 'Muted. Unmute to talk.') ||
+    (voice.transcript && `“${voice.transcript}”`) ||
+    (voice.phase !== 'off' && VOICE_LINE[voice.phase]) ||
+    (working && VOICE_LINE.thinking) ||
+    (state.pending && 'Waiting for your Yes or No') ||
+    (compact && 'Ready') ||
+    'Tell it what to do. It runs the shop and tests the site.';
 
   return (
     <div className="mx-auto max-w-5xl">
       <Stage
-        compact={count > 0}
+        compact={compact}
         state={orb}
-        getLevel={silent}
+        getLevel={engine.getLevel}
         title="AI Agent"
-        line={working ? 'Working on it' : state.pending ? 'Waiting for your Yes or No' : 'Tell it what to do. It runs the shop and tests the site.'}
-        controls={null}
+        line={line}
+        mic={talking ? (voice.muted ? 'off' : 'on') : undefined}
+        onOrb={speaking || voice.phase === 'asleep' ? () => engine.tap() : undefined}
+        orbLabel={speaking ? 'Stop speaking' : voice.phase === 'asleep' ? 'Wake up' : undefined}
+        controls={
+          talking ? (
+            <>
+              <button type="button" className={cn(stageQuiet, compact && 'px-0 sm:px-4')} onClick={() => engine.setMuted(!voice.muted)} aria-label={voice.muted ? 'Unmute' : 'Mute'}>
+                {voice.muted ? <MicOff className="h-5 w-5" /> : <Mic className="h-5 w-5" />}
+                <span className={compact ? 'hidden sm:inline' : undefined}>{voice.muted ? 'Unmute' : 'Mute'}</span>
+              </button>
+              <button type="button" className={cn(stageQuiet, compact && 'px-0 sm:px-4')} onClick={engine.stop} aria-label="Stop voice">
+                <Square className="h-4 w-4 fill-current" />
+                <span className={compact ? 'hidden sm:inline' : undefined}>Stop voice</span>
+              </button>
+            </>
+          ) : (
+            <button type="button" className={stagePrimary} disabled={voice.phase === 'starting'} onClick={() => void engine.start()}>
+              <Mic className="h-5 w-5" />
+              Start voice
+            </button>
+          )
+        }
         corner={
           count > 0 && (
             <button type="button" aria-label="New chat" className={stageQuiet} disabled={busy || working} onClick={() => act('/reset', {})}>
@@ -161,9 +205,9 @@ export default function AgentPage() {
 
       <div ref={chat} className="mt-6 space-y-5" aria-live="polite">
         {count === 0 && !off && (
-          <div className="flex flex-wrap justify-center gap-2">
+          <div className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-2 sm:mx-0 sm:flex-wrap sm:justify-center sm:px-0">
             {EXAMPLES.map((example) => (
-              <button key={example} type="button" className={cn(btnOutline, 'min-h-[44px]')} disabled={busy} onClick={() => send(example)}>
+              <button key={example} type="button" className={cn(btnOutline, 'min-h-[44px] shrink-0')} disabled={busy} onClick={() => send(example)}>
                 {example}
               </button>
             ))}
@@ -205,7 +249,7 @@ export default function AgentPage() {
             maxLength={2000}
             rows={1}
             disabled={off}
-            placeholder={listening ? 'Listening…' : 'Kya karna hai?'}
+            placeholder="Kya karna hai?"
             onChange={(e) => setText(e.target.value)}
             onKeyDown={(e) => {
               if (e.key === 'Enter' && !e.shiftKey && !e.nativeEvent.isComposing) {
@@ -215,18 +259,6 @@ export default function AgentPage() {
             }}
             className="max-h-32 min-h-[44px] min-w-0 flex-1 resize-none rounded-lg bg-white px-2 py-2.5 text-[16px] text-[#11162B] outline-none [field-sizing:content] placeholder:text-[#5A6075] focus-visible:ring-2 focus-visible:ring-[#4338CA]/40 disabled:cursor-not-allowed"
           />
-          {canListen && (
-            <button
-              type="button"
-              onClick={toggleMic}
-              disabled={off}
-              aria-pressed={listening}
-              aria-label={listening ? 'Stop listening' : 'Speak'}
-              className={cn(btnOutline, 'h-11 w-11 shrink-0 !px-0', listening && 'border-[#9A2C1F] text-[#9A2C1F]')}
-            >
-              <Mic className="h-5 w-5" />
-            </button>
-          )}
           <button type="submit" aria-label="Send" disabled={off || busy || working || !text.trim()} className={cn(btnPrimary, 'h-11 w-11 shrink-0 !px-0')}>
             <Send className="h-5 w-5" />
           </button>
