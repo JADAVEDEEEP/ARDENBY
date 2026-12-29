@@ -65,12 +65,28 @@ export type Action = {
   /** What has to be said instead of a plain yes, for a delete or a cancelled order. */
   confirm?: string | null;
 };
+/** The product being made by voice, as far as it is filled in. */
+export type Draft = {
+  step: 'name' | 'category' | 'price' | 'mrp' | 'sizes' | 'colours' | 'stock' | 'fabric' | 'description' | 'photos' | 'summary';
+  noPhoto: boolean;
+  photos: { id: string }[];
+  name: string | null;
+  category: string | null;
+  price: number | null;
+  mrp: number | null;
+  fabric: string | null;
+  description: string | null;
+  sizes: string[];
+  colours: string[];
+  stock: { size: string; color: string; stock: number | null }[];
+};
 export type AgentState = {
   configured: boolean;
   brain?: 'ai' | 'basic';
   status: 'idle' | 'working' | 'waiting';
   auto: boolean;
   log: Entry[];
+  draft?: Draft | null;
   pending: { id: string; actions: Action[] } | null;
 };
 

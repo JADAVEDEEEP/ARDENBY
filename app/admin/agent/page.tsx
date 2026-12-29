@@ -7,6 +7,7 @@ import { Loader2, Mic, MicOff, Square } from 'lucide-react';
 import { Notice, Spinner } from '@/components/admin/ui';
 import { AdminApiError } from '@/components/admin/admin-auth';
 import { Approval } from '@/components/admin/agent/approval';
+import { DraftCard, DraftPhotos } from '@/components/admin/agent/draft-card';
 import { LogEntry } from '@/components/admin/agent/log-entry';
 import { MicHelp } from '@/components/admin/agent/mic-help';
 import { STEP, cardLength } from '@/components/admin/agent/result-cards';
@@ -14,6 +15,7 @@ import { Stage, stageQuiet } from '@/components/admin/agent/stage';
 import type { AgentState, Entry, OrbState } from '@/components/admin/agent/types';
 import { useVoice } from '@/components/admin/agent/use-voice';
 import { corrected, hintsFor, localCommand, spokenReply, type LocalCommand } from '@/components/admin/agent/voice-words';
+import { fitPhoto } from '@/components/admin/agent/fit-photo';
 import { opsRequest } from '@/lib/admin-ops-api';
 
 // What the orb shows for a moment when a task ends: red for a problem, white for a finished change.
@@ -47,9 +49,11 @@ export default function AgentPage() {
 
   const onVoice = (said: string) => {
     const meant = corrected(said);
-    const local = meant === said ? localCommand(said) : null;
+    const heardAs = meant === said ? localCommand(said) : null;
+    // While a product is being made, "peeche jao" and "bas" answer the agent, which also needs a correction whole.
+    const local = state?.draft && (heardAs === 'back' || (heardAs === 'quiet' && /^bas/i.test(said))) ? null : heardAs;
     if (local) void run(local);
-    else void act('/message', { message: meant.slice(0, 2000), via: 'voice' });
+    else void act('/message', { message: (state?.draft ? said : meant).slice(0, 2000), via: 'voice' });
   };
   // Free mode reads commands in English letters; the AI also reads Hindi script.
   const voice = useVoice(state?.brain === 'ai' ? 'hi-IN' : 'en-IN', onVoice);
@@ -97,6 +101,31 @@ export default function AgentPage() {
     }
   };
 
+  // Photos of the product that is being made by voice.
+  const photos = async (change: () => Promise<AgentState>) => {
+    setBusy(true);
+    try {
+      const next = await change();
+      setState(next);
+      setError('');
+      spoken.current = spokenReply(next);
+      engine.announce(spoken.current);
+    } catch (e) {
+      const message = e instanceof Error ? e.message : 'The photo could not be sent. Try again.';
+      setError(message);
+      engine.announce(`Photo nahi lagi. ${message}`);
+    } finally {
+      setBusy(false);
+    }
+  };
+  const addPhotos = (files: File[]) =>
+    photos(async () => {
+      const body = new FormData();
+      for (const file of await Promise.all(files.map(fitPhoto))) body.append('images', file, file.name);
+      return opsRequest<AgentState>('/api/admin/agent/photos', { method: 'POST', body });
+    });
+  const removePhoto = (id: string) => photos(() => opsRequest<AgentState>(`/api/admin/agent/photos/${id}`, { method: 'DELETE' }));
+
   // What the page does by itself. An empty sentence means: say nothing, keep listening.
   const run = async (command: LocalCommand) => {
     const scroll = (by: number) => {
@@ -142,14 +171,20 @@ export default function AgentPage() {
     if (ready) void engine.startIfAllowed();
   }, [ready, engine]);
 
-  // Live progress while the agent works.
+  // Live progress while the agent works. Most answers are ready at once, so the first looks are quick.
   const working = state?.status === 'working';
   useEffect(() => {
     if (!working) return;
-    const timer = setInterval(() => {
-      call('').catch((e) => setError(e instanceof Error ? e.message : 'Connection lost. Trying again.'));
-    }, 1500);
-    return () => clearInterval(timer);
+    let looks = 0;
+    let timer: ReturnType<typeof setTimeout>;
+    const look = () => {
+      timer = setTimeout(async () => {
+        await call('').catch((e) => setError(e instanceof Error ? e.message : 'Connection lost. Trying again.'));
+        look();
+      }, (looks += 1) <= 3 ? 400 : 1500);
+    };
+    look();
+    return () => clearTimeout(timer);
   }, [working, call]);
 
   const wasWorking = useRef(false);
@@ -187,7 +222,8 @@ export default function AgentPage() {
   const { phase } = voice;
   const running = phase !== 'off' && phase !== 'starting';
   const orb: OrbState = flash ?? (working ? 'thinking' : running ? (phase as OrbState) : 'asleep');
-  const compact = count > 0;
+  const compact = count > 0 || Boolean(state.draft);
+  const summing = Boolean(state.draft && state.pending);
   const heard = Boolean(voice.transcript);
   const caption = voice.error
     ? 'Voice is off'
@@ -244,8 +280,10 @@ export default function AgentPage() {
             Thinking…
           </p>
         )}
+        {state.draft && !summing && !(working && state.draft.step === 'summary') && <DraftCard draft={state.draft} busy={busy || working} onAdd={addPhotos} onRemove={removePhoto} />}
         {state.pending && (
-          <div data-pending className="scroll-mb-[110px] scroll-mt-[250px]">
+          <div data-pending className="scroll-mb-[110px] scroll-mt-[250px] space-y-3">
+            {summing && <DraftPhotos photos={state.draft!.photos} />}
             <Approval actions={state.pending.actions} busy={busy} onDecide={(approve) => act('/decision', { id: state.pending!.id, approve })} />
           </div>
         )}

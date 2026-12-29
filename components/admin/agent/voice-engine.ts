@@ -138,6 +138,12 @@ export class VoiceEngine {
     this.after('speech', 4000 + text.length * 110, done);
   }
 
+  /** Like say(), but also when it fell asleep: the owner just did something with their hands. */
+  announce(text: string) {
+    if (this.state.phase === 'asleep') this.enter('listening');
+    this.say(text);
+  }
+
   /** 0 to 1: how loud the microphone is now. */
   getLevel = () => {
     if (this.meter && this.samples && this.audio?.state === 'running') {

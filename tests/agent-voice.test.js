@@ -35,6 +35,13 @@ test('"nahi, maine kaha ..." replaces what was heard', () => {
   for (const t of ['nahi', 'haan', 'black hoodie dikhao']) assert.equal(words.corrected(t), t);
 });
 
+test('hints and speech while a product is being made', () => {
+  assert.equal(words.hintsFor({ log: [], pending: null, draft: { step: 'mrp' } })[1], 'Same');
+  const pending = { id: 'x', actions: [{ title: 'Add product Midnight Hoodie', rows: [['Price', '₹1,499'], ['MRP', '₹1,999'], ['Total stock', '30'], ['Category', 'Hoodies'], ['S / Black', '10']].map(([label, to]) => ({ label, to })), note: null, danger: false }] };
+  assert.equal(words.spokenReply({ log: [], pending }), 'Add product Midnight Hoodie, Price 1499 rupaye, MRP 1999 rupaye, Total stock 30, Category Hoodies, sahi hai? Haan ya nahi?');
+  assert.equal(words.speakable('Price ₹1,499. MRP kitna? Ya **same** bolo.'), 'Price 1499 rupaye. MRP kitna?');
+});
+
 test('three hints that fit what is on the screen', () => {
   const at = (log, pending = null) => words.hintsFor({ log, pending });
   const shown = (c) => [{ id: '1', type: 'you', text: 'x' }, { id: '2', type: 'step', text: 'y', card: c }, { id: '3', type: 'agent', text: '**2** hain.' }];
@@ -273,5 +280,5 @@ test('the page has no text box, Send button or checkbox', () => {
   const fs = require('fs');
   const page = fs.readFileSync(path.join(root, 'app', 'admin', 'agent', 'page.tsx'), 'utf8');
   const parts = fs.readdirSync(path.join(root, 'components', 'admin', 'agent')).filter((f) => f.endsWith('.tsx')).map((f) => fs.readFileSync(path.join(root, 'components', 'admin', 'agent', f), 'utf8'));
-  for (const file of [page, ...parts]) assert.ok(!/<(textarea|input|form|select|details)\b/.test(file));
+  for (const file of [page, ...parts]) assert.ok(!/<(textarea|form|select|details)\b|<input(?![^>]*type="file")/.test(file));
 });

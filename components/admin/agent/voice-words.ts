@@ -1,4 +1,4 @@
-import type { Action, AgentState, Entry } from './types';
+import type { Action, AgentState, Draft, Entry } from './types';
 
 // What the voice mode understands and what it may say aloud. Plain functions, no browser needed.
 
@@ -84,12 +84,26 @@ const LIST_HINTS: Record<string, string[]> = {
   Categories: ['Category Jackets banao', 'Number 1 ka naam badlo', 'Categories page kholo'],
   'Store settings': ['Announcement badlo', 'Support email badlo', 'Return window 7 din karo'],
 };
+const DRAFT_HINTS: Record<Draft['step'], string[]> = {
+  name: ['Midnight Hoodie', 'Dobara suno', 'Cancel'],
+  category: ['Number 1', 'Skip', 'Peeche jao'],
+  price: ['1499', 'Peeche jao', 'Cancel'],
+  mrp: ['1999', 'Same', 'Price badlo'],
+  sizes: ['S M L XL', 'S se XL tak', 'Peeche jao'],
+  colours: ['Black', 'Black aur White', 'Peeche jao'],
+  stock: ['10', 'S 10, M 20', 'Size badlo'],
+  fabric: ['Cotton fleece', 'Skip', 'Peeche jao'],
+  description: ['Haan', 'Skip', 'Peeche jao'],
+  photos: ['Ho gaya', 'Bina photo ke banao', 'Price badlo'],
+  summary: ['Price badlo', 'Haan', 'Cancel'],
+};
 /** Three things that can be said right now. */
 export const hintsFor = (state: AgentState): string[] => {
   if (state.pending) {
     const phrase = state.pending.actions.length === 1 && state.pending.actions[0].confirm;
     return phrase ? [phrase, 'Nahi', 'Repeat'] : state.pending.actions.some((a) => a.danger) ? ['Nahi', 'Repeat', 'Help'] : ['Haan', 'Nahi', 'Nahi, maine kaha …'];
   }
+  if (state.draft) return DRAFT_HINTS[state.draft.step];
   const last = state.log[state.log.length - 1];
   if (last?.type === 'agent' && /^Kaunsa/.test(last.text)) return ['Number 1', 'Doosra wala', 'Rehne do'];
   if (last?.type === 'agent' && /\b(bolo|kitna|kitne)\b/i.test(last.text.split('\n')[0]) && !/^Mujhe aise/.test(last.text)) return ['Rehne do', 'Repeat', 'Dobara suno'];
@@ -98,7 +112,7 @@ export const hintsFor = (state: AgentState): string[] => {
   if (card?.type === 'orders') return ['Number 1 ko packed karo', 'Number 1 cancel karo', 'COD orders dikhao'];
   if (card?.type === 'list') return LIST_HINTS[card.title] ?? ['Go back', 'Help', 'New chat'];
   if (card?.type === 'sales') return ['Aaj ki sale batao', 'Aaj ke orders dikhao', 'Analytics page kholo'];
-  return ['Aaj ke orders dikhao', 'Kaunsa stock khatam ho raha hai', 'Help'];
+  return ['Naya product add karo', 'Aaj ke orders dikhao', 'Kaunsa stock khatam ho raha hai'];
 };
 
 // ---- speaking ------------------------------------------------------------------------------------
