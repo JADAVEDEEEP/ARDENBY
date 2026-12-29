@@ -3,15 +3,24 @@
 import { FormEvent, useCallback, useEffect, useRef, useState } from 'react';
 import { Loader2, Mic, RotateCcw, Send } from 'lucide-react';
 
-import { Notice, PageHeader, Spinner, btnOutline, btnPrimary } from '@/components/admin/ui';
+import { Notice, Spinner, btnOutline, btnPrimary } from '@/components/admin/ui';
 import { AdminApiError } from '@/components/admin/admin-auth';
 import { Approval } from '@/components/admin/agent/approval';
 import { LogEntry } from '@/components/admin/agent/log-entry';
-import type { AgentState } from '@/components/admin/agent/types';
+import { Stage, stageQuiet } from '@/components/admin/agent/stage';
+import type { AgentState, Entry, OrbState } from '@/components/admin/agent/types';
 import { opsRequest } from '@/lib/admin-ops-api';
 import { cn } from '@/lib/utils';
 
 const EXAMPLES = ['Pura site test karo', 'Aaj ke orders dikhao', 'Kaunsa stock khatam ho raha hai?', 'Is hafte ki sale batao', 'Help'];
+
+// What the orb shows for a moment when a task ends: red for a problem, white for a finished change.
+const outcome = (log: Entry[]): 'success' | 'error' | null => {
+  const turn = log.slice(log.map((e) => e.type).lastIndexOf('you') + 1);
+  if (turn.some((e) => e.type === 'error' || e.status === 'failed')) return 'error';
+  return turn.some((e) => e.type === 'decision' && e.approved) ? 'success' : null;
+};
+const silent = () => 0;
 
 export default function AgentPage() {
   const [state, setState] = useState<AgentState | null>(null);
@@ -21,7 +30,8 @@ export default function AgentPage() {
   const [listening, setListening] = useState(false);
   const [canListen, setCanListen] = useState(false);
   const recognition = useRef<any>(null);
-  const end = useRef<HTMLDivElement>(null);
+  const [flash, setFlash] = useState<'success' | 'error' | null>(null);
+  const chat = useRef<HTMLDivElement>(null);
   const input = useRef<HTMLTextAreaElement>(null);
 
   const call = useCallback(async (path: string, body?: unknown) => {
@@ -65,10 +75,25 @@ export default function AgentPage() {
     return () => clearInterval(timer);
   }, [working, call]);
 
+  const wasWorking = useRef(false);
+  useEffect(() => {
+    if (!state) return;
+    if (wasWorking.current && !working) setFlash(outcome(state.log));
+    wasWorking.current = working;
+  }, [state, working]);
+  useEffect(() => {
+    if (!flash) return;
+    const timer = setTimeout(() => setFlash(null), 1100);
+    return () => clearTimeout(timer);
+  }, [flash]);
+
+  // Keep the newest question at the top with its results below it; a Yes / No card always comes into view.
   const count = state?.log.length ?? 0;
   const pendingId = state?.pending?.id;
   useEffect(() => {
-    if (count || pendingId) end.current?.scrollIntoView({ block: 'end' });
+    const items = chat.current?.querySelectorAll('[data-you]');
+    items?.[items.length - 1]?.scrollIntoView({ block: 'start' });
+    if (pendingId) chat.current?.querySelector('[data-pending]')?.scrollIntoView({ block: 'nearest' });
   }, [count, pendingId]);
 
   const send = async (message: string) => {
@@ -107,30 +132,36 @@ export default function AgentPage() {
 
   const off = !state.configured;
 
+  const orb: OrbState = flash ?? (working ? 'thinking' : 'asleep');
+
   return (
     <div className="mx-auto max-w-5xl">
-      <PageHeader
+      <Stage
+        compact={count > 0}
+        state={orb}
+        getLevel={silent}
         title="AI Agent"
-        subtitle="Tell it what to do. It runs the shop and tests the site."
-        actions={
+        line={working ? 'Working on it' : state.pending ? 'Waiting for your Yes or No' : 'Tell it what to do. It runs the shop and tests the site.'}
+        controls={null}
+        corner={
           count > 0 && (
-            <button type="button" className={cn(btnOutline, 'min-h-[44px]')} disabled={busy || working} onClick={() => act('/reset', {})}>
+            <button type="button" aria-label="New chat" className={stageQuiet} disabled={busy || working} onClick={() => act('/reset', {})}>
               <RotateCcw className="h-4 w-4" />
-              New chat
+              <span className="hidden sm:inline">New chat</span>
             </button>
           )
         }
       />
 
       {off && (
-        <Notice tone="warning" className="mb-5">
+        <Notice tone="warning" className="mt-5">
           The agent is off. Add ANTHROPIC_API_KEY to the backend settings on Render, then reload this page.
         </Notice>
       )}
 
-      <div className="space-y-5" aria-live="polite">
+      <div ref={chat} className="mt-6 space-y-5" aria-live="polite">
         {count === 0 && !off && (
-          <div className="flex flex-wrap gap-2">
+          <div className="flex flex-wrap justify-center gap-2">
             {EXAMPLES.map((example) => (
               <button key={example} type="button" className={cn(btnOutline, 'min-h-[44px]')} disabled={busy} onClick={() => send(example)}>
                 {example}
@@ -139,7 +170,9 @@ export default function AgentPage() {
           </div>
         )}
         {state.log.map((entry) => (
-          <LogEntry key={entry.id} entry={entry} onPick={pick} />
+          <div key={entry.id} data-you={entry.type === 'you' || undefined} className="scroll-mt-[160px]">
+            <LogEntry entry={entry} onPick={pick} />
+          </div>
         ))}
         {working && !state.log.some((e) => e.status === 'running') && (
           <p className="flex items-center gap-2 text-[14px] text-[#5A6075]">
@@ -148,12 +181,14 @@ export default function AgentPage() {
           </p>
         )}
         {state.pending && (
-          <Approval actions={state.pending.actions} busy={busy} onDecide={(approve) => act('/decision', { id: state.pending!.id, approve })} />
+          <div data-pending className="scroll-mb-[240px] scroll-mt-[160px]">
+            <Approval actions={state.pending.actions} busy={busy} onDecide={(approve) => act('/decision', { id: state.pending!.id, approve })} />
+          </div>
         )}
         {error && <Notice tone="error">{error}</Notice>}
       </div>
 
-      <div ref={end} className="h-40 md:h-36" aria-hidden="true" />
+      <div className="h-10" aria-hidden="true" />
 
       <div className="sticky bottom-[76px] z-30 rounded-xl border border-[#E3E5EE] bg-white p-3 shadow-[0_8px_24px_rgba(16,24,40,0.10)] md:bottom-4">
         <form

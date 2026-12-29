@@ -59,3 +59,5 @@ export type AgentState = {
   log: Entry[];
   pending: { id: string; actions: Action[] } | null;
 };
+
+export type OrbState = 'asleep' | 'waking' | 'listening' | 'thinking' | 'speaking' | 'success' | 'error';
