@@ -44,6 +44,11 @@ test('speech is one or two sentences without lists, order numbers or customer na
   const cancel = words.spokenReply({ log, pending: card(true, 'Cancel order ARD-7-AB (Asha Patel)') });
   assert.ok(!/ARD|Asha/.test(cancel) && /button/.test(cancel), cancel);
   assert.equal(words.spokenReply({ log, pending: card(false) }), 'Change Black Hoodie, Price 1499 rupaye. Haan ya nahi?');
+  const both = card(false);
+  both.actions[0].rows.push({ label: 'MRP', from: '₹1,299', to: '₹1,499' });
+  assert.equal(words.spokenReply({ log, pending: both }), 'Change Black Hoodie, Price 1499 rupaye, MRP 1499 rupaye. Haan ya nahi?');
+  const unclear = [...log, { id: '2', type: 'agent', text: 'Samajh nahi aaya, isliye kuch nahi kiya.' }];
+  assert.match(words.spokenReply({ log: unclear, pending: both }), /^Samajh nahi aaya\. Change Black Hoodie/);
 });
 
 // ---- the engine with simulated browser parts ------------------------------------------------------
@@ -120,6 +125,17 @@ test('wake, greet, hear a command, answer, and sleep after 30 seconds of silence
   assert.equal(b.state.phase, 'asleep');
   b.engine.say('should stay quiet');
   assert.equal(b.world.spoken.at(-1).text, 'Ho gaya.');
+  b.engine.stop();
+});
+
+test('speaks with a British male voice when the browser has one', async (t) => {
+  const b = browser(t);
+  b.win.speechSynthesis.getVoices = () => [{ lang: 'en-IN', name: 'in' }, { lang: 'en-GB', name: 'Google UK English Female' }, { lang: 'en-GB', name: 'Google UK English Male' }];
+  await b.wake();
+  const u = b.world.spoken.at(-1);
+  assert.equal(u.voice.name, 'Google UK English Male');
+  assert.equal(u.lang, 'en-GB');
+  assert.ok(u.pitch < 1);
   b.engine.stop();
 });
 

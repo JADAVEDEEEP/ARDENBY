@@ -130,8 +130,9 @@ export default function AgentPage() {
     if (await act('/message', { message: clean })) setText('');
   };
 
-  // A product card starts a command about that product; the owner finishes it.
-  const pick = (name: string) => {
+  // A numbered card answers "Kaunsa product?". Any other card starts a command the owner finishes.
+  const pick = (name: string, number?: number) => {
+    if (number) return void send(`number ${number}`);
     setText(`${name} `);
     requestAnimationFrame(() => {
       input.current?.focus();

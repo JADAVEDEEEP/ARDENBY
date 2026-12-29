@@ -70,16 +70,22 @@ function Sizes({ sizes }: { sizes: ProductItem['sizes'] }) {
   );
 }
 
-function Products({ products, onPick }: { products: ProductItem[]; onPick: (name: string) => void }) {
+function Products({ products, numbered, onPick }: { products: ProductItem[]; numbered?: boolean; onPick: (name: string, number?: number) => void }) {
   const { shown, button } = useMore(products);
   return (
     <>
       <ul className="grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-4 xl:grid-cols-4">
-        {shown.map((p) => (
-          <li key={p.slug} className="min-w-0">
+        {shown.map((p, i) => (
+          <li key={p.slug} className="relative min-w-0">
+            {numbered && (
+              <span className="pointer-events-none absolute left-2 top-2 z-10 flex h-11 min-w-[44px] items-center justify-center rounded-lg bg-[#11162B] px-2 text-[22px] font-bold tabular-nums text-white">
+                <span className="sr-only">Number </span>
+                {i + 1}
+              </span>
+            )}
             <button
               type="button"
-              onClick={() => onPick(p.name)}
+              onClick={() => onPick(p.name, numbered ? i + 1 : undefined)}
               className="flex h-full w-full flex-col overflow-hidden rounded-xl border border-[#E3E5EE] bg-white text-left outline-none transition-colors hover:border-[#5A6075] focus-visible:ring-2 focus-visible:ring-[#4338CA]"
             >
               <Photo src={p.image} alt={p.name} sizes="(min-width: 1280px) 240px, (min-width: 768px) 30vw, 45vw" className="aspect-[4/5] w-full" />
@@ -192,8 +198,8 @@ function Sales({ data }: { data: SalesData }) {
   );
 }
 
-export function ResultCards({ card, onPick }: { card: ResultCard; onPick: (name: string) => void }) {
-  if (card.type === 'products') return <Products products={card.products} onPick={onPick} />;
+export function ResultCards({ card, onPick }: { card: ResultCard; onPick: (name: string, number?: number) => void }) {
+  if (card.type === 'products') return <Products products={card.products} numbered={card.numbered} onPick={onPick} />;
   if (card.type === 'orders') return <Orders orders={card.orders} />;
   return <Sales data={card} />;
 }

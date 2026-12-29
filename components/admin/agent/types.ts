@@ -29,7 +29,7 @@ export type SalesData = {
   alerts: string[];
 };
 export type ResultCard =
-  | { type: 'products'; total: number; products: ProductItem[] }
+  | { type: 'products'; total: number; numbered?: boolean; products: ProductItem[] }
   | { type: 'orders'; total: number; orders: OrderItem[] }
   | ({ type: 'sales' } & SalesData);
 

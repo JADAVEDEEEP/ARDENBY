@@ -17,6 +17,16 @@ const BLOCKED = 'The microphone is blocked. Allow it in the browser’s site set
 const NO_MIC = 'No microphone was found. Connect one, or type below.';
 const NO_SERVICE = 'The browser’s speech service cannot be reached. Check the internet, or type below.';
 
+// A calm British butler voice from the ones the browser already has. Chrome, then Edge, then Windows.
+const BUTLER = [/^Google UK English Male$/i, /\b(Ryan|Thomas)\b/i, /\b(George|Daniel|Arthur)\b/i];
+const pickVoice = (voices: SpeechSynthesisVoice[]) => {
+  const lang = (v: SpeechSynthesisVoice) => v.lang.replace('_', '-');
+  const british = voices.filter((v) => lang(v) === 'en-GB');
+  const butler = BUTLER.map((name) => british.find((v) => name.test(v.name))).find(Boolean);
+  const voice = butler || ['en-IN', 'hi-IN'].map((l) => voices.find((v) => lang(v) === l)).find(Boolean) || voices.find((v) => v.lang.startsWith('en'));
+  return { voice, butler: Boolean(butler) };
+};
+
 type Options = { lang: () => string; onCommand: (text: string) => void; onChange: (state: VoiceState) => void };
 
 export class VoiceEngine {
@@ -48,7 +58,8 @@ export class VoiceEngine {
     }
     const session = (this.session += 1);
     this.set({ ...VOICE_OFF, phase: 'starting' });
-    // An empty sentence inside the click unlocks speech for later.
+    // An empty sentence inside the click unlocks speech for later; asking for the voices loads them.
+    window.speechSynthesis.getVoices();
     window.speechSynthesis.cancel();
     window.speechSynthesis.speak(new SpeechSynthesisUtterance(''));
     window.addEventListener('pagehide', this.stop);
@@ -86,9 +97,9 @@ export class VoiceEngine {
     this.enter('speaking');
     const synth = window.speechSynthesis;
     const u = new SpeechSynthesisUtterance(text);
-    const voices = synth.getVoices();
-    const voice = ['en-IN', 'hi-IN'].map((lang) => voices.find((v) => v.lang.replace('_', '-') === lang)).find(Boolean) || voices.find((v) => v.lang.startsWith('en'));
+    const { voice, butler } = pickVoice(synth.getVoices());
     if (voice) u.voice = voice;
+    if (butler) u.pitch = 0.85;
     u.lang = voice?.lang || 'en-IN';
     const done = () => {
       if (this.utterance === u) this.listen();

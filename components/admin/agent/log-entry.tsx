@@ -56,7 +56,7 @@ function Checks({ entry }: { entry: Entry }) {
   );
 }
 
-export function LogEntry({ entry, onPick }: { entry: Entry; onPick: (name: string) => void }) {
+export function LogEntry({ entry, onPick }: { entry: Entry; onPick: (name: string, number?: number) => void }) {
   if (entry.type === 'you') {
     return (
       <div className="ml-auto w-fit max-w-[85%] rounded-xl bg-[#4338CA] px-4 py-3 text-[15px] text-white">

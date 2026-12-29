@@ -102,8 +102,14 @@ export const spokenReply = (state: AgentState) => {
     if (actions.length > 1) what = `${actions.length} badlav taiyar hain`;
     else if (/^cancel order/i.test(first.title)) what = 'Order cancel karna hai';
     else if (/^order /i.test(first.title)) what = `Order ka status ${first.rows[0]?.to ?? ''} karna hai`;
-    else if (/^(change|stock:|delete) /i.test(first.title)) what = first.title.replace(/[():]/g, '') + (first.rows[0]?.to && first.rows[0].to.length < 24 ? `, ${first.rows[0].label} ${first.rows[0].to}` : '');
-    return money(`${what}. ${danger ? 'Iske liye screen par button dabana hoga.' : 'Haan ya nahi?'}`);
+    else if (/^(change|stock:|delete) /i.test(first.title)) {
+      // Every new price and stock is read back; long texts are only on the card.
+      const values = first.rows.filter((r) => r.to && r.to.length < 24).slice(0, 4).map((r) => `${r.label} ${r.to}`);
+      what = [first.title.replace(/[():]/g, ''), ...values].join(', ');
+    }
+    const last = state.log[state.log.length - 1];
+    const again = last?.type === 'agent' && last.text.startsWith('Samajh nahi aaya') ? 'Samajh nahi aaya. ' : '';
+    return money(`${again}${what}. ${danger ? 'Iske liye screen par button dabana hoga.' : 'Haan ya nahi?'}`);
   }
   const last = [...state.log].reverse().find((e) => e.type === 'agent' || e.type === 'error');
   return last ? speakable(last.text, state.log) : '';
