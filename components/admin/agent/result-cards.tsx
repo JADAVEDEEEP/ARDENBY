@@ -1,0 +1,199 @@
+'use client';
+
+import { useState } from 'react';
+import Image from 'next/image';
+import { Shirt } from 'lucide-react';
+
+import { StatusPill, btnOutline } from '@/components/admin/ui';
+import { cn } from '@/lib/utils';
+import type { OrderItem, ProductItem, ResultCard, SalesData } from './types';
+
+const FIRST = 12;
+const LOW_STOCK = 3;
+const SIZE_ORDER = ['XXS', 'XS', 'S', 'M', 'L', 'XL', 'XXL', '2XL', 'XXXL', '3XL', '4XL', '5XL'];
+
+const rupees = (value: number) => `₹${Number(value || 0).toLocaleString('en-IN')}`;
+const day = (value: string) => new Date(value).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', timeZone: 'Asia/Kolkata' });
+
+/** A product photo, or a quiet placeholder when there is none or it does not load. */
+export function Photo({ src, alt, sizes, className }: { src: string | null | undefined; alt: string; sizes: string; className?: string }) {
+  const [broken, setBroken] = useState<string | null>(null);
+  return (
+    <span className={cn('relative block overflow-hidden bg-[#ECEDF3]', className)}>
+      {src && broken !== src ? (
+        <Image src={src} alt={alt} fill sizes={sizes} className="object-cover" onError={() => setBroken(src)} />
+      ) : (
+        <span className="absolute inset-0 flex items-center justify-center text-[#5A6075]" role="img" aria-label={`${alt}: no photo`}>
+          <Shirt className="h-8 w-8 max-w-[45%]" strokeWidth={1.5} aria-hidden="true" />
+        </span>
+      )}
+    </span>
+  );
+}
+
+function useMore<T>(rows: T[]) {
+  const [count, setCount] = useState(FIRST);
+  const left = rows.length - count;
+  const button = left > 0 && (
+    <button type="button" className={cn(btnOutline, 'mt-4 min-h-[44px] w-full sm:w-auto')} onClick={() => setCount((c) => c + FIRST)}>
+      Show more ({left})
+    </button>
+  );
+  return { shown: rows.slice(0, count), button };
+}
+
+function Sizes({ sizes }: { sizes: ProductItem['sizes'] }) {
+  if (!sizes.length) return <span className="text-[13px] text-[#5A6075]">No sizes added</span>;
+  const colours = new Set(sizes.map((s) => s.color)).size;
+  const rank = (size: string) => (SIZE_ORDER.indexOf(size.toUpperCase()) + 1 || 99);
+  const sorted = [...sizes].sort((a, b) => a.color.localeCompare(b.color) || rank(a.size) - rank(b.size));
+  return (
+    <span className="flex flex-wrap gap-1.5">
+      {sorted.map((s, i) => (
+        <span
+          key={i}
+          className={cn(
+            'rounded-md px-1.5 py-0.5 text-[13px] tabular-nums',
+            s.stock <= 0
+              ? 'bg-[#FBE3DF] font-semibold text-[#9A2C1F]'
+              : s.stock <= LOW_STOCK
+                ? 'bg-[#FFF0CC] font-semibold text-[#7A4F00]'
+                : 'bg-[#F5F6FA] text-[#11162B]'
+          )}
+        >
+          {colours > 1 && `${s.color} `}
+          {s.size} {s.stock <= 0 ? 'sold out' : s.stock}
+          {s.stock > 0 && s.stock <= LOW_STOCK && ' left'}
+        </span>
+      ))}
+    </span>
+  );
+}
+
+function Products({ products, onPick }: { products: ProductItem[]; onPick: (name: string) => void }) {
+  const { shown, button } = useMore(products);
+  return (
+    <>
+      <ul className="grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-4 xl:grid-cols-4">
+        {shown.map((p) => (
+          <li key={p.slug} className="min-w-0">
+            <button
+              type="button"
+              onClick={() => onPick(p.name)}
+              className="flex h-full w-full flex-col overflow-hidden rounded-xl border border-[#E3E5EE] bg-white text-left outline-none transition-colors hover:border-[#5A6075] focus-visible:ring-2 focus-visible:ring-[#4338CA]"
+            >
+              <Photo src={p.image} alt={p.name} sizes="(min-width: 1280px) 240px, (min-width: 768px) 30vw, 45vw" className="aspect-[4/5] w-full" />
+              <span className="flex flex-1 flex-col gap-2 p-3">
+                <span className="line-clamp-2 break-words text-[15px] font-semibold leading-snug text-[#11162B]">{p.name}</span>
+                <span className="flex flex-wrap items-baseline gap-x-2 tabular-nums">
+                  <strong className="text-[16px] text-[#11162B]">{rupees(p.price)}</strong>
+                  {p.mrp > p.price && (
+                    <s className="text-[14px] text-[#5A6075]">
+                      <span className="sr-only">MRP </span>
+                      {rupees(p.mrp)}
+                    </s>
+                  )}
+                </span>
+                <span className="mt-auto">
+                  <Sizes sizes={p.sizes} />
+                </span>
+              </span>
+            </button>
+          </li>
+        ))}
+      </ul>
+      {button}
+    </>
+  );
+}
+
+const ORDER_TONE: Record<string, 'success' | 'warning' | 'error' | 'neutral' | 'accent'> = {
+  Delivered: 'success', Processing: 'warning', Confirmed: 'accent', Packed: 'accent', Shipped: 'accent', Cancelled: 'error',
+};
+
+function Orders({ orders }: { orders: OrderItem[] }) {
+  const { shown, button } = useMore(orders);
+  return (
+    <>
+      <ul className="divide-y divide-[#E3E5EE] rounded-xl border border-[#E3E5EE] bg-white">
+        {shown.map((o, i) => (
+          <li key={o.orderNumber || i} className="flex items-start justify-between gap-3 px-4 py-3 sm:items-center">
+            <div className="min-w-0 text-[14px] text-[#5A6075]">
+              <p className="break-all text-[15px] font-semibold text-[#11162B]">{o.orderNumber}</p>
+              <p className="break-words">
+                {[o.customer, `${o.items} item${o.items === 1 ? '' : 's'}`, o.placedAt && day(o.placedAt)].filter(Boolean).join(', ')}
+              </p>
+            </div>
+            <div className="flex shrink-0 flex-col items-end gap-1.5 sm:flex-row sm:items-center sm:gap-4">
+              <div className="text-right">
+                <p className="text-[15px] font-semibold tabular-nums text-[#11162B]">{rupees(o.total)}</p>
+                <p className="text-[13px] text-[#5A6075]">{[o.payment, o.paymentStatus].filter(Boolean).join(', ')}</p>
+              </div>
+              <span className="sm:w-28 sm:text-right">
+                <StatusPill tone={ORDER_TONE[o.status] ?? 'neutral'}>{o.status}</StatusPill>
+              </span>
+            </div>
+          </li>
+        ))}
+      </ul>
+      {button}
+    </>
+  );
+}
+
+function Sales({ data }: { data: SalesData }) {
+  const numbers = [
+    { label: 'Orders', value: data.orders.toLocaleString('en-IN') },
+    { label: 'Average order', value: rupees(Math.round(data.average)) },
+    { label: 'Cancelled', value: data.cancelled.toLocaleString('en-IN') },
+  ];
+  const range = data.from && data.to ? (data.from === data.to ? day(data.from) : `${day(data.from)} to ${day(data.to)}`) : '';
+  return (
+    <div className="rounded-xl border border-[#E3E5EE] bg-white p-4 sm:p-6">
+      <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-5">
+        <div>
+          <p className="text-[14px] text-[#5A6075]">Sales{range && `, ${range}`}</p>
+          <p className="mt-1 text-[40px] font-bold leading-none tracking-tight tabular-nums text-[#11162B] sm:text-[52px]">{rupees(data.revenue)}</p>
+        </div>
+        <dl className="flex flex-wrap gap-x-8 gap-y-3">
+          {numbers.map((n) => (
+            <div key={n.label} className="flex flex-col-reverse">
+              <dt className="text-[14px] text-[#5A6075]">{n.label}</dt>
+              <dd className="text-[22px] font-bold tabular-nums text-[#11162B]">{n.value}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+      {data.topProducts.length > 0 && (
+        <div className="mt-6 border-t border-[#E3E5EE] pt-4">
+          <h3 className="text-[15px] font-semibold text-[#11162B]">Top products</h3>
+          <ol className="mt-3 space-y-3">
+            {data.topProducts.map((p, i) => (
+              <li key={i} className="flex items-center gap-3 text-[15px]">
+                <Photo src={p.image} alt={p.name} sizes="48px" className="h-14 w-11 shrink-0 rounded-md" />
+                <span className="min-w-0 flex-1 break-words text-[#11162B]">{p.name}</span>
+                <span className="shrink-0 text-right tabular-nums">
+                  <strong className="block text-[#11162B]">{p.units} sold</strong>
+                  <span className="text-[14px] text-[#5A6075]">{rupees(p.revenue)}</span>
+                </span>
+              </li>
+            ))}
+          </ol>
+        </div>
+      )}
+      {data.alerts.length > 0 && (
+        <ul className="mt-5 space-y-1 border-t border-[#E3E5EE] pt-4 text-[14px] font-medium text-[#7A4F00]">
+          {data.alerts.map((alert) => (
+            <li key={alert}>{alert}</li>
+          ))}
+        </ul>
+      )}
+    </div>
+  );
+}
+
+export function ResultCards({ card, onPick }: { card: ResultCard; onPick: (name: string) => void }) {
+  if (card.type === 'products') return <Products products={card.products} onPick={onPick} />;
+  if (card.type === 'orders') return <Orders orders={card.orders} />;
+  return <Sales data={card} />;
+}
