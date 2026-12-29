@@ -2,7 +2,7 @@
 
 import { ProductView } from '@/app/product/[slug]/product-view';
 
-/** A members-only Featured Drop: the full product page; the API decides access (guests get "not found"). */
+/** A Featured Drop: the full product page, open to everyone while the drop is live. */
 export default function DropPage() {
   return <ProductView drop />;
 }

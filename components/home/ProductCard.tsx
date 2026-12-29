@@ -110,9 +110,9 @@ export const ProductCard = memo(function ProductCard({ product, variant = 'grid'
             </span>
           </button>
 
-          {badges.length > 0 && (
-            // Phones: no tags on New Arrivals / Shop by Category photos, they covered the model (requested 2026-12-24).
-            <ul className={cn('pointer-events-none absolute left-2 top-2 z-[5] max-w-[calc(100%-64px)] flex-wrap gap-1', arrival ? 'hidden md:flex' : 'flex')}>
+          {/* New Arrivals rail: no tags on any screen, they covered the model (requested 2026-12-29). Catalog cards: hidden on phones only. */}
+          {variant !== 'arrival' && badges.length > 0 && (
+            <ul className={cn('pointer-events-none absolute left-2 top-2 z-[5] max-w-[calc(100%-64px)] flex-wrap gap-1', catalog ? 'hidden md:flex' : 'flex')}>
               {badges.map((b) => (
                 <li key={b.label} className="kv-tag" data-tone={b.sale ? 'red' : undefined}>
                   {b.label}

@@ -107,7 +107,7 @@ const emptyForm = {
   trending: false,
   limited_edition: false,
   variants: [] as Variant[],
-  // "normal" = shop product; "drop" = members-only Featured Drop (same fields, never in the shop).
+  // "normal" = shop product; "drop" = Featured Drop (same fields, never in the shop list).
   product_type: "normal" as "normal" | "drop",
   drop_title: "Featured Drop",
   drop_status: "live" as "draft" | "live" | "ended",
@@ -145,7 +145,7 @@ export default function AdminProductsPage() {
 
   const [toasts, setToasts] = useState<Toast[]>([]);
 
-  // "Products" (the normal shop catalogue) or "Featured Drops" (members-only, own form + API).
+  // "Products" (the normal shop catalogue) or "Featured Drops" (own form + API).
   const [view, setView] = useState<"products" | "drops">("products");
   const [dropCreate, setDropCreate] = useState(false);
   const [dropCount, setDropCount] = useState<number | null>(null);
@@ -1939,7 +1939,7 @@ export default function AdminProductsPage() {
                     <div className="kvm-grid kvm-grid-2">
                       {([
                         ["normal", "Normal product", "Sold in the shop, search and collections."],
-                        ["drop", "Featured Drop", "Members only. Never in the shop or search."],
+                        ["drop", "Featured Drop", "Shown to everyone in Shop the Look. Never in the shop or search."],
                       ] as const).map(([key, title, note]) => (
                         <button
                           key={key}

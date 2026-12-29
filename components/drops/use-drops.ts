@@ -10,7 +10,7 @@ export type DropsState =
   | { status: 'no-access' }
   | { status: 'error'; message: string };
 
-/** Loads the live drops for the signed-in member. `enabled: false` makes no request at all. */
+/** Loads the live drops (public). `enabled: false` makes no request at all. */
 export function useDrops(enabled = true) {
   const [state, setState] = useState<DropsState>({ status: 'loading' });
   const [attempt, setAttempt] = useState(0);

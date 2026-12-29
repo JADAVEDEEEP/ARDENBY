@@ -1,7 +1,7 @@
 "use client";
 
 /*
- * Admin: members-only Featured Drops (backend /api/admin/drops, admin + superadmin only).
+ * Admin: Featured Drops (backend /api/admin/drops, admin + superadmin only).
  *
  * Drops are separate from normal products: they never appear in the shop, search or the normal
  * product list, and they are picked by hand here (never chosen automatically by price). Each drop
@@ -253,8 +253,8 @@ export function FeaturedDropsPanel({
           <FeaturedDropBadge />
         </div>
         <p className="mt-1 max-w-2xl text-[14px] text-[#5A6075]">
-          Members-only pieces you pick by hand. They never appear in the shop, search or the normal product
-          list. Only active members see Live drops, in the order below.
+          Special pieces you pick by hand, shown to everyone in Shop the Look. They never appear in the shop, search or the normal product
+          list. Live drops show in the order below.
         </p>
       </div>
 
@@ -273,7 +273,7 @@ export function FeaturedDropsPanel({
         <div className={`${panel} mt-3 p-10 text-center`}>
           <Crown className="mx-auto h-8 w-8 text-[#4338CA]" aria-hidden="true" />
           <p className="mt-3 text-[15px] font-semibold text-[#11162B]">No Featured Drops yet</p>
-          <p className="mt-1 text-[14px] text-[#5A6075]">Add your first members-only piece with “Add Featured Drop”.</p>
+          <p className="mt-1 text-[14px] text-[#5A6075]">Add your first piece with “Add Featured Drop”.</p>
         </div>
       ) : (
         <ol className="mt-3 space-y-2.5">

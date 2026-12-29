@@ -5,8 +5,7 @@ import { DropEmpty, DropRing, DropRingSkeleton } from '@/components/drops/DropRi
 import { useDrops } from '@/components/drops/use-drops';
 
 /**
- * /drops: the members-only Featured Drops ring. Access is decided by the API on every load:
- * guests, non-members and expired members see the normal "not found" page.
+ * /drops: the Featured Drops ring, open to everyone.
  */
 export default function DropsPage() {
   const { state, retry } = useDrops(true);
@@ -17,8 +16,7 @@ export default function DropsPage() {
     <main className="bg-[#F4F3F0] pb-16 pt-10 sm:pt-14">
       <div className="mx-auto max-w-[var(--ds-max)] px-[var(--ds-gutter)]">
         <header className="flex flex-col items-center text-center">
-          <p className="ds-eyebrow !text-ds-signal">Members only</p>
-          <h1 className="kv-section-title mt-2">Featured Drops</h1>
+          <h1 className="kv-section-title">Featured Drops</h1>
           <p className="mt-2 max-w-md text-[15px] leading-6 text-[#5C5A55]">
             Our rarest, most considered pieces. Drag, swipe or use the arrows to turn the ring.
           </p>

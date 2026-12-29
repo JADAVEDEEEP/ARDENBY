@@ -15,6 +15,7 @@ import { jakarta } from './jakarta-font';
 export function hidesBottomNav(pathname: string) {
   return (
     pathname.startsWith('/product/') ||
+    pathname.startsWith('/drops/') ||
     pathname === '/cart' ||
     pathname.startsWith('/checkout') ||
     pathname === '/wishlist'

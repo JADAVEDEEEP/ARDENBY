@@ -1,10 +1,7 @@
-import { customerRequest, CustomerApiError } from '@/lib/customer-api';
+import { apiUrl } from '@/lib/api-url';
+import { CustomerApiError } from '@/lib/customer-api';
 
-/**
- * Members-only Featured Drops (backend /api/drops). The server decides access on every call:
- * guests, non-members and expired members get 404, so the storefront treats "no access" and
- * "does not exist" the same way (not-found page, nothing rendered).
- */
+/** Featured Drops (backend /api/drops): public, the same live drops for guests, customers and members. */
 
 export type DropImage = { id: string; image_url: string; sort_order: number; is_primary: number };
 export type DropVariant = { id: string; size: string; color: string; inventory: number | string; sku?: string | null };
@@ -27,17 +24,31 @@ export type Drop = {
   variants: DropVariant[];
 };
 
-/** A drop is not available to this visitor (guest, non-member, expired, ended or unknown). */
-export const isNoAccess = (error: unknown) =>
-  error instanceof CustomerApiError && (error.status === 404 || error.status === 401);
+/** The drop does not exist or is not live. */
+export const isNoAccess = (error: unknown) => error instanceof CustomerApiError && error.status === 404;
+
+/** No session is sent: signed out visitors, and an expired session, must still see the drops. */
+async function dropRequest<T>(path: string): Promise<T> {
+  let response: Response;
+  try {
+    response = await fetch(apiUrl(path), { cache: 'no-store' });
+  } catch {
+    throw new CustomerApiError('We could not reach the server. Check your connection and try again.', 0);
+  }
+  const data = await response.json().catch(() => ({}));
+  if (!response.ok) {
+    throw new CustomerApiError(data?.message || 'Something went wrong. Please try again.', response.status, data?.code);
+  }
+  return data as T;
+}
 
 export async function fetchDrops(): Promise<Drop[]> {
-  const data = await customerRequest<{ drops: Drop[] }>('/api/drops', { cache: 'no-store' });
+  const data = await dropRequest<{ drops: Drop[] }>('/api/drops');
   return Array.isArray(data?.drops) ? data.drops : [];
 }
 
 export async function fetchDrop(slug: string): Promise<Drop> {
-  const data = await customerRequest<{ product: Drop }>(`/api/drops/${encodeURIComponent(slug)}`, { cache: 'no-store' });
+  const data = await dropRequest<{ product: Drop }>(`/api/drops/${encodeURIComponent(slug)}`);
   return data.product;
 }
 

@@ -12,7 +12,7 @@ import type { SpotlightItem } from './SpotlightStage';
 import s from './shop-the-look.module.css';
 
 /**
- * Shop the Look (homepage, members only): a full-screen pinned runway of full-body cut-outs.
+ * Shop the Look (homepage): a full-screen pinned runway of full-body cut-outs.
  * Scrolling in opens a shutter, then each further stretch of scroll turns the runway to the next model.
  * Every model fits the screen height. Only transform and opacity animate; no blur, no shadow.
  * Reduced motion: no pin, no shutter; tapping a side model brings it to the centre.
@@ -227,7 +227,8 @@ export default function ShopTheLook({ items, eyebrow }: { items: SpotlightItem[]
           </Link>
           <div className={s.price}>
             <span className={s.memberPill}>
-              Member Price <strong>{formatINR(shown)}</strong>
+              {memberInfo && 'Member Price '}
+              <strong>{formatINR(shown)}</strong>
             </span>
             {off > 0 && (
               <>

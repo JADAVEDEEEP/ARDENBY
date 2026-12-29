@@ -14,7 +14,7 @@ import { cn } from '@/lib/utils';
 import s from './drop-ring.module.css';
 
 /*
- * Members-only Featured Drops as a rotating 3D ring.
+ * Featured Drops as a rotating 3D ring.
  *
  * Cards sit on a circle seen from the front with real CSS perspective: each card is placed at
  * (sin a * R, 0, (cos a - 1) * R) and keeps facing the viewer, so the front card is the largest and
@@ -444,7 +444,7 @@ export function DropEmpty() {
   return (
     <div className={s.empty}>
       <p className={s.emptyTitle}>No drops live right now</p>
-      <p className={s.emptyBody}>New members-only pieces land here first. Check back soon.</p>
+      <p className={s.emptyBody}>New pieces land here first. Check back soon.</p>
       <Link href="/shop" className={s.emptyLink}>
         Shop the collection
       </Link>

@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { Star } from 'lucide-react';
 
 import { cn } from '@/lib/utils';
+import { productPath } from '@/lib/product-path';
 
 /** Stars stay hidden until there are enough reviews to mean something. */
 export const MIN_REVIEWS_TO_SHOW = 3;
@@ -30,7 +31,7 @@ export function RatingLink({
 
   return (
     <Link
-      href={`/product/${encodeURIComponent(slug)}#reviews`}
+      href={`${productPath(slug)}#reviews`}
       aria-label={`Rated ${average.toFixed(1)} out of 5 from ${count} ${count === 1 ? 'review' : 'reviews'}. Read reviews`}
       className={cn('relative z-10 inline-flex items-center gap-1 self-start hover:underline', className)}
     >

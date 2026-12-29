@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from 'react';
 import { ArrowRight, Check, ChevronRight, Copy, Heart, MapPin, Package, ShoppingBag, Ticket } from 'lucide-react';
+import { productPath } from '@/lib/product-path';
 import type { useProfile } from '../../hooks/use-profile';
 import { IconDisc } from './metal';
 import { OrderStatusChip, Thumb, fmtDate, useOrderDetails } from './order-ui';
@@ -79,7 +80,7 @@ export function OverviewSection({ profile }: { profile: ProfileState }) {
   const go = (section: any) => profile.setActiveSection(section);
   const openOrder = (id: string) => profile.router.push(`/orders/${id}`);
   const openProduct = (item: any) =>
-    profile.router.push(item.slug ? `/product/${item.slug}` : `/products/${item.product_id}`);
+    profile.router.push(item.slug ? productPath(item.slug) : `/products/${item.product_id}`);
 
   const addressText = defaultAddress
     ? [defaultAddress.address, defaultAddress.city, [defaultAddress.state, defaultAddress.pincode].filter(Boolean).join(' ')]

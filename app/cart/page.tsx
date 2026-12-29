@@ -36,6 +36,7 @@ import {
   SHIPPING_FEE,
 } from '@/lib/pricing';
 import { formatINR } from '@/lib/format';
+import { productPath } from '@/lib/product-path';
 import type { CartItem } from '@/types';
 import { cdnImage } from '@/lib/cdn-image';
 
@@ -207,7 +208,7 @@ function CartLine({ item, busy, maxQuantity, onQuantity, onRemove, index = 0 }: 
   const outOfStock = maxQuantity !== undefined && maxQuantity <= 0;
   const atLimit = maxQuantity !== undefined && item.quantity >= maxQuantity;
   const lowStock = maxQuantity !== undefined && maxQuantity > 0 && maxQuantity <= LOW_STOCK;
-  const href = item.slug ? `/product/${item.slug}` : undefined;
+  const href = item.slug ? productPath(item.slug) : undefined;
   // Sale + member saving on this line (MRP minus what the customer pays).
   const saving = item.mrp > item.price ? roundRupee((item.mrp - item.price) * item.quantity) : 0;
 

@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import { ArrowRight, Heart, Trash2 } from 'lucide-react';
 import { toast } from 'sonner';
 import type { useProfile } from '../../hooks/use-profile';
-import { catalogUrl } from '@/lib/api-url';
+import { productApiUrl } from '@/lib/product-path';
 import { normalizeApiProduct } from '@/lib/home-products';
 import type { ApiProduct } from '@/lib/home-products';
 import { useWishlistStore } from '@/store/wishlist-store';
@@ -35,7 +35,7 @@ export function WishlistSection({ profile }: { profile: ProfileState }) {
       if (!item.slug || requested.current.has(item.productId)) return;
       requested.current.add(item.productId);
 
-      fetch(catalogUrl(`/api/products/${encodeURIComponent(item.slug)}`), { cache: 'no-store' })
+      fetch(productApiUrl(item.slug), { cache: 'no-store' })
         .then((res) => (res.ok ? res.json() : Promise.reject(new Error(`HTTP ${res.status}`))))
         .then((data) => {
           const raw: ApiProduct | undefined = data?.product ?? data?.data?.product;

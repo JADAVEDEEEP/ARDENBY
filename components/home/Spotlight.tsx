@@ -4,14 +4,12 @@ import dynamic from 'next/dynamic';
 import { useEffect, useMemo, useRef, useState } from 'react';
 
 import { useDrops } from '@/components/drops/use-drops';
-import { useIsMember } from '@/hooks/use-is-member';
 import { dropImage, type Drop } from '@/lib/drops-api';
 import type { Product } from '@/types';
 
 /**
- * Spotlight (homepage): the pinned "scroll to open" scene, MEMBERS ONLY.
- * It features the first live Featured Drop from /api/drops. Guests, non-members and expired members get
- * nothing at all (no section, no request for drop data, no scene code downloaded). Hidden too when no drop is live.
+ * Spotlight (homepage): the pinned Shop the Look scene with every live Featured Drop.
+ * Shown to everyone (guests, customers, members). Hidden when no drop is live.
  */
 const ShopTheLook = dynamic(() => import('./ShopTheLook'), { ssr: false });
 
@@ -31,9 +29,8 @@ function asProduct(drop: Drop): Product {
 }
 
 export function Spotlight() {
-  const isMember = useIsMember();
-  const { state } = useDrops(isMember);
-  const drops = isMember && state.status === 'ready' ? state.drops : undefined;
+  const { state } = useDrops();
+  const drops = state.status === 'ready' ? state.drops : undefined;
   const items = useMemo(
     () => (drops ?? []).filter((d) => dropImage(d)).map((d) => ({ product: asProduct(d), href: `/drops/${d.slug}` })),
     [drops],
@@ -66,7 +63,7 @@ export function Spotlight() {
   return (
     <div ref={spot}>
       {near ? (
-        <ShopTheLook items={items} eyebrow="Featured Drop · Members only" />
+        <ShopTheLook items={items} eyebrow="Featured Drop" />
       ) : (
         <div aria-hidden="true" style={{ height: '1px' }} />
       )}

@@ -11,6 +11,7 @@ import { RatingLink } from '@/components/product/rating-link';
 import { MemberPriceTag } from '@/components/membership/member-price-tag';
 import { useCartStore } from '@/store/cart-store';
 import { formatINR } from '@/lib/format';
+import { productPath } from '@/lib/product-path';
 import { cdnImage } from '@/lib/cdn-image';
 
 export const DISPLAY = { fontFamily: 'var(--font-inter), system-ui, sans-serif' } as const;
@@ -103,8 +104,7 @@ export function WishlistCard({
 
   const hasDiscount = item.mrp > item.price;
   const off = hasDiscount ? Math.round(((item.mrp - item.price) / item.mrp) * 100) : 0;
-  // Featured Drop slugs end in -drop-<id>; those pages live under /drops.
-  const href = /-drop-[a-z0-9]{8}$/.test(item.slug) ? `/drops/${item.slug}` : `/product/${item.slug}`;
+  const href = productPath(item.slug);
 
   const sizes = product ? sizesOf(product) : [];
   const soldOut = product ? isOutOfStock(product) : false;

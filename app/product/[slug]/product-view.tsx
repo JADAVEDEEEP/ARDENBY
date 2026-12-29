@@ -251,7 +251,7 @@ body:has([data-kovenik-product]){background:#FFFFFF}
 
 
 /**
- * The product page. `drop` = a members-only Featured Drop: data comes from /api/drops (the server checks access),
+ * The product page. `drop` = a Featured Drop: data comes from /api/drops (live drops only),
  * "You may also like" shows the other live drops, and links stay under /drops.
  */
 export function ProductView({ drop = false }: { drop?: boolean }) {
@@ -784,8 +784,14 @@ export function ProductView({ drop = false }: { drop?: boolean }) {
     try {
       let latest: ProductData | null = null;
       try {
-        latest = await fetchProductBySlug(product.slug);
+        // A drop is only served by /api/drops; /api/products answers 404 for it.
+        latest = drop ? normalizeProduct(await fetchDrop(product.slug)) : await fetchProductBySlug(product.slug);
       } catch (error) {
+        if (drop && isNoAccess(error)) {
+          // The drop ended while the page was open.
+          setNoAccess(true);
+          return;
+        }
         console.error('Stock re-check failed:', error);
       }
       if (!latest) {

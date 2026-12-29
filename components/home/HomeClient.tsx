@@ -52,7 +52,7 @@ export function HomeClient({ initialBanners = null, initialProducts = null }: Ho
           onRetry={retry}
           mobileMarquee
         />
-        {/* Featured Drop, members only: the scroll-to-open shutter scene with the first live drop. Nothing for guests or non-members. */}
+        {/* Shop the Look with the live Featured Drops, for everyone. */}
         <Spotlight />
         <CollectionGrid products={products} />
         <ExploreCategory products={products} loading={loading} error={error} onRetry={retry} />

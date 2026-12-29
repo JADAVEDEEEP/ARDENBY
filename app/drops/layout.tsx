@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 
-// Members-only pages: never indexed, never in the sitemap.
+// Drop pages are not indexed and not in the sitemap.
 export const metadata: Metadata = {
   title: 'Featured Drops',
   robots: { index: false, follow: false },
