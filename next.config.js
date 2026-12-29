@@ -59,7 +59,11 @@ const nextConfig = {
 
     return [
       { source: '/:path*', headers: baseline },
-      { source: '/admin/:path*', headers: privateArea },
+      {
+        source: '/admin/:path*',
+        // The AI Agent page takes voice messages; the rest of the site keeps the microphone off.
+        headers: [...privateArea, { key: 'Permissions-Policy', value: 'camera=(), microphone=(self), geolocation=(self)' }],
+      },
       { source: '/superadmin/:path*', headers: privateArea },
       { source: '/profile', headers: privateArea },
       { source: '/checkout', headers: privateArea },

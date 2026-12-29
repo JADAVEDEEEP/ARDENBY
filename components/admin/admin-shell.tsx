@@ -10,6 +10,7 @@ import {
   BadgePercent,
   Bell,
   BarChart3,
+  Bot,
   Boxes,
   CalendarDays,
   ChevronDown,
@@ -63,6 +64,7 @@ const newsletterChildren: NavChild[] = [
 // role may do on them.
 const adminLinks: NavItem[] = [
   { href: '/admin', label: 'Dashboard', icon: LayoutDashboard },
+  { href: '/admin/agent', label: 'AI Agent', icon: Bot },
   { href: '/admin/analytics', label: 'Analytics', icon: BarChart3 },
   { href: '/admin/orders', label: 'Orders', icon: PackageCheck },
   { href: '/admin/products', label: 'Products', icon: Boxes },
