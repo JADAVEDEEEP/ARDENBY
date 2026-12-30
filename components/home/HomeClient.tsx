@@ -25,10 +25,10 @@ type HomeClientProps = {
 export function HomeClient({ initialBanners = null, initialProducts = null }: HomeClientProps) {
   const { products: feed, loading, error, retry } = useHomeProducts(initialProducts);
 
-  // The 34 imported catalogue products lead every product section (see lib/new-collection.ts); the older
+  // Products with the new studio photos, then the 34 imported ones, lead every product section (see lib/new-collection.ts); the older
   // products stay in the list after them, so sections that look for a specific collection still find them.
   const products = useMemo(() => prioritizeNewCollection(feed), [feed]);
-  // New Arrivals shows exactly the 34, read live from the API.
+  // New Arrivals shows exactly those two groups, read live from the API.
   const newArrivals = useMemo(() => products.filter(isNewCollection), [products]);
 
   return (
