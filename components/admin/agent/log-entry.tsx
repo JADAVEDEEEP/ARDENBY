@@ -53,7 +53,7 @@ function Checks({ entry }: { entry: Entry }) {
   );
 }
 
-export function LogEntry({ entry, limit }: { entry: Entry; limit: number }) {
+export function LogEntry({ entry, limit, onFix, busy }: { entry: Entry; limit: number; onFix?: (n: number) => void; busy?: boolean }) {
   if (entry.type === 'you') {
     return (
       <div className="ml-auto w-fit max-w-[85%] rounded-xl bg-[#4338CA] px-4 py-3 text-[15px] text-white">
@@ -86,7 +86,7 @@ export function LogEntry({ entry, limit }: { entry: Entry; limit: number }) {
       <Checks entry={entry} />
       {entry.card && (
         <div className="mt-3">
-          <ResultCards card={entry.card} limit={limit} />
+          <ResultCards card={entry.card} limit={limit} onFix={onFix} busy={busy} />
         </div>
       )}
     </div>

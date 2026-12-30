@@ -6,12 +6,13 @@ import { Shirt } from 'lucide-react';
 
 import { StatusPill } from '@/components/admin/ui';
 import { cn } from '@/lib/utils';
+import { AnalysisCard } from './analysis-card';
 import type { ListRow, OrderItem, ProductItem, ResultCard, SalesData } from './types';
 
 /** How many rows a card starts with, and how many each "show more" adds. */
 export const STEP = 12;
 export const cardLength = (card: ResultCard) =>
-  card.type === 'products' ? card.products.length : card.type === 'orders' ? card.orders.length : card.type === 'list' ? card.rows.length : 0;
+  card.type === 'products' ? card.products.length : card.type === 'orders' ? card.orders.length : card.type === 'list' ? card.rows.length : card.type === 'analysis' ? card.problems.length : 0;
 const LOW_STOCK = 3;
 const SIZE_ORDER = ['XXS', 'XS', 'S', 'M', 'L', 'XL', 'XXL', '2XL', 'XXXL', '3XL', '4XL', '5XL'];
 
@@ -232,7 +233,8 @@ function Rows({ title, rows, numbered, limit }: { title: string; rows: ListRow[]
   );
 }
 
-export function ResultCards({ card, limit }: { card: ResultCard; limit: number }) {
+export function ResultCards({ card, limit, onFix, busy }: { card: ResultCard; limit: number; onFix?: (n: number) => void; busy?: boolean }) {
+  if (card.type === 'analysis') return <AnalysisCard data={card} limit={limit} onFix={onFix} busy={busy} />;
   if (card.type === 'products') return <Products products={card.products} numbered={card.numbered} limit={limit} />;
   if (card.type === 'orders') return <Orders orders={card.orders} limit={limit} />;
   if (card.type === 'list') return <Rows title={card.title} rows={card.rows} numbered={card.numbered} limit={limit} />;

@@ -1,4 +1,4 @@
-import type { Action, AgentState, Draft, Entry } from './types';
+import type { Action, AnalysisData, AgentState, Draft, Entry } from './types';
 
 // What the voice mode understands and what it may say aloud. Plain functions, no browser needed.
 
@@ -82,6 +82,7 @@ const LIST_HINTS: Record<string, string[]> = {
   Reviews: ['Number 1 hide karo', '1 star reviews dikhao', 'Show more'],
   Returns: ['Number 1 approve karo', 'Number 1 mil gaya', 'Returns page kholo'],
   Categories: ['Category Jackets banao', 'Number 1 ka naam badlo', 'Categories page kholo'],
+  'What changed': ['Puri website ka analysis karo', 'Repeat', 'Go back'],
   'Store settings': ['Announcement badlo', 'Support email badlo', 'Return window 7 din karo'],
 };
 const DRAFT_HINTS: Record<Draft['step'], string[]> = {
@@ -111,8 +112,12 @@ export const hintsFor = (state: AgentState): string[] => {
   if (card?.type === 'products') return card.products.length > 1 ? ['Number 1 ka price 1499 karo', 'Number 2 kholo', 'Show more'] : ['Iska price 1499 karo', 'Iska sab size ka stock 20 karo', 'Iska description badlo'];
   if (card?.type === 'orders') return ['Number 1 ko packed karo', 'Number 1 cancel karo', 'COD orders dikhao'];
   if (card?.type === 'list') return LIST_HINTS[card.title] ?? ['Go back', 'Help', 'New chat'];
+  if (card?.type === 'analysis') {
+    const n = card.problems.findIndex((p) => p.fixes > 0) + 1;
+    return [n ? `Number ${n} fix karo` : 'Aaj ke orders dikhao', 'Pichli baar se kya badla', 'Show more'];
+  }
   if (card?.type === 'sales') return ['Aaj ki sale batao', 'Aaj ke orders dikhao', 'Analytics page kholo'];
-  return ['Naya product add karo', 'Aaj ke orders dikhao', 'Kaunsa stock khatam ho raha hai'];
+  return ['Naya product add karo', 'Aaj ke orders dikhao', 'Puri website ka analysis karo'];
 };
 
 // ---- speaking ------------------------------------------------------------------------------------
@@ -156,6 +161,17 @@ const spokenAction = ({ title, rows, confirm }: Action) => {
   return [name, ...rows.filter((r) => r.to && r.to.length < 24 && !ORDER_NUMBER.test(r.to)).slice(0, 4).map((r) => `${r.label} ${r.to}`)].join(', ');
 };
 
+/** Only the scores, the three worst problems and how much work is waiting. */
+const spokenAnalysis = ({ scores, problems, pendingTotal }: AnalysisData) => {
+  const score = (label: string, n: number | null) => `${label} ${n ?? 'check nahi hua'}`;
+  const top = problems.slice(0, 3).map((p) => p.title);
+  return [
+    `${[score('Security', scores.security), score('Speed', scores.speed), score('Shop', scores.shop), score('SEO', scores.seo), score('kul', scores.overall)].join(', ')}.`,
+    top.length ? `Sabse badi problems: ${top.join('. ')}.` : 'Koi problem nahi mili.',
+    `${pendingTotal} kaam baaki hain.`,
+  ].join(' ');
+};
+
 /** The short spoken version of what the page now shows. */
 export const spokenReply = (state: AgentState) => {
   if (state.pending) {
@@ -169,6 +185,8 @@ export const spokenReply = (state: AgentState) => {
     if (!actions.some((a) => a.danger)) return money(`${again}${safe}, sahi hai? Haan ya nahi?`);
     return money(`${again}${safe}. ${actions.length === 1 && first.confirm ? `Pakka karne ke liye bolo, ${first.confirm}. Ya button dabao.` : 'Iske liye screen par button dabao.'}`);
   }
+  const analysis = state.log.slice(state.log.map((e) => e.type).lastIndexOf('you') + 1).find((e) => e.card?.type === 'analysis')?.card;
+  if (analysis?.type === 'analysis') return spokenAnalysis(analysis);
   const last = [...state.log].reverse().find((e) => e.type === 'agent' || e.type === 'error');
   return last ? speakable(last.text, state.log) : '';
 };

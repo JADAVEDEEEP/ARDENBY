@@ -73,6 +73,15 @@ test('speech is one or two sentences without lists, order numbers or customer na
   assert.match(words.spokenReply({ log: unclear, pending: both }), /^Samajh nahi aaya\. Change Black Hoodie/);
 });
 
+test('a website analysis is spoken as scores, three problems and the waiting work only', () => {
+  const problem = (title, fixes = 0) => ({ title, detail: 'SECRET DETAIL', why: 'why', how: 'how', fixes });
+  const analysis = { type: 'analysis', scores: { security: 80, speed: 70, shop: 90, seo: null, overall: 81 }, problems: [problem('One'), problem('Two', 1), problem('Three'), problem('Four')], pendingTotal: 7 };
+  const log = [{ type: 'you', text: 'analysis' }, { type: 'step', text: 'Checking', card: analysis }, { type: 'agent', text: 'Security **80**' }];
+  assert.equal(words.spokenReply({ log, pending: null }), 'Security 80, Speed 70, Shop 90, SEO check nahi hua, kul 81. Sabse badi problems: One. Two. Three. 7 kaam baaki hain.');
+  assert.equal(words.hintsFor({ log, pending: null })[0], 'Number 2 fix karo');
+  assert.equal(words.spokenReply({ log: [...log, { type: 'you', text: 'help' }, { type: 'agent', text: 'Bolo.' }], pending: null }), 'Bolo.');
+});
+
 // ---- the engine with simulated browser parts ------------------------------------------------------
 
 const browser = (t, { mic = 'ok', allowed = 'granted' } = {}) => {

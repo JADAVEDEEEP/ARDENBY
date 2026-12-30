@@ -223,6 +223,8 @@ export default function AgentPage() {
   const running = phase !== 'off' && phase !== 'starting';
   const orb: OrbState = flash ?? (working ? 'thinking' : running ? (phase as OrbState) : 'asleep');
   const compact = count > 0 || Boolean(state.draft);
+  // The agent keeps only its newest analysis, so only that one can be fixed from.
+  const lastAnalysis = [...state.log].reverse().find((e) => e.card?.type === 'analysis')?.id;
   const summing = Boolean(state.draft && state.pending);
   const heard = Boolean(voice.transcript);
   const caption = voice.error
@@ -271,7 +273,12 @@ export default function AgentPage() {
       <div ref={chat} className="mt-6 space-y-5" aria-live="polite">
         {state.log.map((entry) => (
           <div key={entry.id} data-you={entry.type === 'you' || undefined} className="scroll-mt-[250px]">
-            <LogEntry entry={entry} limit={limits[entry.id] ?? STEP} />
+            <LogEntry
+              entry={entry}
+              limit={limits[entry.id] ?? STEP}
+              busy={busy || working || Boolean(state.pending)}
+              onFix={entry.id === lastAnalysis ? (n) => void act('/message', { message: `Number ${n} fix karo` }) : undefined}
+            />
           </div>
         ))}
         {working && !state.log.some((e) => e.status === 'running') && (

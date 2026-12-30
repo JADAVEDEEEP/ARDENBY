@@ -37,7 +37,22 @@ export type ListRow = {
   wide: boolean;
   lines: string[];
 };
+export type AnalysisArea = 'security' | 'speed' | 'shop' | 'seo';
+export type AnalysisData = {
+  at: string;
+  saved: boolean;
+  /** null: nothing in that area could be checked. */
+  scores: Record<AnalysisArea | 'overall', number | null>;
+  checks: { ran: number; total: number; passed: number };
+  areas: Record<AnalysisArea, { ran: number; total: number }>;
+  /** `fixes`: how many of its items the agent can still fix. */
+  problems: { id: string; area: AnalysisArea; severity: 'Critical' | 'High' | 'Medium' | 'Low'; title: string; detail: string; why: string; how: string; fixes: number; fixed: boolean }[];
+  pending: { title: string; count: number | null; detail: string; open: string }[];
+  pendingTotal: number;
+  notChecked: { area: AnalysisArea; title: string; detail: string }[];
+};
 export type ResultCard =
+  | ({ type: 'analysis' } & AnalysisData)
   | { type: 'products'; total: number; numbered?: boolean; products: ProductItem[] }
   | { type: 'orders'; total: number; orders: OrderItem[] }
   | { type: 'list'; title: string; total: number; numbered: boolean; rows: ListRow[] }
