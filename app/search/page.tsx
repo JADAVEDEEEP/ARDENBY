@@ -34,8 +34,9 @@ async function searchProducts(query: string): Promise<{ products: Product[]; fai
   }
 }
 
-export default async function SearchPage({ searchParams }: { searchParams: { q?: string } }) {
-  const query = searchParams.q?.trim() || '';
+export default async function SearchPage({ searchParams }: { searchParams: Promise<{ q?: string | string[] }> }) {
+  const { q } = await searchParams;
+  const query = (Array.isArray(q) ? q[0] : q)?.trim() || '';
   const { products: results, failed } = await searchProducts(query);
 
   return (

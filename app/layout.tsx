@@ -1,7 +1,7 @@
 import './globals.css';
 import './design-system.css';
 
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
 
 import { instrument, anybody, heroOswald } from './fonts';
 
@@ -10,6 +10,8 @@ import { Providers } from '@/components/providers';
 import { SiteShell } from '@/components/layout/site-shell';
 import { IS_STAGING, SITE_URL } from '@/lib/site';
 import { API_URL } from '@/lib/api-url';
+
+export const viewport: Viewport = { themeColor: '#0A0A0A' };
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -36,7 +38,6 @@ export const metadata: Metadata = {
   ],
 
   applicationName: 'KOVENIK',
-  themeColor: '#0A0A0A',
 
   icons: {
     icon: [

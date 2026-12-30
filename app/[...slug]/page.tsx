@@ -12,8 +12,9 @@ const SERIF = { fontFamily: 'var(--font-inter), system-ui, sans-serif' };
 const GOLD_SURFACE =
   "bg-[#0A0A0A] text-[#FFFFFF]";
 
-export default function InformationalPage({ params }: { params: { slug: string[] } }) {
-  const key = params.slug[params.slug.length - 1];
+export default async function InformationalPage({ params }: { params: Promise<{ slug: string[] }> }) {
+  const { slug } = await params;
+  const key = slug[slug.length - 1];
   const page = content[key];
 
   // Unknown addresses get a real 404 (see app/not-found.tsx).

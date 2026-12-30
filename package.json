@@ -17,7 +17,7 @@
     "@hookform/resolvers": "^3.9.0",
     "@lucasmarkes/hairline": "^0.5.1",
     "@netlify/plugin-nextjs": "^5.15.1",
-    "@next/swc-wasm-nodejs": "13.5.11",
+    "@next/swc-wasm-nodejs": "15.5.31",
     "@radix-ui/react-accordion": "^1.2.0",
     "@radix-ui/react-alert-dialog": "^1.1.1",
     "@radix-ui/react-aspect-ratio": "^1.1.0",
@@ -57,17 +57,17 @@
     "date-fns": "^3.6.0",
     "embla-carousel-react": "^8.3.0",
     "eslint": "8.49.0",
-    "eslint-config-next": "13.5.11",
+    "eslint-config-next": "15.5.31",
     "framer-motion": "^13.1.1",
     "gsap": "^3.15.1",
     "input-otp": "^1.2.4",
     "jose": "^6.2.12",
     "lucide-react": "^0.446.0",
-    "maplibre-gl": "^4.7.1",
+    "maplibre-gl": "5.24.2",
     "motion": "^15.0.3",
-    "next": "13.5.11",
+    "next": "15.5.31",
     "next-themes": "^0.3.0",
-    "postcss": "8.4.30",
+    "postcss": "8.5.35",
     "react": "18.2.0",
     "react-day-picker": "^8.10.1",
     "react-dom": "18.2.0",
@@ -86,5 +86,10 @@
   "devDependencies": {
     "@types/three": "^0.160.0",
     "shadcn": "^4.24.1"
+  },
+  "overrides": {
+    "next": {
+      "postcss": "$postcss"
+    }
   }
 }

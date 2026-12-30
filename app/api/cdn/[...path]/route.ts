@@ -35,8 +35,8 @@ const ALLOWED: RegExp[] = [
 
 export const dynamic = 'force-dynamic'; // caching is done by the CDN headers, not the Next data cache
 
-export async function GET(req: NextRequest, { params }: { params: { path: string[] } }) {
-  const path = (params.path || []).map(encodeURIComponent).join('/');
+export async function GET(req: NextRequest, { params }: { params: Promise<{ path: string[] }> }) {
+  const path = ((await params).path || []).map(encodeURIComponent).join('/');
   if (!ALLOWED.some((re) => re.test(path))) {
     return NextResponse.json({ success: false, message: 'Not found' }, { status: 404 });
   }

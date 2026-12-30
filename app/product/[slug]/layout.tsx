@@ -5,7 +5,7 @@ import type { ReactNode } from 'react';
 import { fetchProduct, SITE_URL } from '@/lib/site';
 import type { Product } from '@/types';
 
-type Props = { children: ReactNode; params: { slug: string } };
+type Props = { children: ReactNode; params: Promise<{ slug: string }> };
 
 const trim = (text: string, max = 160) => {
   const clean = text.replace(/\s+/g, ' ').trim();
@@ -15,7 +15,7 @@ const trim = (text: string, max = 160) => {
 const productUrl = (slug: string) => `${SITE_URL}/product/${encodeURIComponent(slug)}`;
 
 export async function generateMetadata({ params }: Pick<Props, 'params'>): Promise<Metadata> {
-  const { product, missing } = await fetchProduct(params.slug);
+  const { product, missing } = await fetchProduct((await params).slug);
 
   if (missing) {
     return { title: 'Product not found | KOVENIK', robots: { index: false, follow: false } };
@@ -80,7 +80,7 @@ function productJsonLd(product: Product) {
 }
 
 export default async function ProductLayout({ children, params }: Props) {
-  const { product, missing } = await fetchProduct(params.slug);
+  const { product, missing } = await fetchProduct((await params).slug);
 
   // A real 404 status for a product that does not exist (never for an outage).
   if (missing) notFound();
