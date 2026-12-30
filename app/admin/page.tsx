@@ -18,6 +18,7 @@ import {
   Users,
 } from 'lucide-react';
 
+import { hasAdminCache, readAdminCache, writeAdminCache } from '@/lib/admin-cache';
 import { apiUrl } from '@/lib/api-url';
 import { getAdminToken } from '@/components/admin/admin-auth';
 
@@ -377,10 +378,10 @@ const toInput = (ts: number) => {
 /* ------------------------------------------------------------------ */
 
 export default function AdminDashboardPage() {
-  const [products, setProducts] = useState<Source<Product>>({ data: [], error: '' });
-  const [rawOrders, setRawOrders] = useState<Source<Order>>({ data: [], error: '' });
-  const [categoryList, setCategoryList] = useState<Source<Category>>({ data: [], error: '' });
-  const [loading, setLoading] = useState(true);
+  const [products, setProducts] = useState<Source<Product>>(() => ({ data: readAdminCache('dash-products', []), error: '' }));
+  const [rawOrders, setRawOrders] = useState<Source<Order>>(() => ({ data: readAdminCache('orders', []), error: '' }));
+  const [categoryList, setCategoryList] = useState<Source<Category>>(() => ({ data: readAdminCache('dash-categories', []), error: '' }));
+  const [loading, setLoading] = useState(() => !hasAdminCache('orders') || !hasAdminCache('dash-products'));
   const [refreshing, setRefreshing] = useState(false);
 
   const [preset, setPreset] = useState<Preset>('30');
@@ -398,17 +399,20 @@ export default function AdminDashboardPage() {
       request<unknown>('/api/categories'),
     ]);
 
+    if (p.status === 'fulfilled') writeAdminCache('dash-products', arrayFrom<Product>(p.value, 'products'));
     setProducts(
       p.status === 'fulfilled'
         ? { data: arrayFrom<Product>(p.value, 'products'), error: '' }
         : { data: [], error: p.reason instanceof Error ? p.reason.message : 'Unable to load products.' }
     );
+    if (o.status === 'fulfilled') writeAdminCache('orders', arrayFrom<Order>(o.value, 'orders'));
     setRawOrders(
       o.status === 'fulfilled'
         ? { data: arrayFrom<Order>(o.value, 'orders'), error: '' }
         : { data: [], error: o.reason instanceof Error ? o.reason.message : 'Unable to load orders.' }
     );
 
+    if (c.status === 'fulfilled') writeAdminCache('dash-categories', arrayFrom<Category>(c.value, 'categories'));
     setCategoryList(
       c.status === 'fulfilled'
         ? { data: arrayFrom<Category>(c.value, 'categories'), error: '' }
@@ -420,7 +424,7 @@ export default function AdminDashboardPage() {
   }, []);
 
   useEffect(() => {
-    void load();
+    void load(hasAdminCache('orders') && hasAdminCache('dash-products'));
   }, [load]);
 
   const orders = useMemo(() => rawOrders.data.map(normalizeOrder), [rawOrders.data]);

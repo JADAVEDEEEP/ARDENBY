@@ -3,6 +3,7 @@
 'use client';
 
 import { adminApiRequest } from '@/components/admin/admin-auth';
+import { hasAdminCache, readAdminCache, writeAdminCache } from '@/lib/admin-cache';
 
 import { useCallback, useEffect, useState, type FormEvent } from 'react';
 
@@ -66,11 +67,11 @@ const API_URL = `${API_BASE}/api/categories`;
 
 export default function AdminCategoriesPage() {
 
-  const [categories, setCategories] = useState<Category[]>([]);
+  const [categories, setCategories] = useState<Category[]>(() => readAdminCache('categories', []));
 
   const [search, setSearch] = useState('');
 
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(() => !hasAdminCache('categories'));
 
   const [saving, setSaving] = useState(false);
 
@@ -111,9 +112,9 @@ export default function AdminCategoriesPage() {
 
 
 
-  const loadCategories = useCallback(async () => {
+  const loadCategories = useCallback(async (quiet = false) => {
 
-    setLoading(true);
+    if (!quiet) setLoading(true);
 
     setError('');
 
@@ -123,7 +124,9 @@ export default function AdminCategoriesPage() {
 
       const data = await request(API_URL);
 
-      setCategories(Array.isArray(data.categories) ? data.categories : []);
+      const list = Array.isArray(data.categories) ? data.categories : [];
+      setCategories(list);
+      writeAdminCache('categories', list);
 
     } catch (err) {
 
@@ -145,7 +148,7 @@ export default function AdminCategoriesPage() {
 
   useEffect(() => {
 
-    void loadCategories();
+    void loadCategories(hasAdminCache('categories'));
 
   }, [loadCategories]);
 
@@ -287,7 +290,7 @@ export default function AdminCategoriesPage() {
 
       setEditingSlug(null);
 
-      await loadCategories();
+      void loadCategories(true);
 
     } catch (err) {
 
@@ -337,7 +340,7 @@ export default function AdminCategoriesPage() {
 
       setDeleteTarget(null);
 
-      await loadCategories();
+      void loadCategories(true);
 
     } catch (err) {
 

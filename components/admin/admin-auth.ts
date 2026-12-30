@@ -1,5 +1,6 @@
 'use client';
 
+import { clearAdminCache } from '@/lib/admin-cache';
 import { apiUrl } from '@/lib/api-url';
 import { serverSignOut, tokenFromSignIn } from '@/lib/auth-session';
 
@@ -68,6 +69,7 @@ export async function endAdminSession() {
 }
 
 export const clearAdminToken = () => {
+  clearAdminCache();
   void serverSignOut();
   localStorage.removeItem(ADMIN_TOKEN_KEY);
   window.dispatchEvent(new Event('ardenby-auth-changed'));

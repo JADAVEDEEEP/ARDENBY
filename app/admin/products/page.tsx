@@ -1,7 +1,10 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { Suspense, useEffect, useMemo, useRef, useState } from "react";
+import { useSearchParams } from "next/navigation";
+import { readAdminCache, writeAdminCache } from "@/lib/admin-cache";
 import { apiUrl } from "@/lib/api-url";
+import { shrinkImage } from "@/lib/shrink-image";
 import { FeaturedDropsPanel } from "./featured-drops-panel";
 import {
   Plus,
@@ -129,8 +132,23 @@ const tableGrid =
   "grid-cols-[40px_minmax(240px,2.3fr)_minmax(90px,.9fr)_minmax(100px,.9fr)_minmax(64px,.6fr)_minmax(90px,.9fr)_minmax(110px,1fr)_92px]";
 
 export default function AdminProductsPage() {
-  const [products, setProducts] = useState<Product[]>([]);
-  const [categories, setCategories] = useState<any[]>([]);
+  return (
+    <Suspense fallback={null}>
+      <ProductsManager />
+    </Suspense>
+  );
+}
+
+function ProductsManager() {
+  const [products, setProductsState] = useState<Product[]>(() => readAdminCache("products", []));
+  const [categories, setCategories] = useState<any[]>(() => readAdminCache("product-categories", []));
+
+  const setProducts = (next: Product[] | ((prev: Product[]) => Product[])) =>
+    setProductsState((prev) => {
+      const value = typeof next === "function" ? next(prev) : next;
+      writeAdminCache("products", value);
+      return value;
+    });
 
   const [form, setForm] = useState(emptyForm);
   const [editingId, setEditingId] = useState<string | null>(null);
@@ -213,7 +231,17 @@ export default function AdminProductsPage() {
         apiUrl(`/api/products?${params.toString()}`)
       );
 
-      setProducts(data.products || []);
+      const list: Product[] = data.products || [];
+      setProducts(list);
+
+      // Page opened or refreshed on an "edit product" address: open that product now it is loaded.
+      const wanted = pendingFormKey.current;
+      pendingFormKey.current = null;
+      if (wanted && new URLSearchParams(window.location.search).get("form") === wanted) {
+        const product = list.find((p) => p.id === wanted);
+        if (product) openEdit(product);
+        else window.history.replaceState(null, "", window.location.pathname);
+      }
     } catch (error: any) {
       pushToast("error", error.message);
     } finally {
@@ -224,7 +252,9 @@ export default function AdminProductsPage() {
   const loadCategories = async () => {
     try {
       const data = await request(apiUrl("/api/categories"));
-      setCategories(Array.isArray(data) ? data : data.categories || []);
+      const list = Array.isArray(data) ? data : data.categories || [];
+      setCategories(list);
+      writeAdminCache("product-categories", list);
     } catch {
       setCategories([]);
     }
@@ -237,12 +267,75 @@ export default function AdminProductsPage() {
 
   const [dropReload, setDropReload] = useState(0);
 
+  /* ---- full-page form: the address (?form=new | drop | <product id>) says what is open,
+     so the browser Back button and refresh work ---- */
+  const formKey = useSearchParams().get("form");
+  const pendingFormKey = useRef<string | null>(null);
+  const formSession = useRef(0); // a save that finishes late must not close a newer form
+  const pushedForm = useRef(false);
+  const listScroll = useRef<number | null>(null);
+
+  const showForm = (key: string) => {
+    formSession.current += 1;
+    setActiveSection("kv-basic");
+    if (new URLSearchParams(window.location.search).get("form") !== key) {
+      listScroll.current = window.scrollY;
+      window.history.pushState(null, "", `${window.location.pathname}?form=${encodeURIComponent(key)}`);
+      pushedForm.current = true;
+    }
+    setModal(true);
+  };
+
+  const closeForm = () => {
+    setModal(false);
+    if (!new URLSearchParams(window.location.search).has("form")) return;
+    if (pushedForm.current) window.history.back();
+    else window.history.replaceState(null, "", window.location.pathname);
+    pushedForm.current = false;
+  };
+
+  useEffect(() => {
+    if (!formKey) {
+      setModal(false);
+      pushedForm.current = false;
+      return;
+    }
+    if (modal) return;
+    if (formKey === "new" || formKey === "drop") {
+      setView(formKey === "drop" ? "drops" : "products");
+      openAdd(formKey === "drop" ? "drop" : "normal");
+      return;
+    }
+    const product = products.find((p) => p.id === formKey);
+    if (product) openEdit(product);
+    else if (loading || products.length === 0) pendingFormKey.current = formKey;
+    else window.history.replaceState(null, "", window.location.pathname);
+  }, [formKey]);
+
+  // Browser Back closes the form.
+  useEffect(() => {
+    const onPop = () => {
+      if (!new URLSearchParams(window.location.search).has("form")) setModal(false);
+    };
+    window.addEventListener("popstate", onPop);
+    return () => window.removeEventListener("popstate", onPop);
+  }, []);
+
+  useEffect(() => {
+    if (modal) {
+      window.scrollTo({ top: 0, behavior: "instant" });
+    } else if (listScroll.current !== null) {
+      window.scrollTo({ top: listScroll.current, behavior: "instant" });
+      listScroll.current = null;
+    }
+  }, [modal]);
+
   const openAdd = (type: "normal" | "drop" = "normal") => {
     setPreviewProduct(null);
     setEditingId(null);
     setForm({ ...emptyForm, product_type: type });
     setFiles([]);
-    setModal(true);
+    showForm(type === "drop" ? "drop" : "new");
   };
 
   const openEdit = (product: Product, drop?: { title: string; status: "draft" | "live" | "ended" }) => {
@@ -284,7 +377,7 @@ export default function AdminProductsPage() {
     });
 
     setFiles([]);
-    setModal(true);
+    showForm(product.id);
   };
 
   const makeSlug = (name: string) =>
@@ -317,6 +410,7 @@ export default function AdminProductsPage() {
       }
 
       setSaving(true);
+      const session = formSession.current;
 
       const payload = new FormData();
 
@@ -375,17 +469,19 @@ export default function AdminProductsPage() {
       // IMPORTANT:
       // Append EVERY selected image using the same "images" field.
       // Multer must receive these as req.files on the backend.
-      files.forEach((file) => {
+      const uploads = await Promise.all(files.map(shrinkImage));
+      uploads.forEach((file) => {
         payload.append("images", file, file.name);
       });
 
+      let saved: { product?: Product };
       if (editingId) {
-        await request(apiUrl(`/api/products/${editingId}`), {
+        saved = await request(apiUrl(`/api/products/${editingId}`), {
           method: "PUT",
           body: payload,
         });
       } else {
-        await request(apiUrl("/api/products"), {
+        saved = await request(apiUrl("/api/products"), {
           method: "POST",
           body: payload,
         });
@@ -398,8 +494,20 @@ export default function AdminProductsPage() {
           : "Product added successfully"
       );
 
-      setModal(false);
-      setFiles([]);
+      // Show the saved product straight away; the full list refreshes behind it.
+      const product = saved.product;
+      if (product?.id && form.product_type !== "drop") {
+        setProducts((prev) =>
+          prev.some((p) => p.id === product.id)
+            ? prev.map((p) => (p.id === product.id ? { ...p, ...product } : p))
+            : [product, ...prev]
+        );
+      }
+
+      if (formSession.current === session) {
+        closeForm();
+        setFiles([]);
+      }
       loadProducts();
       if (form.product_type === "drop") setDropReload((n) => n + 1);
     } catch (error: any) {
@@ -417,6 +525,7 @@ export default function AdminProductsPage() {
         method: "DELETE",
       });
 
+      setProducts((prev) => prev.filter((p) => p.id !== id));
       pushToast("success", "Product deleted successfully");
       loadProducts();
     } catch (error: any) {
@@ -510,6 +619,10 @@ export default function AdminProductsPage() {
     // Allows the same file to be selected again later.
     e.target.value = "";
   };
+
+  // One preview address per photo, freed when the selection changes (not remade on every key press).
+  const previews = useMemo(() => files.map((file) => URL.createObjectURL(file)), [files]);
+  useEffect(() => () => previews.forEach((url) => URL.revokeObjectURL(url)), [previews]);
 
   const removeImage = (index: number) => {
     setFiles((prev) => prev.filter((_, i) => i !== index));
@@ -749,21 +862,23 @@ export default function AdminProductsPage() {
   })();
 
   const [activeSection, setActiveSection] = useState("kv-basic");
-  const modalBodyRef = useRef<HTMLDivElement>(null);
-  const onModalScroll = () => {
-    const body = modalBodyRef.current;
-    if (!body) return;
-    const top = body.getBoundingClientRect().top + 40;
+  const onFormScroll = () => {
+    const top = 180; // just below the sticky admin header
     let current = formSections[0].id;
     for (const sec of formSections) {
       const el = document.getElementById(sec.id);
       if (el && el.getBoundingClientRect().top <= top) current = sec.id;
     }
-    if (body.scrollTop + body.clientHeight >= body.scrollHeight - 4) {
+    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) {
       current = formSections[formSections.length - 1].id;
     }
     setActiveSection(current);
   };
+  useEffect(() => {
+    if (!modal) return;
+    window.addEventListener("scroll", onFormScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onFormScroll);
+  }, [modal]);
   const jumpTo = (id: string) => {
     setActiveSection(id);
     document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -855,7 +970,7 @@ export default function AdminProductsPage() {
   );
 
   return (
-    <div className="kv-scope mx-auto w-full max-w-7xl overflow-x-hidden pb-10 text-[#11162B]">
+    <div className={`kv-scope mx-auto w-full max-w-7xl pb-10 text-[#11162B] ${modal ? "" : "overflow-x-hidden"}`}>
       <style>{`
         @keyframes kv-pop { from { opacity: 0; transform: translateY(14px) scale(.985); } to { opacity: 1; transform: none; } }
         .kv-pop { animation: kv-pop .35s cubic-bezier(.2,.7,.2,1) both; }
@@ -865,33 +980,29 @@ export default function AdminProductsPage() {
         .kv-scope select option { background: #FFFFFF; color: #11162B; }
         .kv-scope input::placeholder, .kv-scope textarea::placeholder { color: #5A6075 !important; opacity: 1; }
         .kv-scope input[type="checkbox"] { accent-color: #4338CA; width: 18px; height: 18px; cursor: pointer; }
-        /* ---------- KOVENIK product modal ---------- */
-        .kvm-overlay { position: fixed; inset: 0; z-index: 80; display: flex; align-items: flex-end; justify-content: center; background: rgba(0,0,0,.78); backdrop-filter: blur(4px); }
-        .kvm-dialog { display: flex; flex-direction: column; width: 100%; height: 100dvh; overflow: hidden; background: #FFFFFF; border: 1px solid #E3E5EE; color: #11162B; box-shadow: 0 24px 64px rgba(0,0,0,.6); }
-        @media (min-width: 640px) { .kvm-overlay { align-items: center; padding: 24px; } .kvm-dialog { height: auto; max-height: 92vh; max-width: 1040px; border-radius: 18px; } }
+        /* ---------- KOVENIK product form (full page) ---------- */
+        .kvm-dialog { width: 100%; background: #FFFFFF; border: 1px solid #E3E5EE; color: #11162B; }
         .kvm-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; padding: 20px 24px 18px; border-bottom: 1px solid #E3E5EE; background: linear-gradient(180deg,#FFFFFF,#FFFFFF); position: relative; }
         .kvm-header::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: #4338CA; }
         .kvm-header-text { min-width: 0; }
         .kvm-eyebrow { display: block; font-size: 12px; font-weight: 700; letter-spacing: .22em; text-transform: uppercase; color: #4338CA; }
         .kvm-title { margin: 4px 0 0; font-size: 22px; line-height: 1.2; font-weight: 700; color: #11162B !important; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
         .kvm-sub { margin: 3px 0 0; font-size: 14px; color: #5A6075; }
-        .kvm-close { flex-shrink: 0; width: 38px; height: 38px; display: inline-flex; align-items: center; justify-content: center; border-radius: 999px; border: 1px solid #E3E5EE; background: transparent; color: #11162B; cursor: pointer; transition: .2s; }
-        .kvm-close:hover { border-color: #4338CA; color: #11162B; background: rgba(67,56,202,.15); }
-        .kvm-layout { display: flex; flex-direction: column; flex: 1; min-height: 0; }
+        .kvm-layout { display: block; }
         @media (min-width: 768px) { .kvm-layout { display: grid; grid-template-columns: 252px 1fr; } }
         /* navigation */
-        .kvm-nav { display: flex; gap: 8px; overflow-x: auto; padding: 10px 16px; border-bottom: 1px solid #E3E5EE; background: #FFFFFF; }
+        .kvm-nav { position: sticky; top: 64px; z-index: 20; display: flex; gap: 8px; overflow-x: auto; padding: 10px 16px; border-bottom: 1px solid #E3E5EE; background: #FFFFFF; }
         .kvm-step { flex-shrink: 0; display: flex; align-items: center; gap: 10px; padding: 8px 12px; border-radius: 12px; border: 1px solid transparent; background: transparent; color: #5A6075; text-align: left; cursor: pointer; transition: .2s; }
         .kvm-step:hover { background: #FFFFFF; border-color: #E3E5EE; }
         .kvm-step[data-active="true"] { background: #FFFFFF; border-color: rgba(67,56,202,.55); color: #11162B; }
         .kvm-step-num { width: 26px; height: 26px; flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center; border-radius: 999px; border: 1px solid #E3E5EE; font-size: 13px; font-weight: 700; color: #11162B; transition: .2s; }
-        .kvm-step[data-active="true"] .kvm-step-num { background: #4338CA; border-color: #4338CA; color: #11162B; }
+        .kvm-step[data-active="true"] .kvm-step-num { background: #4338CA; border-color: #4338CA; color: #FFFFFF; }
         .kvm-step-text { display: flex; flex-direction: column; min-width: 0; }
         .kvm-step-label { font-size: 14px; font-weight: 600; color: inherit; white-space: nowrap; }
         .kvm-step-hint, .kvm-step-icon { display: none; }
         .kvm-nav-stock { display: none; }
         @media (min-width: 768px) {
-          .kvm-nav { flex-direction: column; gap: 6px; overflow: auto; padding: 16px 14px; border-bottom: 0; border-right: 1px solid #E3E5EE; }
+          .kvm-nav { top: 72px; align-self: start; max-height: calc(100dvh - 72px); flex-direction: column; gap: 6px; overflow: auto; padding: 16px 14px; border-bottom: 0; }
           .kvm-step { padding: 11px 12px; }
           .kvm-step-text { flex: 1; }
           .kvm-step-hint { display: block; font-size: 13px; color: #5A6075; margin-top: 1px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -904,9 +1015,11 @@ export default function AdminProductsPage() {
         }
         [data-tone="low"] { color: #4338CA; } [data-tone="out"] { color: #4338CA; } [data-tone="ok"] { color: #11162B; }
         /* body + cards */
-        .kvm-body { flex: 1; min-height: 0; overflow-y: auto; padding: 16px; background: #FFFFFF; scroll-behavior: smooth; }
+        .kvm-body { min-width: 0; padding: 16px; background: #FFFFFF; }
         @media (min-width: 640px) { .kvm-body { padding: 24px; } }
-        .kvm-card { padding: 20px; border: 1px solid #E3E5EE; border-radius: 16px; background: #FFFFFF; }
+        @media (min-width: 768px) { .kvm-body { border-left: 1px solid #E3E5EE; } }
+        .kvm-card { padding: 20px; border: 1px solid #E3E5EE; border-radius: 16px; background: #FFFFFF; scroll-margin-top: 140px; }
+        @media (min-width: 768px) { .kvm-card { scroll-margin-top: 92px; } }
         .kvm-card + .kvm-card { margin-top: 16px; }
         .kvm-card-head { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 18px; }
         .kvm-card-num { width: 28px; height: 28px; flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center; border-radius: 8px; background: rgba(67,56,202,.14); border: 1px solid rgba(67,56,202,.4); font-size: 14px; font-weight: 700; color: #4338CA; }
@@ -980,15 +1093,16 @@ export default function AdminProductsPage() {
         .kvm-toggle[data-on="true"] .kvm-toggle-box { background: #4338CA; border-color: #4338CA; }
         .kvm-toggle input:focus-visible + .kvm-toggle-box { box-shadow: 0 0 0 3px rgba(67,56,202,.3); }
         /* footer + buttons */
-        .kvm-footer { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 16px calc(14px + env(safe-area-inset-bottom)); border-top: 1px solid #E3E5EE; background: #FFFFFF; }
+        .kvm-footer { position: sticky; bottom: calc(57px + env(safe-area-inset-bottom)); z-index: 20; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 16px; border-top: 1px solid #E3E5EE; background: #FFFFFF; }
         @media (min-width: 640px) { .kvm-footer { padding: 14px 24px; } }
+        @media (min-width: 768px) { .kvm-footer { bottom: 0; } }
         .kvm-footer-stock { display: none; align-items: baseline; gap: 8px; font-size: 13px; letter-spacing: .1em; text-transform: uppercase; color: #5A6075; }
         .kvm-footer-stock strong { font-size: 18px; letter-spacing: 0; color: #11162B; font-variant-numeric: tabular-nums; }
         @media (max-width: 767px) { .kvm-footer-stock { display: flex; } }
         .kvm-footer-actions { display: flex; gap: 10px; margin-left: auto; }
         .kvm-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 0 24px; border-radius: 10px; font-size: 15px; font-weight: 700; cursor: pointer; transition: .2s; border: 1px solid transparent; }
         .kvm-btn:disabled { opacity: .55; cursor: not-allowed; }
-        .kv-scope .kvm-btn-red { background: #4338CA !important; color: #11162B !important; } .kv-scope .kvm-btn-red:hover:not(:disabled) { background: #2E2699 !important; }
+        .kv-scope .kvm-btn-red { background: #4338CA !important; color: #FFFFFF !important; } .kv-scope .kvm-btn-red:hover:not(:disabled) { background: #2E2699 !important; }
         .kv-scope .kvm-btn-ghost { background: transparent !important; border-color: #E3E5EE; color: #11162B !important; } .kv-scope .kvm-btn-ghost:hover:not(:disabled) { border-color: #FFFFFF; }
         .kvm-btn-sm { min-height: 36px; padding: 0 14px; font-size: 12.5px; }
         .kvm-dialog button:focus-visible { outline: 2px solid #4338CA; outline-offset: 2px; }
@@ -1003,6 +1117,8 @@ export default function AdminProductsPage() {
         }
       `}</style>
 
+      {!modal && (
+      <>
       {/* PAGE HEADER */}
       <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
@@ -1875,11 +1991,13 @@ export default function AdminProductsPage() {
       )}
 
       </div>
+      </>
+      )}
 
-      {/* ADD / EDIT MODAL */}
+      {/* ADD / EDIT PRODUCT: FULL PAGE */}
       {modal && (
-        <div className="kvm-overlay" role="dialog" aria-modal="true" aria-label={editingId ? "Edit product" : "Add product"}>
-          <div className="kvm-dialog kv-pop">
+        <section aria-label={editingId ? "Edit product" : "Add product"}>
+          <div className="kvm-dialog">
             {/* header */}
             <header className="kvm-header">
               <div className="kvm-header-text">
@@ -1891,8 +2009,9 @@ export default function AdminProductsPage() {
                   {editingId ? "Update this product in your store" : "Create a new product for your store"}
                 </p>
               </div>
-              <button type="button" onClick={() => setModal(false)} aria-label="Close" className="kvm-close">
-                <X size={18} />
+              <button type="button" onClick={closeForm} disabled={saving} className="kvm-btn kvm-btn-ghost kvm-btn-sm">
+                <ArrowLeft size={16} />
+                Back to products
               </button>
             </header>
 
@@ -1931,7 +2050,7 @@ export default function AdminProductsPage() {
               </nav>
 
               {/* form body */}
-              <div className="kvm-body" ref={modalBodyRef} onScroll={onModalScroll}>
+              <div className="kvm-body">
                 {/* 1. BASIC */}
                 <FormSection id="kv-basic" n={1} title="Basic information" desc="Name, category and how the product is described.">
                   <div className="kvm-field" style={{ marginBottom: 16 }}>
@@ -2066,7 +2185,7 @@ export default function AdminProductsPage() {
                       <div className="kvm-thumbs">
                         {files.map((file, index) => (
                           <div key={`${file.name}-${file.size}-${file.lastModified}-${index}`} className="kvm-thumb">
-                            <img src={URL.createObjectURL(file)} alt={file.name} />
+                            <img src={previews[index]} alt={file.name} />
                             {index === 0 && <span className="kvm-thumb-cover">Cover</span>}
                             <button
                               type="button"
@@ -2240,22 +2359,22 @@ export default function AdminProductsPage() {
                 <strong data-tone={stockTone(formTotalStock)}>{formTotalStock}</strong>
               </div>
               <div className="kvm-footer-actions">
-                <button type="button" onClick={() => setModal(false)} disabled={saving} className="kvm-btn kvm-btn-ghost">
+                <button type="button" onClick={closeForm} disabled={saving} className="kvm-btn kvm-btn-ghost">
                   Cancel
                 </button>
                 <button type="button" onClick={saveProduct} disabled={saving} className="kvm-btn kvm-btn-red">
                   {saving && <Loader2 size={16} className="animate-spin" />}
-                  {editingId ? "Save changes" : "Create product"}
+                  {saving ? "Saving..." : editingId ? "Save changes" : "Create product"}
                   {!saving && <ArrowRight size={16} />}
                 </button>
               </div>
             </footer>
           </div>
-        </div>
+        </section>
       )}
 
       {/* TOASTS */}
-      <div className="pointer-events-none fixed inset-x-0 bottom-20 z-[100] flex flex-col items-center gap-2 px-4 sm:inset-x-auto sm:bottom-4 sm:right-5 sm:items-end">
+      <div className="pointer-events-none fixed inset-x-0 bottom-20 z-[100] flex flex-col items-center gap-2 px-4 sm:inset-x-auto sm:bottom-24 sm:right-5 sm:items-end">
         {toasts.map((toast) => (
           <div
             key={toast.id}

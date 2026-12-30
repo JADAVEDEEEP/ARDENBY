@@ -3,6 +3,7 @@
 import { FormEvent, useCallback, useEffect, useMemo, useState } from 'react';
 import { BadgePercent, Pencil, Trash2 } from 'lucide-react';
 
+import { hasAdminCache, readAdminCache, writeAdminCache } from '@/lib/admin-cache';
 import { adminApiRequest } from '@/components/admin/admin-auth';
 import {
   Card,
@@ -89,10 +90,10 @@ const money = (value: number | string | null | undefined) =>
   `₹${Number(value || 0).toLocaleString('en-IN')}`;
 
 export default function CouponManagementPage() {
-  const [coupons, setCoupons] = useState<Coupon[]>([]);
+  const [coupons, setCoupons] = useState<Coupon[]>(() => readAdminCache('coupons', []));
   const [form, setForm] = useState<CouponForm>(emptyForm);
   const [editingId, setEditingId] = useState<string | null>(null);
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(() => !hasAdminCache('coupons'));
   const [saving, setSaving] = useState(false);
   const [notice, setNotice] = useState<{ type: 'success' | 'error'; text: string } | null>(null);
   const [search, setSearch] = useState('');
@@ -104,11 +105,13 @@ export default function CouponManagementPage() {
     []
   );
 
-  const loadCoupons = useCallback(async () => {
-    setLoading(true);
+  const loadCoupons = useCallback(async (quiet = false) => {
+    if (!quiet) setLoading(true);
     try {
       const data = await request('');
-      setCoupons(Array.isArray(data?.coupons) ? data.coupons : []);
+      const list = Array.isArray(data?.coupons) ? data.coupons : [];
+      setCoupons(list);
+      writeAdminCache('coupons', list);
     } catch (error) {
       setNotice({ type: 'error', text: error instanceof Error ? error.message : 'Could not load coupons.' });
     } finally {
@@ -117,7 +120,7 @@ export default function CouponManagementPage() {
   }, [request]);
 
   useEffect(() => {
-    void loadCoupons();
+    void loadCoupons(hasAdminCache('coupons'));
   }, [loadCoupons]);
 
   const stats = useMemo(() => {
@@ -198,7 +201,7 @@ export default function CouponManagementPage() {
       const text = editingId ? `Coupon ${code} updated.` : `Coupon ${code} created.`;
       setForm(emptyForm);
       setEditingId(null);
-      await loadCoupons();
+      void loadCoupons(true);
       setNotice({ type: 'success', text });
     } catch (error) {
       fail(error instanceof Error ? error.message : 'The coupon could not be saved.');

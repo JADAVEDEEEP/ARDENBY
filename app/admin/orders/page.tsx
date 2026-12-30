@@ -16,6 +16,7 @@ import {
   XCircle,
 } from "lucide-react";
 
+import { hasAdminCache, readAdminCache, writeAdminCache } from "@/lib/admin-cache";
 import { apiUrl } from "@/lib/api-url";
 import { getAdminToken } from "@/components/admin/admin-auth";
 import { AdminCancelDialog } from "@/components/admin/cancel-order-dialog";
@@ -587,7 +588,7 @@ function getAddress(
 
 export default function AdminOrdersPage() {
   const [orders, setOrders] =
-    useState<Order[]>([]);
+    useState<Order[]>(() => readAdminCache("orders", []));
 
   const [
     selectedOrderId,
@@ -618,7 +619,7 @@ export default function AdminOrdersPage() {
   >("list");
 
   const [loading, setLoading] =
-    useState(true);
+    useState(() => !hasAdminCache("orders"));
 
   const [updating, setUpdating] =
     useState(false);
@@ -643,9 +644,9 @@ export default function AdminOrdersPage() {
      LOAD ORDERS
   ======================================================= */
 
-  async function loadOrders() {
+  async function loadOrders(quiet = false) {
     try {
-      setLoading(true);
+      if (!quiet) setLoading(true);
       setError("");
 
       const response =
@@ -660,6 +661,7 @@ export default function AdminOrdersPage() {
         );
 
       setOrders(nextOrders);
+      writeAdminCache("orders", nextOrders);
 
       if (
         nextOrders.length > 0
@@ -700,7 +702,7 @@ export default function AdminOrdersPage() {
   }
 
   useEffect(() => {
-    loadOrders();
+    loadOrders(hasAdminCache("orders"));
   }, []);
 
   /* =======================================================
@@ -1063,11 +1065,11 @@ export default function AdminOrdersPage() {
       );
 
       // Reload so status and payment status come from the server.
-      await loadOrders();
+      await loadOrders(true);
     } catch (err: any) {
       // The request may already have been completed elsewhere: reload first
       // (loadOrders clears the error), then show why this attempt failed.
-      await loadOrders();
+      await loadOrders(true);
 
       setError(
         err?.message ||
@@ -1095,7 +1097,7 @@ export default function AdminOrdersPage() {
             setCancelDialogOpen(false);
             setError("");
             setSuccess(text);
-            await loadOrders();
+            await loadOrders(true);
           }}
         />
       )}
@@ -1126,7 +1128,7 @@ export default function AdminOrdersPage() {
 
           <button
             type="button"
-            onClick={loadOrders}
+            onClick={() => loadOrders()}
             disabled={loading}
             className="flex h-11 w-fit items-center gap-2 rounded-lg border border-[#E3E5EE] bg-white px-4 text-[13px] font-semibold text-[#5A6075] transition hover:border-[#4338CA] hover:text-[#4338CA] disabled:opacity-50"
           >
