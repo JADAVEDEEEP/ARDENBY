@@ -12,10 +12,9 @@ import type { SpotlightItem } from './SpotlightStage';
 import s from './shop-the-look.module.css';
 
 /**
- * Shop the Look (homepage): a full-screen pinned runway of full-body cut-outs.
- * Scrolling in opens a shutter, then each further stretch of scroll turns the runway to the next model.
- * Every model fits the screen height. Only transform and opacity animate; no blur, no shadow.
- * Reduced motion: no pin, no shutter; tapping a side model brings it to the centre.
+ * Shop the Look (homepage): a pinned screen where every live drop stands on an elliptical 3D ring.
+ * Scrolling in opens a shutter, then each further stretch of scroll turns the ring to the next model.
+ * Only transform and opacity animate. Reduced motion: no pin, no shutter; tapping a side model brings it to the front.
  */
 
 const SHUTTER_SVH = 40; // scroll spent opening the shutter
@@ -31,6 +30,7 @@ export default function ShopTheLook({ items, eyebrow }: { items: SpotlightItem[]
   const view = useRef<HTMLDivElement>(null);
   const top = useRef<HTMLDivElement>(null);
   const bottom = useRef<HTMLDivElement>(null);
+  const orbit = useRef<SVGSVGElement>(null);
   const slots = useRef<(HTMLAnchorElement | null)[]>([]);
   const info = useRef<HTMLDivElement>(null);
   const posRef = useRef(0);
@@ -48,8 +48,8 @@ export default function ShopTheLook({ items, eyebrow }: { items: SpotlightItem[]
     const el = root.current;
     const v = view.current;
     if (!el || !v || !n) return;
-    let radius = 260;
-    let phone = false;
+    let rx = 260; // ring half-width
+    let ry = 40; // ring half-depth, as seen on the floor
     let shown = -1;
     const step = (Math.PI * 2) / Math.max(n, 1);
 
@@ -57,18 +57,15 @@ export default function ShopTheLook({ items, eyebrow }: { items: SpotlightItem[]
       posRef.current = pos;
       slots.current.forEach((slot, i) => {
         if (!slot) return;
-        // The ring: every model stands on one circle; the one at the front faces the visitor.
         const a = (n > 1 ? wrap(i - pos, n) : 0) * step;
-        const c = Math.cos(a);
-        const x = Math.sin(a) * radius;
-        const z = (c - 1) * radius;
-        // Front model 80% (phone) / 85% (desktop) of the height, back ones half size, so the ring reads clearly.
-        const scale = phone ? 0.42 + 0.38 * ((c + 1) / 2) : 0.5 + 0.35 * ((c + 1) / 2);
-        slot.style.transform = `translate3d(calc(-50% + ${x}px),0,${z}px) scale(${scale})`;
-        // Models going round the back fade out and come back in on the other side. No blur.
-        // Models going round the back fade out and come back in on the other side. No blur.
-        slot.style.opacity = String(n > 1 ? clamp((c + 0.35) / 0.5) : 1);
-        slot.style.zIndex = String(Math.round((c + 1) * 100));
+        const c = Math.cos(a); // 1 = front, -1 = back
+        const near = (c + 1) / 2;
+        const scale = 0.4 + 0.6 * near * near * near;
+        // Feet stay on the orbit line: the further back, the higher on screen.
+        slot.style.transform = `translate3d(calc(-50% + ${Math.sin(a) * rx}px),${(c - 1) * ry}px,0) scale(${scale})`;
+        // Models going round the back fade out and come back in on the other side.
+        slot.style.opacity = String(clamp((c + 0.25) / 0.45));
+        slot.style.zIndex = String(Math.round(near * 200));
       });
       const a = ((Math.round(pos) % n) + n) % n;
       if (a !== shown) {
@@ -80,9 +77,12 @@ export default function ShopTheLook({ items, eyebrow }: { items: SpotlightItem[]
     const measure = () => {
       const w = v.offsetWidth;
       const h = v.offsetHeight;
-      const modelW = h * 0.62; // cut-outs are about 2:3, the figure a little narrower
-      phone = w < 640;
-      radius = phone ? w * 0.4 : Math.min(w * 0.46, modelW * 2.4); // wide ring, models spaced apart
+      rx = Math.min(w * (w < 640 ? 0.38 : 0.41), h * 0.95);
+      ry = Math.min(rx * 0.17, h * 0.09);
+      if (orbit.current) {
+        orbit.current.style.width = `${rx * 2}px`;
+        orbit.current.style.height = `${ry * 2}px`;
+      }
       layout(posRef.current);
     };
     const ro = new ResizeObserver(measure);
@@ -182,6 +182,10 @@ export default function ShopTheLook({ items, eyebrow }: { items: SpotlightItem[]
         </header>
 
         <div ref={view} className={s.view}>
+          {/* SVG, because the site squares every CSS border-radius. */}
+          <svg ref={orbit} className={s.orbit} aria-hidden="true">
+            <ellipse cx="50%" cy="50%" rx="50%" ry="50%" />
+          </svg>
           {items.map((m, i) => (
             <Link
               key={m.product.id}

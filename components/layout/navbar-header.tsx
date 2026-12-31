@@ -4,8 +4,9 @@ import Link from 'next/link';
 import { usePathname, useSearchParams } from 'next/navigation';
 import type { FormEvent } from 'react';
 import { Suspense, useEffect, useRef, useState } from 'react';
+import { flushSync } from 'react-dom';
 
-import { Heart, Menu, Search, ShoppingCart, User } from 'lucide-react';
+import { Heart, Menu, Search, ShoppingCart, User, X } from 'lucide-react';
 
 import { usePlusSizeAvailable } from '@/hooks/use-plus-size';
 
@@ -89,6 +90,16 @@ export function NavbarHeader({
     if (prevCart.current !== null && cartCount > prevCart.current) setCartBump((b) => b + 1);
     prevCart.current = cartCount;
   }, [cartCount, mounted]);
+
+  // Phone search bar, opened by the search icon beside the heart.
+  const [searchOpen, setSearchOpen] = useState(false);
+  const mobileSearchRef = useRef<HTMLDivElement>(null);
+  const toggleSearch = () => {
+    // Rendered synchronously so the focus happens inside the tap; iOS only opens the keyboard then.
+    flushSync(() => setSearchOpen((open) => !open));
+    mobileSearchRef.current?.querySelector('input')?.focus();
+  };
+  useEffect(() => setSearchOpen(false), [pathname]);
 
   const onShop = pathname === '/shop';
   const activeKey = (key: string) => {
@@ -205,16 +216,36 @@ export function NavbarHeader({
 
         {/* ===================== MOBILE / TABLET ===================== */}
         <div className="lg:hidden">
-          {/* Phones/tablets: menu and logo on the left, icons on the right. Search lives inside the menu. */}
+          {/* Phones/tablets: menu and logo on the left, icons on the right. The search icon opens a bar below. */}
           <div className="flex h-[68px] items-center justify-between px-3">
             <div className="flex min-w-0 items-center gap-1">
               {hamburger}
               {logo(42)}
             </div>
             <div className="flex items-center gap-1">
+              <button type="button" onClick={toggleSearch} aria-label="Search" aria-expanded={searchOpen} className={ICON_BTN}>
+                <Search className="h-[22px] w-[22px]" strokeWidth={1.4} />
+              </button>
               {iconButtons(false)}
             </div>
           </div>
+          {searchOpen && (
+            <div
+              ref={mobileSearchRef}
+              onKeyDown={(e) => {
+                if (e.key === 'Escape') setSearchOpen(false);
+              }}
+              onSubmit={() => {
+                if (searchQuery.trim()) setSearchOpen(false);
+              }}
+              className="absolute inset-x-0 top-full flex items-center gap-1 border-b border-[#E5E5E5] bg-white py-2 pl-4 pr-2"
+            >
+              {searchForm('m')}
+              <button type="button" onClick={() => setSearchOpen(false)} aria-label="Close search" className={ICON_BTN}>
+                <X className="h-[22px] w-[22px]" strokeWidth={1.4} />
+              </button>
+            </div>
+          )}
         </div>
       </header>
     </>

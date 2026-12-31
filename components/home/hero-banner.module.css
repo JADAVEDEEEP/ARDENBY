@@ -9,6 +9,7 @@
   --btn-ink: #111;
   --btn-hover: #e6e6e6;
   --bg: 20 20 22; /* scrim and backdrop, as channels */
+  --focus: 70%; /* the wide photos have the models centred 70% across, so they stay there at every screen shape */
   color: var(--ink);
   background-color: rgb(var(--bg));
 }
@@ -21,6 +22,7 @@
 }
 /* Best Sellers: track top with white piping and an extended wordmark. */
 .varsity {
+  --focus: 95%; /* arm reaches almost to the edge of the photo */
   --bg: 25 24 24; --btn: #9e0f1a; --btn-ink: #fff; --btn-hover: #800b14;
 }
 /* Limited Time Sale: graphite wall, hard light, red hoodie. */
@@ -37,7 +39,7 @@
 @keyframes fade { from { opacity: 0; } }
 
 .frame { position: absolute; inset: 0; overflow: hidden; }
-.photo { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: 100% 0; }
+.photo { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: var(--focus) 0; }
 .right .photo { object-position: 0 0; }
 .slide[data-state='active'] .photo { transform-origin: 75% 20%; animation: settle 1600ms cubic-bezier(0.22, 1, 0.36, 1) both; }
 .right[data-state='active'] .photo { transform-origin: 25% 20%; }
@@ -77,18 +79,6 @@ a.button:active { transform: scale(0.97); }
 .slide[data-state='previous'] .copy { opacity: 0; transition: opacity 180ms ease; }
 @keyframes rise { from { opacity: 0; transform: translateY(18px); } }
 
-/* ---------- Arrows: phones swipe instead, so these start at 640px ---------- */
-.arrow {
-  position: absolute; z-index: 3; top: 50%; display: none; width: 44px; height: 44px; margin-top: -22px;
-  align-items: center; justify-content: center; color: #fff; filter: drop-shadow(0 1px 3px rgb(0 0 0 / 0.45));
-  transition: transform 200ms ease;
-}
-.prev { left: 10px; }
-.next { right: 10px; }
-.arrow:hover { transform: scale(1.18); }
-.arrow:focus-visible { outline: 2px solid currentColor; outline-offset: -4px; }
-@media (min-width: 640px) { .arrow { display: flex; } }
-
 /* ---------- Dots: inside the banner, bottom centre ---------- */
 .indicators {
   position: absolute; z-index: 3; left: 50%; bottom: 10px; transform: translateX(-50%);
@@ -122,7 +112,7 @@ a.button:active { transform: scale(0.97); }
 @media (min-width: 640px) {
   .card { height: auto; aspect-ratio: 2 / 1; }
   .card .frame { inset: 0; aspect-ratio: auto; }
-  .card .copy { inset: 0 auto 0 72px; justify-content: center; --title: 5.2vw; --lead: 2.3vw; }
+  .card .copy { inset: 0 auto 0 32px; justify-content: center; --title: 5.2vw; --lead: 2.3vw; }
   .card .right .copy { left: 56%; }
   .card .right .main { font-size: 4.4vw; }
   .card .subtitle { max-width: 20em; margin-top: 10px; font-size: clamp(12px, 1.6vw, 16px); }
@@ -143,7 +133,7 @@ a.button:active { transform: scale(0.97); }
 /* ---------- Desktop: fills the screen under the bar and header (--kv-top, measured in HeroCarousel) ---------- */
 .hero { position: relative; width: 100%; height: calc(100svh - var(--kv-top)); min-height: 420px; max-height: 50vw; overflow: hidden; }
 .hero .indicators { bottom: clamp(12px, 2.6svh, 24px); }
-.hero .copy { inset: 0 auto 0 clamp(72px, 7vw, 136px); justify-content: center; --title: min(5.6vw, 14svh, 112px); --lead: min(2.25vw, 5.6svh, 44px); }
+.hero .copy { inset: 0 auto 0 clamp(40px, 4vw, 80px); justify-content: center; --title: min(5.6vw, 14svh, 112px); --lead: min(2.25vw, 5.6svh, 44px); }
 .hero .right .copy { left: 55%; }
 .hero .right .main { font-size: calc(var(--title) * 0.84); }
 .hero .badge { margin-bottom: clamp(12px, 1.8svh, 16px); }
@@ -153,10 +143,8 @@ a.button:active { transform: scale(0.97); }
   margin-top: clamp(20px, 3.2svh, 30px); min-height: clamp(48px, 3.8vw, 58px); padding: 0 clamp(24px, 2.2vw, 36px);
   font-size: clamp(14px, 1.05vw, 16px);
 }
-.hero .prev { left: clamp(10px, 1.4vw, 28px); }
-.hero .next { right: clamp(10px, 1.4vw, 28px); }
 
 @media (prefers-reduced-motion: reduce) {
   .slide[data-state], .slide[data-state] .photo, .slide[data-state] .copy > * { animation: none; }
-  .slide[data-state] .copy, .button, .button svg, .dot, .arrow { transition: none; }
+  .slide[data-state] .copy, .button, .button svg, .dot { transition: none; }
 }

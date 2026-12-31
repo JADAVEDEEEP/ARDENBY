@@ -1,6 +1,6 @@
-/* Shop the Look: members-only full-screen runway. Grey stage, black type, one red accent. No blur, no shadow. */
+/* Shop the Look: pinned 3D ring of models. Silver-grey stage, black type, one red accent. */
 .root {
-  --stl-grey: #fff;
+  --stl-grey: #dcdde0;
   --stl-red: #d5001c;
   --stl-top: 68px; /* sticky site header */
   --stl-bottom: calc(56px + env(safe-area-inset-bottom)); /* phone/tablet bottom nav */
@@ -22,6 +22,10 @@
   height: 100svh;
   padding: calc(var(--stl-top) + 16px) 0 calc(var(--stl-bottom) + 16px);
   overflow: hidden;
+  /* Studio light: bright behind the ring, falling off to silver at the edges, with a darker floor. */
+  background:
+    linear-gradient(to top, rgb(120 122 128 / 0.28), rgb(120 122 128 / 0) 34%),
+    radial-gradient(90% 80% at 50% 36%, #fbfbfc 0%, #e9eaec 46%, #c6c8cc 100%);
 }
 
 .head {
@@ -45,24 +49,53 @@
   text-transform: uppercase;
 }
 
-/* The runway fills whatever height is left; every model is exactly that tall, feet on one line. */
+/* The ring fills whatever height is left. The script places each model on the orbit. */
 .view {
   position: relative;
   min-height: 0;
-  margin: 8px 0 20px; /* room between the models' feet and the details */
-  perspective: 1400px;
+  margin: 8px 0 12px;
+  user-select: none;
 }
+.orbit {
+  position: absolute;
+  left: 50%;
+  bottom: 5%;
+  overflow: visible;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+.orbit ellipse { fill: none; stroke: var(--stl-red); stroke-width: 1.5; }
 .slot {
   position: absolute;
   left: 50%;
-  bottom: 0;
-  height: 100%;
+  bottom: 5%;
+  height: 95%;
   display: block;
   transform-origin: 50% 100%;
   will-change: transform, opacity;
   -webkit-tap-highlight-color: transparent;
 }
-.slot img {
+/* Only the figure takes clicks: the photo's empty sides overlap the neighbouring models. */
+.slot { pointer-events: none; }
+.slot::after {
+  content: '';
+  position: absolute;
+  inset: 0 24%;
+  pointer-events: auto;
+}
+/* Soft contact shadow under the feet. A gradient, so it costs nothing to move. */
+.slot::before {
+  content: '';
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  bottom: -3%;
+  height: 7%;
+  background: radial-gradient(closest-side, rgb(0 0 0 / 0.42), rgb(0 0 0 / 0.14) 55%, rgb(0 0 0 / 0));
+}
+/* .root .view: must outrank the global img[width][height] { height: auto }. */
+.root .view .slot img {
+  position: relative;
   display: block;
   height: 100%;
   width: auto;
@@ -91,7 +124,7 @@
   letter-spacing: 0.14em;
   font-variant-numeric: tabular-nums;
 }
-.count span { color: #6b6b6b; }
+.count span { color: #55565a; }
 .name {
   max-width: 32ch;
   font-family: var(--font-hero), Impact, 'Arial Narrow', sans-serif;
@@ -126,7 +159,7 @@
   white-space: nowrap;
 }
 .memberPill strong { font-size: 18px; font-weight: 700; }
-.mrp { font-size: 15px; font-weight: 400; color: #6b6b6b; }
+.mrp { font-size: 15px; font-weight: 400; color: #55565a; }
 .off { font-size: 13px; font-weight: 700; color: var(--stl-red); }
 .actions {
   display: flex;
@@ -160,12 +193,16 @@
     column-gap: clamp(16px, 3vw, 48px);
     padding-left: clamp(24px, 5vw, 80px);
     padding-right: clamp(16px, 3vw, 48px);
+    background:
+      linear-gradient(to top, rgb(120 122 128 / 0.3), rgb(120 122 128 / 0) 30%),
+      radial-gradient(60% 85% at 67% 42%, #fdfdfe 0%, #e9eaec 48%, #c6c8cc 100%);
   }
   .head { grid-area: head; padding: 0; text-align: left; }
   .title { font-size: clamp(40px, 4.6vw, 64px); }
   .view { grid-area: view; margin-block: 0; }
   .info { grid-area: info; padding: 0; margin-top: 28px; text-align: left; align-items: flex-start; gap: 6px; }
-  .name { font-size: clamp(24px, 2.4vw, 34px); }
+  /* Two lines reserved, so the column does not jump between short and long names. */
+  .name { font-size: clamp(24px, 2.4vw, 34px); min-height: 2.1em; }
 }
 
 /* The shutter: two halves cover the screen and slide apart as the visitor scrolls in. */

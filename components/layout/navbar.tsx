@@ -1712,12 +1712,6 @@ const handleLogout = () => {
 
         setMobileOpen={setMobileOpen}
 
-        handleSearchSubmit={handleSearchSubmit}
-
-        searchQuery={searchQuery}
-
-        setSearchQuery={setSearchQuery}
-
         wishlistCount={wishlistCount}
 
         handleOpenProfile={handleOpenProfile}

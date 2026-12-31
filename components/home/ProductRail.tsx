@@ -8,6 +8,7 @@ import { useMediaQuery } from '@/hooks/use-media-query';
 import type { Product } from '@/types';
 
 import { ProductCard } from './ProductCard';
+import { railTitle } from './rail-title-font';
 import { SectionHeader } from './ui/SectionHeader';
 
 interface ProductRailProps {
@@ -37,10 +38,10 @@ export function ProductSkeletonCard() {
   );
 }
 
-/* Gap is 16px (gap-4). Mobile: 44% cards peek the next one. Tablet: 3 across. 1024px+: 4. 1600px+: 5.
- * Widths subtract the gaps: n columns have (n - 1) gaps of 16px. */
+/* Gap is 8px on phones, 12px from tablet up, where the first and last photo touch the screen edges. Mobile: 44% cards peek the next one. Tablet: 3 across. 1024px+: 4. 1600px+: 5.
+ * Widths subtract the gaps: n columns have (n - 1) gaps of 12px. */
 const ITEM =
-  'w-[46%] shrink-0 md:w-[calc((100%-32px)/3)] lg:w-[calc((100%-48px)/4)] min-[1600px]:w-[calc((100%-64px)/5)]';
+  'w-[46%] shrink-0 md:w-[calc((100%-24px)/3)] lg:w-[calc((100%-36px)/4)] min-[1600px]:w-[calc((100%-48px)/5)]';
 
 /** Full-width horizontal carousel: scroll-snap, swipe on touch, bare chevrons from tablet up, slides by itself one card at a time. */
 /**
@@ -121,7 +122,7 @@ export function ProductRail({ id, title, products, loading, error, onRetry, href
       const max = el.scrollWidth - el.clientWidth;
       if (max <= 4) return;
       const from = target.current ?? el.scrollLeft;
-      const perSlide = Math.max(1, Math.round((el.clientWidth + 16) / size));
+      const perSlide = Math.max(1, Math.round(el.clientWidth / size));
       const atEnd = from >= max - 4;
       const atStart = from <= 4;
       const current = Math.round(from / size);
@@ -172,7 +173,7 @@ export function ProductRail({ id, title, products, loading, error, onRetry, href
 
   return (
     <section aria-labelledby={id} className="mx-auto w-full bg-kv-bg py-8 md:py-12">
-      <SectionHeader id={id} title={title} href={href} align="left-mobile" className="kv-gutter" />
+      <SectionHeader id={id} title={title} href={href} align="left-mobile" className={`kv-gutter kv-na-head md:mb-5 ${railTitle.variable}`} />
 
       {error && !loading ? (
         <div role="status" className="flex flex-col items-center gap-4 py-12 text-center">
@@ -203,7 +204,7 @@ export function ProductRail({ id, title, products, loading, error, onRetry, href
             type="button"
             aria-label="Previous products"
             onClick={() => press(-1)}
-            className="kv-rail-chev left-3 top-[calc(50%-48px)]"
+            className="kv-rail-chev left-0 top-[calc(50%-48px)]"
           >
             <ChevronLeft className="h-9 w-9" strokeWidth={2.25} aria-hidden="true" />
           </button>
@@ -211,14 +212,14 @@ export function ProductRail({ id, title, products, loading, error, onRetry, href
             type="button"
             aria-label="Next products"
             onClick={() => press(1)}
-            className="kv-rail-chev right-3 top-[calc(50%-48px)]"
+            className="kv-rail-chev right-0 top-[calc(50%-48px)]"
           >
             <ChevronRight className="h-9 w-9" strokeWidth={2.25} aria-hidden="true" />
           </button>
 
           <ul
             ref={track}
-            className="kv-rail flex gap-2 overflow-x-auto px-2 pb-1 [scroll-padding-inline:8px] md:gap-4 md:px-0 md:[scroll-padding-inline:0px]"
+            className="kv-rail flex gap-2 overflow-x-auto px-2 pb-1 [scroll-padding-inline:8px] md:gap-3 md:px-0 md:pt-1 md:[scroll-padding-inline:0px]"
           >
             {loading
               ? Array.from({ length: 4 }).map((_, i) => (
@@ -228,7 +229,7 @@ export function ProductRail({ id, title, products, loading, error, onRetry, href
                 ))
               : (known ? products : products.slice(0, FIRST_PAINT + 2)).map((product) => (
                   <li key={product.id} className={ITEM}>
-                    <ProductCard product={product} variant="arrival" />
+                    <ProductCard product={product} variant="arrival" textClassName="md:px-3" />
                   </li>
                 ))}
           </ul>

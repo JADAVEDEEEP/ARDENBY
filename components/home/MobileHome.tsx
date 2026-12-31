@@ -15,7 +15,7 @@ import type { Product } from '@/types';
 
 import styles from './hero-banner.module.css';
 import { withHeroArt, type HeroBanner } from './hero-banner-assets';
-import { HeroArrows, HeroCopy, HeroIndicators, HeroPicture } from './HeroBannerParts';
+import { HeroCopy, HeroIndicators, HeroPicture } from './HeroBannerParts';
 import { PRODUCT_FALLBACK_IMAGE } from './home-assets';
 import { jakarta } from '@/components/layout/jakarta-font';
 
@@ -71,7 +71,7 @@ function useFirstName() {
 }
 
 /** Same timing as the desktop hero carousel (HeroCarousel.tsx SLIDE_MS). */
-const HERO_SLIDE_MS = 3000;
+const HERO_SLIDE_MS = 2000;
 
 /** Shown until the banner API answers, or if it has no live banners. */
 const HERO_FALLBACK: HeroBanner = {
@@ -82,15 +82,13 @@ const HERO_FALLBACK: HeroBanner = {
 
 const SWIPE_PX = 40;
 
-/** Hero card: the live banners (same list, order and themes as the desktop carousel), cross-fading every 3 seconds. */
+/** Hero card: the live banners (same list, order and themes as the desktop carousel), cross-fading every 2 seconds. */
 function HeroCard({ initialBanners }: { initialBanners: PublicBanner[] | null }) {
   const { banners } = useBanners(initialBanners);
   const slides = useMemo<HeroBanner[]>(() => (banners.length ? banners.map(withHeroArt) : [HERO_FALLBACK]), [banners]);
 
   const [{ index, previous }, setPosition] = useState<{ index: number; previous: number | null }>({ index: 0, previous: null });
   const [focused, setFocused] = useState(false);
-  const [hovered, setHovered] = useState(false);
-  const paused = focused || hovered;
   const touchX = useRef<number | null>(null);
   const count = slides.length;
   const active = index % count;
@@ -105,11 +103,11 @@ function HeroCard({ initialBanners }: { initialBanners: PublicBanner[] | null })
   }, []);
 
   useEffect(() => {
-    if (count < 2 || paused) return;
+    if (count < 2 || focused) return;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const timer = window.setTimeout(() => goTo((active + 1) % count), HERO_SLIDE_MS);
     return () => window.clearTimeout(timer);
-  }, [count, active, paused, goTo]);
+  }, [count, active, focused, goTo]);
 
   return (
     <div
@@ -119,9 +117,6 @@ function HeroCard({ initialBanners }: { initialBanners: PublicBanner[] | null })
       // Keyboard focus holds the banner; a tap on an indicator does not.
       onFocus={(e) => setFocused(e.target.matches(':focus-visible'))}
       onBlur={() => setFocused(false)}
-      // Mouse only: a touch must not leave the carousel stuck on pause.
-      onPointerEnter={(e) => e.pointerType === 'mouse' && setHovered(true)}
-      onPointerLeave={() => setHovered(false)}
       onTouchStart={(e) => (touchX.current = e.touches[0].clientX)}
       onTouchEnd={(e) => {
         const dx = touchX.current === null ? 0 : e.changedTouches[0].clientX - touchX.current;
@@ -155,9 +150,6 @@ function HeroCard({ initialBanners }: { initialBanners: PublicBanner[] | null })
             </HeroCopy>
           </div>
         ))}
-        {count > 1 && (
-          <HeroArrows onPrev={() => goTo((active + count - 1) % count)} onNext={() => goTo((active + 1) % count)} />
-        )}
         {count > 1 && <HeroIndicators banners={slides} current={active} onSelect={goTo} />}
       </div>
     </div>

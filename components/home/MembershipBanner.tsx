@@ -5,6 +5,7 @@ import { ArrowRight, Gift, Layers, Tag, Truck } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { useEffect, useState } from 'react';
 
+import { membershipTitle } from '@/components/home/membership-title-font';
 import { formatINR } from '@/lib/format';
 import { fetchMembershipPlans, type MembershipPlan } from '@/lib/membership-api';
 
@@ -64,7 +65,7 @@ export function MembershipBanner() {
       <div className="grid w-full gap-8 px-5 py-10 sm:px-8 md:grid-cols-2 md:items-stretch md:gap-[clamp(32px,5vw,88px)] md:px-[clamp(32px,5vw,96px)] md:py-[clamp(28px,5vh,56px)]">
         {/* Left: pitch, price, CTA. */}
         <div className="flex min-w-0 flex-col justify-center">
-          <p className="flex items-center gap-3 text-[12px] font-bold uppercase tracking-[0.22em] text-[#0A0A0A] md:text-[clamp(12px,1vw,15px)]">
+          <p className="flex items-center gap-3 text-[14px] font-medium text-[#0A0A0A] md:text-[clamp(14px,1.2vw,17px)]">
             <span aria-hidden="true" className="h-[3px] w-10 bg-[#D5001C] md:w-14" />
             KOVENIK Membership
           </p>
@@ -73,7 +74,7 @@ export function MembershipBanner() {
             role="heading"
             aria-level={2}
             id="home-join"
-            className="kv-condensed mt-4 text-[clamp(48px,13vw,72px)] uppercase italic leading-[0.9] tracking-[0.005em] md:mt-[clamp(12px,2vh,22px)] md:text-[clamp(58px,min(7vw,12vh),128px)]"
+            className={`${membershipTitle.className} mt-4 text-[clamp(44px,12vw,64px)] leading-[1.02] md:mt-[clamp(12px,2vh,22px)] md:text-[clamp(54px,min(6vw,11vh),112px)]`}
           >
             Join the
             <br />
@@ -91,7 +92,7 @@ export function MembershipBanner() {
                 <span className="text-[52px] font-extrabold leading-none tracking-[-0.02em] tabular-nums md:text-[clamp(52px,min(5.6vw,9vh),96px)]">
                   {formatINR(plan.price)}
                 </span>
-                <span className="text-[16px] pb-1 font-bold uppercase tracking-[0.08em] text-[#4A4A4A] md:text-[clamp(16px,1.5vw,22px)]">
+                <span className="text-[16px] pb-1 text-[#4A4A4A] md:text-[clamp(16px,1.5vw,22px)]">
                   / year
                 </span>
               </>
@@ -100,7 +101,7 @@ export function MembershipBanner() {
 
           <Link
             href="/membership"
-            className="group mt-6 inline-flex h-14 w-full items-center justify-center gap-3 self-start !rounded-[8px] bg-[#D5001C] px-10 text-[15px] font-bold uppercase tracking-[0.08em] text-white transition-colors duration-200 hover:bg-[#0A0A0A] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A0A0A] max-sm:self-stretch sm:w-auto sm:min-w-[240px] md:mt-[clamp(16px,2.8vh,28px)] md:h-[clamp(56px,7.5vh,68px)] md:text-[clamp(15px,1.3vw,19px)]"
+            className="group mt-6 inline-flex h-14 w-full items-center justify-center gap-3 self-start !rounded-[8px] bg-[#D5001C] px-10 text-[16px] font-medium text-white transition-colors duration-200 hover:bg-[#0A0A0A] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A0A0A] max-sm:self-stretch sm:w-auto sm:min-w-[240px] md:mt-[clamp(16px,2.8vh,28px)] md:h-[clamp(56px,7.5vh,68px)] md:text-[clamp(16px,1.3vw,19px)]"
           >
             Join now
             <ArrowRight className="h-5 w-5 transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true" />
@@ -122,11 +123,11 @@ export function MembershipBanner() {
               </span>
               <span className="flex min-w-0 flex-col justify-center">
                 <span className="flex flex-wrap items-center gap-2">
-                  <span className="text-[18px] font-extrabold leading-[1.15] tracking-[-0.01em] md:text-[clamp(18px,1.7vw,26px)]">
+                  <span className={`${membershipTitle.className} text-[18px] leading-[1.15] md:text-[clamp(18px,1.7vw,26px)]`}>
                     {b.title}
                   </span>
                   {b.badge && (
-                    <span className="!rounded-[4px] bg-[#D5001C] px-1.5 py-0.5 text-[10px] font-extrabold uppercase leading-none tracking-[0.08em] text-white md:text-[11px]">
+                    <span className="!rounded-[4px] bg-[#D5001C] px-1.5 py-0.5 text-[11px] font-medium leading-none text-white md:text-[11px]">
                       {b.badge}
                     </span>
                   )}

@@ -14,7 +14,7 @@ import { isSafeBannerLink, type PublicBanner } from '@/lib/banner-api';
 import { cn } from '@/lib/utils';
 
 import { withHeroArt } from './hero-banner-assets';
-import { HeroArrows, HeroCopy, HeroIndicators, HeroPicture } from './HeroBannerParts';
+import { HeroCopy, HeroIndicators, HeroPicture } from './HeroBannerParts';
 import styles from './hero-banner.module.css';
 
 /**
@@ -23,8 +23,8 @@ import styles from './hero-banner.module.css';
  * Banners, their order and their links come from the public banner API (useBanners); withHeroArt adds photo, words, theme.
  */
 
-/** A new banner every 3 seconds (requested 2026-12-14). */
-const SLIDE_MS = 3000;
+/** A new banner every 2 seconds (requested 2026-12-31). */
+const SLIDE_MS = 2000;
 const SWIPE_PX = 50;
 
 /** Shown while there is nothing to rotate (no live banners, or the API is down). */
@@ -83,8 +83,8 @@ export function HeroCarousel({ initialBanners = null }: { initialBanners?: Publi
   const { banners, loading, error, retry } = useBanners(initialBanners);
   const [{ index, previous }, setPosition] = useState<{ index: number; previous: number | null }>({ index: 0, previous: null });
   const [tabHidden, setTabHidden] = useState(false);
-  const [hovered, setHovered] = useState(false);
-  const paused = tabHidden || hovered;
+  const [focused, setFocused] = useState(false);
+  const paused = tabHidden || focused;
   // Bumped when the visitor picks a banner, so the chosen one gets its full time.
   const [restart, setRestart] = useState(0);
   // The other photos are fetched once the first one is on screen.
@@ -172,9 +172,9 @@ export function HeroCarousel({ initialBanners = null }: { initialBanners?: Publi
       aria-label="Featured collection"
       aria-roledescription="carousel"
       className={cn(jakarta.variable, styles.hero, 'touch-pan-y select-none bg-white')}
-      // Mouse only: a touch must not leave the carousel stuck on pause.
-      onPointerEnter={(event) => event.pointerType === 'mouse' && setHovered(true)}
-      onPointerLeave={() => setHovered(false)}
+      // Keyboard focus holds the banner. The mouse does not: the hero fills the screen, so it would nearly always be paused.
+      onFocus={(event) => setFocused(event.target.matches(':focus-visible'))}
+      onBlur={() => setFocused(false)}
       onPointerDown={onPointerDown}
       onPointerUp={onPointerUp}
       onPointerCancel={() => (swipe.current = null)}
@@ -232,10 +232,7 @@ export function HeroCarousel({ initialBanners = null }: { initialBanners?: Publi
       })}
 
       {count > 1 && (
-        <>
-        <HeroArrows onPrev={() => choose((current + count - 1) % count)} onNext={() => choose((current + 1) % count)} />
         <HeroIndicators banners={slides} current={current} onSelect={choose} />
-        </>
       )}
     </section>
   );

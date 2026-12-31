@@ -1,7 +1,5 @@
 import type { ReactNode } from 'react';
 
-import { ChevronLeft, ChevronRight } from 'lucide-react';
-
 import imageLoader from '@/lib/image-loader';
 
 import type { HeroBanner } from './hero-banner-assets';
@@ -39,7 +37,7 @@ export function HeroPicture({ banner, layout, alt, priority = false, onLoad, onE
       <img
         src={layout === 'desktop' ? wide : phone}
         alt={alt}
-        decoding={priority ? 'sync' : 'async'}
+        decoding="sync"
         {...(priority ? { fetchpriority: 'high' } : {})}
         draggable={false}
         onLoad={onLoad}
@@ -64,20 +62,6 @@ export function HeroCopy({ banner, children }: { banner: HeroBanner; children: R
       {banner.subtitle && <p className={styles.subtitle}>{banner.subtitle}</p>}
       {children}
     </div>
-  );
-}
-
-/** Bare white chevrons. */
-export function HeroArrows({ onPrev, onNext }: { onPrev: () => void; onNext: () => void }) {
-  return (
-    <>
-      <button type="button" onClick={onPrev} aria-label="Previous banner" className={`${styles.arrow} ${styles.prev}`}>
-        <ChevronLeft aria-hidden="true" className="h-9 w-9" strokeWidth={2.25} />
-      </button>
-      <button type="button" onClick={onNext} aria-label="Next banner" className={`${styles.arrow} ${styles.next}`}>
-        <ChevronRight aria-hidden="true" className="h-9 w-9" strokeWidth={2.25} />
-      </button>
-    </>
   );
 }
 

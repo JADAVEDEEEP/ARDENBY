@@ -6,6 +6,7 @@ import type { Product } from '@/types';
 import { hasPlainBackground } from '@/lib/new-collection';
 
 
+import { railTitle } from './rail-title-font';
 import { SectionHeader } from './ui/SectionHeader';
 
 /** Collection list used to size the cover pick (the phone cards were replaced by the strip under the hero, 2026-12-22). */
@@ -74,7 +75,7 @@ export function CollectionGrid({ products }: { products: Product[] }) {
     <>
       <section aria-labelledby="home-collections-d" className="hidden bg-kv-bg py-12 md:block">
         <div className="mx-auto w-full max-w-[1100px] px-6">
-          <SectionHeader id="home-collections-d" title="Collections" />
+          <SectionHeader id="home-collections-d" title="Collections" className={`kv-na-head md:mb-5 ${railTitle.variable}`} />
           <ul className="grid grid-cols-3 gap-x-6 gap-y-10">
             {DESKTOP_COLLECTIONS.map((c, i) => {
               const photo = covers[i] ?? ownPhoto(c.slug) ?? pickSpare();

@@ -52,9 +52,9 @@ export function HomeClient({ initialBanners = null, initialProducts = null }: Ho
           onRetry={retry}
           mobileMarquee
         />
+        <CollectionGrid products={products} />
         {/* Shop the Look with the live Featured Drops, for everyone. */}
         <Spotlight />
-        <CollectionGrid products={products} />
         <ExploreCategory products={products} loading={loading} error={error} onRetry={retry} />
         <MembershipBanner />
       </div>

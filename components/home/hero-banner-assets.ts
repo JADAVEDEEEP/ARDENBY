@@ -4,7 +4,7 @@ import type { PublicBanner } from '@/lib/banner-api';
  * Hero campaign photos (public/images/hero-campaign), matched to the live banners by banner name.
  * The API still decides which banners are live, their order and their links; these only replace the picture and
  * supply the overlay words and the look.
- *   <slug>-wide.webp    laptop, desktop, tablet: the photo with its empty wall extended, models untouched.
+ *   <slug>-wide.webp    laptop, desktop, tablet: the photo with its empty wall extended on both sides, models untouched (?v= beats old browser caches).
  *   <slug>-square.webp  phones: a square cut around the model(s).
  * `side` is the empty side of the wide photo, where the text goes. `theme` picks the colours and type in
  * hero-banner.module.css, taken from that photo's clothes and backdrop.
@@ -31,7 +31,7 @@ export function withHeroArt(banner: PublicBanner): HeroBanner {
   if (!entry) return banner;
   return {
     ...banner,
-    imageUrl: `/images/hero-campaign/${slug}-wide.webp`,
+    imageUrl: `/images/hero-campaign/${slug}-wide.webp?v=3`,
     mobileImageUrl: `/images/hero-campaign/${slug}-square.webp`,
     title: banner.title ?? entry.title,
     subtitle: banner.subtitle ?? entry.subtitle,

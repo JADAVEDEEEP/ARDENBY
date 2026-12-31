@@ -1,12 +1,12 @@
 'use client';
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import type { FormEvent, KeyboardEvent as ReactKeyboardEvent, ReactNode } from 'react';
+import type { KeyboardEvent as ReactKeyboardEvent, ReactNode } from 'react';
 
 import Link from 'next/link';
 
 import { AnimatePresence, motion } from 'framer-motion';
-import { ChevronDown, Search, User, X } from 'lucide-react';
+import { ChevronDown, User, X } from 'lucide-react';
 
 import { SafeImage } from '@/components/home/ui/SafeImage';
 import { categoryImage, PRODUCT_FALLBACK_IMAGE } from '@/components/home/home-assets';
@@ -24,9 +24,6 @@ import { HAS_SOCIAL_LINKS, SocialLinks } from './social-links';
 type NavbarMobileDrawerProps = {
   mobileOpen: boolean;
   setMobileOpen: (open: boolean) => void;
-  handleSearchSubmit: (e: FormEvent) => void;
-  searchQuery: string;
-  setSearchQuery: (query: string) => void;
   wishlistCount: number;
   handleOpenProfile: () => void;
   user: UserProfile | null;
@@ -120,9 +117,6 @@ export function NavbarMobileDrawer({
   wishlistCount,
   handleOpenProfile,
   user,
-  handleSearchSubmit,
-  searchQuery,
-  setSearchQuery,
 }: NavbarMobileDrawerProps) {
   const [tab, setTab] = useState<TabKey>('top');
   const [categoriesOpen, setCategoriesOpen] = useState(true);
@@ -291,28 +285,6 @@ export function NavbarMobileDrawer({
                 <X className="h-7 w-7" strokeWidth={1.8} />
               </button>
             </div>
-
-            {/* Search (phones: moved here from the header) */}
-            <form
-              role="search"
-              onSubmit={(e) => {
-                handleSearchSubmit(e);
-                close();
-              }}
-              className="mx-4 mb-4 flex h-11 items-center gap-2 border-[1.5px] border-[#0A0A0A] pl-3 pr-1 lg:hidden"
-            >
-              <input
-                type="search"
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Search products…"
-                aria-label="Search KOVENIK"
-                className="min-w-0 flex-1 bg-transparent text-[15px] text-[#0A0A0A] outline-none placeholder:text-[#6B6B6B]"
-              />
-              <button type="submit" aria-label="Search" className="flex h-9 w-9 shrink-0 items-center justify-center text-[#0A0A0A] hover:text-ds-signal">
-                <Search className="h-[18px] w-[18px]" strokeWidth={1.6} />
-              </button>
-            </form>
 
             {/* b) offer strip */}
             <p className="kv-condensed bg-kv-gold px-4 py-3 text-center text-[17px] leading-5 tracking-[0.04em] text-white">
