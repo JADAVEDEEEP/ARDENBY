@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from 'react';
 import { ArrowRight, Check, ChevronRight, Copy, Heart, MapPin, Package, ShoppingBag, Ticket } from 'lucide-react';
+import { cdnImage } from '@/lib/cdn-image';
 import { productPath } from '@/lib/product-path';
 import type { useProfile } from '../../hooks/use-profile';
 import { IconDisc } from './metal';
@@ -223,7 +224,7 @@ export function OverviewSection({ profile }: { profile: ProfileState }) {
                       <span className="flex aspect-[4/5] items-center justify-center overflow-hidden rounded-md border border-[#E6DED2] bg-white">
                         {image ? (
                           // eslint-disable-next-line @next/next/no-img-element
-                          <img src={image} alt={name} referrerPolicy="no-referrer" className="h-full w-full object-cover" />
+                          <img src={cdnImage(image, 480)} alt={name} referrerPolicy="no-referrer" className="h-full w-full object-cover object-top" />
                         ) : (
                           <ShoppingBag className="h-6 w-6 text-[#6B6B6B]" strokeWidth={1.5} />
                         )}

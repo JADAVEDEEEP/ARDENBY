@@ -243,7 +243,7 @@ export function ProductCard({
               priority={priority}
               sizes="(min-width: 1536px) 18vw, (min-width: 1024px) 24vw, (min-width: 768px) 33vw, 50vw"
               className={cn(
-                'object-cover transition duration-500',
+                'origin-top object-cover object-top transition duration-500',
                 !hasSecond && 'lg:group-hover:scale-[1.05]',
                 hasSecond && 'lg:group-hover:opacity-0',
                 unavailable && 'opacity-50 grayscale'
@@ -257,7 +257,7 @@ export function ProductCard({
               fill
               sizes="(min-width: 1280px) 22vw, (min-width: 1024px) 24vw, 0px"
               className={cn(
-                'hidden object-cover opacity-0 transition duration-500 lg:block lg:group-hover:opacity-100',
+                'hidden object-cover object-top opacity-0 transition duration-500 lg:block lg:group-hover:opacity-100',
                 unavailable && 'grayscale'
               )}
             />

@@ -253,7 +253,7 @@ export function ProductReviews({
             <img
               src={cdnImage(productImage, 160)}
               alt={productName}
-              className="h-16 w-14 shrink-0 bg-[#E5E5E5] object-cover object-center sm:h-20 sm:w-16"
+              className="h-16 w-14 shrink-0 bg-[#E5E5E5] object-cover object-top sm:h-20 sm:w-16"
             />
           )}
           <div className="min-w-0">
@@ -632,7 +632,7 @@ function ReviewForm({
           <div className="flex min-w-0 items-center gap-4">
             {productImage && (
               // eslint-disable-next-line @next/next/no-img-element
-              <img src={cdnImage(productImage, 160)} alt={productName} className="h-16 w-12 shrink-0 bg-[#E5E5E5] object-cover" />
+              <img src={cdnImage(productImage, 160)} alt={productName} className="h-16 w-12 shrink-0 bg-[#E5E5E5] object-cover object-top" />
             )}
             <div className="min-w-0">
               <h3 id="review-form-title" className="text-[20px] font-semibold uppercase tracking-[0.04em] text-[#0A0A0A]">

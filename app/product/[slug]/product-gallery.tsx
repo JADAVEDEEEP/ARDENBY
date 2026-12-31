@@ -3,6 +3,7 @@
 import { useRef, useState } from 'react';
 import { ChevronLeft, ChevronRight, Maximize2 } from 'lucide-react';
 import { cdnImage } from '@/lib/cdn-image';
+import { hasHeadroom } from '@/lib/photo-headroom';
 
 type ProductGalleryProps = {
   images: string[];
@@ -72,7 +73,7 @@ export function ProductGallery({ images, name, labels = [], onOpenFullscreen }: 
                 loading={index < 2 ? 'eager' : 'lazy'}
                 decoding="async"
                 draggable={false}
-                className="h-full w-full select-none object-cover transition-transform duration-300 group-hover:scale-[1.02] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+                className="h-full w-full select-none origin-top object-cover object-top transition-transform duration-300 group-hover:scale-[1.02] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
               />
               {labels[index] && <span className={`${PILL} bottom-4 left-4`}>{labels[index]}</span>}
             </button>
@@ -107,7 +108,8 @@ export function ProductGallery({ images, name, labels = [], onOpenFullscreen }: 
                   draggable={false}
                   loading={index === 0 ? 'eager' : 'lazy'}
                   decoding="async"
-                  className="block h-full w-full select-none object-cover"
+                  // The slide takes its height from the photo: keep the original 2:3 height for photos with added headroom.
+                  className={`block h-full w-full select-none object-cover object-top ${hasHeadroom(image) ? 'aspect-[2/3]' : ''}`}
                 />
                 {labels[index] && <span className={`${PILL} bottom-4 left-4`}>{labels[index]}</span>}
               </button>

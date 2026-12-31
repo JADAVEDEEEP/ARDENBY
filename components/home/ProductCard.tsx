@@ -74,7 +74,7 @@ export const ProductCard = memo(function ProductCard({ product, variant = 'grid'
               draggable={false}
               data-zoom={hoverImage ? undefined : ''}
               className={cn(
-                arrival ? 'object-cover object-[50%_12%]' : 'object-cover object-top',
+                'object-cover object-top',
                 'transition duration-500 ease-out motion-reduce:transition-none',
                 hoverImage && 'md:group-hover:opacity-0'
               )}
@@ -88,8 +88,7 @@ export const ProductCard = memo(function ProductCard({ product, variant = 'grid'
                 sizes="(min-width: 1600px) 20vw, 25vw"
                 draggable={false}
                 className={cn(
-                  'hidden object-cover opacity-0 transition duration-500 ease-out motion-reduce:transition-none md:block md:group-hover:opacity-100',
-                  arrival ? 'object-[50%_12%]' : 'object-top'
+                  'hidden object-cover object-top opacity-0 transition duration-500 ease-out motion-reduce:transition-none md:block md:group-hover:opacity-100'
                 )}
               />
             )}

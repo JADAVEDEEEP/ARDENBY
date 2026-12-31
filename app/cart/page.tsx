@@ -219,7 +219,7 @@ function CartLine({ item, busy, maxQuantity, onQuantity, onRemove, index = 0 }: 
         <img loading="lazy" decoding="async"
           src={cdnImage(item.image, 320)}
           alt={item.name}
-          className={`h-full w-full object-cover object-center ${outOfStock ? 'opacity-50' : ''}`}
+          className={`h-full w-full object-cover object-top ${outOfStock ? 'opacity-50' : ''}`}
         />
       ) : null}
     </div>
@@ -568,7 +568,7 @@ function Recommendations({ exclude }: { exclude: Set<string> }) {
                     src={cdnImage(p.images[0], 480)}
                     alt={p.name}
                     loading="lazy"
-                    className="h-full w-full object-cover transition-transform duration-200 group-hover:scale-[1.03] motion-reduce:transition-none"
+                    className="h-full w-full origin-top object-cover object-top transition-transform duration-200 group-hover:scale-[1.03] motion-reduce:transition-none"
                   />
                   {off > 0 && (
                     <span className="absolute left-2 top-2 bg-[#0A0A0A] px-2 py-1 text-xs font-semibold uppercase tracking-wider text-white">

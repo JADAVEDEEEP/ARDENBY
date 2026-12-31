@@ -259,7 +259,7 @@ select.ck-input { appearance: auto; }
 .ck-items { list-style: none; margin: 16px 0 0; padding: 0; display: flex; flex-direction: column; gap: 16px; }
 .ck-item { display: grid; grid-template-columns: 64px minmax(0, 1fr) auto; gap: 12px; align-items: start; }
 .ck-thumb { width: 64px; height: 80px; border-radius: var(--ck-r-ctl) !important; background: var(--ck-g50); border: 1px solid var(--ck-g200); overflow: hidden; display: flex; align-items: center; justify-content: center; }
-.ck-thumb img { width: 100%; height: 100%; object-fit: cover; }
+.ck-thumb img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
 .ck-item-name { margin: 0; font-size: 16px; font-weight: 600; line-height: 1.4; overflow-wrap: anywhere; }
 .ck-item-meta { margin: 2px 0 0; font-size: 15px; line-height: 1.4; color: var(--ck-g600); overflow-wrap: anywhere; }
 .ck-item-price { text-align: right; font-variant-numeric: tabular-nums; }

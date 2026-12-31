@@ -225,7 +225,7 @@ export function WishlistLoginModal({
           <div className="mt-5 flex items-center gap-3 border-y border-[#E5E5E5] py-3">
             <span className="relative h-[56px] w-[44px] shrink-0 overflow-hidden bg-[#F3F1EC]">
               {product.image && (
-                <Image src={product.image} alt="" fill sizes="48px" className="object-cover object-[50%_12%]" />
+                <Image src={product.image} alt="" fill sizes="48px" className="object-cover object-top" />
               )}
             </span>
             <span className="line-clamp-2 min-w-0 text-[15px] font-medium leading-snug text-[#0A0A0A]">{product.name}</span>
@@ -521,7 +521,7 @@ export function ProductCard({
                   src={cdnImage(imageSrc, 640)}
                   alt={product.name}
                   className={cn(
-                    'h-full w-full object-cover object-center transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.03]',
+                    'h-full w-full origin-top object-cover object-top transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.03]',
                     stockState === 'out' && 'opacity-60 grayscale-[30%]'
                   )}
                 />

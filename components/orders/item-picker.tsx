@@ -97,7 +97,7 @@ export function ItemPicker({
                 <label htmlFor={id} className="flex min-w-0 flex-1 cursor-pointer items-start gap-4">
                   {item.image ? (
                     // eslint-disable-next-line @next/next/no-img-element
-                    <img src={cdnImage(item.image, 160)} alt="" className="h-14 w-14 shrink-0 rounded-lg object-cover" />
+                    <img src={cdnImage(item.image, 160)} alt="" className="h-14 w-14 shrink-0 rounded-lg object-cover object-top" />
                   ) : (
                     <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-lg bg-[#0A0A0A]/5">
                       <PackageX className="h-5 w-5 text-[#0A0A0A]/35" aria-hidden />

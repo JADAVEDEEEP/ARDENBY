@@ -89,7 +89,7 @@ export function CollectionGrid({ products }: { products: Product[] }) {
                           fill
                           loading="lazy"
                           sizes="340px"
-                          className="object-cover object-[50%_12%] transition duration-500 ease-out motion-reduce:transition-none [@media(hover:hover)]:group-hover:scale-[1.04]"
+                          className="origin-top object-cover object-top transition duration-500 ease-out motion-reduce:transition-none [@media(hover:hover)]:group-hover:scale-[1.04]"
                         />
                       ) : (
                         <div className="flex h-full w-full items-center justify-center p-4 text-center">

@@ -1474,7 +1474,7 @@ export function ProductView({ drop = false }: { drop?: boolean }) {
                           alt={item.name}
                           fill
                           sizes="(min-width: 1024px) 25vw, 50vw"
-                          className="object-cover object-center"
+                          className="object-cover object-top"
                           loading={index > 1 ? 'lazy' : 'eager'}
                         />
                       ) : (

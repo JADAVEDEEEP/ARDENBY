@@ -143,7 +143,7 @@ function ProductCard({ product, tag, onNavigate }: { product: Product; tag: stri
             alt={product.name}
             fill
             sizes="170px"
-            className="object-cover object-top transition duration-500 group-hover:scale-[1.06]"
+            className="origin-top object-cover object-top transition duration-500 group-hover:scale-[1.06]"
           />
           <span className="absolute left-0 top-0 bg-kv-ink px-2 py-[5px] text-[10px] font-bold uppercase leading-none tracking-[0.14em] text-white">
             {tag}
@@ -184,7 +184,7 @@ function CollectionTile({ tile, onNavigate }: { tile: Tile; onNavigate: () => vo
             alt=""
             fill
             sizes="196px"
-            className="object-cover object-top transition duration-500 group-hover:scale-[1.04]"
+            className="origin-top object-cover object-top transition duration-500 group-hover:scale-[1.04]"
           />
         </span>
         {/* Minimal: clean photo, caption underneath, no overlay. */}

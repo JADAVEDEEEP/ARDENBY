@@ -178,7 +178,7 @@ export function Thumb({ src, alt, size = 56 }: { src?: string | null; alt?: stri
     >
       {src ? (
         // eslint-disable-next-line @next/next/no-img-element
-        <img src={cdnImage(src, 160)} alt={alt || 'Order item'} className="h-full w-full object-cover" referrerPolicy="no-referrer" />
+        <img src={cdnImage(src, 160)} alt={alt || 'Order item'} className="h-full w-full object-cover object-top" referrerPolicy="no-referrer" />
       ) : (
         <ShoppingBag className="h-4 w-4 text-[#6B6B6B]" strokeWidth={1.7} />
       )}

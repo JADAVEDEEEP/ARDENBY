@@ -157,7 +157,7 @@ export function WishlistCard({
           <div className="relative aspect-[4/5] overflow-hidden rounded-md bg-[#E5E5E5]">
             {item.image ? (
               // eslint-disable-next-line @next/next/no-img-element
-              <img loading="lazy" decoding="async" src={cdnImage(item.image, 600)} alt={item.name} className="h-full w-full object-cover object-center" />
+              <img loading="lazy" decoding="async" src={cdnImage(item.image, 600)} alt={item.name} className="h-full w-full object-cover object-top" />
             ) : null}
             {off > 0 && (
               <span className="absolute left-0 top-3 bg-ds-signal px-2 py-2 text-[14px] font-bold leading-none text-white">

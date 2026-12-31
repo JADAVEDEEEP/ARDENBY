@@ -107,7 +107,7 @@ function ToastItem({ toast, onDismiss }: { toast: KvToast; onDismiss: (id: numbe
           <img loading="lazy" decoding="async"
             src={cdnImage(toast.thumb, 120)}
             alt=""
-            className="h-11 w-11 shrink-0 rounded-md border border-[#0A0A0A]/20 object-cover"
+            className="h-11 w-11 shrink-0 rounded-md border border-[#0A0A0A]/20 object-cover object-top"
           />
         ) : (
           <span
