@@ -596,8 +596,8 @@
   --c-mist: var(--grey-200);
 }
 
-:root { --kv-top: 105px; --kv-radius: 8px; }
-html[data-bar='off'] { --kv-top: 69px; }
+:root { --kv-top: 93px; --kv-radius: 8px; }
+html[data-bar='off'] { --kv-top: 57px; }
 
 /* ---- Homepage hero --------------------------------------------------------------------------------------------
    --kv-top is the announcement bar + header height (HeroCarousel re-measures it live; these values are the fallback).

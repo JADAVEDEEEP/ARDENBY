@@ -8,7 +8,7 @@ import { dropImage, type Drop } from '@/lib/drops-api';
 import type { Product } from '@/types';
 
 /**
- * Spotlight (homepage): the pinned Shop the Look scene with every live Featured Drop.
+ * Spotlight (homepage): the Featured Drop showroom (shutter + 3D ring) with every live drop.
  * Shown to everyone (guests, customers, members). Hidden when no drop is live.
  */
 const ShopTheLook = dynamic(() => import('./ShopTheLook'), { ssr: false });
@@ -32,7 +32,7 @@ export function Spotlight({ initialDrops = null }: { initialDrops?: Drop[] | nul
   const { state } = useDrops(true, initialDrops);
   const drops = state.status === 'ready' ? state.drops : undefined;
   const items = useMemo(
-    () => (drops ?? []).filter((d) => dropImage(d)).map((d) => ({ product: asProduct(d), href: `/drops/${d.slug}` })),
+    () => (drops ?? []).filter((d) => dropImage(d)).map((d) => ({ product: asProduct(d), href: `/drops/${d.slug}`, drop: d })),
     [drops],
   );
   const spot = useRef<HTMLDivElement>(null);

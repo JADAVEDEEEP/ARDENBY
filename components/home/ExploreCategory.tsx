@@ -1,7 +1,7 @@
 'use client';
 
+import Link from 'next/link';
 import { useMemo, useState } from 'react';
-
 
 import type { Product } from '@/types';
 
@@ -23,8 +23,14 @@ interface ExploreCategoryProps {
   onRetry: () => void;
 }
 
-// The home grid shows a first taste (these products are already in New Arrivals above); "View all" opens the full list.
-const GRID_LIMIT = 8;
+// The home grid shows a first taste in full rows: 12 products, 8 on phones and 10 on very wide screens (hidden in CSS).
+// "View all products" opens the full list for the chosen tab.
+const GRID_LIMIT = 12;
+
+function listHref(filter: string): string {
+  if (filter === 'all') return '/shop';
+  return filter === 'best-seller' ? '/shop?collection=bestSeller' : `/shop?category=${filter}`;
+}
 
 const CHIPS: readonly ChipOption[] = [
   { id: 'all', label: 'All' },
@@ -58,23 +64,22 @@ export function ExploreCategory({ products, loading, error, onRetry }: ExploreCa
   const chips = useMemo(() => CHIPS.filter((c) => c.id !== 'plus-size' || plusSize), [plusSize]);
 
   const visible = useMemo(() => {
-    // Every tab lists ALL of its products, the imported catalogue products first, then the older ones.
+    // The imported catalogue products first, then the older ones.
     return prioritizeNewCollection(products.filter((p) => matches(p, active)));
   }, [products, active]);
 
-  const shown = visible;
-  
+  const shown = visible.slice(0, GRID_LIMIT);
 
   return (
-    <section aria-labelledby="home-explore" className="w-full bg-kv-bg py-8 md:py-8">
+    <section aria-labelledby="home-explore" className="w-full bg-kv-bg py-8 md:py-10">
       <div className="mx-auto w-full">
-        <SectionHeader id="home-explore" title="Shop by category" href="/shop" align="left" className={`kv-gutter kv-na-head md:mb-5`} />
+        <SectionHeader id="home-explore" title="Shop by category" href="/shop" align="left" className={`kv-gutter kv-na-head kv-na-head-grid md:mb-5`} />
         {/* Chip bar stays right under the header while the grid scrolls (desktop). Its offset is the header's
             measured height (--header-h), so it never tucks underneath when the header grows. */}
         <div className="z-30 border-b border-kv-line bg-kv-bg lg:sticky lg:top-[var(--header-h,80px)]">
-          <FilterChips options={chips}active={active} onChange={setActive} label="Filter products" />
+          <FilterChips options={chips} active={active} onChange={setActive} label="Filter products" />
         </div>
-        <div className="px-2 pt-4 md:px-0 md:pt-6">
+        <div className="px-3 pt-4 md:px-0 md:pt-6">
 
         {error && !loading ? (
           <div role="status" className="flex flex-col items-center gap-4 py-8 text-center">
@@ -88,16 +93,23 @@ export function ExploreCategory({ products, loading, error, onRetry }: ExploreCa
             </button>
           </div>
         ) : loading ? (
-          <div className="grid grid-cols-2 gap-x-2 gap-y-6 md:grid-cols-3 md:gap-x-4 md:gap-y-8 lg:grid-cols-4 min-[1600px]:grid-cols-5">
+          <div className="grid grid-cols-2 gap-x-2 gap-y-6 md:grid-cols-3 md:gap-x-3 md:gap-y-8 lg:grid-cols-4 min-[1600px]:grid-cols-5 max-md:[&>*:nth-child(n+9)]:hidden min-[1600px]:[&>*:nth-child(n+11)]:hidden">
             {Array.from({ length: GRID_LIMIT }).map((_, i) => (
               <ProductSkeletonCard key={i} />
             ))}
           </div>
         ) : visible.length > 0 ? (
-          <div className="grid grid-cols-2 gap-x-2 gap-y-6 md:grid-cols-3 md:gap-x-4 md:gap-y-8 lg:grid-cols-4 min-[1600px]:grid-cols-5">
+          <div className="grid grid-cols-2 gap-x-2 gap-y-6 md:grid-cols-3 md:gap-x-3 md:gap-y-8 lg:grid-cols-4 min-[1600px]:grid-cols-5 max-md:[&>*:nth-child(n+9)]:hidden min-[1600px]:[&>*:nth-child(n+11)]:hidden">
             {shown.map((product) => (
-              <ProductCard key={product.id} product={product} variant="catalog" />
+              <ProductCard key={product.id} product={product} variant="catalog" textClassName="md:px-3" />
             ))}
+          </div>
+        ) : null}
+        {!error && !loading && visible.length > 0 ? (
+          <div className="mt-8 flex justify-center md:mt-10">
+            <Link href={listHref(active)} className="kv-btn-ghost max-md:w-full">
+              View all products
+            </Link>
           </div>
         ) : null}
         {!error && !loading && visible.length === 0 ? (

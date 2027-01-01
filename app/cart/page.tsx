@@ -877,8 +877,8 @@ export default function CartPage() {
 
             <aside
               aria-label="Order summary"
-              // 68px sticky header + 24px breathing room; scrolls inside itself on short screens.
-              className={`${CARD} transition-opacity duration-200 lg:sticky lg:top-[92px] ${
+              // 56px sticky header + 24px breathing room; scrolls inside itself on short screens.
+              className={`${CARD} transition-opacity duration-200 lg:sticky lg:top-[80px] ${
                 busyLines.size > 0 ? 'opacity-70' : ''
               }`}
             >

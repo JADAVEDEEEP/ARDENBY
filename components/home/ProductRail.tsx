@@ -138,7 +138,7 @@ export function ProductRail({ id, title, products, loading, error, onRetry, href
   if (!loading && !error && products.length === 0) return null;
 
   return (
-    <section aria-labelledby={id} className="mx-auto w-full bg-kv-bg py-8 md:py-12">
+    <section aria-labelledby={id} className="mx-auto w-full bg-kv-bg py-8 md:py-10">
       <div className="relative">
         <SectionHeader id={id} title={title} href={href} align="left-mobile" className={mobileGridHref ? 'kv-gutter kv-na-head kv-na-head-grid mb-4 md:mb-5' : 'kv-gutter kv-na-head md:mb-5'} />
         {mobileGridHref && (

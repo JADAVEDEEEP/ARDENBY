@@ -2,216 +2,304 @@
 
 import Link from 'next/link';
 import { gsap } from 'gsap';
-import { useEffect, useId, useRef, useState } from 'react';
+import { useCallback, useEffect, useId, useRef, useState } from 'react';
 
 import { useProductMemberPrice } from '@/components/membership/member-price-tag';
 import { cdnImage } from '@/lib/cdn-image';
-import { discountPercent, formatINR } from '@/lib/format';
-import type { SpotlightItem } from './SpotlightStage';
+import { formatINR } from '@/lib/format';
+import FalconShutter from './FalconShutter';
+import LookPanel, { type LookItem } from './LookPanel';
 
 import s from './shop-the-look.module.css';
 
 /**
- * Shop the Look (homepage): a pinned screen where every live drop stands on an elliptical 3D ring.
- * Scrolling in opens a shutter, then each further stretch of scroll turns the ring to the next model.
- * Only transform and opacity animate. Reduced motion: no pin, no shutter; tapping a side model brings it to the front.
+ * Featured Drop (homepage): behind the falcon shutter, every live drop stands on an endless 3D ring.
+ * Drag, swipe sideways or use the arrow keys to turn it; it glides on and stops with a model in the centre.
+ * Choosing a model clears the room, moves that model left and opens its details. Closing brings the ring back.
+ * Only transform and opacity animate. Reduced motion: no shutter, and every move is instant.
  */
 
-const SHUTTER_SVH = 40; // scroll spent opening the shutter
-const PER_MODEL_SVH = 55; // scroll spent per model change
+const PERSPECTIVE = 1600;
+const STEP = Math.PI / 6; // angle between two models
+const SIZES = [1, 0.8, 0.65, 0.54, 0.5]; // size on screen: centre, next, outer, then fading out at the back
 
-const clamp = (v: number) => Math.min(1, Math.max(0, v));
-/** Phones: each model holds the centre for a while, then the change happens in the middle of its scroll stretch. */
-const dwell = (pos: number) => {
-  const i = Math.floor(pos);
-  const t = clamp((pos - i - 0.25) / 0.5);
-  return i + t * t * (3 - 2 * t);
-};
+const clamp = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const wrap = (d: number, n: number) => ((((d + n / 2) % n) + n) % n) - n / 2;
+const sizeAt = (far: number) => {
+  const i = Math.min(Math.floor(far), SIZES.length - 2);
+  return SIZES[i] + (SIZES[i + 1] - SIZES[i]) * Math.min(far - i, 1);
+};
 
-export default function ShopTheLook({ items, eyebrow }: { items: SpotlightItem[]; eyebrow: string }) {
+export default function ShopTheLook({ items, eyebrow }: { items: LookItem[]; eyebrow: string }) {
   const n = items.length;
   const titleId = useId();
   const root = useRef<HTMLElement>(null);
   const view = useRef<HTMLDivElement>(null);
-  const top = useRef<HTMLDivElement>(null);
-  const bottom = useRef<HTMLDivElement>(null);
-  const orbit = useRef<SVGSVGElement>(null);
+  const panel = useRef<HTMLElement>(null);
+  const caption = useRef<HTMLDivElement>(null);
   const slots = useRef<(HTMLAnchorElement | null)[]>([]);
-  const info = useRef<HTMLDivElement>(null);
-  const bar = useRef<HTMLElement>(null);
-  const posRef = useRef(0);
-  const goRef = useRef<(i: number) => void>(() => {});
+  // pos: which model is in the centre (endless, so it can be any number). open: 0 = ring, 1 = one model chosen.
+  const st = useRef({ pos: 0, open: 0, chosen: -1, w: 0, h: 0, rx: 300, cover: 0, phone: false });
+  const moved = useRef(false); // the last press was a drag, not a click
   const [active, setActive] = useState(0);
+  const [chosen, setChosen] = useState<number | null>(null);
   const [calm, setCalm] = useState(false);
+  const [shutter, setShutter] = useState<'closed' | 'opening' | 'gone'>('closed');
+
+  const layout = useCallback(() => {
+    const { pos, open, chosen: pick, w, h, rx, cover, phone } = st.current;
+    const edge = Math.min(3.5, n / 2);
+    slots.current.forEach((slot, i) => {
+      if (!slot) return;
+      const d = n > 1 ? wrap(i - pos, n) : 0;
+      const far = Math.abs(d);
+      const a = clamp(d * STEP, -Math.PI / 2, Math.PI / 2);
+      const z = -(1 - Math.cos(a)) * rx * 0.9;
+      const f = PERSPECTIVE / (PERSPECTIVE - z); // how much the perspective itself shrinks it
+      let x = (Math.sin(a) * rx) / f;
+      let y = 0;
+      let size = sizeAt(far) / f;
+      let alpha = n > 1 ? clamp((edge - far) / 0.6) : 1;
+      if (pick >= 0) {
+        if (i === pick) {
+          if (phone) {
+            y = -cover * open;
+            size *= 1 - open * (1 - clamp((h - cover) / h, 0.3, 1));
+          } else {
+            x -= w * 0.17 * open;
+          }
+        } else {
+          alpha *= 1 - open;
+        }
+      }
+      slot.style.transform = `translate3d(calc(-50% + ${x.toFixed(1)}px),${y.toFixed(1)}px,${z.toFixed(1)}px) scale(${size.toFixed(4)})`;
+      slot.style.opacity = alpha.toFixed(3);
+      slot.style.visibility = alpha < 0.01 ? 'hidden' : 'visible';
+      slot.style.zIndex = String(i === pick ? 120 : Math.round(100 - far * 10));
+    });
+    if (caption.current) caption.current.style.opacity = String(1 - open);
+    setActive(((Math.round(pos) % n) + n) % n);
+  }, [n]);
+
+  const turnTo = useCallback(
+    (pos: number, duration: number, ease = 'power3.out') => {
+      gsap.killTweensOf(st.current, 'pos');
+      gsap.to(st.current, { pos, duration: calm ? 0 : duration, ease, onUpdate: layout, onComplete: layout });
+    },
+    [calm, layout],
+  );
+
+  const choose = useCallback(
+    (i: number) => {
+      const c = st.current;
+      c.chosen = i;
+      setChosen(i);
+      root.current?.scrollIntoView({ block: 'nearest', behavior: calm ? 'auto' : 'smooth' }); // the details need the whole room in view
+      turnTo(Math.round(c.pos + wrap(i - c.pos, n)), 0.6, 'power2.inOut');
+    },
+    [n, turnTo, calm],
+  );
+  const close = useCallback(() => {
+    setChosen(null);
+    view.current?.focus({ preventScroll: true });
+  }, []);
 
   useEffect(() => {
     setCalm(window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   }, []);
 
-  const scrollSvh = SHUTTER_SVH + Math.max(0, n - 1) * PER_MODEL_SVH;
-
+  // Sizes.
   useEffect(() => {
-    const el = root.current;
     const v = view.current;
-    if (!el || !v || !n) return;
-    let rx = 260; // ring half-width
-    let ry = 40; // ring half-depth, as seen on the floor
-    let shown = -1;
-    let phone = false; // below 640px: one big model with a neighbour on each side, instead of the full ring
-    let w = 0;
-    const step = (Math.PI * 2) / Math.max(n, 1);
-
-    const layout = (pos: number) => {
-      posRef.current = pos;
-      slots.current.forEach((slot, i) => {
-        if (!slot) return;
-        if (phone) {
-          const d = n > 1 ? wrap(i - pos, n) : 0;
-          const far = Math.abs(d);
-          const side = Math.min(far, 1);
-          const x = Math.sign(d) * (side * 0.37 + Math.max(0, far - 1) * 0.2) * w;
-          slot.style.transform = `translate3d(calc(-50% + ${x}px),${-side * ry}px,0) scale(${1 - side * 0.3})`;
-          slot.style.opacity = String(far <= 1 ? 1 - side * 0.5 : clamp(1.6 - far) * (0.5 / 0.6));
-          slot.style.zIndex = String(Math.round(200 - Math.min(far, 4) * 40));
-          return;
-        }
-        const a = (n > 1 ? wrap(i - pos, n) : 0) * step;
-        const c = Math.cos(a); // 1 = front, -1 = back
-        const near = (c + 1) / 2;
-        const scale = 0.4 + 0.6 * near * near * near;
-        // Feet stay on the orbit line: the further back, the higher on screen.
-        slot.style.transform = `translate3d(calc(-50% + ${Math.sin(a) * rx}px),${(c - 1) * ry}px,0) scale(${scale})`;
-        // Models going round the back fade out and come back in on the other side.
-        slot.style.opacity = String(clamp((c + 0.25) / 0.45));
-        slot.style.zIndex = String(Math.round(near * 200));
-      });
-      const a = ((Math.round(pos) % n) + n) % n;
-      if (a !== shown) {
-        shown = a;
-        setActive(a);
-      }
-    };
-
+    if (!v) return;
     const measure = () => {
-      w = v.offsetWidth;
-      phone = w < 640;
-      const h = v.offsetHeight;
-      rx = Math.min(w * (w < 640 ? 0.38 : 0.41), h * 0.95);
-      ry = Math.min(rx * 0.17, h * 0.09);
-      if (orbit.current) {
-        orbit.current.style.width = `${rx * 2}px`;
-        orbit.current.style.height = `${ry * 2}px`;
-      }
-      layout(posRef.current);
+      const c = st.current;
+      c.w = v.offsetWidth;
+      c.h = v.offsetHeight;
+      c.phone = window.innerWidth < 768;
+      c.rx = Math.max(c.h * 0.58, Math.min(c.w * 0.43, c.h * 1.05));
+      // Phones: how much of the ring the bottom sheet hides.
+      const p = panel.current;
+      const stage = v.parentElement;
+      c.cover = p && stage ? Math.max(0, p.offsetHeight - (stage.clientHeight - v.offsetTop - c.h)) : 0;
+      layout();
     };
     const ro = new ResizeObserver(measure);
     ro.observe(v);
+    if (panel.current) ro.observe(panel.current);
     measure();
+    return () => ro.disconnect();
+  }, [layout, calm]);
 
-    if (calm) {
-      // No pin: a tap on a side model brings it to the centre at once.
-      goRef.current = (i) => layout(Math.round(posRef.current) + Math.round(wrap(i - posRef.current, n)));
-      return () => ro.disconnect();
-    }
-
-    const shutterEnd = SHUTTER_SVH / scrollSvh;
-    const progress = () => {
-      const r = el.getBoundingClientRect();
-      const range = el.offsetHeight - window.innerHeight;
-      return range > 0 ? clamp(-r.top / range) : 0;
-    };
-    const paint = (p: number) => {
-      const o = clamp(p / shutterEnd);
-      const e = 1 - Math.pow(1 - o, 3);
-      if (top.current) top.current.style.transform = `translate3d(0,${-e * 101}%,0)`;
-      if (bottom.current) bottom.current.style.transform = `translate3d(0,${e * 101}%,0)`;
-      const pos = n > 1 ? clamp((p - shutterEnd) / (1 - shutterEnd)) * (n - 1) : 0;
-      layout(phone ? dwell(pos) : pos);
-      if (bar.current) bar.current.style.transform = `scaleX(${(posRef.current + 1) / n})`;
-    };
-
-    // A side model tapped: scroll the page to where that model is at the centre.
-    goRef.current = (i) => {
-      const range = el.offsetHeight - window.innerHeight;
-      const target = Math.round(posRef.current) + Math.round(wrap(i - posRef.current, n));
-      const idx = Math.max(0, Math.min(n - 1, target));
-      const p = shutterEnd + (n > 1 ? idx / (n - 1) : 0) * (1 - shutterEnd);
-      window.scrollTo({ top: window.scrollY + el.getBoundingClientRect().top + p * range, behavior: 'smooth' });
-    };
-
-    let p = -1;
-    let running = false;
-    const tick = () => {
-      const t = progress();
-      if (p < 0) p = t;
-      p += (t - p) * 0.14;
-      if (Math.abs(t - p) < 0.0004) p = t;
-      paint(p);
-    };
-    const io = new IntersectionObserver(([en]) => {
-      if (en.isIntersecting && !running) {
-        running = true;
-        gsap.ticker.add(tick);
-      } else if (!en.isIntersecting && running) {
-        running = false;
-        gsap.ticker.remove(tick);
-      }
-    });
-    io.observe(el);
-    paint(progress());
-
-    return () => {
-      ro.disconnect();
-      io.disconnect();
-      gsap.ticker.remove(tick);
-    };
-  }, [n, calm, scrollSvh]);
-
-  // Product details slide in each time a new model reaches the centre.
+  // Open and close the chosen model.
   useEffect(() => {
-    if (!info.current || calm) return;
-    const t = gsap.fromTo(info.current, { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.45, ease: 'power2.out' });
+    const c = st.current;
+    const open = chosen !== null;
+    if (!open && c.chosen < 0) return;
+    const t = gsap.to(c, {
+      open: open ? 1 : 0,
+      duration: calm ? 0 : 0.6,
+      ease: 'power3.inOut',
+      onUpdate: layout,
+      onComplete: () => {
+        if (!open) c.chosen = -1;
+        layout();
+      },
+    });
+    if (open) panel.current?.querySelector<HTMLElement>('[data-close]')?.focus({ preventScroll: true });
     return () => {
       t.kill();
     };
-  }, [active, calm]);
+  }, [chosen, calm, layout]);
 
+  useEffect(() => {
+    if (chosen === null) return;
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && close();
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [chosen, close]);
+
+  // Scrolling into the section opens the shutter, the same as a tap on it.
+  useEffect(() => {
+    const el = root.current;
+    if (!el || calm || shutter !== 'closed') return;
+    const check = () => {
+      const r = el.getBoundingClientRect();
+      // Most of the room is on screen.
+      if (r.top < window.innerHeight * 0.35 && r.bottom > window.innerHeight * 0.5) setShutter('opening');
+    };
+    window.addEventListener('scroll', check, { passive: true });
+    check();
+    return () => window.removeEventListener('scroll', check);
+  }, [calm, shutter]);
+
+  // Drag, swipe and sideways trackpad scrolling.
+  useEffect(() => {
+    const v = view.current;
+    if (!v || n < 2) return;
+    const c = st.current;
+    const perModel = () => c.rx * 0.5; // pixels of drag per model
+    let id = -1;
+    let startX = 0;
+    let lastX = 0;
+    let lastT = 0;
+    let speed = 0; // px per ms
+    let wheelEnd = 0;
+
+    /** Glides on from the current speed, then stops with a model exactly in the centre. */
+    const settle = (v0: number) => {
+      const target = Math.round(c.pos - (v0 * 320) / perModel());
+      turnTo(target, clamp(0.45 + Math.abs(target - c.pos) * 0.22, 0.45, 1.5));
+    };
+    const down = (e: PointerEvent) => {
+      moved.current = false;
+      if (c.chosen >= 0 || (e.pointerType === 'mouse' && e.button !== 0)) return;
+      id = e.pointerId;
+      startX = lastX = e.clientX;
+      lastT = e.timeStamp;
+      speed = 0;
+    };
+    const move = (e: PointerEvent) => {
+      if (e.pointerId !== id) return;
+      if (!moved.current) {
+        if (Math.abs(e.clientX - startX) < 6) return;
+        moved.current = true;
+        lastX = e.clientX;
+        gsap.killTweensOf(c, 'pos');
+        v.setPointerCapture(id);
+        v.dataset.drag = '';
+      }
+      const dx = e.clientX - lastX;
+      const dt = Math.max(1, e.timeStamp - lastT);
+      speed = speed * 0.6 + (dx / dt) * 0.4;
+      lastX = e.clientX;
+      lastT = e.timeStamp;
+      c.pos -= dx / perModel();
+      layout();
+    };
+    const up = (e: PointerEvent) => {
+      if (e.pointerId !== id) return;
+      id = -1;
+      delete v.dataset.drag;
+      if (moved.current) settle(e.timeStamp - lastT > 80 ? 0 : speed);
+    };
+    const wheel = (e: WheelEvent) => {
+      if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return; // up and down still scrolls the page
+      e.preventDefault();
+      if (c.chosen >= 0) return;
+      gsap.killTweensOf(c, 'pos');
+      c.pos += e.deltaX / perModel() / 1.5;
+      layout();
+      window.clearTimeout(wheelEnd);
+      wheelEnd = window.setTimeout(() => settle(0), 120);
+    };
+    v.addEventListener('pointerdown', down);
+    v.addEventListener('pointermove', move);
+    v.addEventListener('pointerup', up);
+    v.addEventListener('pointercancel', up);
+    v.addEventListener('wheel', wheel, { passive: false });
+    return () => {
+      window.clearTimeout(wheelEnd);
+      v.removeEventListener('pointerdown', down);
+      v.removeEventListener('pointermove', move);
+      v.removeEventListener('pointerup', up);
+      v.removeEventListener('pointercancel', up);
+      v.removeEventListener('wheel', wheel);
+    };
+  }, [n, layout, turnTo]);
+
+  useEffect(() => {
+    const c = st.current;
+    return () => gsap.killTweensOf(c);
+  }, []);
+
+  // The panel keeps its last product while it slides away.
+  const lastChosen = useRef(0);
+  if (chosen !== null) lastChosen.current = chosen;
   const it = items[active] ?? items[0];
   const price = Number(it?.product.price ?? 0);
-  // Drops get the member discount too: the pill shows the member price, the actual price sits beside it struck through.
-  const memberInfo = useProductMemberPrice(it?.product.id ?? '', price);
+  const member = useProductMemberPrice(it?.product.id ?? '', price);
   if (!n || !it) return null;
-  const shown = memberInfo ? Math.round(memberInfo.memberPrice) : price;
-  const mrp = Number(it.product.mrp);
-  const was = memberInfo ? price : mrp > price ? mrp : 0;
-  const off = was > shown ? discountPercent(was, shown) : 0;
+  const covered = !calm && shutter !== 'gone';
 
   return (
     <section
       ref={root}
-      className={calm ? `${s.root} ${s.calm}` : s.root}
-      style={calm ? undefined : { height: `calc(100svh + ${scrollSvh}svh)` }}
+      className={s.root}
       aria-labelledby={titleId}
-      aria-roledescription="carousel"
     >
-      <div className={s.stage}>
-        <header className={s.head}>
-          <p className={s.eyebrow}>{eyebrow}</p>
-          <h2 id={titleId} className={s.title}>
-            Shop the Look
+      <div className={s.stage} data-chosen={chosen !== null ? '' : undefined}>
+        <header className={`${s.head} kv-na-head`}>
+          <h2 id={titleId} className="kv-section-title text-kv-ink">
+            {eyebrow}
           </h2>
-          {/* Phones: the counter sits in the title row (the one in the details is hidden there). */}
-          <p className={s.headCount} aria-hidden="true">
-            {String(active + 1).padStart(2, '0')} <span>/ {String(n).padStart(2, '0')}</span>
+          <p className={s.count} aria-hidden="true">
+            {active + 1} / {n}
           </p>
         </header>
 
-        <div ref={view} className={s.view}>
-          {/* SVG, because the site squares every CSS border-radius. */}
-          <svg ref={orbit} className={s.orbit} aria-hidden="true">
-            <ellipse cx="50%" cy="50%" rx="50%" ry="50%" />
-          </svg>
+        <div
+          ref={view}
+          className={s.view}
+          role="group"
+          aria-roledescription="carousel"
+          aria-label="Looks. Use the left and right arrow keys to turn, Enter to open."
+          tabIndex={covered ? -1 : 0}
+          onKeyDown={(e) => {
+            if (chosen !== null) return;
+            const dir = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+            if (dir) {
+              e.preventDefault();
+              turnTo(Math.round(st.current.pos) + dir, 0.5);
+            } else if (e.key === 'Enter') {
+              e.preventDefault();
+              choose(active);
+            }
+          }}
+          onClick={(e) => {
+            if (chosen !== null && e.target === e.currentTarget) close();
+          }}
+        >
           {items.map((m, i) => (
             <Link
               key={m.product.id}
@@ -220,19 +308,17 @@ export default function ShopTheLook({ items, eyebrow }: { items: SpotlightItem[]
               }}
               href={m.href}
               className={s.slot}
-              data-active={i === active ? '' : undefined}
               tabIndex={-1}
               aria-hidden={i !== active}
               draggable={false}
               onClick={(e) => {
-                // A side model comes to the centre first; the centre model opens its product.
-                if (i !== active) {
-                  e.preventDefault();
-                  goRef.current(i);
-                }
+                if (e.metaKey || e.ctrlKey || e.shiftKey) return; // open the product page in a new tab
+                e.preventDefault();
+                if (moved.current) moved.current = false;
+                else if (chosen === null) choose(i);
               }}
             >
-              {/* Plain img: the CDN URL already asks for the right size and format. Sync decoding: async left a side model blank until the next scroll. */}
+              {/* Plain img: the CDN URL already asks for the right size and format. Sync decoding: async left a side model blank until the next move. */}
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={cdnImage(m.product.images[0], 900)}
@@ -240,7 +326,7 @@ export default function ShopTheLook({ items, eyebrow }: { items: SpotlightItem[]
                 sizes="(min-width: 768px) 520px, 70vw"
                 alt={m.product.name}
                 width={900}
-                height={1200}
+                height={1350}
                 decoding="sync"
                 draggable={false}
               />
@@ -248,51 +334,25 @@ export default function ShopTheLook({ items, eyebrow }: { items: SpotlightItem[]
           ))}
         </div>
 
-        {!calm && (
-          <div className={s.bar} aria-hidden="true">
-            <b ref={bar} />
-          </div>
-        )}
-
-        <div ref={info} className={s.info} aria-live="polite">
-          <p className={s.count}>
-            {String(active + 1).padStart(2, '0')} <span>/ {String(n).padStart(2, '0')}</span>
-          </p>
-          <Link href={it.href} className={s.name}>
-            {it.product.name}
-          </Link>
-          <div className={s.price}>
-            <span className={s.memberPill}>
-              {memberInfo && 'Member Price '}
-              <strong>{formatINR(shown)}</strong>
-            </span>
-            {off > 0 && (
-              <>
-                <s className={s.mrp}>{formatINR(was)}</s>
-                <span className={s.off}>{off}% off</span>
-              </>
-            )}
-          </div>
-          <div className={s.actions}>
-            <Link href={it.href} className={`kv-btn-primary ${s.cta}`}>
-              Shop now
-            </Link>
-            <Link href={it.href} className={s.details}>
-              View details
-            </Link>
-          </div>
+        <div ref={caption} className={s.caption} aria-live="polite">
+          <p className={s.name}>{it.product.name}</p>
+          <p className={s.sub}>{formatINR(member ? Math.round(member.memberPrice) : price)}</p>
         </div>
 
-        {!calm && (
-          <>
-            <div ref={top} className={`${s.shutter} ${s.shutterTop}`} aria-hidden="true">
-              <span className={s.shutterWord}>Shop the</span>
-            </div>
-            <div ref={bottom} className={`${s.shutter} ${s.shutterBottom}`} aria-hidden="true">
-              <span className={s.shutterWord}>Look</span>
-              <span className={s.shutterHint}>Scroll to open</span>
-            </div>
-          </>
+        <LookPanel ref={panel} item={items[chosen ?? lastChosen.current] ?? it} open={chosen !== null} onClose={close} />
+
+        {covered && (
+          <FalconShutter
+            open={shutter === 'opening'}
+            onOpen={() => setShutter((v) => (v === 'closed' ? 'opening' : v))}
+            onLift={() => {
+              // The ring turns into place as the shutter goes up.
+              st.current.pos = -1.5;
+              layout();
+              turnTo(0, 1.1);
+            }}
+            onDone={() => setShutter('gone')}
+          />
         )}
       </div>
     </section>

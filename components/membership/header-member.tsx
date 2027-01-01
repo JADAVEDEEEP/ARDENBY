@@ -102,7 +102,7 @@ export function HeaderMember({ className }: { className?: string }) {
         <div
           role="dialog"
           aria-label="Your KOVENIK membership"
-          className="fixed left-3 right-3 top-[68px] z-[110] rounded-2xl border border-kv-line bg-white text-kv-ink shadow-[0_22px_48px_-14px_rgba(17,17,17,0.32)] sm:absolute sm:left-1/2 sm:right-auto sm:top-full sm:mt-2 sm:w-[360px] sm:-translate-x-1/2"
+          className="fixed left-3 right-3 top-[56px] z-[110] rounded-2xl border border-kv-line bg-white text-kv-ink shadow-[0_22px_48px_-14px_rgba(17,17,17,0.32)] sm:absolute sm:left-1/2 sm:right-auto sm:top-full sm:mt-2 sm:w-[360px] sm:-translate-x-1/2"
         >
           {/* pointer toward the pill (desktop) */}
           <span

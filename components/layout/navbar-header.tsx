@@ -114,7 +114,7 @@ export function NavbarHeader({
     <form
       onSubmit={handleSearchSubmit}
       role="search"
-      className="kv-round flex h-11 w-full items-center gap-2 border border-[#6B6B6B] bg-white pl-5 pr-1.5 transition-[border-color,box-shadow] duration-200 hover:border-[#0A0A0A] focus-within:border-[#0A0A0A] focus-within:shadow-[0_2px_10px_rgba(10,10,10,0.16)] lg:h-10"
+      className="kv-round flex h-11 w-full items-center gap-2 border border-[#6B6B6B] bg-white pl-5 pr-1.5 transition-[border-color,box-shadow] duration-200 hover:border-[#0A0A0A] focus-within:border-[#0A0A0A] focus-within:shadow-[0_2px_10px_rgba(10,10,10,0.16)] lg:h-9"
     >
       <input
         id={`site-search-${idSuffix}`}
@@ -124,9 +124,9 @@ export function NavbarHeader({
         placeholder="Search products…"
         aria-label="Search KOVENIK"
         autoComplete="off"
-        className="h-9 min-w-0 flex-1 bg-transparent text-[16px] text-[#0A0A0A] outline-none focus-visible:!outline-none focus-visible:!shadow-none placeholder:text-[#6B6B6B]"
+        className="h-9 lg:h-8 min-w-0 flex-1 bg-transparent text-[16px] text-[#0A0A0A] outline-none focus-visible:!outline-none focus-visible:!shadow-none placeholder:text-[#6B6B6B]"
       />
-      <button type="submit" aria-label="Search" className="kv-round flex h-9 w-9 shrink-0 items-center justify-center text-[#0A0A0A] hover:text-ds-signal focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#0A0A0A]">
+      <button type="submit" aria-label="Search" className="kv-round flex h-9 w-9 lg:h-8 lg:w-8 shrink-0 items-center justify-center text-[#0A0A0A] hover:text-ds-signal focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#0A0A0A]">
         <Search className="h-[18px] w-[18px]" strokeWidth={1.4} />
       </button>
     </form>
@@ -190,7 +190,7 @@ export function NavbarHeader({
       <header data-scrolled={scrolled} className="kv-flat kv-header sticky top-0 z-[100] w-full max-w-[100vw] bg-white text-[#0A0A0A]">
         {/* ===================== DESKTOP ===================== */}
         <div className="hidden lg:block">
-          <div className="kv-gutter grid h-[68px] w-full grid-cols-[1fr_auto_1fr] items-center">
+          <div className="kv-gutter grid h-[56px] w-full grid-cols-[1fr_auto_1fr] items-center">
             <div className="flex h-full items-center gap-1 min-[1100px]:gap-2 xl:gap-6">
               {hamburger}
               <NavbarMega
@@ -203,8 +203,8 @@ export function NavbarHeader({
             {/* Both side columns are equal (1fr), so the logo sits exactly at the viewport centre. The grid never
                 shrinks a side column below its content, so a crowded width pushes the logo aside instead of overlapping. */}
             <div className="justify-self-center">
-              <span className="block xl:hidden">{logo(50)}</span>
-              <span className="hidden xl:block">{logo(58)}</span>
+              <span className="block xl:hidden">{logo(42)}</span>
+              <span className="hidden xl:block">{logo(46)}</span>
             </div>
 
             <div className="flex items-center gap-1 justify-self-end">
@@ -217,10 +217,10 @@ export function NavbarHeader({
         {/* ===================== MOBILE / TABLET ===================== */}
         <div className="lg:hidden">
           {/* Phones/tablets: menu and logo on the left, icons on the right. The search icon opens a bar below. */}
-          <div className="flex h-[68px] items-center justify-between px-3">
+          <div className="flex h-[56px] items-center justify-between px-3">
             <div className="flex min-w-0 items-center gap-1">
               {hamburger}
-              {logo(42)}
+              {logo(36)}
             </div>
             <div className="flex items-center gap-1">
               <button type="button" onClick={toggleSearch} aria-label="Search" aria-expanded={searchOpen} className={ICON_BTN}>
