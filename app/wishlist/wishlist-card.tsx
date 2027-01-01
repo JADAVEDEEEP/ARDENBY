@@ -195,7 +195,7 @@ export function WishlistCard({
         )}
 
         <p className="flex flex-wrap items-baseline gap-x-2">
-          <span className="whitespace-nowrap text-[18px] font-extrabold tabular-nums text-[#0A0A0A] sm:text-[20px]">
+          <span className="whitespace-nowrap text-[18px] font-medium tabular-nums text-[#0A0A0A] sm:text-[20px]">
             {formatINR(item.price)}
           </span>
           {hasDiscount && (

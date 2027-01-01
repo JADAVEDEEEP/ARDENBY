@@ -289,7 +289,7 @@ export function ProductCard({
         </button>
 
         {unavailable && (
-          <span className="kv-condensed pointer-events-none absolute left-1/2 top-1/2 max-w-[90%] -translate-x-1/2 -translate-y-1/2 bg-[var(--ink)] px-4 py-2 text-center text-[15px] tracking-[0.08em] text-white">
+          <span className="kv-condensed pointer-events-none absolute left-1/2 top-1/2 max-w-[90%] -translate-x-1/2 -translate-y-1/2 bg-[var(--ink)] px-4 py-2 text-center text-[13px] tracking-[0.04em] text-white">
             {soldOutInFocus ? `Sold out in ${focusSizes.join(', ')}` : 'Sold out'}
           </span>
         )}
@@ -301,7 +301,7 @@ export function ProductCard({
             onClick={() => setPanelOpen(true)}
             aria-expanded={panelOpen}
             aria-label={`Add ${product.name} to cart: choose a size`}
-            className="kv-quick-touch-only kv-condensed absolute inset-x-0 bottom-0 z-20 flex h-10 items-center justify-center gap-1.5 bg-[var(--ink)] text-[15px] tracking-[0.08em] text-white"
+            className="kv-quick-touch-only kv-condensed absolute inset-x-0 bottom-0 z-20 flex h-10 items-center justify-center gap-1.5 bg-[var(--ink)] text-[13px] tracking-[0.04em] text-white"
           >
             <Plus className="h-4 w-4" strokeWidth={2.4} aria-hidden="true" />
             Add to cart
@@ -404,13 +404,13 @@ export function ProductCard({
         {memberInfo ? (
           <div className="flex flex-nowrap items-center gap-x-2">
             <span className="inline-flex min-w-0 items-center gap-1 whitespace-nowrap rounded-[4px] border border-[rgba(213,0,28,0.18)] bg-[linear-gradient(90deg,rgba(213,0,28,0.12),rgba(255,184,77,0.22))] px-1.5 py-[3px] text-[12px] font-medium leading-4 text-[var(--ink)] md:px-2 md:text-[14px]">
-              Member Price <strong className="font-bold tabular-nums">{formatINR(Math.round(memberInfo.memberPrice))}</strong>
+              Member Price <strong className="font-medium tabular-nums">{formatINR(Math.round(memberInfo.memberPrice))}</strong>
             </span>
             <span className="whitespace-nowrap text-[12px] leading-4 text-[var(--ink)] line-through opacity-60 md:text-[14px]">{formatINR(price)}</span>
           </div>
         ) : (
           <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[16px] lg:text-[17px]">
-            <span className={cn('whitespace-nowrap font-bold', unavailable ? 'text-[var(--muted)]' : 'text-[var(--ink)]')}>{formatINR(price)}</span>
+            <span className={cn('whitespace-nowrap font-medium', unavailable ? 'text-[var(--muted)]' : 'text-[var(--ink)]')}>{formatINR(price)}</span>
             {mrp && <span className="whitespace-nowrap text-[13px] text-[var(--soft)] line-through lg:text-[14px]">{formatINR(mrp)}</span>}
             {pct > 0 && <span className="whitespace-nowrap text-[13px] font-semibold text-[var(--gold)] lg:text-[14px]">{pct}% OFF</span>}
           </div>

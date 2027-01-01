@@ -17,20 +17,18 @@ import styles from './hero-banner.module.css';
 import { withHeroArt, type HeroBanner } from './hero-banner-assets';
 import { HeroCopy, HeroIndicators, HeroPicture } from './HeroBannerParts';
 import { PRODUCT_FALLBACK_IMAGE } from './home-assets';
-import { jakarta } from '@/components/layout/jakarta-font';
 
 import { CardPrice } from '@/components/membership/member-price-tag';
 import { WishlistLoginModal } from '@/components/product/product-card';
 import { useWishlistToggle } from '@/hooks/use-wishlist-toggle';
 
-import { bebas } from './mobile-home-fonts';
 import { SafeImage } from './ui/SafeImage';
 
 /* Mobile app-style home (below lg only). Desktop keeps the existing hero and sections.
  * Palette: ink #0B0B0B, white, greys #F2F2F2 / #8A8A8A, signal #E10600 as the only accent.
  * Small grey text uses #6E6E6E: #8A8A8A on white is under 4.5:1. */
 
-const DISPLAY = { fontFamily: 'var(--font-mh-display)', letterSpacing: '0.02em' } as const;
+const DISPLAY = { fontFamily: 'var(--font-mh-display)', fontWeight: 700, letterSpacing: '-0.01em' } as const;
 
 function greetingFor(hour: number) {
   if (hour < 12) return 'Good Morning!';
@@ -207,7 +205,7 @@ function BestSellerCard({ product }: { product: Product }) {
             strokeWidth={1.8}
           />
         </button>
-        <span className="kv-bs-pill pointer-events-none absolute bottom-2 left-2 bg-[#0B0B0B] px-2.5 py-1 text-[12px] font-bold leading-none text-white tabular-nums">
+        <span className="kv-bs-pill pointer-events-none absolute bottom-2 left-2 bg-[#0B0B0B] px-2.5 py-1 text-[12px] font-medium leading-none text-white tabular-nums">
           {formatINR(product.price)}
         </span>
       </div>
@@ -308,7 +306,7 @@ export function MobileHome({ products, loading, initialBanners = null }: MobileH
   return (
     <section
       aria-label="Home"
-      className={cn(bebas.variable, jakarta.variable, 'kv-mh bg-white px-5 pb-5 pt-4 text-[#0B0B0B] lg:hidden')}
+      className={cn('kv-mh bg-white px-5 pb-5 pt-4 text-[#0B0B0B] lg:hidden')}
       style={{ fontFamily: 'var(--font-mh-body)' }}
     >
       <div className="mx-auto flex max-w-[480px] flex-col gap-4 sm:max-w-none">
@@ -327,7 +325,7 @@ export function MobileHome({ products, loading, initialBanners = null }: MobileH
         <div className="-m-1 flex min-h-0 items-center justify-between gap-3 overflow-hidden p-1">
           <div className="min-w-0">
             <p className="text-[15px] font-medium text-[#6E6E6E]">Hey {firstName},</p>
-            <p className="mt-0.5 text-[38px] font-normal leading-none" style={DISPLAY}>
+            <p className="mt-0.5 text-[38px] uppercase leading-none" style={DISPLAY}>
               {greeting}
             </p>
           </div>
@@ -347,7 +345,7 @@ export function MobileHome({ products, loading, initialBanners = null }: MobileH
               aria-label="Account"
               className="flex h-11 w-11 items-center justify-center rounded-full mh-pill bg-[#0B0B0B] text-white shadow-[0_0_0_2px_#fff,0_0_0_4px_#E10600]"
             >
-              <span className="pt-0.5 text-[22px] leading-none" style={DISPLAY}>
+              <span className="pt-0.5 text-[22px] uppercase leading-none" style={DISPLAY}>
                 {firstName.charAt(0).toUpperCase()}
               </span>
             </button>

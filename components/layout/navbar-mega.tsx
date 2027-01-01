@@ -360,7 +360,7 @@ export function NavbarMega({ links, isActive, collectionsActive }: NavbarMegaPro
   }, [pinned, close]);
 
   const TRIGGER =
-    'group/nav kv-condensed relative flex h-full items-center gap-1 whitespace-nowrap !font-[800] text-[18px] tracking-[0.06em] text-[#0A0A0A] min-[1100px]:text-[20px] xl:text-[22px] 2xl:text-[24px]';
+    'group/nav kv-condensed relative flex h-full items-center gap-1 whitespace-nowrap text-[14px] tracking-[0.02em] text-[#0A0A0A] min-[1100px]:text-[15px] xl:text-[16px] 2xl:text-[24px]';
 
   /** Red underline that grows from the left on hover / focus; held open for the current page and the open panel. */
   const underline = (on: boolean) => (

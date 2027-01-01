@@ -42,7 +42,7 @@ import {
   saveNotify,
 } from './shop-stock';
 
-type ApiProduct = {
+export type ApiProduct = {
   id: string;
   slug: string;
   name: string;
@@ -115,7 +115,15 @@ function normalizeProduct(product: ApiProduct) {
 const PAGE_SIZE = 12;
 const DEFAULT_DESCRIPTION = 'Oversized tees, graphic prints and everyday essentials.';
 
-export function ShopClient() {
+type ShopClientProps = {
+  /** Read on the server (app/shop/page.tsx) and shown at once; null = load in the browser. */
+  initialProducts?: ApiProduct[] | null;
+  initialCategories?: any[] | null;
+};
+
+const validCategories = (list: any[]) => list.filter((c: any) => c && typeof c.slug === 'string' && c.slug.length > 0);
+
+export function ShopClient({ initialProducts = null, initialCategories = null }: ShopClientProps) {
   const router = useRouter();
   const pathname = usePathname();
   const searchParams = useSearchParams();
@@ -124,10 +132,10 @@ export function ShopClient() {
   const filters = useMemo(() => parseFilters(searchParams), [searchParams]);
   const query = filtersToQuery(filters);
 
-  const [products, setProducts] = useState<any[]>([]);
-  const [isLoading, setIsLoading] = useState(true);
-  const [apiCategories, setApiCategories] = useState<any[]>([]);
-  const [categoriesLoading, setCategoriesLoading] = useState(true);
+  const [products, setProducts] = useState<any[]>(() => (initialProducts ?? []).map(normalizeProduct));
+  const [isLoading, setIsLoading] = useState(!initialProducts);
+  const [apiCategories, setApiCategories] = useState<any[]>(() => validCategories(initialCategories ?? []));
+  const [categoriesLoading, setCategoriesLoading] = useState(!initialCategories);
   const [density, setDensity] = useState<GridDensity>(4);
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
   const [filtersOpen, setFiltersOpen] = useState(false);
@@ -173,7 +181,7 @@ export function ShopClient() {
           console.error('Categories API returned an unexpected response shape:', data);
           return;
         }
-        setApiCategories(list.filter((c: any) => c && typeof c.slug === 'string' && c.slug.length > 0));
+        setApiCategories(validCategories(list));
       } catch (error) {
         if (controller.signal.aborted) return;
         console.error('Categories API error:', error);
@@ -190,7 +198,8 @@ export function ShopClient() {
     let cancelled = false;
 
     async function loadProducts() {
-      setIsLoading(true);
+      // With products already on screen this is a quiet refresh (prices, stock), no skeleton.
+      if (!initialProducts) setIsLoading(true);
       try {
         const params = new URLSearchParams({ page: '1', limit: '1000' });
         const response = await fetch(catalogUrl(`/api/products?${params.toString()}`));
@@ -218,7 +227,7 @@ export function ShopClient() {
         }
       } catch (error) {
         console.error('Shop products API error:', error);
-        if (!cancelled) setProducts([]);
+        if (!cancelled && !initialProducts) setProducts([]);
       } finally {
         if (!cancelled) setIsLoading(false);
       }

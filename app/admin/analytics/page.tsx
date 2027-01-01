@@ -657,7 +657,7 @@ export default function AnalyticsPage() {
                       <ul className="divide-y divide-[#E3E5EE]">
                         {data.coupons.map((cp) => (
                           <li key={cp.code} className="flex items-center justify-between py-3 text-[15px]">
-                            <span className="font-mono font-bold text-[#11162B]">{cp.code}</span>
+                            <span className="font-sans font-bold text-[#11162B]">{cp.code}</span>
                             <span className="text-right">
                               <span className="block font-bold text-[#11162B]">{cp.uses} use{cp.uses === 1 ? '' : 's'}</span>
                               <span className="block text-[13px] text-[#5A6075]">{inr(cp.discount)} discounted</span>

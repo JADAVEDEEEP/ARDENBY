@@ -35,7 +35,7 @@
 .eyebrow {
   margin: 0 0 4px;
   font-size: 12px;
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--stl-red);
@@ -44,6 +44,7 @@
   margin: 0;
   font-family: var(--font-hero), Impact, 'Arial Narrow', sans-serif;
   font-weight: 700;
+  letter-spacing: -0.01em;
   font-size: clamp(28px, 5vw, 44px);
   line-height: 0.95;
   text-transform: uppercase;
@@ -120,17 +121,17 @@
 .count {
   margin: 0;
   font-size: 12px;
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: 0.14em;
   font-variant-numeric: tabular-nums;
 }
 .count span { color: #55565a; }
 .name {
   max-width: 32ch;
-  font-family: var(--font-hero), Impact, 'Arial Narrow', sans-serif;
-  font-weight: 700;
-  font-size: clamp(20px, 3vw, 30px);
-  line-height: 1.05;
+  font-family: var(--font-inter), system-ui, sans-serif;
+  font-weight: 500;
+  font-size: clamp(16px, 2.2vw, 22px);
+  line-height: 1.2;
   text-transform: uppercase;
   text-wrap: balance;
   color: inherit;
@@ -143,7 +144,7 @@
   gap: 10px;
   margin: 4px 0 0;
   font-size: 18px;
-  font-weight: 700;
+  font-weight: 500;
   font-variant-numeric: tabular-nums;
 }
 .memberPill {
@@ -158,9 +159,9 @@
   font-weight: 500;
   white-space: nowrap;
 }
-.memberPill strong { font-size: 18px; font-weight: 700; }
+.memberPill strong { font-size: 18px; font-weight: 500; }
 .mrp { font-size: 15px; font-weight: 400; color: #55565a; }
-.off { font-size: 13px; font-weight: 700; color: var(--stl-red); }
+.off { font-size: 13px; font-weight: 600; color: var(--stl-red); }
 .actions {
   display: flex;
   align-items: center;
@@ -173,7 +174,7 @@
   align-items: center;
   min-height: 44px;
   font-size: 14px;
-  font-weight: 700;
+  font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.06em;
   color: #0a0a0a;
@@ -205,6 +206,76 @@
   .name { font-size: clamp(24px, 2.4vw, 34px); min-height: 2.1em; }
 }
 
+.headCount, .bar { display: none; }
+
+/* Phones: title row like the other home sections, one big model between two faded neighbours, and the
+   product details in a white panel with a full-width button. */
+@media (max-width: 639px) {
+  .stage {
+    grid-template-rows: auto minmax(0, 1fr) auto auto;
+    /* Ends at the bottom nav instead of running behind it, so no empty strip shows under the button when the section scrolls away. */
+    height: calc(100vh - var(--stl-bottom));
+    height: calc(100svh - var(--stl-bottom));
+    padding: calc(var(--stl-top) + 12px) 0 0;
+    background: linear-gradient(to bottom, #f4f4f5 0%, #ececee 62%, #dfe0e2 100%);
+  }
+  .head {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: end;
+    padding-inline: 12px;
+    text-align: left;
+  }
+  .eyebrow { grid-column: 1 / -1; }
+  .title { font-family: var(--font-display), Impact, 'Arial Narrow', sans-serif; }
+  .headCount {
+    display: block;
+    margin: 0;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.4;
+    font-variant-numeric: tabular-nums;
+  }
+  .headCount span { color: #6b6b6b; }
+  .count, .orbit, .details { display: none; }
+
+  .view { margin: 12px 0 0; overflow: hidden; }
+  .slot { bottom: 4%; height: 96%; }
+
+  .bar { display: block; height: 2px; background: #d3d4d7; }
+  .bar b { display: block; height: 100%; background: var(--stl-red); transform: scaleX(0); transform-origin: 0 50%; }
+
+  .stage::after { /* White behind the details; stays put while the text fades between models. */
+    content: '';
+    grid-row: 4;
+    grid-column: 1;
+    background: #fff;
+  }
+  .info {
+    grid-row: 4;
+    grid-column: 1;
+    align-items: stretch;
+    gap: 0;
+    padding: 14px 12px 12px;
+    text-align: left;
+  }
+  .name {
+    max-width: none;
+    overflow: hidden;
+    font-size: 16px;
+    line-height: 1.35;
+    text-transform: none;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .price { margin-top: 6px; gap: 8px; }
+  .memberPill { padding: 3px 8px; font-size: 13px; }
+  .memberPill strong { font-size: 16px; }
+  .mrp { font-size: 14px; }
+  .actions { margin-top: 12px; }
+  .cta { flex: 1; min-height: 48px; }
+}
+
 /* The shutter: two halves cover the screen and slide apart as the visitor scrolls in. */
 .shutter {
   position: absolute;
@@ -223,7 +294,8 @@
 .shutterBottom { bottom: 0; justify-content: flex-start; padding-top: 6px; }
 .shutterWord {
   font-family: var(--font-hero), Impact, 'Arial Narrow', sans-serif;
-  font-weight: 700;
+  font-weight: 800;
+  letter-spacing: -0.01em;
   font-size: clamp(48px, 11vw, 140px);
   line-height: 0.9;
   text-transform: uppercase;
@@ -231,7 +303,7 @@
 .shutterHint {
   margin-top: 16px;
   font-size: 12px;
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: #a3a3a3;

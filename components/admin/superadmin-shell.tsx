@@ -177,7 +177,7 @@ export function SuperAdminShell({ children }: { children: React.ReactNode }) {
             >
               <Menu className="h-6 w-6" />
             </button>
-            <h2 className="text-[17px] font-bold text-[#11162B]">{title}</h2>
+            <h2 className="text-[20px] font-bold text-[#11162B]">{title}</h2>
             <Avatar name={user?.fullName} className="h-10 w-10" />
           </header>
 

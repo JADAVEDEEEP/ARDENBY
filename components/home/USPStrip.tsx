@@ -15,7 +15,7 @@ export function USPStrip() {
         {ITEMS.map(({ Icon, text }) => (
           <li key={text} className="flex items-center justify-center gap-4">
             <Icon className="h-7 w-7 shrink-0 text-kv-gold" strokeWidth={1.8} aria-hidden="true" />
-            <span className="kv-condensed text-[19px] leading-5 tracking-[0.06em] text-kv-ink">
+            <span className="kv-condensed text-[15px] leading-5 tracking-[0.02em] text-kv-ink">
               {text}
             </span>
           </li>

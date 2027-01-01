@@ -75,7 +75,7 @@ export function Card({
       {(title || action) && (
         <header className="flex flex-wrap items-start justify-between gap-3 border-b border-[#E3E5EE] px-5 py-4 md:px-6">
           <div className="min-w-0">
-            {title && <h2 className="text-[18px] font-bold text-[#11162B]">{title}</h2>}
+            {title && <h2 className="text-[21px] font-bold text-[#11162B]">{title}</h2>}
             {description && <p className="mt-0.5 text-[14px] text-[#5A6075]">{description}</p>}
           </div>
           {action}

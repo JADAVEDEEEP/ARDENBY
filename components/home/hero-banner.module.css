@@ -50,19 +50,19 @@
 /* ---------- Words ---------- */
 .badge {
   margin-bottom: 12px; padding: 6px 10px; background: var(--btn); color: var(--btn-ink);
-  font-size: 12px; font-weight: 700; line-height: 1; letter-spacing: 0.08em; text-transform: uppercase;
+  font-size: 12px; font-weight: 600; line-height: 1; letter-spacing: 0.08em; text-transform: uppercase;
 }
 .copy { position: absolute; z-index: 1; display: flex; flex-direction: column; align-items: flex-start; }
 /* A light line, one wide bold word, then a light caps line. */
-.title, .subtitle { font-family: var(--font-mh-body), var(--font-inter), system-ui, sans-serif; }
-.title { text-transform: uppercase; }
+.title { font-family: var(--font-display), 'Arial Narrow', sans-serif; text-transform: uppercase; letter-spacing: -0.01em; }
+.subtitle { font-family: var(--font-inter), system-ui, sans-serif; }
 .lead, .main { display: block; width: fit-content; white-space: nowrap; }
-.lead { font-size: var(--lead); font-weight: 400; line-height: 1.15; }
-.main { font-size: var(--title); font-weight: 800; line-height: 1.08; letter-spacing: -0.01em; transform: scaleX(1.2); transform-origin: 0 50%; }
+.lead { font-size: calc(var(--lead) * 1.2); font-weight: 700; line-height: 1.15; }
+.main { font-size: calc(var(--title) * 1.45); font-weight: 800; line-height: 0.95; }
 .subtitle { color: var(--sub); font-weight: 400; line-height: 1.35; }
 .button {
   display: inline-flex; align-items: center; justify-content: center; gap: 10px; white-space: nowrap;
-  background: var(--btn); color: var(--btn-ink); font-weight: 700;
+  background: var(--btn); color: var(--btn-ink); font-weight: 600;
   transition: background-color 200ms ease, transform 160ms ease;
 }
 .button svg { transition: transform 200ms ease; }
@@ -101,7 +101,6 @@ a.button:active { transform: scale(0.97); }
 .card .frame .photo { object-fit: cover; object-position: 50% 12%; }
 .card .scrim { background: linear-gradient(90deg, rgb(var(--bg)) 36%, rgb(var(--bg) / 0.85) 44%, rgb(var(--bg) / 0.25) 60%, rgb(var(--bg) / 0) 72%); }
 .card .copy { inset: 0 auto 0 16px; width: 54%; justify-content: center; padding-bottom: 22px; --title: min(6vw, 30px); --lead: min(3.4vw, 17px); }
-.card .main { transform: scaleX(1.12); }
 .card .badge { margin-bottom: 8px; padding: 4px 7px; font-size: 10px; }
 .card .subtitle { margin-top: 6px; font-size: min(2.7vw, 13px); line-height: 1.3; text-transform: uppercase; white-space: normal; }
 .card .button { margin-top: 12px; height: 38px; padding: 0 16px; font-size: 13px; gap: 8px; }
@@ -114,7 +113,7 @@ a.button:active { transform: scale(0.97); }
   .card .frame { inset: 0; aspect-ratio: auto; }
   .card .copy { inset: 0 auto 0 32px; justify-content: center; --title: 5.2vw; --lead: 2.3vw; }
   .card .right .copy { left: 56%; }
-  .card .right .main { font-size: 4.4vw; }
+  .card .right .main { font-size: 6.4vw; }
   .card .subtitle { max-width: 20em; margin-top: 10px; font-size: clamp(12px, 1.6vw, 16px); }
   .card .varsity .subtitle { max-width: 15em; }
   .card .button { margin-top: 16px; }
@@ -135,7 +134,7 @@ a.button:active { transform: scale(0.97); }
 .hero .indicators { bottom: clamp(12px, 2.6svh, 24px); }
 .hero .copy { inset: 0 auto 0 clamp(40px, 4vw, 80px); justify-content: center; --title: min(5.6vw, 14svh, 112px); --lead: min(2.25vw, 5.6svh, 44px); }
 .hero .right .copy { left: 55%; }
-.hero .right .main { font-size: calc(var(--title) * 0.84); }
+.hero .right .main { font-size: calc(var(--title) * 1.22); }
 .hero .badge { margin-bottom: clamp(12px, 1.8svh, 16px); }
 .hero .subtitle { margin-top: clamp(12px, 2.4svh, 22px); font-size: clamp(15px, 1.6vw, 30px); text-transform: uppercase; }
 .hero .varsity .subtitle { max-width: 15em; }

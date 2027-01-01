@@ -195,7 +195,7 @@ export default function AdminBannersPage() {
 
                   <div className="min-w-0 flex-1">
                     <div className="flex flex-wrap items-center gap-2">
-                      <h2 className="truncate text-[16px] font-bold text-[#11162B]">{banner.name}</h2>
+                      <h2 className="truncate text-[19px] font-bold text-[#11162B]">{banner.name}</h2>
                       <StatusPill tone={status.tone}>{status.label}</StatusPill>
                       {banner.mobileImageUrl && <StatusPill tone="neutral">Mobile image</StatusPill>}
                     </div>
@@ -255,7 +255,7 @@ export default function AdminBannersPage() {
             aria-labelledby="banner-delete-title"
             className="relative w-full max-w-md rounded-xl border border-[#E3E5EE] bg-white p-6 shadow-xl"
           >
-            <h2 id="banner-delete-title" className="text-[20px] font-bold text-[#11162B]">
+            <h2 id="banner-delete-title" className="text-[23px] font-bold text-[#11162B]">
               Delete this banner?
             </h2>
             <p className="mt-2 text-[15px] leading-6 text-[#5A6075]">

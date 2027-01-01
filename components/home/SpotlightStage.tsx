@@ -244,7 +244,7 @@ export default function SpotlightStage({
 
         <div className={s.info} data-fd="info">
           <p className={s.eyebrow}>{eyebrow}</p>
-          <h2 id={titleId} className={s.name}>
+          <h2 id={titleId} className={`${s.name} kv-product-name`}>
             {product.name}
           </h2>
           <p className={s.price}>

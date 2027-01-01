@@ -30,14 +30,14 @@
   color: #0a0a0a;
 }
 
-/* Big grey word behind the card. Oswald is already loaded site-wide for the hero. */
+/* Big grey word behind the card. Barlow Condensed. */
 .big {
   position: absolute;
   inset: 0;
   display: grid;
   place-items: center;
   font-family: var(--font-hero), Impact, 'Arial Narrow', sans-serif;
-  font-weight: 700;
+  font-weight: 800;
   font-size: 25vw;
   line-height: 1;
   letter-spacing: -0.01em;
@@ -148,17 +148,17 @@
 .eyebrow {
   margin: 0 0 6px;
   font-size: 12px;
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--fd-red);
 }
 .name {
   margin: 0;
-  font-family: var(--font-hero), Impact, 'Arial Narrow', sans-serif;
-  font-weight: 700;
-  font-size: clamp(22px, 5.6vw, 30px);
-  line-height: 1;
+  font-family: var(--font-inter), system-ui, sans-serif;
+  font-weight: 500;
+  font-size: clamp(17px, 4.2vw, 22px);
+  line-height: 1.2;
   text-transform: uppercase;
   color: #0a0a0a;
 }
@@ -169,7 +169,7 @@
   gap: 10px;
   margin: 8px 0 12px;
   font-size: 18px;
-  font-weight: 700;
+  font-weight: 500;
 }
 .mrp { font-size: 15px; font-weight: 400; color: #555; }
 .cta { min-height: 44px; padding-inline: 28px; }

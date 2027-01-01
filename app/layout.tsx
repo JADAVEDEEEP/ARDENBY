@@ -3,7 +3,7 @@ import './design-system.css';
 
 import type { Metadata, Viewport } from 'next';
 
-import { instrument, anybody, heroOswald } from './fonts';
+import { inter, barlowCondensed } from './fonts';
 
 import { Providers } from '@/components/providers';
 
@@ -76,7 +76,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={`${instrument.variable} ${anybody.variable} ${heroOswald.variable}`}>
+    <html lang="en" className={`${inter.variable} ${barlowCondensed.variable}`}>
       <head>
         {/* Open the connections the home page needs first (API + image CDN) while the HTML is still parsing. */}
         <link rel="preconnect" href={API_URL} crossOrigin="anonymous" />

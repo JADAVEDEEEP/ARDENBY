@@ -422,7 +422,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
             aria-label="KOVENIK Admin home"
             className="flex h-[84px] items-center justify-center border-b border-[#E3E5EE] outline-none focus-visible:ring-2 focus-visible:ring-[#4338CA]"
           >
-            <span className="font-oswald text-2xl font-bold tracking-widest text-[#11162B] lg:hidden">K</span>
+            <span className="kv-brand text-3xl text-[#11162B] lg:hidden">K</span>
             <span className="hidden lg:block">
               <Wordmark />
             </span>
@@ -464,7 +464,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
             >
               <Menu className="h-6 w-6" />
             </button>
-            <h2 className="text-[17px] font-bold text-[#11162B]">{title}</h2>
+            <h2 className="text-[20px] font-bold text-[#11162B]">{title}</h2>
             <div className="flex items-center gap-1">
               <NotificationBell />
               <ProfileMenu user={user} onLogout={handleLogout} compactName />

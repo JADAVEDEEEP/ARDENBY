@@ -28,8 +28,8 @@ function asProduct(drop: Drop): Product {
   } as unknown as Product;
 }
 
-export function Spotlight() {
-  const { state } = useDrops();
+export function Spotlight({ initialDrops = null }: { initialDrops?: Drop[] | null }) {
+  const { state } = useDrops(true, initialDrops);
   const drops = state.status === 'ready' ? state.drops : undefined;
   const items = useMemo(
     () => (drops ?? []).filter((d) => dropImage(d)).map((d) => ({ product: asProduct(d), href: `/drops/${d.slug}` })),
@@ -52,7 +52,8 @@ export function Spotlight() {
           io.disconnect();
         }
       },
-      { rootMargin: '0px 0px 60% 0px' },
+      // One and a half screens early: the scene and its photos are ready before the shopper reaches it.
+      { rootMargin: '0px 0px 150% 0px' },
     );
     io.observe(el);
     return () => io.disconnect();

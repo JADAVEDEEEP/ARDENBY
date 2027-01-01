@@ -68,7 +68,7 @@ export function ReasonDialog({
         aria-labelledby="reason-title"
         className="relative w-full max-w-md rounded-xl border border-[#E3E5EE] bg-white p-6 shadow-xl"
       >
-        <h2 id="reason-title" className="text-[20px] font-bold text-[#11162B]">
+        <h2 id="reason-title" className="text-[23px] font-bold text-[#11162B]">
           {title}
         </h2>
         {description && <div className="mt-2 text-[15px] leading-6 text-[#5A6075]">{description}</div>}

@@ -276,7 +276,7 @@ export function Footer() {
                 <span key={word} className="flex items-center">
                   <span
                     className={cn(
-                      "kv-condensed whitespace-nowrap px-5 text-[44px] uppercase leading-none tracking-[0.02em] md:px-8 md:text-[88px]",
+                      "kv-brand whitespace-nowrap px-5 text-[44px] uppercase leading-none tracking-[-0.01em] md:px-8 md:text-[88px]",
                       i % 2 === 0 ? "text-white" : "kv-footer-outline",
                     )}
                   >

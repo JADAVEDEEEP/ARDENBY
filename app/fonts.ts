@@ -1,32 +1,22 @@
-// Redesign "fresh" type system (2026-12-09). Both families are self-hosted variable fonts (latin subset).
-//   Anybody          : display. Variable width (50-150%) + weight 100-900. Headings run narrow + heavy, uppercase.
-//   Instrument Sans  : body, UI, prices. Variable weight 400-700.
-// Export names `inter` / `oswald` are kept so the layout and any leftover imports keep working;
-// the CSS variables (--font-inter, --font-display) are what the site actually reads.
+// KOVENIK type system (2027-01-01). Self-hosted latin subsets (SIL Open Font License).
+//   Barlow Condensed 700/800 : brand text, hero and every heading (--font-display).
+//   Inter 400-600            : navigation, buttons, products, prices, body (--font-inter).
+// Inter is declared as 400-600 on purpose: any heavier weight asked for in old markup is capped at 600.
 import localFont from 'next/font/local';
 
-export const instrument = localFont({
-  src: [{ path: './fonts/instrument-sans-var.woff2', weight: '400 700', style: 'normal' }],
+export const inter = localFont({
+  src: [{ path: './fonts/inter-normal-100-900.woff2', weight: '400 600', style: 'normal' }],
   variable: '--font-inter',
   display: 'swap',
   fallback: ['system-ui', '-apple-system', 'Segoe UI', 'sans-serif'],
 });
 
-export const anybody = localFont({
-  src: [{ path: './fonts/anybody-var.woff2', weight: '100 900', style: 'normal' }],
+export const barlowCondensed = localFont({
+  src: [
+    { path: './fonts/barlow-condensed-700.woff2', weight: '700', style: 'normal' },
+    { path: './fonts/barlow-condensed-800.woff2', weight: '800', style: 'normal' },
+  ],
   variable: '--font-display',
   display: 'swap',
-  declarations: [{ prop: 'font-stretch', value: '50% 150%' }],
-  fallback: ['Impact', 'Arial Narrow', 'sans-serif'],
+  fallback: ['Arial Narrow', 'Impact', 'sans-serif'],
 });
-
-// Hero only: the original condensed Oswald, so the giant KOVENIK word and headline keep their narrow staging look.
-export const heroOswald = localFont({
-  src: [{ path: './fonts/oswald-normal-500-700.woff2', weight: '500 700', style: 'normal' }],
-  variable: '--font-hero',
-  display: 'swap',
-  fallback: ['Impact', 'Arial Narrow', 'sans-serif'],
-});
-
-export const inter = instrument;
-export const oswald = anybody;

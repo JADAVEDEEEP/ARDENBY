@@ -55,9 +55,9 @@ export function KovenikLogo({ className, bunny = false }: KovenikLogoProps) {
         textLength="182"
         lengthAdjust="spacingAndGlyphs"
         fill={BLACK}
-        fontFamily="'Arial Black', 'Helvetica Neue', Arial, sans-serif"
+        fontFamily="var(--font-display), 'Arial Narrow', sans-serif"
         fontSize="38"
-        fontWeight="900"
+        fontWeight="800"
       >
         KOVENIK
       </text>

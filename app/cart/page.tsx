@@ -171,7 +171,7 @@ function MemberSavingsBanner({
         <MemberBadge size={26} />
         <p className="text-sm font-normal text-[#6B6B6B]">
           <span className="font-bold text-[#0A0A0A]">Member Savings</span> on this order are{' '}
-          <strong className="font-bold tabular-nums text-[#0A0A0A]">{formatINR(memberSavings)}</strong>
+          <strong className="font-medium tabular-nums text-[#0A0A0A]">{formatINR(memberSavings)}</strong>
           <span className="text-[#6B6B6B]"> · {tier}</span>
         </p>
       </div>
@@ -184,7 +184,7 @@ function MemberSavingsBanner({
       <MemberBadge size={26} />
       <p className="min-w-0 text-sm font-normal text-[#6B6B6B]">
         Join KOVENIK Membership and save{' '}
-        <strong className="font-bold tabular-nums text-[#0A0A0A]">{formatINR(joinSavings)}</strong> on this order.{' '}
+        <strong className="font-medium tabular-nums text-[#0A0A0A]">{formatINR(joinSavings)}</strong> on this order.{' '}
         <Link href="/membership" className={`rounded-sm font-semibold underline underline-offset-2 transition-colors duration-150 hover:text-ds-signal ${focusRing}`}>
           View plans
         </Link>
@@ -286,7 +286,7 @@ function CartLine({ item, busy, maxQuantity, onQuantity, onRemove, index = 0 }: 
           </div>
 
           <p className="mt-2 flex flex-wrap items-baseline gap-x-2 text-sm tabular-nums">
-            <span className="font-bold text-[#0A0A0A]">{formatINR(item.price)}</span>
+            <span className="font-medium text-[#0A0A0A]">{formatINR(item.price)}</span>
             {item.mrp > item.price && (
               <span className="text-[13px] text-[#6B6B6B] line-through">{formatINR(item.mrp)}</span>
             )}
@@ -377,7 +377,7 @@ function CartLine({ item, busy, maxQuantity, onQuantity, onRemove, index = 0 }: 
         {saveBtn('inline-flex lg:hidden')}
 
         <div className={`text-right transition-opacity duration-200 lg:pt-2 ${busy ? 'opacity-50' : ''}`}>
-          <p className="text-lg font-bold tabular-nums text-[#0A0A0A] lg:text-xl">
+          <p className="text-lg font-medium tabular-nums text-[#0A0A0A] lg:text-xl">
             {formatINR(item.price * item.quantity)}
           </p>
           {item.quantity > 1 && (
@@ -579,7 +579,7 @@ function Recommendations({ exclude }: { exclude: Set<string> }) {
                 <div className="pt-4">
                   <p className="line-clamp-2 text-sm font-medium leading-snug text-[#0A0A0A]">{p.name}</p>
                   <p className="mt-1 flex items-center gap-2 text-sm tabular-nums">
-                    <span className="font-semibold text-[#0A0A0A]">{formatINR(p.price)}</span>
+                    <span className="font-medium text-[#0A0A0A]">{formatINR(p.price)}</span>
                     {p.mrp > p.price && (
                       <span className="text-[13px] text-[#6B6B6B] line-through">
                         {formatINR(p.mrp)}
@@ -894,7 +894,7 @@ export default function CartPage() {
                   Order summary
                 </span>
                 <span className="flex items-center gap-2">
-                  <AnimatedAmount value={total} className="text-lg font-bold tabular-nums text-[#0A0A0A]" />
+                  <AnimatedAmount value={total} className="text-lg font-medium tabular-nums text-[#0A0A0A]" />
                   <ChevronDown
                     className={`h-5 w-5 text-[#0A0A0A] transition-transform duration-200 motion-reduce:transition-none ${
                       summaryOpen ? 'rotate-180' : ''
@@ -972,7 +972,7 @@ export default function CartPage() {
                         {taxIncluded ? 'Inclusive of all taxes' : 'GST and shipping added above'}
                       </p>
                     </div>
-                    <strong className="text-3xl font-bold tabular-nums tracking-tight text-[#0A0A0A] sm:text-4xl">
+                    <strong className="text-3xl font-medium tabular-nums tracking-tight text-[#0A0A0A] sm:text-4xl">
                       <AnimatedAmount value={total} />
                     </strong>
                   </div>
@@ -1012,7 +1012,7 @@ export default function CartPage() {
               <p className="text-[13px] text-[#6B6B6B]">
                 Total · {itemCount} {itemsLabel}
               </p>
-              <p className="truncate text-xl font-bold tabular-nums text-[#0A0A0A]">
+              <p className="truncate text-xl font-medium tabular-nums text-[#0A0A0A]">
                 {formatINR(total)}
               </p>
               {hasOutOfStock && (

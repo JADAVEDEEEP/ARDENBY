@@ -11,7 +11,7 @@ const LABEL = Object.fromEntries(AREAS) as Record<AnalysisArea, string>;
 const TONE = { Critical: 'error', High: 'error', Medium: 'warning', Low: 'neutral' } as const;
 const colour = (score: number) => (score >= 80 ? 'bg-[#17603F]' : score >= 50 ? 'bg-[#B77900]' : 'bg-[#9A2C1F]');
 const box = 'rounded-xl border border-[#E3E5EE] bg-white';
-const heading = 'mb-2 text-[15px] font-semibold text-[#11162B]';
+const heading = 'mb-2 text-[18px] font-semibold text-[#11162B]';
 
 /** The website analysis: scores, problems with what, why and how, waiting work, and what was not checked. */
 export function AnalysisCard({ data, limit, onFix, busy }: { data: AnalysisData; limit: number; onFix?: (n: number) => void; busy?: boolean }) {

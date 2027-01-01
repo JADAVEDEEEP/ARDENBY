@@ -1,17 +1,24 @@
 import { apiUrl } from '@/lib/api-url';
 import type { PublicBanner } from '@/lib/banner-api';
+import type { Drop } from '@/lib/drops-api';
 import { normalizeApiProduct, type ApiProduct } from '@/lib/home-products';
 import type { Product } from '@/types';
 
 /*
- * Catalogue reads done on the server, so the home page HTML already holds the hero banners and the products
- * (no waiting for JavaScript and two API calls before anything shows). The page is cached and rebuilt in the
- * background (ISR). If the backend is slow or asleep, these return null and the page falls back to loading
- * the data in the browser exactly as before.
+ * Catalogue reads done on the server, so the page HTML already holds the data (no waiting for JavaScript and
+ * API calls before anything shows). The pages are cached and rebuilt in the background (ISR).
+ *
+ * If the backend is slow or asleep while a page is being rebuilt, the read throws: Next.js then keeps serving
+ * the last good copy and tries again later, instead of replacing it with an empty page. During the build there
+ * is no earlier copy, so the read returns null and the browser loads the data itself.
  */
 
 const REVALIDATE_S = 60;
-const TIMEOUT_MS = 6000;
+const BUILDING = process.env.NEXT_PHASE === 'phase-production-build';
+const KEEP_LAST_GOOD_PAGE = process.env.NODE_ENV === 'production' && !BUILDING;
+// A sleeping backend needs about 25s to wake up. The rebuild runs in the background, so it can wait for it
+// without holding up a visitor; 20s stays inside Vercel's function limit and wakes the backend for the next try.
+const TIMEOUT_MS = BUILDING ? 40_000 : 20_000;
 
 async function getJson(path: string): Promise<unknown | null> {
   try {
@@ -20,9 +27,11 @@ async function getJson(path: string): Promise<unknown | null> {
       signal: AbortSignal.timeout(TIMEOUT_MS),
       headers: { Accept: 'application/json' },
     });
-    if (!res.ok) return null;
+    if (res.status === 404) return null;
+    if (!res.ok) throw new Error(`${path} answered ${res.status}`);
     return await res.json();
-  } catch {
+  } catch (error) {
+    if (KEEP_LAST_GOOD_PAGE) throw error;
     return null;
   }
 }
@@ -50,4 +59,22 @@ export async function getServerHomeProducts(): Promise<Product[] | null> {
         : [];
   const products = list.map((p) => normalizeApiProduct(p)).filter((p) => Boolean(p.id && p.slug && p.name));
   return products.length > 0 ? products : null;
+}
+
+/** The live Featured Drops. */
+export async function getServerDrops(): Promise<Drop[] | null> {
+  const list = (await getJson('/api/drops') as { drops?: unknown } | null)?.drops;
+  return Array.isArray(list) ? (list as Drop[]) : null;
+}
+
+/** The raw product list for the shop page. */
+export async function getServerShopProducts<T>(): Promise<T[] | null> {
+  const list = (await getJson('/api/products?page=1&limit=1000') as { products?: unknown } | null)?.products;
+  return Array.isArray(list) && list.length > 0 ? (list as T[]) : null;
+}
+
+/** The raw categories for the shop page. */
+export async function getServerCategories<T>(): Promise<T[] | null> {
+  const list = (await getJson('/api/categories') as { categories?: unknown } | null)?.categories;
+  return Array.isArray(list) && list.length > 0 ? (list as T[]) : null;
 }

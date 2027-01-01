@@ -188,7 +188,7 @@ export function BannerFormDialog({
         className="relative my-4 w-full max-w-3xl rounded-xl border border-[#E3E5EE] bg-white shadow-xl"
       >
         <header className="flex items-center justify-between border-b border-[#E3E5EE] px-5 py-4 md:px-6">
-          <h2 id="banner-form-title" className="text-[20px] font-bold text-[#11162B]">
+          <h2 id="banner-form-title" className="text-[23px] font-bold text-[#11162B]">
             {editing ? 'Edit banner' : 'New banner'}
           </h2>
           <button

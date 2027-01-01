@@ -24,7 +24,7 @@ function ColorField({ value, onChange, optional }: { value: string; onChange: (v
         className="h-10 w-12 cursor-pointer rounded-md border border-[#E3E5EE] bg-white p-1"
       />
       <input
-        className={`${fieldClass} max-w-[130px] font-mono`}
+        className={`${fieldClass} max-w-[130px] font-sans`}
         value={value}
         maxLength={7}
         placeholder={optional ? 'Default' : '#11162B'}

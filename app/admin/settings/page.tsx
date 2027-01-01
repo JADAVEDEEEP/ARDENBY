@@ -255,7 +255,7 @@ function StoreTab({ saved, onSaved, onDirty }: SectionProps<Store>) {
             </Field>
           </div>
         </div>
-        <h3 className="mb-4 mt-8 text-[16px] font-bold text-[#11162B]">Support contact</h3>
+        <h3 className="mb-4 mt-8 text-[19px] font-bold text-[#11162B]">Support contact</h3>
         <div className="grid gap-5 md:grid-cols-3">
           <Field id="supportEmail" label="Support email">
             <input id="supportEmail" type="email" className={fieldClass} value={d.supportEmail} onChange={(e) => f.set('supportEmail', e.target.value)} />
@@ -330,7 +330,7 @@ function FulfilmentTab({ config }: { config: Config }) {
         <ReadOnly label="Free shipping" value={config.shipping.freeForMembers === false ? 'None' : 'Active members'} note="Decided by the server from the customer's active membership" />
         <ReadOnly label="GST" value={`${Math.round(config.shipping.gstRate * 100)}%`} note="Applied after any coupon" />
       </div>
-      <h3 className="mb-3 mt-8 text-[16px] font-bold text-[#11162B]">Order statuses</h3>
+      <h3 className="mb-3 mt-8 text-[19px] font-bold text-[#11162B]">Order statuses</h3>
       <div className="flex flex-wrap gap-2">
         {config.orderStatuses.map((s) => (
           <span key={s} className="rounded-full bg-[#F5F6FA] px-3.5 py-1.5 text-[14px] font-semibold text-[#11162B]">

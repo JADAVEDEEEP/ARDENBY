@@ -177,7 +177,7 @@ function Sales({ data }: { data: SalesData }) {
       </div>
       {data.topProducts.length > 0 && (
         <div className="mt-6 border-t border-[#E3E5EE] pt-4">
-          <h3 className="text-[15px] font-semibold text-[#11162B]">Top products</h3>
+          <h3 className="text-[18px] font-semibold text-[#11162B]">Top products</h3>
           <ol className="mt-3 space-y-3">
             {data.topProducts.map((p, i) => (
               <li key={i} className="flex items-center gap-3 text-[15px]">
@@ -206,7 +206,7 @@ function Sales({ data }: { data: SalesData }) {
 function Rows({ title, rows, numbered, limit }: { title: string; rows: ListRow[]; numbered: boolean; limit: number }) {
   return (
     <>
-      <h3 className="mb-2 text-[15px] font-semibold text-[#11162B]">{title}</h3>
+      <h3 className="mb-2 text-[18px] font-semibold text-[#11162B]">{title}</h3>
       <ul className="divide-y divide-[#E3E5EE] rounded-xl border border-[#E3E5EE] bg-white">
         {rows.slice(0, limit).map((row, i) => (
           <li key={i} className="flex items-start gap-3 px-4 py-3">

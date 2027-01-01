@@ -269,8 +269,8 @@ export function NavbarAuthModal({
                         >
                           <div className="mb-6 text-center">
                             <h1
-                              className="text-[40px] font-normal uppercase leading-none tracking-[0.18em] text-[#0A0A0A] md:text-[44px]"
-                              style={{ fontFamily: 'var(--font-inter), Arial, sans-serif' }}
+                              className="text-[40px] font-extrabold uppercase leading-none tracking-[-0.01em] text-[#0A0A0A] md:text-[44px]"
+                              style={{ fontFamily: 'var(--font-display), "Arial Narrow", sans-serif' }}
                             >
                               Log in
                             </h1>
@@ -448,8 +448,8 @@ export function NavbarAuthModal({
                             </p>
 
                             <h1
-                              className="text-[34px] font-normal leading-none tracking-[-0.03em] text-[#0A0A0A] sm:text-[38px]"
-                              style={{ fontFamily: SERIF }}
+                              className="text-[34px] font-extrabold uppercase leading-none tracking-[-0.01em] text-[#0A0A0A] sm:text-[38px]"
+                              style={{ fontFamily: 'var(--font-display), "Arial Narrow", sans-serif' }}
                             >
                               Verify Your Email
                             </h1>
@@ -572,8 +572,8 @@ export function NavbarAuthModal({
                             </p>
 
                             <h1
-                              className="text-[34px] font-normal leading-none tracking-[-0.03em] text-[#0A0A0A] sm:text-[38px]"
-                              style={{ fontFamily: SERIF }}
+                              className="text-[34px] font-extrabold uppercase leading-none tracking-[-0.01em] text-[#0A0A0A] sm:text-[38px]"
+                              style={{ fontFamily: 'var(--font-display), "Arial Narrow", sans-serif' }}
                             >
                               Create New Password
                             </h1>

@@ -21,6 +21,12 @@ const SHUTTER_SVH = 40; // scroll spent opening the shutter
 const PER_MODEL_SVH = 55; // scroll spent per model change
 
 const clamp = (v: number) => Math.min(1, Math.max(0, v));
+/** Phones: each model holds the centre for a while, then the change happens in the middle of its scroll stretch. */
+const dwell = (pos: number) => {
+  const i = Math.floor(pos);
+  const t = clamp((pos - i - 0.25) / 0.5);
+  return i + t * t * (3 - 2 * t);
+};
 const wrap = (d: number, n: number) => ((((d + n / 2) % n) + n) % n) - n / 2;
 
 export default function ShopTheLook({ items, eyebrow }: { items: SpotlightItem[]; eyebrow: string }) {
@@ -33,6 +39,7 @@ export default function ShopTheLook({ items, eyebrow }: { items: SpotlightItem[]
   const orbit = useRef<SVGSVGElement>(null);
   const slots = useRef<(HTMLAnchorElement | null)[]>([]);
   const info = useRef<HTMLDivElement>(null);
+  const bar = useRef<HTMLElement>(null);
   const posRef = useRef(0);
   const goRef = useRef<(i: number) => void>(() => {});
   const [active, setActive] = useState(0);
@@ -51,12 +58,24 @@ export default function ShopTheLook({ items, eyebrow }: { items: SpotlightItem[]
     let rx = 260; // ring half-width
     let ry = 40; // ring half-depth, as seen on the floor
     let shown = -1;
+    let phone = false; // below 640px: one big model with a neighbour on each side, instead of the full ring
+    let w = 0;
     const step = (Math.PI * 2) / Math.max(n, 1);
 
     const layout = (pos: number) => {
       posRef.current = pos;
       slots.current.forEach((slot, i) => {
         if (!slot) return;
+        if (phone) {
+          const d = n > 1 ? wrap(i - pos, n) : 0;
+          const far = Math.abs(d);
+          const side = Math.min(far, 1);
+          const x = Math.sign(d) * (side * 0.37 + Math.max(0, far - 1) * 0.2) * w;
+          slot.style.transform = `translate3d(calc(-50% + ${x}px),${-side * ry}px,0) scale(${1 - side * 0.3})`;
+          slot.style.opacity = String(far <= 1 ? 1 - side * 0.5 : clamp(1.6 - far) * (0.5 / 0.6));
+          slot.style.zIndex = String(Math.round(200 - Math.min(far, 4) * 40));
+          return;
+        }
         const a = (n > 1 ? wrap(i - pos, n) : 0) * step;
         const c = Math.cos(a); // 1 = front, -1 = back
         const near = (c + 1) / 2;
@@ -75,7 +94,8 @@ export default function ShopTheLook({ items, eyebrow }: { items: SpotlightItem[]
     };
 
     const measure = () => {
-      const w = v.offsetWidth;
+      w = v.offsetWidth;
+      phone = w < 640;
       const h = v.offsetHeight;
       rx = Math.min(w * (w < 640 ? 0.38 : 0.41), h * 0.95);
       ry = Math.min(rx * 0.17, h * 0.09);
@@ -106,7 +126,9 @@ export default function ShopTheLook({ items, eyebrow }: { items: SpotlightItem[]
       const e = 1 - Math.pow(1 - o, 3);
       if (top.current) top.current.style.transform = `translate3d(0,${-e * 101}%,0)`;
       if (bottom.current) bottom.current.style.transform = `translate3d(0,${e * 101}%,0)`;
-      layout(n > 1 ? clamp((p - shutterEnd) / (1 - shutterEnd)) * (n - 1) : 0);
+      const pos = n > 1 ? clamp((p - shutterEnd) / (1 - shutterEnd)) * (n - 1) : 0;
+      layout(phone ? dwell(pos) : pos);
+      if (bar.current) bar.current.style.transform = `scaleX(${(posRef.current + 1) / n})`;
     };
 
     // A side model tapped: scroll the page to where that model is at the centre.
@@ -179,6 +201,10 @@ export default function ShopTheLook({ items, eyebrow }: { items: SpotlightItem[]
           <h2 id={titleId} className={s.title}>
             Shop the Look
           </h2>
+          {/* Phones: the counter sits in the title row (the one in the details is hidden there). */}
+          <p className={s.headCount} aria-hidden="true">
+            {String(active + 1).padStart(2, '0')} <span>/ {String(n).padStart(2, '0')}</span>
+          </p>
         </header>
 
         <div ref={view} className={s.view}>
@@ -206,7 +232,7 @@ export default function ShopTheLook({ items, eyebrow }: { items: SpotlightItem[]
                 }
               }}
             >
-              {/* Plain img: the CDN URL already asks for the right size and format. */}
+              {/* Plain img: the CDN URL already asks for the right size and format. Sync decoding: async left a side model blank until the next scroll. */}
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={cdnImage(m.product.images[0], 900)}
@@ -215,12 +241,18 @@ export default function ShopTheLook({ items, eyebrow }: { items: SpotlightItem[]
                 alt={m.product.name}
                 width={900}
                 height={1200}
-                decoding="async"
+                decoding="sync"
                 draggable={false}
               />
             </Link>
           ))}
         </div>
+
+        {!calm && (
+          <div className={s.bar} aria-hidden="true">
+            <b ref={bar} />
+          </div>
+        )}
 
         <div ref={info} className={s.info} aria-live="polite">
           <p className={s.count}>

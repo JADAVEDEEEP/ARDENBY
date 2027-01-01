@@ -58,7 +58,7 @@ function Stat({ label, value, hint, strong }: { label: string; value: string; hi
   return (
     <div className={cn(card, 'px-4 py-3')}>
       <p className="text-[12px] uppercase tracking-[0.18em] text-[#5A6075]">{label}</p>
-      <p className={cn('mt-1 font-serif text-2xl', strong ? 'text-[#4338CA]' : 'text-[#11162B]')}>{value}</p>
+      <p className={cn('mt-1 font-sans font-medium tabular-nums text-2xl', strong ? 'text-[#4338CA]' : 'text-[#11162B]')}>{value}</p>
       {hint && <p className="mt-1 text-[13px] text-[#5A6075]">{hint}</p>}
     </div>
   );
@@ -96,7 +96,7 @@ export default function FinancePage() {
   return (
     <div className="space-y-5">
       <div>
-        <h1 className="font-serif text-2xl text-[#11162B]">Financial report</h1>
+        <h1 className="text-2xl text-[#11162B]">Financial report</h1>
         <p className="mt-1 max-w-2xl text-[15px] text-[#5A6075]">
           Built from your orders. Dates are Indian Standard Time, and orders are grouped by the day they were placed.
         </p>
@@ -134,7 +134,7 @@ export default function FinancePage() {
       ) : (
         <div className={cn('space-y-6 transition-opacity', loading && 'opacity-60')}>
           <section aria-labelledby="fin-headline">
-            <h2 id="fin-headline" className="mb-2 text-[13px] font-semibold uppercase tracking-[0.18em] text-[#4338CA]">
+            <h2 id="fin-headline" className="mb-2 text-[16px] font-semibold uppercase tracking-[-0.01em] text-[#4338CA]">
               Headline
             </h2>
             <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
@@ -146,7 +146,7 @@ export default function FinancePage() {
           </section>
 
           <section aria-labelledby="fin-refunds">
-            <h2 id="fin-refunds" className="mb-2 text-[13px] font-semibold uppercase tracking-[0.18em] text-[#4338CA]">
+            <h2 id="fin-refunds" className="mb-2 text-[16px] font-semibold uppercase tracking-[-0.01em] text-[#4338CA]">
               Refunds
             </h2>
             <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
@@ -158,7 +158,7 @@ export default function FinancePage() {
           </section>
 
           <section aria-labelledby="fin-other">
-            <h2 id="fin-other" className="mb-2 text-[13px] font-semibold uppercase tracking-[0.18em] text-[#4338CA]">
+            <h2 id="fin-other" className="mb-2 text-[16px] font-semibold uppercase tracking-[-0.01em] text-[#4338CA]">
               Not collected
             </h2>
             <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
@@ -170,7 +170,7 @@ export default function FinancePage() {
           </section>
 
           <section aria-labelledby="fin-split">
-            <h2 id="fin-split" className="mb-2 text-[13px] font-semibold uppercase tracking-[0.18em] text-[#4338CA]">
+            <h2 id="fin-split" className="mb-2 text-[16px] font-semibold uppercase tracking-[-0.01em] text-[#4338CA]">
               Where it came from
             </h2>
             <div className="grid grid-cols-2 gap-3 md:grid-cols-4">

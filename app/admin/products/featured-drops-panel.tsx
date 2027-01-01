@@ -563,7 +563,7 @@ function DropForm({
       <div ref={dialog} className="flex max-h-[94vh] w-full max-w-2xl flex-col overflow-hidden rounded-t-2xl bg-white shadow-xl sm:rounded-2xl">
         <div className="flex items-center justify-between gap-3 border-b border-[#E3E5EE] px-5 py-4">
           <div className="flex items-center gap-2">
-            <h3 className="text-[17px] font-semibold text-[#11162B]">{drop ? "Edit Featured Drop" : "Add Featured Drop"}</h3>
+            <h3 className="text-[20px] font-semibold text-[#11162B]">{drop ? "Edit Featured Drop" : "Add Featured Drop"}</h3>
             <FeaturedDropBadge />
           </div>
           <button type="button" aria-label="Close" onClick={onClose} disabled={saving} className="flex h-9 w-9 items-center justify-center rounded-lg text-[#5A6075] hover:bg-[#F5F6FA]">

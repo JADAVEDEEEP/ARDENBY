@@ -24,7 +24,7 @@ import {
   Star,
   X,
 } from 'lucide-react';
-import { apiUrl, catalogUrl } from '@/lib/api-url';
+import { catalogUrl } from '@/lib/api-url';
 import { formatINR, discountPercent } from '@/lib/format';
 import { CouponOfferLine, MemberPriceTag, PdpPriceBlock } from '@/components/membership/member-price-tag';
 import { useWishlistStore } from '@/store/wishlist-store';
@@ -253,17 +253,22 @@ body:has([data-kovenik-product]){background:#FFFFFF}
 /**
  * The product page. `drop` = a Featured Drop: data comes from /api/drops (live drops only),
  * "You may also like" shows the other live drops, and links stay under /drops.
+ * `initialProduct` = the product as read on the server: shown in the first HTML, then quietly refreshed
+ * (price, stock). Null = the browser loads it, with a skeleton meanwhile.
  */
-export function ProductView({ drop = false }: { drop?: boolean }) {
+export function ProductView({ drop = false, initialProduct = null }: { drop?: boolean; initialProduct?: unknown }) {
   const params = useParams<{ slug?: string }>();
   const slug = params?.slug ?? '';
 
   // Publishes the site header's height as --header-h (used by the sticky panel).
   useHeaderHeight();
 
-  const [product, setProduct] = useState<ProductData | null>(null);
+  const [product, setProduct] = useState<ProductData | null>(() => (initialProduct ? normalizeProduct(initialProduct) : null));
   const [related, setRelated] = useState<ProductData[]>([]);
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(!initialProduct);
+  // False in the server HTML and the first browser render, which must match each other.
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => setMounted(true), []);
   const [noAccess, setNoAccess] = useState(false);
   const pageHref = (itemSlug: string) => (drop ? `/drops/${itemSlug}` : `/product/${itemSlug}`);
   const [selectedSize, setSelectedSize] = useState<string | null>(null);
@@ -377,7 +382,7 @@ export function ProductView({ drop = false }: { drop?: boolean }) {
     async function loadProduct() {
       if (!slug) return;
 
-      setLoading(true);
+      if (!initialProduct) setLoading(true);
 
       let loadedProduct: ProductData | null = null;
 
@@ -396,6 +401,8 @@ export function ProductView({ drop = false }: { drop?: boolean }) {
 
       if (cancelled) return;
 
+      // A failed refresh keeps the product that is already on screen.
+      if (!loadedProduct && initialProduct) loadedProduct = normalizeProduct(initialProduct);
       setProduct(loadedProduct);
 
       if (!loadedProduct) {
@@ -420,7 +427,7 @@ export function ProductView({ drop = false }: { drop?: boolean }) {
             .map(normalizeProduct);
         } else if (category) {
           const response = await fetch(
-            apiUrl(
+            catalogUrl(
               `/api/products?page=1&limit=20&category=${encodeURIComponent(category)}`
             ),
             { cache: 'no-store' }
@@ -457,6 +464,7 @@ export function ProductView({ drop = false }: { drop?: boolean }) {
     return () => {
       cancelled = true;
     };
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- initialProduct is only the first paint
   }, [slug, drop]);
 
   useEffect(() => {
@@ -959,7 +967,7 @@ export function ProductView({ drop = false }: { drop?: boolean }) {
     window.history.replaceState(null, '', '#reviews');
   };
 
-  const shareUrl = typeof window === 'undefined' ? '' : window.location.href;
+  const shareUrl = mounted ? window.location.href : '';
   const shareText = `${product.name} | KOVENIK`;
   const copyLink = async () => {
     try {
@@ -1122,7 +1130,7 @@ export function ProductView({ drop = false }: { drop?: boolean }) {
 
               {/* Title + category */}
               <div>
-                <h1 className="text-[28px] font-bold leading-[1.1] tracking-[-0.02em] text-[var(--ink)] lg:text-[34px]">
+                <h1 className="kv-product-name text-[28px] font-bold leading-[1.1] tracking-[-0.02em] text-[var(--ink)] lg:text-[34px]">
                   {product.name}
                 </h1>
                 {collectionName && (
@@ -1169,7 +1177,7 @@ export function ProductView({ drop = false }: { drop?: boolean }) {
                       {colors.map((color) => {
                         const active = normalizeText(selectedColor) === normalizeText(color);
                         const soldOut = colorSoldOut(String(color));
-                        const paint = swatchColor(String(color));
+                        const paint = mounted ? swatchColor(String(color)) : null;
 
                         return paint ? (
                           <button
@@ -1512,7 +1520,7 @@ export function ProductView({ drop = false }: { drop?: boolean }) {
                     )}
                     <MemberPriceTag productId={item.id} price={itemPrice} pill className="!mt-1 !rounded-[8px] !bg-[#0A0A0A] !text-white hover:!bg-ds-signal" />
                     <p className="flex flex-wrap items-baseline gap-x-2 text-[15px]">
-                      <span className="font-semibold text-[var(--ink)]">{formatINR(itemPrice)}</span>
+                      <span className="font-medium text-[var(--ink)]">{formatINR(itemPrice)}</span>
                       {itemMrp !== undefined && itemMrp > itemPrice && (
                         <span className="text-[13px] text-[var(--soft)] line-through">{formatINR(itemMrp)}</span>
                       )}
@@ -1535,7 +1543,7 @@ export function ProductView({ drop = false }: { drop?: boolean }) {
         <div className="fixed inset-x-0 bottom-0 z-40 border-t border-[#E5E5E5] bg-white px-4 pt-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] lg:hidden">
           <div className="mx-auto flex max-w-xl items-center gap-3">
             <div className="min-w-0 shrink-0">
-              <p className="text-[18px] font-bold leading-none text-[var(--ink)]">{formatINR(price)}</p>
+              <p className="text-[18px] font-medium leading-none text-[var(--ink)]">{formatINR(price)}</p>
               {mrp !== undefined && mrp > price && (
                 <p className="mt-1 text-[13px] leading-none text-[var(--soft)] line-through">{formatINR(mrp)}</p>
               )}

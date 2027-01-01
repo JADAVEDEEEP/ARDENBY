@@ -294,7 +294,7 @@ export default function CouponManagementPage() {
                 onChange={(e) => updateForm('code', e.target.value.toUpperCase())}
                 placeholder="e.g. DIWALI20"
                 maxLength={30}
-                className={cn(fieldClass, 'font-mono uppercase')}
+                className={cn(fieldClass, 'font-sans uppercase')}
               />
               <p className="mt-1.5 text-[13px] text-[#5A6075]">Letters, numbers, - and _ only.</p>
             </div>
@@ -514,7 +514,7 @@ export default function CouponManagementPage() {
                   const expired = isExpired(coupon);
                   return (
                     <tr key={coupon.id} className="transition hover:bg-[#F5F6FA]">
-                      <td className="px-4 py-3.5 font-mono font-bold tracking-wide text-[#11162B]">{coupon.code}</td>
+                      <td className="px-4 py-3.5 font-sans font-bold tracking-wide text-[#11162B]">{coupon.code}</td>
                       <td className="max-w-56 truncate px-4 py-3.5 text-[#5A6075]">{coupon.description || '—'}</td>
                       <td className="px-4 py-3.5">
                         <StatusPill tone="neutral">

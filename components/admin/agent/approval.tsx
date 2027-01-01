@@ -9,7 +9,7 @@ export function Approval({ actions, busy, onDecide }: { actions: Action[]; busy:
   const danger = actions.some((a) => a.danger);
   return (
     <section aria-label="Needs your approval" className="rounded-xl border-2 border-[#4338CA] bg-white p-4 sm:p-5">
-      <h2 className="text-[16px] font-bold text-[#11162B]">
+      <h2 className="text-[19px] font-bold text-[#11162B]">
         {actions.length > 1 ? `Do these ${actions.length} changes?` : 'Do this change?'}
       </h2>
       <div className="mt-3 space-y-4">

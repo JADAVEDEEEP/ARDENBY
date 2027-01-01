@@ -585,7 +585,7 @@ export function ProductCard({
             <h3
               title={product.name}
               className={cn(
-                'line-clamp-1 text-[14px] font-medium leading-snug tracking-tight text-[#0A0A0A] transition-colors group-hover:text-[#1B7A43] sm:text-[15px]',
+                'kv-card-title line-clamp-1 text-[14px] font-medium leading-snug tracking-tight text-[#0A0A0A] transition-colors group-hover:text-[#1B7A43] sm:text-[15px]',
                 compact &&
                   'font-semibold uppercase tracking-[0.02em] group-hover:text-ds-signal'
               )}
@@ -597,7 +597,7 @@ export function ProductCard({
           {/* Price + cart button */}
           <div className="flex items-center justify-between gap-2">
             <div className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1">
-              <span className="text-[16px] font-semibold leading-none tracking-tight text-[#0A0A0A] sm:text-[17px]">
+              <span className="text-[16px] font-medium leading-none tracking-tight text-[#0A0A0A] sm:text-[17px]">
                 {formatINR(price)}
               </span>
 

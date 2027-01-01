@@ -9,7 +9,7 @@ import { NextRequest, NextResponse } from 'next/server';
  * once, and refreshes it from Render in the background (stale-while-revalidate), so a slow or
  * sleeping backend never holds up the page.
  *
- * Only the paths below are allowed. Anything personal (cart, orders, member prices, drops, login)
+ * Only the paths below are allowed. Anything personal (cart, orders, member prices, login)
  * still goes straight to the backend. Cart and checkout re-price and re-check stock on the server,
  * so a catalogue copy that is up to a minute old can never change what anyone pays.
  */
@@ -22,11 +22,15 @@ const BACKEND = (
 
 // Fresh for 60s (the backend's own cache is 120s); after that a stale copy is served instantly for
 // up to a day while one background request refreshes it.
-const CACHE_HEADER = 'public, max-age=0, s-maxage=60, stale-while-revalidate=86400';
+const CATALOGUE_CACHE = 'public, s-maxage=60, stale-while-revalidate=86400';
+// Drops end and sell out: fresh for 30s, and a stale copy is never older than an hour.
+const DROPS_CACHE = 'public, s-maxage=30, stale-while-revalidate=3600';
 
 const ALLOWED: RegExp[] = [
   /^products$/,
   /^products\/[A-Za-z0-9._~%-]+$/, // one product by slug
+  /^drops$/,
+  /^drops\/[A-Za-z0-9._~%-]+$/, // one live drop by slug
   /^categories$/,
   /^banners$/,
   /^membership\/plans$/,
@@ -56,18 +60,19 @@ export async function GET(req: NextRequest, { params }: { params: Promise<{ path
     );
   }
 
+  const cache = path.startsWith('drops') ? DROPS_CACHE : CATALOGUE_CACHE;
   const body = await upstream.arrayBuffer();
   return new NextResponse(body, {
     status: upstream.status,
     headers: {
       'Content-Type': upstream.headers.get('content-type') || 'application/json',
       // Only successful answers are kept; errors are never cached.
-      'Cache-Control': upstream.ok ? CACHE_HEADER : 'no-store',
+      'Cache-Control': upstream.ok ? cache.replace('public,', 'public, max-age=0,') : 'no-store',
       // Vercel's own CDN header: honoured by its edge even when Next.js rewrites Cache-Control.
       ...(upstream.ok
         ? {
-            'CDN-Cache-Control': 'public, s-maxage=60, stale-while-revalidate=86400',
-            'Vercel-CDN-Cache-Control': 'public, s-maxage=60, stale-while-revalidate=86400',
+            'CDN-Cache-Control': cache,
+            'Vercel-CDN-Cache-Control': cache,
           }
         : {}),
     },

@@ -39,7 +39,7 @@ export function AnnouncementBar() {
             <Link
               href={offer.href}
               tabIndex={copy > 0 || r > 0 ? -1 : undefined}
-              className="kv-condensed whitespace-nowrap px-5 text-[14px] !leading-9 tracking-[0.1em] text-white underline-offset-4 hover:underline sm:px-6"
+              className="kv-condensed whitespace-nowrap px-5 text-[13px] !leading-9 tracking-[0.04em] text-white underline-offset-4 hover:underline sm:px-6"
             >
               {offer.text} <span className="text-[#FF3340]">{offer.accent}</span>
             </Link>

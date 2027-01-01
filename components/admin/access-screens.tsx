@@ -28,7 +28,7 @@ export function AccessDenied({ onSwitchAccount }: { onSwitchAccount: () => void 
         <p className="mt-4 text-[12px] font-semibold uppercase tracking-[0.3em] text-[#4338CA]">
           403 · Access denied
         </p>
-        <h1 className="mt-3 font-serif text-2xl">This area is for store administrators</h1>
+        <h1 className="mt-3 text-2xl">This area is for store administrators</h1>
         <p className="mt-3 text-[15px] leading-6 text-[#5A6075]">
           The account you are signed in with does not have permission to open this page.
         </p>
@@ -58,7 +58,7 @@ export function AdminUnreachable({ onRetry }: { onRetry: () => void }) {
     <main className={FRAME}>
       <div className="w-full max-w-md rounded-2xl border border-[#E3E5EE] bg-[#FFFFFF] p-8 text-center">
         <Lock className="mx-auto h-9 w-9 text-[#4338CA]" strokeWidth={1.5} />
-        <h1 className="mt-4 font-serif text-2xl">Can&apos;t verify your session</h1>
+        <h1 className="mt-4 text-2xl">Can&apos;t verify your session</h1>
         <p className="mt-3 text-[15px] leading-6 text-[#5A6075]">
           We couldn&apos;t reach the server just now. You are still signed in. Please try again.
         </p>

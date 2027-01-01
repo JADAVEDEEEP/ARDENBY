@@ -26,7 +26,7 @@ export function apiUrl(path: string) {
 }
 
 /**
- * Public, no-login catalogue GETs (products, categories, banners, membership plans/preview prices).
+ * Public, no-login catalogue GETs (products, drops, categories, banners, membership plans/preview prices).
  * On the live site these go through the site's own CDN cache (/api/cdn/..., see app/api/cdn) so they
  * answer from near the shopper instead of the far-away backend. Locally they hit the backend as before.
  */

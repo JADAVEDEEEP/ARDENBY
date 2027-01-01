@@ -295,7 +295,7 @@ function PlansTab({ onNotice, onError }: TabProps) {
             </label>
           </div>
 
-          <h3 className="mb-2 mt-6 text-[15px] font-bold">Benefits shown to customers</h3>
+          <h3 className="mb-2 mt-6 text-[18px] font-bold">Benefits shown to customers</h3>
           <p className="mb-3 text-[14px] text-[#5A6075]">
             Removing a row hides it; nothing is deleted. Only list benefits that are actually delivered.
           </p>

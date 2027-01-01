@@ -297,7 +297,7 @@ export default function AgentPage() {
         {error && <Notice tone="error">{error}</Notice>}
         {!working && !voice.error && (
           <div className={compact ? 'pt-1' : 'text-center'}>
-            <h2 className="text-[14px] font-semibold text-[#5A6075]">Try saying</h2>
+            <h2 className="text-[17px] font-semibold text-[#5A6075]">Try saying</h2>
             <ul className="mt-1.5 space-y-1 text-[16px] text-[#11162B]">
               {hintsFor(state).map((hint) => (
                 <li key={hint} className="break-words">

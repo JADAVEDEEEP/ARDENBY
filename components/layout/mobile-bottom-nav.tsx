@@ -9,7 +9,6 @@ import { ClipboardList, Home, ShoppingBag, User } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { getCartCount, useCartStore } from '@/store/cart-store';
 
-import { jakarta } from './jakarta-font';
 
 /** Pages that pin their own action bar to the bottom on phones; the nav stays off them so the two never stack. */
 export function hidesBottomNav(pathname: string) {
@@ -46,7 +45,7 @@ export function MobileBottomNav({ pathname }: { pathname: string }) {
   return (
     <nav
       aria-label="Main"
-      className={cn(jakarta.variable, 'fixed inset-x-0 bottom-0 z-40 border-t border-[#E5E5E5] bg-white lg:hidden')}
+      className={cn('fixed inset-x-0 bottom-0 z-40 border-t border-[#E5E5E5] bg-white lg:hidden')}
       style={{ paddingBottom: 'env(safe-area-inset-bottom)', fontFamily: 'var(--font-mh-body)' }}
     >
       <div className="mx-auto grid h-14 max-w-[480px] grid-cols-4">

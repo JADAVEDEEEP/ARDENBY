@@ -12,7 +12,7 @@ const config: Config = {
     extend: {
       // Tailwind 3.3 only ships 5/10/20/25/30/40/50/60/70/75/80/90/95: add the in-between steps the markup already uses (bg-black/85, text-white/65 ...).
       opacity: { 8: '0.08', 15: '0.15', 35: '0.35', 45: '0.45', 55: '0.55', 65: '0.65', 85: '0.85' },
-      // Inter for body and UI; Oswald (--font-display) for heavy condensed headings. Legacy keys stay so old class names resolve.
+      // Inter for body and UI; Barlow Condensed (--font-display) for brand text and headings. Legacy keys stay so old class names resolve.
       fontFamily: {
         sans: ['var(--font-inter)', 'system-ui', '-apple-system', 'Segoe UI', 'sans-serif'],
         display: ['var(--font-display)', 'Impact', 'Arial Narrow', 'sans-serif'],
@@ -22,17 +22,17 @@ const config: Config = {
         archivo: ['var(--font-inter)', 'system-ui', 'sans-serif'],
         serif: ['var(--font-inter)', 'system-ui', 'sans-serif'],
       },
-      // Three weights only: 400 body, 600 UI / emphasis, 700 headings.
+      // Inter runs 400 body, 500 products / prices, 600 UI. Headings get 700-800 from the shared CSS (Barlow Condensed has no lighter face).
       fontWeight: {
         thin: '400',
         extralight: '400',
         light: '400',
         normal: '400',
-        medium: '600',
+        medium: '500',
         semibold: '600',
-        bold: '700',
-        extrabold: '700',
-        black: '700',
+        bold: '600',
+        extrabold: '600',
+        black: '600',
       },
       colors: {
         background: 'hsl(var(--background))',

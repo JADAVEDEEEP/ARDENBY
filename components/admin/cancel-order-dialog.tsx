@@ -141,7 +141,7 @@ export function AdminCancelDialog({
         aria-labelledby="admin-cancel-title"
         className="relative max-h-[92vh] w-full max-w-lg overflow-y-auto rounded-xl border border-[#E3E5EE] bg-white p-6 shadow-xl"
       >
-        <h2 id="admin-cancel-title" className="text-[20px] font-bold text-[#11162B]">
+        <h2 id="admin-cancel-title" className="text-[23px] font-bold text-[#11162B]">
           Cancel order {orderNumber}
         </h2>
 

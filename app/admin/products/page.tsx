@@ -986,7 +986,7 @@ function ProductsManager() {
         .kvm-header::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: #4338CA; }
         .kvm-header-text { min-width: 0; }
         .kvm-eyebrow { display: block; font-size: 12px; font-weight: 700; letter-spacing: .22em; text-transform: uppercase; color: #4338CA; }
-        .kvm-title { margin: 4px 0 0; font-size: 22px; line-height: 1.2; font-weight: 700; color: #11162B !important; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .kvm-title { margin: 4px 0 0; font-size: 26px; line-height: 1.2; font-weight: 700; color: #11162B !important; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
         .kvm-sub { margin: 3px 0 0; font-size: 14px; color: #5A6075; }
         .kvm-layout { display: block; }
         @media (min-width: 768px) { .kvm-layout { display: grid; grid-template-columns: 252px 1fr; } }
@@ -1023,7 +1023,7 @@ function ProductsManager() {
         .kvm-card + .kvm-card { margin-top: 16px; }
         .kvm-card-head { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 18px; }
         .kvm-card-num { width: 28px; height: 28px; flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center; border-radius: 8px; background: rgba(67,56,202,.14); border: 1px solid rgba(67,56,202,.4); font-size: 14px; font-weight: 700; color: #4338CA; }
-        .kvm-card-title { margin: 0; font-size: 17px; font-weight: 700; color: #11162B !important; }
+        .kvm-card-title { margin: 0; font-size: 20px; font-weight: 700; color: #11162B !important; }
         .kvm-card-desc { margin: 2px 0 0; font-size: 14px; color: #5A6075; }
         .kvm-grid { display: grid; gap: 16px; grid-template-columns: 1fr; }
         @media (min-width: 640px) { .kvm-grid-2 { grid-template-columns: 1fr 1fr; } .kvm-grid-3 { grid-template-columns: repeat(3,1fr); } .kvm-span-2 { grid-column: span 2; } }
@@ -1037,7 +1037,7 @@ function ProductsManager() {
         .kvm-textarea { resize: vertical; min-height: 110px; line-height: 1.5; }
         .kv-scope .kvm-select { appearance: none; padding-right: 38px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%239A9EA8' stroke-width='3'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 14px center; cursor: pointer; }
         .kvm-hint { margin: 0; font-size: 12.5px; color: #5A6075; }
-        .kvm-h4 { margin: 0; font-size: 15px; font-weight: 700; color: #11162B !important; }
+        .kvm-h4 { margin: 0; font-size: 18px; font-weight: 700; color: #11162B !important; }
         /* images */
         .kvm-drop { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 28px 16px; text-align: center; border: 1.5px dashed #E3E5EE; border-radius: 14px; background: #FFFFFF; color: #4338CA; cursor: pointer; transition: .2s; }
         .kvm-drop:hover { border-color: #4338CA; background: rgba(67,56,202,.05); }
@@ -1844,7 +1844,7 @@ function ProductsManager() {
                 <div className="mt-5">
                   <div className="flex items-start justify-between gap-3">
                     <div className="min-w-0">
-                      <h2 className="text-2xl font-semibold tracking-tight text-[#11162B]">
+                      <h2 className="kv-product-name text-xl text-[#11162B]">
                         {previewProduct.name}
                       </h2>
                       <div className="mt-1 flex items-center gap-2 text-[13px] text-[#5A6075]">

@@ -200,7 +200,7 @@ export default function AdminLoginPage() {
               Private Store Administration
             </p>
 
-            <h2 className="mt-5 font-serif text-[44px] leading-[1.05] text-white xl:text-[56px]">
+            <h2 className="mt-5 text-[44px] leading-[1.05] text-white xl:text-[56px]">
               Crafted for the
               <br />
               <span className="text-[#CFCCF4]">KOVENIK</span> experience.
@@ -261,7 +261,7 @@ export default function AdminLoginPage() {
             transition={{ duration: 0.5 }}
             className="mt-4 text-center lg:mt-0"
           >
-            <h2 className="font-serif text-[30px] leading-tight text-[#11162B]">
+            <h2 className="text-[30px] leading-tight text-[#11162B]">
               {step === "LOGIN"
                 ? "Welcome Back"
                 : "Verify Your Identity"}

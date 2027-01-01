@@ -145,7 +145,7 @@ export function DraftCard({ draft, busy, onAdd, onRemove }: { draft: Draft; busy
   ];
   return (
     <section aria-label="New product" className="rounded-xl border border-[#E3E5EE] bg-white p-4 sm:p-5">
-      <h2 className="text-[16px] font-bold text-[#11162B]">New product</h2>
+      <h2 className="text-[19px] font-bold text-[#11162B]">New product</h2>
       {draft.step === 'photos' && (
         <div className="mt-3">
           <PhotoArea draft={draft} busy={busy} onAdd={onAdd} onRemove={onRemove} />

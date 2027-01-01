@@ -162,7 +162,7 @@ export default function AuditLogPage() {
   return (
     <div className="space-y-5">
       <div>
-        <h1 className="font-serif text-2xl text-[#11162B]">Audit log</h1>
+        <h1 className="text-2xl text-[#11162B]">Audit log</h1>
         <p className="mt-1 max-w-2xl text-[15px] text-[#5A6075]">
           Who did what, and when. Entries can only be added, never edited or deleted from this application. Passwords and
           tokens are never written here.
@@ -243,7 +243,7 @@ export default function AuditLogPage() {
                         <p className="text-[#11162B]">{entry.actorEmail || 'System'}</p>
                         <p className="text-[13px] text-[#5A6075]">{entry.actorRole || ''}</p>
                       </td>
-                      <td className="px-3 py-3 font-mono text-[13px] text-[#11162B]">{entry.action}</td>
+                      <td className="px-3 py-3 font-sans text-[13px] text-[#11162B]">{entry.action}</td>
                       <td className="max-w-[200px] truncate px-3 py-3 text-[13px] text-[#5A6075]" title={entry.resourceId || ''}>
                         {entry.resourceType}
                         {entry.resourceId ? ` · ${entry.resourceId}` : ''}

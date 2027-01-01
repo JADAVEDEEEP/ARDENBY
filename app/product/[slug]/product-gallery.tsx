@@ -66,11 +66,13 @@ export function ProductGallery({ images, name, labels = [], onOpenFullscreen }: 
               className={`group relative block aspect-[4/5] w-full cursor-zoom-in overflow-hidden bg-[#E5E5E5] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A0A0A] ${ROUND}`}
             >
               <img
-                src={cdnImage(image, 1200)}
+                // Same file as the phone carousel below: both are in the page, so a different width would download it twice.
+                src={cdnImage(image, 1000)}
                 alt={`${name}, photo ${index + 1}`}
                 width={800}
                 height={1000}
                 loading={index < 2 ? 'eager' : 'lazy'}
+                {...(index === 0 ? { fetchpriority: 'high' } : {})}
                 decoding="async"
                 draggable={false}
                 className="h-full w-full select-none origin-top object-cover object-top transition-transform duration-300 group-hover:scale-[1.02] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
@@ -107,6 +109,7 @@ export function ProductGallery({ images, name, labels = [], onOpenFullscreen }: 
                   height={1000}
                   draggable={false}
                   loading={index === 0 ? 'eager' : 'lazy'}
+                  {...(index === 0 ? { fetchpriority: 'high' } : {})}
                   decoding="async"
                   // The slide takes its height from the photo: keep the original 2:3 height for photos with added headroom.
                   className={`block h-full w-full select-none object-cover object-top ${hasHeadroom(image) ? 'aspect-[2/3]' : ''}`}

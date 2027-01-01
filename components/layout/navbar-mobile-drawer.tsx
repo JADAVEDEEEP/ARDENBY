@@ -92,13 +92,13 @@ function Accordion({
   const id = `drawer-acc-${title.replace(/\s+/g, '-').toLowerCase()}`;
   return (
     <section className="border-b border-kv-line">
-      <h3>
+      <h3 className="kv-nav-h">
         <button
           type="button"
           onClick={() => setOpen((v) => !v)}
           aria-expanded={open}
           aria-controls={id}
-          className="flex min-h-[56px] w-full items-center justify-between px-6 text-left text-[20px] font-bold text-kv-ink"
+          className="flex min-h-[56px] w-full items-center justify-between px-6 text-left text-[17px] font-bold text-kv-ink"
         >
           {title}
           <ChevronDown className={cn('h-6 w-6 transition-transform', open && 'rotate-180')} aria-hidden="true" />
@@ -287,7 +287,7 @@ export function NavbarMobileDrawer({
             </div>
 
             {/* b) offer strip */}
-            <p className="kv-condensed bg-kv-gold px-4 py-3 text-center text-[17px] leading-5 tracking-[0.04em] text-white">
+            <p className="kv-condensed bg-kv-gold px-4 py-3 text-center text-[14px] leading-5 tracking-[0.02em] text-white">
               Get 10% off your first order — join the inner circle
             </p>
 
@@ -303,7 +303,7 @@ export function NavbarMobileDrawer({
                     aria-selected={active}
                     onClick={() => setTab(t.key)}
                     className={cn(
-                      'kv-condensed relative min-h-[56px] whitespace-nowrap px-1 text-[20px] tracking-[0.04em]',
+                      'kv-condensed relative min-h-[56px] whitespace-nowrap px-1 text-[16px] tracking-[0.02em]',
                       active ? 'text-kv-ink' : 'text-[#6B6B6B]'
                     )}
                   >
@@ -437,8 +437,8 @@ export function NavbarMobileDrawer({
             </div>
 
             {/* Sale: same row height as the accordions above, in red */}
-            <h3 className="border-b border-kv-line">
-              <Link href="/shop?sale=1" onClick={close} className="flex min-h-[56px] items-center px-6 text-[20px] font-bold text-ds-signal">
+            <h3 className="kv-nav-h border-b border-kv-line">
+              <Link href="/shop?sale=1" onClick={close} className="flex min-h-[56px] items-center px-6 text-[17px] font-bold text-ds-signal">
                 Sale
               </Link>
             </h3>

@@ -8,7 +8,6 @@ import Link from 'next/link';
 
 import { ArrowRight } from 'lucide-react';
 
-import { jakarta } from '@/components/layout/jakarta-font';
 import { useBanners } from '@/hooks/use-banners';
 import { isSafeBannerLink, type PublicBanner } from '@/lib/banner-api';
 import { cn } from '@/lib/utils';
@@ -171,7 +170,7 @@ export function HeroCarousel({ initialBanners = null }: { initialBanners?: Publi
     <section
       aria-label="Featured collection"
       aria-roledescription="carousel"
-      className={cn(jakarta.variable, styles.hero, 'touch-pan-y select-none bg-white')}
+      className={cn(styles.hero, 'touch-pan-y select-none bg-white')}
       // Keyboard focus holds the banner. The mouse does not: the hero fills the screen, so it would nearly always be paused.
       onFocus={(event) => setFocused(event.target.matches(':focus-visible'))}
       onBlur={() => setFocused(false)}

@@ -45,7 +45,7 @@ function Panel({
   return (
     <section className={cn(card, 'p-5', className)}>
       <div className="mb-4 flex items-center justify-between gap-3">
-        <h2 className="text-[12px] font-semibold uppercase tracking-[0.24em] text-[#4338CA]">
+        <h2 className="text-[15px] font-semibold uppercase tracking-[-0.01em] text-[#4338CA]">
           {title}
         </h2>
         {action}
@@ -76,7 +76,7 @@ function StatCard({
           <Icon className="h-4 w-4 text-[#4338CA]" />
         </span>
       </div>
-      <p className="mt-3 font-serif text-3xl text-[#11162B]">{value}</p>
+      <p className="mt-3 font-sans font-medium tabular-nums text-3xl text-[#11162B]">{value}</p>
       {hint && <p className="mt-1 text-[13px] text-[#5A6075]">{hint}</p>}
     </div>
   );
@@ -275,7 +275,7 @@ export default function SuperAdminPage() {
     return (
       <div className={cn(card, 'mx-auto max-w-md p-8 text-center')} role="alert">
         <AlertTriangle className="mx-auto h-8 w-8 text-[#9A2C1F]" />
-        <p className="mt-3 font-serif text-xl">Dashboard unavailable</p>
+        <p className="mt-3 font-sans font-medium tabular-nums text-xl">Dashboard unavailable</p>
         <p className="mt-2 text-[15px] text-[#5A6075]">{error}</p>
         <div className="mt-5 flex justify-center">{refresh}</div>
       </div>
@@ -341,7 +341,7 @@ export default function SuperAdminPage() {
               <div key={label as string} className="border-b border-[#4338CA]/10 pb-3 last:border-0 last:pb-0">
                 <div className="flex items-baseline justify-between">
                   <dt className="text-[#5A6075]">{label as string}</dt>
-                  <dd className="font-serif text-lg text-[#11162B]">{formatInr(amount as number)}</dd>
+                  <dd className="font-sans font-medium tabular-nums text-lg text-[#11162B]">{formatInr(amount as number)}</dd>
                 </div>
                 <div className="mt-0.5 flex justify-between text-[13px] text-[#5A6075]">
                   <span>{count as string}</span>
@@ -431,7 +431,7 @@ export default function SuperAdminPage() {
               ['Out of stock', products.outOfStock],
             ].map(([label, value]) => (
               <div key={label as string} className="rounded-lg border border-[#E3E5EE] bg-[#FFFFFF]/60 p-3">
-                <dd className="font-serif text-2xl text-[#11162B]">{value as number}</dd>
+                <dd className="font-sans font-medium tabular-nums text-2xl text-[#11162B]">{value as number}</dd>
                 <dt className="mt-1 text-[12px] uppercase tracking-wider text-[#5A6075]">{label as string}</dt>
               </div>
             ))}
@@ -446,7 +446,7 @@ export default function SuperAdminPage() {
               ['Have ordered', customers.withOrders],
             ].map(([label, value]) => (
               <div key={label as string} className="rounded-lg border border-[#E3E5EE] bg-[#FFFFFF]/60 p-3">
-                <dd className="font-serif text-2xl text-[#11162B]">{value as number}</dd>
+                <dd className="font-sans font-medium tabular-nums text-2xl text-[#11162B]">{value as number}</dd>
                 <dt className="mt-1 text-[12px] uppercase tracking-wider text-[#5A6075]">{label as string}</dt>
               </div>
             ))}

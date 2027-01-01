@@ -1,7 +1,12 @@
 import type { Metadata } from 'next';
 import { Suspense } from 'react';
 
-import { ShopClient } from './shop-client';
+import { getServerCategories, getServerShopProducts } from '@/lib/server-catalog';
+
+import { ShopClient, type ApiProduct } from './shop-client';
+
+// Cached page that already carries the product list, rebuilt in the background at most once a minute.
+export const revalidate = 60;
 
 export const metadata: Metadata = {
   title: 'Shop All | KOVENIK',
@@ -9,7 +14,12 @@ export const metadata: Metadata = {
   alternates: { canonical: '/shop' },
 };
 
-export default function ShopPage() {
+export default async function ShopPage() {
+  const [products, categories] = await Promise.all([
+    getServerShopProducts<ApiProduct>(),
+    getServerCategories<{ slug: string; name: string }>(),
+  ]);
+
   return (
     <Suspense
       fallback={
@@ -23,7 +33,7 @@ export default function ShopPage() {
         </div>
       }
     >
-      <ShopClient />
+      <ShopClient initialProducts={products} initialCategories={categories} />
     </Suspense>
   );
 }

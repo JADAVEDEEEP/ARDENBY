@@ -1,3 +1,5 @@
+import { cache } from 'react';
+
 import { apiUrl } from '@/lib/api-url';
 import { normalizeApiProduct } from '@/lib/home-products';
 import type { ApiProduct } from '@/lib/home-products';
@@ -40,6 +42,13 @@ async function getJsonWithStatus(path: string, revalidate: number): Promise<{ st
       console.error('[site] fetch failed:', path, `(attempt ${attempt})`, error instanceof Error ? error.message : error);
     }
   }
+  // Out of reach right now: use the last good answer, however old, if the server still has one.
+  try {
+    const kept = await fetch(apiUrl(path), { next: { revalidate: false }, signal: AbortSignal.timeout(2000) });
+    if (kept.ok) return { status: kept.status, data: await kept.json() };
+  } catch {
+    // Nothing kept.
+  }
   // A slow or unreachable API must never break a page or the sitemap.
   return { status, data: null };
 }
@@ -50,18 +59,25 @@ async function getJson(path: string, revalidate: number): Promise<unknown | null
 
 export interface ProductLookup {
   product: Product | null;
+  /** The same product exactly as the API sent it (the product page shapes it itself). */
+  raw: ApiProduct | null;
   /** True only when the API answered that this product does not exist. An
    *  unreachable API is NOT "missing", so real products are never 404ed by an outage. */
   missing: boolean;
 }
 
-/** One product by slug, from the live API (cached for 5 minutes). */
-export async function fetchProduct(slug: string): Promise<ProductLookup> {
-  const { status, data } = await getJsonWithStatus(`/api/products/${encodeURIComponent(slug)}`, 300);
+async function lookup(path: string): Promise<ProductLookup> {
+  const { status, data } = await getJsonWithStatus(path, 60);
   const raw = (data as { product?: ApiProduct } | null)?.product;
-  if (!raw || !raw.slug) return { product: null, missing: status === 404 };
-  return { product: normalizeApiProduct(raw), missing: false };
+  if (!raw || !raw.slug) return { product: null, raw: null, missing: status === 404 };
+  return { product: normalizeApiProduct(raw), raw, missing: false };
 }
+
+/** One product by slug, from the live API (kept for 1 minute). The page, its layout and its metadata share one read. */
+export const fetchProduct = cache((slug: string) => lookup(`/api/products/${encodeURIComponent(slug)}`));
+
+/** One live Featured Drop by slug. */
+export const fetchDropProduct = cache((slug: string) => lookup(`/api/drops/${encodeURIComponent(slug)}`));
 
 /** Product list for the sitemap (the API caps a page at 100). */
 export async function fetchProductSlugs(): Promise<{ slug: string; updatedAt?: string }[]> {

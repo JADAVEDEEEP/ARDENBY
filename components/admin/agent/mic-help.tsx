@@ -26,7 +26,7 @@ export function MicHelp({ problem, onRetry }: { problem: VoiceProblem; onRetry: 
   const { title, steps } = HELP[problem];
   return (
     <section role="alert" className="mx-auto mt-6 max-w-xl rounded-xl border border-[#E3E5EE] bg-white p-5">
-      <h2 className="text-[18px] font-bold text-[#11162B]">{title}</h2>
+      <h2 className="text-[21px] font-bold text-[#11162B]">{title}</h2>
       <ol className="mt-3 list-decimal space-y-1.5 pl-5 text-[15px] text-[#11162B]">
         {steps.map((step) => (
           <li key={step}>{step}</li>

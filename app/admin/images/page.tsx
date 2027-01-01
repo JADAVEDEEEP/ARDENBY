@@ -76,7 +76,7 @@ export default function AdminImagesPage() {
         data.products.map((p) => (
           <Card key={p.id}>
             <div className="flex flex-wrap items-baseline justify-between gap-2">
-              <h2 className="text-[16px] font-bold text-[#11162B]">{p.name}</h2>
+              <h2 className="kv-product-name text-[16px] text-[#11162B]">{p.name}</h2>
               <span className="text-[14px] text-[#5A6075]">{p.collection}</span>
             </div>
 

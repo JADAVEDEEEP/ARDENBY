@@ -23,7 +23,7 @@ export function Newsletter() {
           role="heading"
           aria-level={2}
           id="home-newsletter"
-          className="kv-condensed text-left text-[clamp(38px,12.5vw,58px)] uppercase leading-[0.92] tracking-[0.01em] text-white md:text-left md:text-[clamp(56px,5.6vw,88px)]"
+          className="kv-heading text-left text-[clamp(38px,12.5vw,58px)] uppercase leading-[0.92] tracking-[-0.01em] text-white md:text-left md:text-[clamp(56px,5.6vw,88px)]"
         >
           Join the
           <br />

@@ -5,7 +5,6 @@ import { ArrowRight, Gift, Layers, Tag, Truck } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { useEffect, useState } from 'react';
 
-import { membershipTitle } from '@/components/home/membership-title-font';
 import { formatINR } from '@/lib/format';
 import { fetchMembershipPlans, type MembershipPlan } from '@/lib/membership-api';
 
@@ -74,7 +73,7 @@ export function MembershipBanner() {
             role="heading"
             aria-level={2}
             id="home-join"
-            className={`${membershipTitle.className} mt-4 text-[clamp(44px,12vw,64px)] leading-[1.02] md:mt-[clamp(12px,2vh,22px)] md:text-[clamp(54px,min(6vw,11vh),112px)]`}
+            className={`kv-heading mt-4 text-[clamp(44px,12vw,64px)] leading-[1.02] md:mt-[clamp(12px,2vh,22px)] md:text-[clamp(54px,min(6vw,11vh),112px)]`}
           >
             Join the
             <br />
@@ -89,7 +88,7 @@ export function MembershipBanner() {
           <div className="mt-5 flex h-[52px] items-end gap-3 md:mt-[clamp(14px,2.4vh,26px)] md:h-[clamp(52px,8vh,88px)]">
             {plan && (
               <>
-                <span className="text-[52px] font-extrabold leading-none tracking-[-0.02em] tabular-nums md:text-[clamp(52px,min(5.6vw,9vh),96px)]">
+                <span className="text-[52px] font-medium leading-none tracking-[-0.02em] tabular-nums md:text-[clamp(52px,min(5.6vw,9vh),96px)]">
                   {formatINR(plan.price)}
                 </span>
                 <span className="text-[16px] pb-1 text-[#4A4A4A] md:text-[clamp(16px,1.5vw,22px)]">
@@ -123,7 +122,7 @@ export function MembershipBanner() {
               </span>
               <span className="flex min-w-0 flex-col justify-center">
                 <span className="flex flex-wrap items-center gap-2">
-                  <span className={`${membershipTitle.className} text-[18px] leading-[1.15] md:text-[clamp(18px,1.7vw,26px)]`}>
+                  <span className={`kv-heading text-[18px] leading-[1.15] md:text-[clamp(18px,1.7vw,26px)]`}>
                     {b.title}
                   </span>
                   {b.badge && (

@@ -167,7 +167,7 @@ export default function SuperAdminUsersPage() {
         ].map(([label, value]) => (
           <div key={label as string} className={cn(card, 'px-4 py-3')}>
             <p className="text-[12px] uppercase tracking-[0.18em] text-[#5A6075]">{label as string}</p>
-            <p className="mt-1 font-serif text-2xl text-[#11162B]">{value === undefined ? '–' : (value as number)}</p>
+            <p className="mt-1 font-sans font-medium tabular-nums text-2xl text-[#11162B]">{value === undefined ? '–' : (value as number)}</p>
           </div>
         ))}
       </div>
@@ -503,7 +503,7 @@ function ConfirmDialog({
         aria-labelledby="confirm-title"
         className="relative w-full max-w-md rounded-xl border border-[#E3E5EE] bg-[#FFFFFF] p-6 shadow-[0_20px_50px_rgba(0,0,0,0.5)]"
       >
-        <h2 id="confirm-title" className="font-serif text-xl text-[#11162B]">
+        <h2 id="confirm-title" className="text-xl text-[#11162B]">
           {title}
         </h2>
         <p className="mt-2 text-[15px] leading-6 text-[#5A6075]">{body}</p>

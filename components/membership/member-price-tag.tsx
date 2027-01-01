@@ -63,7 +63,7 @@ export function MemberPriceTag({
         )}
       >
         <span>Member price</span>
-        <strong className="whitespace-nowrap font-bold tabular-nums">{rupees(info.memberPrice)}</strong>
+        <strong className="whitespace-nowrap font-medium tabular-nums">{rupees(info.memberPrice)}</strong>
         {/* "Save ₹X" and "Join" always travel together: on a very narrow card they drop to the second line as a pair. */}
         <span className="inline-flex gap-x-2 whitespace-nowrap">
           <span className="font-medium text-ds-signal/70">{info.isMember ? 'You save' : 'Save'} {rupees(info.saving)}</span>
@@ -84,7 +84,7 @@ export function MemberPriceTag({
       <div className="min-w-0 flex-1 text-[#0A0A0A]">
         <p className="flex flex-col leading-tight md:flex-row md:items-baseline md:gap-2 md:whitespace-nowrap">
           <span className="text-[13px] font-medium text-[#6B6B6B] md:text-[13px]">Member price</span>
-          <strong className="text-[14px] font-bold tabular-nums">{rupees(info.memberPrice)}</strong>
+          <strong className="text-[14px] font-medium tabular-nums">{rupees(info.memberPrice)}</strong>
         </p>
         {info.isMember ? (
           <p className="mt-1 truncate text-[13px] font-medium leading-tight text-ds-signal/70 md:text-[13px]">
@@ -131,7 +131,7 @@ export function MemberPriceNote({
       <div className="min-w-0 flex-1">
         <p className="text-[14px] leading-tight">
           KOVENIK member price{' '}
-          <strong className="text-[17px] font-bold tabular-nums">{rupees(info.memberPrice)}</strong>
+          <strong className="text-[17px] font-medium tabular-nums">{rupees(info.memberPrice)}</strong>
         </p>
         <p className="mt-1 text-[13px] font-semibold leading-tight" style={{ color: MEMBER_RED }}>
           {info.isMember ? `Member savings ${rupees(info.saving)}` : `Join KOVENIK Membership and save ${rupees(info.saving)}`}
@@ -165,7 +165,7 @@ export function CouponOfferLine({ couponPrice, className }: { couponPrice: numbe
       ) : (
         <>
           <span>
-            Price with a coupon: <span className="font-semibold text-[var(--ink)]">{formatINR(couponPrice)}</span>
+            Price with a coupon: <span className="font-medium text-[var(--ink)]">{formatINR(couponPrice)}</span>
           </span>
           <span className="text-[13px] text-[var(--muted)] sm:ml-auto">Apply code at checkout</span>
         </>
@@ -207,7 +207,7 @@ export function PdpPriceBlock({
     return (
       <div>
         <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
-          <span className="text-[26px] font-bold leading-none tracking-tight text-[#0A0A0A] lg:text-[28px]">{formatINR(price)}</span>
+          <span className="text-[26px] font-medium leading-none tracking-tight text-[#0A0A0A] lg:text-[28px]">{formatINR(price)}</span>
           {mrp !== undefined && mrp > price && (
             <span className="text-[16px] text-[#6B6B6B] line-through">
               <span className="sr-only">Regular price </span>
@@ -232,7 +232,7 @@ export function PdpPriceBlock({
                     className="inline-flex min-h-[44px] items-center gap-2 rounded-[8px] bg-[#0A0A0A] px-4 py-2 text-[16px] text-white transition-colors duration-200 hover:bg-ds-signal focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A0A0A]"
         >
           <span>{info.isMember ? 'Your member price' : 'KOVENIK Member'}</span>
-          <strong className="text-[20px] font-bold tabular-nums">{rupees(info.memberPrice)}</strong>
+          <strong className="text-[20px] font-medium tabular-nums">{rupees(info.memberPrice)}</strong>
         </Link>
         <span className={`text-[16px] text-[#6B6B6B] ${info.isMember ? 'line-through' : ''}`}>
           <span className="sr-only">Regular price </span>
@@ -269,7 +269,7 @@ export function CardPrice({
   priceClassName?: string;
 }) {
   const info = useProductMemberPrice(productId, price);
-  const priceCls = cn('whitespace-nowrap font-bold leading-6 text-kv-ink', priceClassName ?? 'text-[16px] md:text-[17px]');
+  const priceCls = cn('whitespace-nowrap font-medium leading-6 text-kv-ink', priceClassName ?? 'text-[16px] md:text-[17px]');
 
   const onSale = !!mrp && mrp > price;
   const regularRow = (
@@ -289,7 +289,7 @@ export function CardPrice({
     return (
       <div className={cn('flex flex-nowrap items-center gap-x-2', className)}>
         <span className="inline-flex min-w-0 items-center gap-1 whitespace-nowrap rounded-[4px] border border-[rgba(213,0,28,0.18)] bg-[linear-gradient(90deg,rgba(213,0,28,0.12),rgba(255,184,77,0.22))] px-1.5 py-[3px] text-[11px] font-medium leading-4 text-kv-ink md:px-2 md:text-[13px]">
-          Member Price <strong className="font-bold tabular-nums">{rupees(info.memberPrice)}</strong>
+          Member Price <strong className="font-medium tabular-nums">{rupees(info.memberPrice)}</strong>
         </span>
         <span className="whitespace-nowrap text-[11px] leading-4 text-kv-ink line-through opacity-60 md:text-[13px]">{rupees(price)}</span>
       </div>

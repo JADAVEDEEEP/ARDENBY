@@ -14,7 +14,6 @@ import { prioritizeNewCollection } from '@/lib/new-collection';
 
 import { ProductCard } from './ProductCard';
 import { ProductSkeletonCard } from './ProductRail';
-import { railTitle } from './rail-title-font';
 import { SectionHeader } from './ui/SectionHeader';
 
 interface ExploreCategoryProps {
@@ -69,7 +68,7 @@ export function ExploreCategory({ products, loading, error, onRetry }: ExploreCa
   return (
     <section aria-labelledby="home-explore" className="w-full bg-kv-bg py-8 md:py-8">
       <div className="mx-auto w-full">
-        <SectionHeader id="home-explore" title="Shop by category" href="/shop" align="left" className={`kv-gutter kv-na-head md:mb-5 ${railTitle.variable}`} />
+        <SectionHeader id="home-explore" title="Shop by category" href="/shop" align="left" className={`kv-gutter kv-na-head md:mb-5`} />
         {/* Chip bar stays right under the header while the grid scrolls (desktop). Its offset is the header's
             measured height (--header-h), so it never tucks underneath when the header grows. */}
         <div className="z-30 border-b border-kv-line bg-kv-bg lg:sticky lg:top-[var(--header-h,80px)]">

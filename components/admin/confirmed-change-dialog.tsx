@@ -119,7 +119,7 @@ export function ConfirmedChangeDialog({
         aria-labelledby="cc-title"
         className="relative max-h-[92vh] w-full max-w-md overflow-y-auto rounded-xl border border-[#E3E5EE] bg-[#FFFFFF] p-6 shadow-[0_20px_50px_rgba(0,0,0,0.5)]"
       >
-        <h2 id="cc-title" className="font-serif text-xl text-[#11162B]">
+        <h2 id="cc-title" className="text-xl text-[#11162B]">
           {title}
         </h2>
         <div className="mt-2 text-[15px] leading-6 text-[#5A6075]">{body}</div>
@@ -162,7 +162,7 @@ export function ConfirmedChangeDialog({
                 maxLength={6}
                 value={code}
                 onChange={(e) => setCode(e.target.value.replace(/\D/g, '').slice(0, 6))}
-                className={cn(field, 'text-center font-mono text-lg tracking-[0.4em]')}
+                className={cn(field, 'text-center font-sans text-lg tracking-[0.4em]')}
               />
             </div>
           </div>

@@ -25,7 +25,7 @@
   --ds-warn: #B7791F;
 
   /* ---- Typography -------------------------------------------------------------------------------------
-     Display = Anybody (narrow + heavy via font-stretch), body = Instrument Sans. Fluid sizes, 390 -> 1440. */
+     Display = Barlow Condensed 700-800, body = Inter 400-600. Fluid sizes, 390 -> 1440. */
   --ds-font-display: var(--font-display), Impact, "Arial Narrow", sans-serif;
   --ds-font-body: var(--font-inter), system-ui, -apple-system, "Segoe UI", sans-serif;
   --ds-fs-hero: clamp(3.5rem, 1.2rem + 11vw, 11rem);   /* 56px -> 176px */
@@ -35,7 +35,7 @@
   --ds-fs-body: 1rem;
   --ds-fs-small: 0.875rem;
   --ds-fs-label: 0.75rem;                              /* eyebrow / tags, uppercase + tracking */
-  --ds-stretch-display: 72%;
+  --ds-stretch-display: 100%;
   --ds-lh-display: 0.92;
   --ds-lh-body: 1.55;
   --ds-track-label: 0.14em;
@@ -104,23 +104,22 @@ body {
 :focus-visible { outline: none; box-shadow: var(--ds-focus); border-radius: var(--ds-r-1); }
 
 /* Headings: narrow, heavy, uppercase, tight. Body copy never uses the display face. */
-h1, h2, h3, .ds-display {
+h1, h2, h3, h4, .ds-display {
   font-family: var(--ds-font-display);
   font-weight: 800;
   font-stretch: var(--ds-stretch-display);
   text-transform: uppercase;
-  letter-spacing: -0.005em;
+  letter-spacing: -0.01em;
   line-height: var(--ds-lh-display);
   text-wrap: balance;
 }
 h1 { font-size: var(--ds-fs-h1); }
 h2 { font-size: var(--ds-fs-h2); }
 h3 { font-size: var(--ds-fs-h3); line-height: 1; }
-.kv-condensed { font-family: var(--ds-font-display); font-weight: 800; font-stretch: var(--ds-stretch-display); text-transform: uppercase; line-height: var(--ds-lh-display); }
 
 /* ---------- Type helpers ---------- */
-.ds-hero-type { font-family: var(--ds-font-display); font-weight: 900; font-stretch: 62%; text-transform: uppercase; font-size: var(--ds-fs-hero); line-height: 0.86; letter-spacing: -0.01em; }
-.ds-wide { font-family: var(--ds-font-display); font-weight: 800; font-stretch: 125%; text-transform: uppercase; letter-spacing: 0; line-height: 1; }
+.ds-hero-type { font-family: var(--ds-font-display); font-weight: 800; text-transform: uppercase; font-size: var(--ds-fs-hero); line-height: 0.86; letter-spacing: -0.01em; }
+.ds-wide { font-family: var(--ds-font-display); font-weight: 800; text-transform: uppercase; letter-spacing: 0; line-height: 1; }
 .ds-eyebrow { font-family: var(--ds-font-body); font-size: var(--ds-fs-label); font-weight: 600; letter-spacing: var(--ds-track-label); text-transform: uppercase; color: var(--ds-stone); }
 .ds-eyebrow--signal { color: var(--ds-signal); }
 .ds-outline { color: transparent; -webkit-text-stroke: 1.5px currentColor; }
@@ -141,7 +140,7 @@ h3 { font-size: var(--ds-fs-h3); line-height: 1; }
   position: relative; isolation: isolate; overflow: hidden;
   display: inline-flex; align-items: center; justify-content: center; gap: var(--ds-2);
   min-height: 48px; padding: 0 var(--ds-5);
-  font-family: var(--ds-font-body); font-size: var(--ds-fs-small); font-weight: 700;
+  font-family: var(--ds-font-body); font-size: var(--ds-fs-small); font-weight: 600;
   letter-spacing: 0.08em; text-transform: uppercase; text-decoration: none;
   border: 1.5px solid var(--ds-ink); border-radius: var(--ds-r-1);
   background: var(--ds-ink); color: var(--ds-bone);
@@ -238,7 +237,7 @@ html.js .ds-reveal.is-in { opacity: 1; transform: none; }
    ========================================================================================================= */
 .kv-hero-stage { background: var(--ds-ink); }
 .ds-hero-word {
-  font-family: var(--ds-font-display); font-weight: 900; font-stretch: 62%;
+  font-family: var(--ds-font-display); font-weight: 800;
   text-transform: uppercase; line-height: 0.8; letter-spacing: -0.01em;
   color: var(--ds-signal);
   font-size: min(27vw, 120px);
@@ -281,7 +280,7 @@ html.js .ds-reveal.is-in { opacity: 1; transform: none; }
 }
 
 /* Section titles + generic buttons */
-.kv-section-title { font-family: var(--ds-font-display); font-weight: 800; font-stretch: var(--ds-stretch-display); text-transform: uppercase; font-size: var(--ds-fs-h2); line-height: var(--ds-lh-display); letter-spacing: -0.005em; }
+.kv-section-title { font-family: var(--ds-font-display); font-weight: 800; font-stretch: var(--ds-stretch-display); text-transform: uppercase; font-size: var(--ds-fs-h2); line-height: var(--ds-lh-display); letter-spacing: -0.01em; }
 .kv-btn-primary { background: var(--ds-ink); border-color: var(--ds-ink); color: var(--ds-bone); border-radius: var(--ds-r-1); transition: background-color var(--ds-t-hover) var(--ds-ease), transform var(--ds-t-press) var(--ds-ease); }
 .kv-btn-primary:hover:not(:disabled) { filter: none; background: var(--ds-signal); border-color: var(--ds-signal); color: #fff; }
 .kv-btn-ghost { border-radius: var(--ds-r-1); background: transparent; }
@@ -308,7 +307,7 @@ html.js .ds-reveal.is-in { opacity: 1; transform: none; }
 
 /* Product titles + prices */
 .kv-site main h1 { font-size: clamp(2rem, 1.2rem + 3vw, 4rem); }
-.kv-site article h3 { font-family: var(--ds-font-body); text-transform: none; font-stretch: 100%; font-weight: 700; letter-spacing: 0; line-height: 1.25; font-size: inherit; }
+.kv-site article h3 { font-family: var(--ds-font-body); text-transform: none; font-stretch: 100%; font-weight: 500; letter-spacing: 0; line-height: 1.25; font-size: inherit; }
 
 /* Size chips + swatches: press feedback and a signal ring for the selected one */
 .kv-site button[aria-pressed="true"], .kv-site [role="radio"][aria-checked="true"] { border-color: var(--ds-ink); }

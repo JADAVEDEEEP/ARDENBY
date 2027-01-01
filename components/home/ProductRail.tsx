@@ -2,13 +2,15 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react';
 
+import Link from 'next/link';
+
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 
 import { useMediaQuery } from '@/hooks/use-media-query';
 import type { Product } from '@/types';
 
+import { MobileArrivalsGrid } from './MobileArrivalsGrid';
 import { ProductCard } from './ProductCard';
-import { railTitle } from './rail-title-font';
 import { SectionHeader } from './ui/SectionHeader';
 
 interface ProductRailProps {
@@ -19,8 +21,8 @@ interface ProductRailProps {
   error?: string;
   onRetry?: () => void;
   href?: string;
-  /** Phones (below 768px): show the products as an endless marquee instead of the swipe row. */
-  mobileMarquee?: boolean;
+  /** Phones (below 768px): show 4 products in a still 2 x 2 grid instead of the swipe row, with a "View all" link to this address. */
+  mobileGridHref?: string;
 }
 
 export function ProductSkeletonCard() {
@@ -44,52 +46,16 @@ const ITEM =
   'w-[46%] shrink-0 md:w-[calc((100%-24px)/3)] lg:w-[calc((100%-36px)/4)] min-[1600px]:w-[calc((100%-48px)/5)]';
 
 /** Full-width horizontal carousel: scroll-snap, swipe on touch, bare chevrons from tablet up, slides by itself one card at a time. */
-/**
- * Phones: the products drawn twice in a row that slides left forever (CSS .kv-mh-marquee in globals.css), with
- * rounded cards (.kv-na-round). Hover, focus or touch pauses it. The second copy is hidden from screen readers
- * and the keyboard. Reduced motion: no slide, a normal swipe row with one copy.
- */
-function MobileMarquee({ title, products, full }: { title: string; products: Product[]; full: boolean }) {
-  const [held, setHeld] = useState(false);
-  // About 4.5 seconds per card keeps the slide calm whatever the number of products.
-  const duration = `${Math.max(12, products.length * 4.5)}s`;
-  return (
-    <div
-      className="kv-mh-marquee kv-na-round overflow-hidden py-1 md:hidden"
-      data-held={held}
-      onPointerDown={() => setHeld(true)}
-      onPointerUp={() => setHeld(false)}
-      onPointerCancel={() => setHeld(false)}
-      onPointerLeave={() => setHeld(false)}
-    >
-      <ul className="kv-mh-marquee-track flex w-max" style={{ animationDuration: duration }} aria-label={title}>
-        {/* Server HTML holds the first cards once; the rest and the second copy are added after mount. */}
-        {(full ? [0, 1] : [0]).map((copy) =>
-          (full ? products : products.slice(0, FIRST_PAINT)).map((product) => (
-            <li
-              key={`${copy}-${product.id}`}
-              className={copy === 1 ? 'kv-mh-marquee-dup w-[188px] shrink-0 pl-2' : 'w-[188px] shrink-0 pl-2'}
-              {...(copy === 1 ? { 'aria-hidden': true, inert: '' } : {})}
-            >
-              <ProductCard product={product} variant="arrival" />
-            </li>
-          )),
-        )}
-      </ul>
-    </div>
-  );
-}
-
 /** Desktop and tablet: moves one slide (4 cards) every AUTO_MS; hover, focus or a hidden tab pauses it. */
 const AUTO_MS = 4000;
 
 /** Cards in the server HTML (enough to fill the widest screen); the rest are drawn after mount. */
 const FIRST_PAINT = 6;
 
-export function ProductRail({ id, title, products, loading, error, onRetry, href, mobileMarquee = false }: ProductRailProps) {
+export function ProductRail({ id, title, products, loading, error, onRetry, href, mobileGridHref }: ProductRailProps) {
   const track = useRef<HTMLUListElement>(null);
   const [paused, setPaused] = useState(false);
-  // Phones get the marquee, wider screens the swipe row: only the one on screen is drawn once the size is known.
+  // Phones get the grid, wider screens the swipe row: only the one on screen is drawn once the size is known.
   const phone = useMediaQuery('(max-width: 767px)');
   const known = phone !== null;
 
@@ -173,7 +139,18 @@ export function ProductRail({ id, title, products, loading, error, onRetry, href
 
   return (
     <section aria-labelledby={id} className="mx-auto w-full bg-kv-bg py-8 md:py-12">
-      <SectionHeader id={id} title={title} href={href} align="left-mobile" className={`kv-gutter kv-na-head md:mb-5 ${railTitle.variable}`} />
+      <div className="relative">
+        <SectionHeader id={id} title={title} href={href} align="left-mobile" className={mobileGridHref ? 'kv-gutter kv-na-head kv-na-head-grid mb-4 md:mb-5' : 'kv-gutter kv-na-head md:mb-5'} />
+        {mobileGridHref && (
+          <Link
+            href={mobileGridHref}
+            aria-label={`View all ${title.toLowerCase()}`}
+            className="absolute right-3 top-1/2 inline-flex min-h-[44px] -translate-y-1/2 items-center text-[14px] font-medium text-kv-ink underline underline-offset-4 md:hidden"
+          >
+            View All
+          </Link>
+        )}
+      </div>
 
       {error && !loading ? (
         <div role="status" className="flex flex-col items-center gap-4 py-12 text-center">
@@ -186,12 +163,12 @@ export function ProductRail({ id, title, products, loading, error, onRetry, href
         </div>
       ) : (
         <>
-        {mobileMarquee && !loading && products.length > 1 && phone !== false && (
-          <MobileMarquee title={title} products={products} full={known} />
+        {mobileGridHref && phone !== false && (
+          <MobileArrivalsGrid title={title} products={products} loading={loading} />
         )}
-        {!(mobileMarquee && !loading && products.length > 1 && phone === true) && (
+        {!(mobileGridHref && phone === true) && (
         <div
-          className={mobileMarquee && !loading && products.length > 1 ? 'relative hidden md:block' : 'relative'}
+          className={mobileGridHref ? 'relative hidden md:block' : 'relative'}
           role="region"
           aria-roledescription="carousel"
           aria-label={title}

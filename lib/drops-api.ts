@@ -1,4 +1,4 @@
-import { apiUrl } from '@/lib/api-url';
+import { apiUrl, catalogUrl } from '@/lib/api-url';
 import { CustomerApiError } from '@/lib/customer-api';
 
 /** Featured Drops (backend /api/drops): public, the same live drops for guests, customers and members. */
@@ -28,10 +28,10 @@ export type Drop = {
 export const isNoAccess = (error: unknown) => error instanceof CustomerApiError && error.status === 404;
 
 /** No session is sent: signed out visitors, and an expired session, must still see the drops. */
-async function dropRequest<T>(path: string): Promise<T> {
+async function dropRequest<T>(url: string): Promise<T> {
   let response: Response;
   try {
-    response = await fetch(apiUrl(path), { cache: 'no-store' });
+    response = await fetch(url, { cache: 'no-store' });
   } catch {
     throw new CustomerApiError('We could not reach the server. Check your connection and try again.', 0);
   }
@@ -42,13 +42,18 @@ async function dropRequest<T>(path: string): Promise<T> {
   return data as T;
 }
 
+/** A cached list can be a little old: a drop whose end time has passed is left out. */
+const notEnded = (drop: Drop) => !drop.ends_at || new Date(drop.ends_at).getTime() > Date.now();
+
+/** The live drops, from the site's own CDN cache (see app/api/cdn). */
 export async function fetchDrops(): Promise<Drop[]> {
-  const data = await dropRequest<{ drops: Drop[] }>('/api/drops');
-  return Array.isArray(data?.drops) ? data.drops : [];
+  const data = await dropRequest<{ drops: Drop[] }>(catalogUrl('/api/drops'));
+  return Array.isArray(data?.drops) ? data.drops.filter(notEnded) : [];
 }
 
+/** One drop, straight from the backend so its stock is exact. The page already shows the cached copy meanwhile. */
 export async function fetchDrop(slug: string): Promise<Drop> {
-  const data = await dropRequest<{ product: Drop }>(`/api/drops/${encodeURIComponent(slug)}`);
+  const data = await dropRequest<{ product: Drop }>(apiUrl(`/api/drops/${encodeURIComponent(slug)}`));
   return data.product;
 }
 

@@ -31,7 +31,7 @@ export function SectionHeader({ id, title, href, linkLabel = 'View all', align =
       {href && (
         <Link
           href={href}
-          className="kv-condensed inline-flex min-h-[44px] items-center justify-self-end border-b-2 border-kv-ink text-[16px] tracking-[0.08em] text-kv-ink transition-colors hover:border-kv-gold-text hover:text-kv-gold-text"
+          className="kv-condensed inline-flex min-h-[44px] items-center justify-self-end border-b-2 border-kv-ink text-[14px] tracking-[0.02em] text-kv-ink transition-colors hover:border-kv-gold-text hover:text-kv-gold-text"
         >
           {linkLabel}
         </Link>

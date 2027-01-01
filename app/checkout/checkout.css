@@ -143,7 +143,7 @@
 .ck-cta {
   display: flex; width: 100%; min-height: 48px; align-items: center; justify-content: center; gap: 8px;
   background: var(--ck-red); color: var(--ck-white); border: 1px solid var(--ck-red);
-  border-radius: var(--ck-r-ctl) !important; padding: 0 20px; font-size: 17px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;
+  border-radius: var(--ck-r-ctl) !important; padding: 0 20px; font-size: 17px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase;
   font-variant-numeric: tabular-nums; cursor: pointer; transition: background var(--ck-ease), border-color var(--ck-ease), opacity var(--ck-ease);
 }
 .ck-cta:hover:not(:disabled) { background: var(--ck-black); border-color: var(--ck-black); }
@@ -242,7 +242,7 @@ select.ck-input { appearance: auto; }
 .ck-sum-toggle-label { display: inline-flex; align-items: center; gap: 8px; font-size: 17px; font-weight: 600; }
 .ck-sum-head { align-items: baseline; justify-content: space-between; gap: 12px; }
 .ck-sum-count { font-size: 16px; font-weight: 400; color: var(--ck-g600); }
-.ck-sum-total-sm { font-size: 19px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.ck-sum-total-sm { font-size: 19px; font-weight: 500; font-variant-numeric: tabular-nums; }
 .ck-chev { width: 18px; height: 18px; transition: transform var(--ck-ease); }
 [aria-expanded='true'] > .ck-chev, [aria-expanded='true'] .ck-chev { transform: rotate(180deg); }
 
@@ -294,7 +294,7 @@ select.ck-input { appearance: auto; }
 /* Total: 28px bold, fixed line height so a changing price never shifts the layout. */
 .ck-total { margin-top: 20px; padding-top: 20px; border-top: 1px solid var(--ck-g200); }
 .ck-total-label { margin: 0; font-size: 16px; font-weight: 500; color: var(--ck-g600); }
-.ck-total-amt { margin: 4px 0 0; font-size: 30px; line-height: 36px; min-height: 36px; font-weight: 700; letter-spacing: -0.01em; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.ck-total-amt { margin: 4px 0 0; font-size: 30px; line-height: 36px; min-height: 36px; font-weight: 500; letter-spacing: -0.01em; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
 .ck-total-note { margin: 4px 0 0; font-size: 15px; color: var(--ck-g600); }
 
 .ck-save { margin: 12px 0 0; font-size: 16px; font-weight: 500; color: var(--ck-green); }
@@ -316,7 +316,7 @@ select.ck-input { appearance: auto; }
 }
 .ck-dock-total { flex-shrink: 0; min-width: 88px; }
 .ck-dock-total small { display: block; font-size: 14px; color: var(--ck-g600); }
-.ck-dock-total strong { font-size: 20px; font-weight: 700; line-height: 1.2; font-variant-numeric: tabular-nums; }
+.ck-dock-total strong { font-size: 20px; font-weight: 500; line-height: 1.2; font-variant-numeric: tabular-nums; }
 .ck-dock .ck-cta { flex: 1; min-width: 0; padding: 0 12px; }
 @media (min-width: 1024px) { .ck-dock { display: none; } }
 
@@ -348,13 +348,13 @@ select.ck-input { appearance: auto; }
 
 /* The storefront forces its own heading size/weight with !important (.kv-site h1-h4); checkout headings are restated
    here with higher specificity so the sizes above win. */
-.kv-site .ck-root .ck-title { font-weight: 700 !important; text-transform: uppercase !important; letter-spacing: 0.01em !important; line-height: 1.05 !important; font-size: 30px !important; }
-.kv-site .ck-root .ck-h1 { font-weight: 700 !important; text-transform: uppercase !important; letter-spacing: 0.01em !important; line-height: 1.05 !important; font-size: 30px !important; }
-/* Section headings inside checkout stay Inter sentence case: small, quick to scan. */
-.kv-site .ck-root .ck-h, .kv-site .ck-root .ck-heading { font-family: var(--font-inter), system-ui, sans-serif !important; font-weight: 700 !important; text-transform: none !important; letter-spacing: 0 !important; line-height: 1.3 !important; font-size: 19px !important; }
+.kv-site .ck-root .ck-title { font-weight: 700 !important; text-transform: uppercase !important; letter-spacing: -0.01em !important; line-height: 1.05 !important; font-size: 30px !important; }
+.kv-site .ck-root .ck-h1 { font-weight: 700 !important; text-transform: uppercase !important; letter-spacing: -0.01em !important; line-height: 1.05 !important; font-size: 30px !important; }
+/* Section headings inside checkout: same heading face, small. */
+.kv-site .ck-root .ck-h, .kv-site .ck-root .ck-heading { font-family: var(--font-display), Impact, "Arial Narrow", sans-serif !important; font-weight: 700 !important; text-transform: uppercase !important; letter-spacing: -0.01em !important; line-height: 1.2 !important; font-size: 21px !important; }
 @media (min-width: 640px) {
   .kv-site .ck-root .ck-title, .kv-site .ck-root .ck-h1 { font-size: 36px !important; }
-  .kv-site .ck-root .ck-h, .kv-site .ck-root .ck-heading { font-size: 20px !important; }
+  .kv-site .ck-root .ck-h, .kv-site .ck-root .ck-heading { font-size: 23px !important; }
 }
 
 /* Visibility helpers (own classes: component display rules above would beat Tailwind's hidden/lg:). */
@@ -402,7 +402,7 @@ select.ck-input { appearance: auto; }
 .ck-done-facts dd { margin: 0; line-height: 1.5; overflow-wrap: anywhere; }
 .ck-done-total { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding-top: 16px; border-top: 1px solid var(--ck-g200); }
 .ck-done-total dt { margin: 0; font-size: 16px; font-weight: 600; color: var(--ck-black); }
-.ck-done-total dd { font-size: 26px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.ck-done-total dd { font-size: 26px; font-weight: 500; font-variant-numeric: tabular-nums; }
 
 .ck-done-actions { display: grid; gap: 12px; max-width: 420px; margin: 32px auto 0; }
 @media (min-width: 640px) { .ck-done-actions { grid-template-columns: 1fr 1fr; max-width: 560px; } }
@@ -410,14 +410,14 @@ select.ck-input { appearance: auto; }
 /* ---------- partial COD: advance now, balance on delivery ---------- */
 .ck-advance { margin: 0 16px 16px 48px; padding: 16px; border: 1px solid var(--ds-warn, #B7791F); background: #FFF7E8; border-radius: var(--ck-r-ctl) !important; }
 .ck-advance-head { margin: 0; font-size: 17px; line-height: 1.4; color: var(--ck-black); }
-.ck-advance-head strong { font-weight: 700; font-variant-numeric: tabular-nums; }
+.ck-advance-head strong { font-weight: 500; font-variant-numeric: tabular-nums; }
 .ck-advance-rows { margin: 12px 0 0; display: flex; flex-direction: column; gap: 8px; font-size: 16px; }
 .ck-advance-rows > div { display: flex; justify-content: space-between; gap: 16px; color: var(--ck-g600); }
 .ck-advance-rows dd { margin: 0; color: var(--ck-black); font-weight: 500; font-variant-numeric: tabular-nums; text-align: right; }
-.ck-advance-rows > div[data-strong='true'] dt, .ck-advance-rows > div[data-strong='true'] dd { color: var(--ck-black); font-weight: 700; }
+.ck-advance-rows > div[data-strong='true'] dt, .ck-advance-rows > div[data-strong='true'] dd { color: var(--ck-black); font-weight: 600; }
 .ck-advance-note { margin: 12px 0 0; font-size: 15px; line-height: 1.5; color: #7A4E0E; }
 @media (max-width: 479px) { .ck-advance { margin-left: 16px; } }
 
 /* Confirmation: "Order placed" line for an order paid with an advance. */
 .ck-done-advance { display: inline-flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 8px; margin: 0; font-size: 16px; color: var(--ck-g600); }
-.ck-done-placed { color: var(--ck-green); font-weight: 700; }
+.ck-done-placed { color: var(--ck-green); font-weight: 600; }
